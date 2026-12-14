@@ -198,6 +198,7 @@ Prefer a **reusable** widget ("number-grid" that shades cells by a rule) over a 
 - **Never link mock papers** in a lesson: the first-round papers 2017–2026 and the closing problems with `"use": "mock"` in `papers.json`.
 - Tell the learner what to do and how long: "Give each problem at most 5 minutes."
 - Filter keys: `topic`, `type` (A, B, P = closing problem, F = final), `level` (`1`, `2-3`), `from`, `to`, `status` (new, right, wrong), `paper` (for example `R1-2014`), `limit`.
+- **Pick by hand** when the topic filter would show problems that do not fit the lesson (for example, the level-1 geometry problems are about areas, not angles). Read the `desc` lines in `problems.json` and list the ids, easiest first: `topic=geometry&amp;from=2009&amp;to=2016&amp;ids=R1-2011-A8,R1-2010-B1`. The list keeps your order. `make check` fails on unknown ids, on mock papers, and on ids that do not match the other keys. The "More problems" link drops the ids, so it shows all problems of that topic.
 
 ---
 

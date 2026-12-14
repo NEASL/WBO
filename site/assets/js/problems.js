@@ -31,6 +31,7 @@ export function parseFilter(input) {
     }
   }
   return {
+    ids: list('ids'),
     topics: list('topic'),
     types: list('type'),
     levels: [...levels],
@@ -46,6 +47,7 @@ export function parseFilter(input) {
 /** Turn a filter back into URL parameters (only the parts that are set). */
 export function filterToParams(f) {
   const q = new URLSearchParams();
+  if (f.ids?.length) q.set('ids', f.ids.join(','));
   if (f.topics.length) q.set('topic', f.topics.join(','));
   if (f.types.length) q.set('type', f.types.join(','));
   if (f.levels.length) q.set('level', [...f.levels].sort().join(','));
@@ -82,6 +84,7 @@ export function applyFilter(bank, f) {
   let items = bank.problems.filter((p) => {
     const paper = bank.papersById[p.paper];
     if (!paper) return false;
+    if (f.ids?.length && !f.ids.includes(p.id)) return false;
     if (f.paper && p.paper !== f.paper) return false;
     if (f.topics.length && !f.topics.includes(p.topic)) return false;
     if (f.types.length && !f.types.includes(p.type)) return false;
@@ -95,7 +98,8 @@ export function applyFilter(bank, f) {
     if (f.hideMocks && f.status !== 'wrong' && f.status !== 'right' && isLockedMock(paper)) return false;
     return true;
   });
-  items = sortProblems(items, bank.papersById);
+  // A hand-picked list (ids=...) keeps the order it was given in; otherwise newest paper first.
+  items = f.ids?.length ? items.sort((a, b) => f.ids.indexOf(a.id) - f.ids.indexOf(b.id)) : sortProblems(items, bank.papersById);
   const total = items.length;
   if (f.limit && items.length > f.limit) {
     // Prefer problems you have not tried yet, but keep the order stable.

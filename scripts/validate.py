@@ -25,7 +25,7 @@ UNIT_STATUS = {"planned", "draft", "ready"}
 TASK_TYPES = {"lesson", "practice", "mock", "paper", "review", "rest", "read"}
 DAY_KINDS = {"learn", "mock", "review", "light", "rest"}
 PROBLEM_TYPES = {"A", "B", "P", "F"}
-FILTER_KEYS = {"topic", "type", "level", "from", "to", "status", "paper", "limit", "mocks"}
+FILTER_KEYS = {"topic", "type", "level", "from", "to", "status", "paper", "limit", "mocks", "ids"}
 HARD_WORDS = ["obviously", "clearly", "trivially", "it is easy to see", "it follows that", "hence", "thus", "whence", "wlog"]
 MAX_WORDS = 25
 # The site is English only. These Dutch words must not appear in visible text (links may still contain them).
@@ -37,6 +37,7 @@ STRICT = "--strict" in sys.argv
 BLOCK_TAGS = {"p", "h1", "h2", "h3", "li", "div", "figcaption", "section", "td", "th", "ul", "ol"}
 
 errors, warnings = [], []
+PROBLEMS = {}  # problem id -> {"topic", "level", "type", "year", "use"}; filled by check_data, used by check_filter
 
 
 def err(where, msg):
@@ -106,7 +107,10 @@ def check_data():
                 err("resources.json", f"{r['id']}: link must start with https://")
 
     unique(problems["problems"], "problems.json")
+    paper_by_id = {p["id"]: p for p in papers["papers"]}
     for q in problems["problems"]:
+        pp = paper_by_id.get(q["paper"], {})
+        PROBLEMS[q["id"]] = {"topic": q["topic"], "level": q["level"], "type": q["type"], "year": pp.get("year"), "use": pp.get("use")}
         if q["paper"] not in paper_ids:
             err("problems.json", f"{q['id']}: unknown paper {q['paper']}")
         if q["topic"] not in track_ids:
@@ -278,6 +282,26 @@ def check_filter(f, where, track_ids, paper_ids):
             err(where, f"unknown paper {v}")
         elif k in ("from", "to", "limit") and not str(v).isdigit():
             err(where, f"{k} must be a number")
+        elif k == "ids":
+            check_ids(f, str(v), where)
+
+
+def check_ids(f, ids, where):
+    """A hand-picked list (ids=...) must name real problems, never mock papers, and fit the rest of the filter."""
+    topics = str(f.get("topic", "")).split(",") if f.get("topic") else None
+    for pid in [x.strip() for x in ids.split(",") if x.strip()]:
+        q = PROBLEMS.get(pid)
+        if q is None:
+            err(where, f"ids: unknown problem {pid}")
+            continue
+        if q["use"] == "mock":
+            err(where, f"ids: {pid} is from a mock paper. Keep mock papers unseen: pick from 2009-2016")
+        if topics and q["topic"] not in topics:
+            err(where, f"ids: {pid} is a {q['topic']} problem, but the filter asks for topic={f.get('topic')}")
+        if str(f.get("from", "")).isdigit() and q["year"] and q["year"] < int(f["from"]):
+            err(where, f"ids: {pid} is older than from={f['from']}")
+        if str(f.get("to", "")).isdigit() and q["year"] and q["year"] > int(f["to"]):
+            err(where, f"ids: {pid} is newer than to={f['to']}")
 
 
 # ---------------------------------------------------------------- HTML
