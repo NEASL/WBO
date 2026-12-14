@@ -4,8 +4,9 @@ How to write a lesson, or our own English solution of a closing problem. Read it
 
 **The short way:** `make lesson ID=G1` → write the page → check every number → `make finish ID=G1` → `make check` → commit.
 
-The two finished lessons are the models:
+The finished lessons are the models:
 - `site/lessons/counting-1-multiply.html` (C1): a maths lesson.
+- `site/lessons/geometry-1-angles-lines.html` (G1): a lesson with a widget you drag, and hand-picked practice.
 - `site/lessons/exam-1-format.html` (S1): an exam-skill lesson.
 
 ---
@@ -240,7 +241,7 @@ Do not translate the official Dutch solution sentence by sentence. Use it only t
 
 - Compute every number in the lesson with a short script: the toy answer, each step of the core example, every quiz answer.
 - Brute force when you can (list all cases and count), and compare with the formula.
-- Write in your session log what you checked, for example: "C2: checked 14, 72, 256, 328 and all quiz answers by brute force."
+- Write in the session log (`docs/SESSION_LOG.md`) what you checked, for example: "C2: checked 14, 72, 256, 328 and all quiz answers by brute force."
 
 ---
 

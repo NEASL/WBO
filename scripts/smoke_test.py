@@ -45,15 +45,24 @@ CHROME_GUESSES = [
 ]
 
 
+def preinstalled():
+    """Chromium builds that a cloud machine may already have (PLAYWRIGHT_BROWSERS_PATH), newest first."""
+    roots = [os.environ.get("PLAYWRIGHT_BROWSERS_PATH"), "/opt/pw-browsers"]
+    found = []
+    for root in filter(None, roots):
+        found += sorted(pathlib.Path(root).glob("chromium-*/chrome-*/chrome"), reverse=True)
+    return list(dict.fromkeys(str(p) for p in found))
+
+
 def launch(pw, chrome=None):
-    """Playwright's own Chromium first; else CHROME_PATH or an installed Chrome."""
+    """Playwright's own Chromium first; else CHROME_PATH, a pre-installed Chromium, or an installed Chrome."""
     chrome = chrome or os.environ.get("CHROME_PATH")
     if chrome:
         return pw.chromium.launch(executable_path=chrome)
     try:
         return pw.chromium.launch()
     except Exception:  # noqa: BLE001
-        for path in CHROME_GUESSES:
+        for path in preinstalled() + CHROME_GUESSES:
             if pathlib.Path(path).exists():
                 print(f"(Using the installed browser at {path})")
                 return pw.chromium.launch(executable_path=path)
