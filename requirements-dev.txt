@@ -1,0 +1,3 @@
+# Tools for the checks. The site itself needs nothing.
+# Install with: make setup
+playwright>=1.48,<2

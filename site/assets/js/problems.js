@@ -1,0 +1,184 @@
+// problems.js: the problem bank (filter, sort, render). Used by practice.html and the practice-list widget.
+import { loadData, store, h, url, levelDots, topicTag } from './core.js';
+
+export const TYPE_LABEL = { A: 'A-problem', B: 'B-problem', P: 'Closing problem', F: 'Final problem' };
+const ROUND_ORDER = { first: 0, closing: 1, final: 2, second: 3 };
+
+/** Load everything the bank needs, once. */
+export async function loadBank() {
+  const [{ problems }, { papers }, { tracks }] = await Promise.all([
+    loadData('problems'), loadData('papers'), loadData('units'),
+  ]);
+  return {
+    problems,
+    papers,
+    papersById: Object.fromEntries(papers.map((p) => [p.id, p])),
+    tracks,
+    tracksById: Object.fromEntries(tracks.map((t) => [t.id, t])),
+  };
+}
+
+/** Read a filter from URL parameters or a "key=value&..." string. */
+export function parseFilter(input) {
+  const q = input instanceof URLSearchParams ? input : new URLSearchParams(input || '');
+  const list = (k) => (q.get(k) ? q.get(k).split(',').map((s) => s.trim()).filter(Boolean) : []);
+  const num = (k) => (q.get(k) && !Number.isNaN(Number(q.get(k))) ? Number(q.get(k)) : null);
+  const levels = new Set();
+  if (q.get('level')) {
+    for (const part of q.get('level').split(',')) {
+      const [a, b] = part.split('-').map(Number);
+      for (let l = a; l <= (b || a); l += 1) if (l >= 1 && l <= 3) levels.add(l);
+    }
+  }
+  return {
+    topics: list('topic'),
+    types: list('type'),
+    levels: [...levels],
+    from: num('from'),
+    to: num('to'),
+    status: q.get('status') || 'all',
+    paper: q.get('paper') || null,
+    limit: num('limit'),
+    hideMocks: q.get('mocks') !== 'show',
+  };
+}
+
+/** Turn a filter back into URL parameters (only the parts that are set). */
+export function filterToParams(f) {
+  const q = new URLSearchParams();
+  if (f.topics.length) q.set('topic', f.topics.join(','));
+  if (f.types.length) q.set('type', f.types.join(','));
+  if (f.levels.length) q.set('level', [...f.levels].sort().join(','));
+  if (f.from) q.set('from', f.from);
+  if (f.to) q.set('to', f.to);
+  if (f.status && f.status !== 'all') q.set('status', f.status);
+  if (f.paper) q.set('paper', f.paper);
+  if (f.limit) q.set('limit', f.limit);
+  if (!f.hideMocks) q.set('mocks', 'show');
+  return q;
+}
+
+/** A mock paper is "locked" until its paper is marked done (taking the mock does that). */
+export function isLockedMock(paper) {
+  return paper?.use === 'mock' && store.mark(`paper:${paper.id}`) !== 'done';
+}
+
+function noKey(no) {
+  const m = /^([ABP])(\d+)$/.exec(no);
+  if (!m) return 99;
+  return m[1] === 'A' ? Number(m[2]) : m[1] === 'B' ? 8 + Number(m[2]) : Number(m[2]);
+}
+
+export function sortProblems(list, papersById) {
+  return [...list].sort((a, b) => {
+    const pa = papersById[a.paper]; const pb = papersById[b.paper];
+    return (ROUND_ORDER[pa.round] - ROUND_ORDER[pb.round]) || (pb.year - pa.year) || (noKey(a.no) - noKey(b.no));
+  });
+}
+
+/** Apply a filter. Returns { items, total } where total ignores the limit. */
+export function applyFilter(bank, f) {
+  const marks = store.marks();
+  let items = bank.problems.filter((p) => {
+    const paper = bank.papersById[p.paper];
+    if (!paper) return false;
+    if (f.paper && p.paper !== f.paper) return false;
+    if (f.topics.length && !f.topics.includes(p.topic)) return false;
+    if (f.types.length && !f.types.includes(p.type)) return false;
+    if (f.levels.length && !f.levels.includes(p.level)) return false;
+    if (f.from && paper.year < f.from) return false;
+    if (f.to && paper.year > f.to) return false;
+    const m = marks[p.id];
+    if (f.status === 'new' && m) return false;
+    if (f.status === 'right' && m !== 'right') return false;
+    if (f.status === 'wrong' && m !== 'wrong') return false;
+    if (f.hideMocks && f.status !== 'wrong' && f.status !== 'right' && isLockedMock(paper)) return false;
+    return true;
+  });
+  items = sortProblems(items, bank.papersById);
+  const total = items.length;
+  if (f.limit && items.length > f.limit) {
+    // Prefer problems you have not tried yet, but keep the order stable.
+    const fresh = items.filter((p) => !marks[p.id]);
+    const tried = items.filter((p) => marks[p.id]);
+    items = [...fresh, ...tried].slice(0, f.limit);
+  }
+  return { items, total };
+}
+
+export function problemLabel(p, paper) {
+  if (paper.round === 'closing') return `Closing ${paper.year}`;
+  if (paper.round === 'final') return `Final ${paper.year} · ${p.no}`;
+  return `${paper.year} · ${p.no}`;
+}
+
+/** Where the English solution of a paper is: the official PDF, or our own page. Null if not written yet. */
+export function solutionHref(paper) {
+  if (paper.links?.en?.solutions) return paper.links.en.solutions;
+  if (paper.ownSolution && paper.ownSolutionStatus === 'ready') return url(paper.ownSolution);
+  return null;
+}
+
+/** Links to a paper's problems and its English solution. */
+export function paperLinks(paper) {
+  const en = paper.links?.en || {};
+  const out = [];
+  if (en.problems) out.push(h('a', { href: en.problems, target: '_blank', rel: 'noopener' }, 'Problems'));
+  const sol = solutionHref(paper);
+  if (sol) out.push(h('a', { href: sol, target: en.solutions ? '_blank' : null, rel: en.solutions ? 'noopener' : null }, 'Solutions'));
+  else if ('ownSolution' in paper) out.push(h('span', { class: 'small muted' }, 'English solution: coming soon'));
+  return out;
+}
+
+/** Right / wrong toggle buttons for one problem. */
+export function markButtons(id, onChange) {
+  const right = h('button', { type: 'button', class: 'btn btn--small btn--good', 'aria-pressed': 'false', 'aria-label': `${id}: right`, 'data-focus-key': `mark:${id}:right` }, 'Right');
+  const wrong = h('button', { type: 'button', class: 'btn btn--small btn--bad', 'aria-pressed': 'false', 'aria-label': `${id}: wrong`, 'data-focus-key': `mark:${id}:wrong` }, 'Wrong');
+  const sync = () => {
+    const m = store.mark(id);
+    right.setAttribute('aria-pressed', String(m === 'right'));
+    wrong.setAttribute('aria-pressed', String(m === 'wrong'));
+  };
+  const set = (v) => { store.setMark(id, store.mark(id) === v ? null : v); sync(); onChange?.(); };
+  right.addEventListener('click', () => set('right'));
+  wrong.addEventListener('click', () => set('wrong'));
+  sync();
+  return h('div', { class: 'item__actions', role: 'group', 'aria-label': `Mark ${id}` }, right, wrong);
+}
+
+/** A small note per problem: your error log ("what was the key idea?"). */
+function noteBox(id) {
+  const saved = store.note(id);
+  const area = h('textarea', { 'aria-label': `Note for ${id}`, placeholder: 'One line: what was the key idea? What went wrong?', hidden: saved ? null : true });
+  area.value = saved;
+  let t = null;
+  area.addEventListener('input', () => { clearTimeout(t); t = setTimeout(() => store.setNote(id, area.value), 400); });
+  const btn = h('button', { type: 'button', class: 'btn btn--small btn--ghost', 'aria-expanded': String(Boolean(saved)) }, saved ? 'Note' : '+ Note');
+  btn.addEventListener('click', () => {
+    area.hidden = !area.hidden;
+    btn.setAttribute('aria-expanded', String(!area.hidden));
+    if (!area.hidden) area.focus();
+  });
+  return { btn, area };
+}
+
+/** One problem as a list item. */
+export function renderProblem(p, bank, { onChange } = {}) {
+  const paper = bank.papersById[p.paper];
+  const locked = isLockedMock(paper);
+  const note = noteBox(p.id);
+  const actions = markButtons(p.id, onChange);
+  actions.prepend(note.btn);
+  return h('li', { class: 'item', 'data-topic': p.topic, id: p.id },
+    h('div', { class: 'stack' },
+      h('div', { class: 'item__top' },
+        h('span', { class: 'pill-id' }, problemLabel(p, paper)),
+        topicTag(p.topic, bank.tracksById),
+        levelDots(p.level),
+        h('span', { class: 'tag tag--plain' }, `${p.points} pts`),
+        locked ? h('span', { class: 'tag tag--warn', title: 'Saved for a timed mock' }, `Mock paper · ${paper.planDay}`) : null),
+      h('div', {}, p.desc),
+      h('div', { class: 'item__links' }, paperLinks(paper)),
+      note.area),
+    actions);
+}

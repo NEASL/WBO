@@ -1,0 +1,1168 @@
+{
+  "tracks": [
+    {
+      "id": "counting",
+      "name": "Counting",
+      "short": "Counting",
+      "about": "Count choices, arrangements, paths and patterns. The most common topic.",
+      "kind": "topic"
+    },
+    {
+      "id": "geometry",
+      "name": "Geometry",
+      "short": "Geometry",
+      "about": "Angles, areas, Pythagoras, similar triangles and circles.",
+      "kind": "topic"
+    },
+    {
+      "id": "number",
+      "name": "Number theory",
+      "short": "Numbers",
+      "about": "Digits, divisibility, primes, remainders and whole-number equations.",
+      "kind": "topic"
+    },
+    {
+      "id": "algebra",
+      "name": "Algebra",
+      "short": "Algebra",
+      "about": "Equations from words, rates, sequences and clever algebra.",
+      "kind": "topic"
+    },
+    {
+      "id": "logic",
+      "name": "Logic",
+      "short": "Logic",
+      "about": "Truth-tellers and liars, logic grids, games. Only in A-problems.",
+      "kind": "topic"
+    },
+    {
+      "id": "exam",
+      "name": "Exam skills",
+      "short": "Exam",
+      "about": "Format, multiple-choice tricks, speed, accuracy, mental maths.",
+      "kind": "skill"
+    },
+    {
+      "id": "closing",
+      "name": "Closing problem",
+      "short": "Part 2",
+      "about": "Part 2 of the WOB: one final-level problem, 20 minutes, answer only.",
+      "kind": "skill"
+    }
+  ],
+  "units": [
+    {
+      "id": "C1",
+      "track": "counting",
+      "level": 1,
+      "order": 1,
+      "planDay": "D1",
+      "title": "Count by multiplying",
+      "goal": "Count choices made one after another by multiplying.",
+      "toy": "3 shirts and 2 trousers make 6 outfits.",
+      "core": [
+        "multiplication rule",
+        "choice trees",
+        "fill slots left to right"
+      ],
+      "widgetIdea": "tree-counter: change the options per step and watch the tree grow.",
+      "prereq": [],
+      "sources": [
+        {
+          "resource": "aops-videos",
+          "note": "Counting & Probability videos"
+        }
+      ],
+      "status": "ready",
+      "file": "lessons/counting-1-multiply.html",
+      "toolbox": "Choices one after another: multiply the options."
+    },
+    {
+      "id": "C2",
+      "track": "counting",
+      "level": 1,
+      "order": 2,
+      "planDay": "D7",
+      "title": "Add cases, or count the opposite",
+      "goal": "Split a count into cases and add them, or count what you do not want and subtract.",
+      "toy": "Numbers 1 to 20 not divisible by 3: 20 - 6 = 14.",
+      "core": [
+        "addition rule",
+        "count the complement",
+        "avoid double counting"
+      ],
+      "widgetIdea": "Shade a 1-20 number grid: wanted cells vs. unwanted cells.",
+      "prereq": [
+        "C1"
+      ],
+      "sources": [
+        {
+          "resource": "aops-videos",
+          "note": "Counting & Probability videos"
+        }
+      ],
+      "status": "planned",
+      "file": null,
+      "toolbox": null
+    },
+    {
+      "id": "C3",
+      "track": "counting",
+      "level": 2,
+      "order": 3,
+      "planDay": "D8",
+      "title": "Orders and choices",
+      "goal": "Know when order matters: arrangements versus choosing a group.",
+      "toy": "Pick 2 of 4 friends for a photo (12 ways) or for a team (6 ways).",
+      "core": [
+        "n! arrangements",
+        "ordered picks",
+        "choose k from n",
+        "Pascal's triangle"
+      ],
+      "widgetIdea": "Shuffle cards: count orders, then group the orders that give the same team.",
+      "prereq": [],
+      "sources": [
+        {
+          "resource": "aops-videos",
+          "note": "Counting & Probability videos"
+        }
+      ],
+      "status": "planned",
+      "file": null,
+      "toolbox": null
+    },
+    {
+      "id": "C4",
+      "track": "counting",
+      "level": 2,
+      "order": 4,
+      "planDay": "D15",
+      "title": "Counting with rules",
+      "goal": "Count when there are rules like 'not next to each other' or 'digits add up to 6'.",
+      "toy": "Two people on 4 chairs in a row, not next to each other.",
+      "core": [
+        "gaps method",
+        "balls in boxes (stars and bars)",
+        "digit-sum counting"
+      ],
+      "widgetIdea": "Drag balls into boxes; the bar picture updates.",
+      "prereq": [
+        "C3"
+      ],
+      "sources": [
+        {
+          "resource": "aops-videos",
+          "note": "Counting & Probability videos"
+        }
+      ],
+      "status": "planned",
+      "file": null,
+      "toolbox": null
+    },
+    {
+      "id": "C5",
+      "track": "counting",
+      "level": 2,
+      "order": 5,
+      "planDay": "D15",
+      "title": "Pigeonhole and extremes",
+      "goal": "Show that something must happen, and find best and worst cases.",
+      "toy": "13 people: two share a birth month.",
+      "core": [
+        "pigeonhole principle",
+        "worst-case thinking",
+        "build the maximum or minimum"
+      ],
+      "widgetIdea": "Drop items into boxes; see when a box must get two.",
+      "prereq": [
+        "C1"
+      ],
+      "sources": [
+        {
+          "resource": "aops-videos",
+          "note": "Counting & Probability videos"
+        }
+      ],
+      "status": "planned",
+      "file": null,
+      "toolbox": null
+    },
+    {
+      "id": "C6",
+      "track": "counting",
+      "level": 3,
+      "order": 6,
+      "planDay": "D23",
+      "title": "Grids, paths and colourings",
+      "goal": "Count paths on grids and use colourings to show something is impossible.",
+      "toy": "Paths from corner to corner on a 2 by 2 grid: 6.",
+      "core": [
+        "add the ways into each crossing",
+        "chessboard colouring",
+        "invariants: what never changes"
+      ],
+      "widgetIdea": "Click a grid; each crossing shows its number of paths.",
+      "prereq": [
+        "C3"
+      ],
+      "sources": [
+        {
+          "resource": "aops-videos",
+          "note": "Counting & Probability videos"
+        }
+      ],
+      "status": "planned",
+      "file": null,
+      "toolbox": null
+    },
+    {
+      "id": "C7",
+      "track": "counting",
+      "level": 3,
+      "order": 7,
+      "planDay": "D27",
+      "title": "Symmetry: turn and flip",
+      "goal": "Count patterns where turning or flipping gives the same pattern.",
+      "toy": "Beads on a ring of 3 with 2 colours: 4 different rings.",
+      "core": [
+        "rotations",
+        "reflections",
+        "count, then remove copies carefully"
+      ],
+      "widgetIdea": "Rotate a bead ring and see which colourings match.",
+      "prereq": [
+        "C3"
+      ],
+      "sources": [
+        {
+          "resource": "aops-videos",
+          "note": "Counting & Probability videos"
+        }
+      ],
+      "status": "planned",
+      "file": null,
+      "toolbox": null
+    },
+    {
+      "id": "C8",
+      "track": "counting",
+      "level": 3,
+      "order": 8,
+      "planDay": "D37",
+      "title": "Small cases, pattern, rule",
+      "goal": "Solve big counts by trying small cases and finding the rule.",
+      "toy": "Climb stairs 1 or 2 steps at a time: 1, 2, 3, 5 ways for 1 to 4 stairs.",
+      "core": [
+        "try small cases",
+        "find the step-by-step rule",
+        "Fibonacci-like patterns"
+      ],
+      "widgetIdea": "Staircase builder: add a stair, see the new count from the last two.",
+      "prereq": [
+        "C1"
+      ],
+      "sources": [
+        {
+          "resource": "aops-videos",
+          "note": "Counting & Probability videos"
+        }
+      ],
+      "status": "planned",
+      "file": null,
+      "toolbox": null
+    },
+    {
+      "id": "G1",
+      "track": "geometry",
+      "level": 1,
+      "order": 1,
+      "planDay": "D2",
+      "title": "Angles in lines and shapes",
+      "goal": "Find angles using straight lines, triangles and regular polygons.",
+      "toy": "Tear the 3 corners off a paper triangle: they make a straight line.",
+      "core": [
+        "angles on a line add to 180",
+        "triangle angles add to 180",
+        "polygon angle sum (n - 2) x 180",
+        "isosceles: equal base angles"
+      ],
+      "widgetIdea": "Drag a triangle corner; the three angles change but always add to 180.",
+      "prereq": [],
+      "sources": [
+        {
+          "resource": "alcumus",
+          "note": "choose a geometry topic"
+        }
+      ],
+      "status": "planned",
+      "file": null,
+      "toolbox": null
+    },
+    {
+      "id": "G2",
+      "track": "geometry",
+      "level": 1,
+      "order": 2,
+      "planDay": "D2",
+      "title": "Area by cut and paste",
+      "goal": "Find areas by moving pieces instead of long formulas.",
+      "toy": "A triangle is half of a rectangle.",
+      "core": [
+        "triangle = base x height / 2",
+        "same base and height means same area",
+        "cut, move and fill"
+      ],
+      "widgetIdea": "Slide the top corner of a triangle along a line; the area stays the same.",
+      "prereq": [],
+      "sources": [
+        {
+          "resource": "alcumus",
+          "note": "choose a geometry topic"
+        }
+      ],
+      "status": "planned",
+      "file": null,
+      "toolbox": null
+    },
+    {
+      "id": "G3",
+      "track": "geometry",
+      "level": 2,
+      "order": 3,
+      "planDay": "D9",
+      "title": "Pythagoras everywhere",
+      "goal": "Use a² + b² = c² to find hidden lengths.",
+      "toy": "A 3-4-5 triangle on squared paper.",
+      "core": [
+        "Pythagoras",
+        "triples 3-4-5 and 5-12-13",
+        "distance between two points"
+      ],
+      "widgetIdea": "Change the legs; squares on the sides grow and the areas add up.",
+      "prereq": [
+        "G1"
+      ],
+      "sources": [
+        {
+          "resource": "alcumus",
+          "note": "choose a geometry topic"
+        }
+      ],
+      "status": "planned",
+      "file": null,
+      "toolbox": null
+    },
+    {
+      "id": "G4",
+      "track": "geometry",
+      "level": 2,
+      "order": 4,
+      "planDay": "D9",
+      "title": "Similar triangles",
+      "goal": "Use scaled copies to find lengths and areas.",
+      "toy": "A 1 m stick and a tree: compare their shadows.",
+      "core": [
+        "same angles means same shape",
+        "lengths times k, areas times k²",
+        "parallel lines make similar triangles"
+      ],
+      "widgetIdea": "Scale slider: lengths double, area becomes four times.",
+      "prereq": [
+        "G1"
+      ],
+      "sources": [
+        {
+          "resource": "alcumus",
+          "note": "choose a geometry topic"
+        }
+      ],
+      "status": "planned",
+      "file": null,
+      "toolbox": null
+    },
+    {
+      "id": "G5",
+      "track": "geometry",
+      "level": 2,
+      "order": 5,
+      "planDay": "D16",
+      "title": "Circle tricks",
+      "goal": "Use radii, tangents and angles in circles.",
+      "toy": "Draw all radii: equal lengths give isosceles triangles.",
+      "core": [
+        "draw the radius",
+        "tangent is perpendicular to the radius",
+        "angle in a semicircle is 90",
+        "inscribed angle is half the centre angle"
+      ],
+      "widgetIdea": "Move a point on a circle; the angle on the diameter stays 90.",
+      "prereq": [
+        "G1",
+        "G3"
+      ],
+      "sources": [
+        {
+          "resource": "alcumus",
+          "note": "choose a geometry topic"
+        }
+      ],
+      "status": "planned",
+      "file": null,
+      "toolbox": null
+    },
+    {
+      "id": "G6",
+      "track": "geometry",
+      "level": 3,
+      "order": 6,
+      "planDay": "D25",
+      "title": "Squares, grids and coordinates",
+      "goal": "Put shapes on a grid and compute with coordinates.",
+      "toy": "Area of a tilted square on squared paper.",
+      "core": [
+        "coordinates",
+        "tilted squares",
+        "areas on grids"
+      ],
+      "widgetIdea": "Drag the corners of a tilted square on a grid; area shown as big square minus triangles.",
+      "prereq": [
+        "G3"
+      ],
+      "sources": [
+        {
+          "resource": "alcumus",
+          "note": "choose a geometry topic"
+        }
+      ],
+      "status": "planned",
+      "file": null,
+      "toolbox": null
+    },
+    {
+      "id": "G7",
+      "track": "geometry",
+      "level": 3,
+      "order": 7,
+      "planDay": "D40",
+      "title": "Circles and triangles together",
+      "goal": "Handle touching circles and circles inside triangles and squares.",
+      "toy": "Two touching coins: the distance between centres is r1 + r2.",
+      "core": [
+        "touching circles",
+        "circle inside a triangle",
+        "Pythagoras with radii"
+      ],
+      "widgetIdea": "Resize two touching circles; the centre distance updates.",
+      "prereq": [
+        "G3",
+        "G5"
+      ],
+      "sources": [
+        {
+          "resource": "alcumus",
+          "note": "choose a geometry topic"
+        }
+      ],
+      "status": "planned",
+      "file": null,
+      "toolbox": null
+    },
+    {
+      "id": "N1",
+      "track": "number",
+      "level": 1,
+      "order": 1,
+      "planDay": "D3",
+      "title": "Digits and place value",
+      "goal": "Write numbers as 100a + 10b + c and use digit sums.",
+      "toy": "73 - 37 = 36 = 9 x 4.",
+      "core": [
+        "place value",
+        "digit sum",
+        "reversed numbers"
+      ],
+      "widgetIdea": "Digit sliders: see 100a + 10b + c and the reverse.",
+      "prereq": [],
+      "sources": [
+        {
+          "resource": "alcumus",
+          "note": "choose a number theory topic"
+        }
+      ],
+      "status": "planned",
+      "file": null,
+      "toolbox": null
+    },
+    {
+      "id": "N2",
+      "track": "number",
+      "level": 1,
+      "order": 2,
+      "planDay": "D3",
+      "title": "Divisibility and primes",
+      "goal": "Test divisibility fast and split numbers into primes.",
+      "toy": "12 = 2 x 2 x 3, so 12 cookies split evenly among 2, 3, 4, 6 or 12 people.",
+      "core": [
+        "rules for 2, 3, 4, 5, 8, 9, 11",
+        "prime factors",
+        "number of divisors"
+      ],
+      "widgetIdea": "Factor tree builder: split a number until only primes are left.",
+      "prereq": [],
+      "sources": [
+        {
+          "resource": "alcumus",
+          "note": "choose a number theory topic"
+        }
+      ],
+      "status": "planned",
+      "file": null,
+      "toolbox": null
+    },
+    {
+      "id": "N3",
+      "track": "number",
+      "level": 2,
+      "order": 3,
+      "planDay": "D10",
+      "title": "Remainders and cycles",
+      "goal": "Work with remainders and find repeating last digits.",
+      "toy": "100 days after a Monday is a Wednesday.",
+      "core": [
+        "remainders",
+        "last digits repeat",
+        "clock arithmetic (mod)"
+      ],
+      "widgetIdea": "Clock wheel with n positions: step around and see the remainder.",
+      "prereq": [
+        "N2"
+      ],
+      "sources": [
+        {
+          "resource": "alcumus",
+          "note": "choose a number theory topic"
+        }
+      ],
+      "status": "planned",
+      "file": null,
+      "toolbox": null
+    },
+    {
+      "id": "N4",
+      "track": "number",
+      "level": 2,
+      "order": 4,
+      "planDay": "D10",
+      "title": "GCD and LCM",
+      "goal": "Find the greatest common divisor and least common multiple, and use them.",
+      "toy": "Lights blinking every 4 and 6 seconds blink together every 12 seconds.",
+      "core": [
+        "gcd",
+        "lcm",
+        "Euclid's algorithm",
+        "gcd(a, b) divides a - b"
+      ],
+      "widgetIdea": "Two blinking lights on a time line; find when they meet.",
+      "prereq": [
+        "N2"
+      ],
+      "sources": [
+        {
+          "resource": "alcumus",
+          "note": "choose a number theory topic"
+        }
+      ],
+      "status": "planned",
+      "file": null,
+      "toolbox": null
+    },
+    {
+      "id": "N5",
+      "track": "number",
+      "level": 3,
+      "order": 5,
+      "planDay": "D21",
+      "title": "Whole-number equations",
+      "goal": "Solve equations where answers must be whole numbers, by factoring.",
+      "toy": "Rectangles with area 12 and whole sides: 1x12, 2x6, 3x4.",
+      "core": [
+        "factor pairs",
+        "xy + x + y = (x + 1)(y + 1) - 1",
+        "1/a + 1/b = 1/n"
+      ],
+      "widgetIdea": "Rectangle explorer: all whole-number rectangles with a given area.",
+      "prereq": [
+        "N2",
+        "N4"
+      ],
+      "sources": [
+        {
+          "resource": "alcumus",
+          "note": "choose a number theory topic"
+        }
+      ],
+      "status": "planned",
+      "file": null,
+      "toolbox": null
+    },
+    {
+      "id": "N6",
+      "track": "number",
+      "level": 3,
+      "order": 6,
+      "planDay": "D27",
+      "title": "Squares, parity and checks",
+      "goal": "Use even/odd and last digits of squares to rule out cases.",
+      "toy": "Five odd numbers can never add up to 20.",
+      "core": [
+        "even and odd",
+        "squares end in 0, 1, 4, 5, 6 or 9",
+        "checks with remainders mod 3 and mod 4"
+      ],
+      "widgetIdea": "Table of last digits of squares; click a digit to see which numbers give it.",
+      "prereq": [
+        "N3"
+      ],
+      "sources": [
+        {
+          "resource": "alcumus",
+          "note": "choose a number theory topic"
+        }
+      ],
+      "status": "planned",
+      "file": null,
+      "toolbox": null
+    },
+    {
+      "id": "A1",
+      "track": "algebra",
+      "level": 1,
+      "order": 1,
+      "planDay": "D4",
+      "title": "Letters for unknowns",
+      "goal": "Turn word problems into simple equations.",
+      "toy": "Chairs with 4 legs and stools with 3 legs: 10 seats, 34 legs.",
+      "core": [
+        "name the unknown",
+        "one equation per fact",
+        "check the answer in the story"
+      ],
+      "widgetIdea": "Balance scale: add the same thing on both sides.",
+      "prereq": [],
+      "sources": [
+        {
+          "resource": "aops-videos",
+          "note": "Algebra videos"
+        }
+      ],
+      "status": "planned",
+      "file": null,
+      "toolbox": null
+    },
+    {
+      "id": "A2",
+      "track": "algebra",
+      "level": 1,
+      "order": 2,
+      "planDay": "D4",
+      "title": "Ratios, rates and percentages",
+      "goal": "Solve speed, work and mixing problems with rates.",
+      "toy": "Two taps fill a bath in 2 hours and 3 hours. Together?",
+      "core": [
+        "rate = amount / time",
+        "rates add up",
+        "percentage change"
+      ],
+      "widgetIdea": "Two taps filling a bath; change the rates and watch the time.",
+      "prereq": [
+        "A1"
+      ],
+      "sources": [
+        {
+          "resource": "aops-videos",
+          "note": "Algebra videos"
+        }
+      ],
+      "status": "planned",
+      "file": null,
+      "toolbox": null
+    },
+    {
+      "id": "A3",
+      "track": "algebra",
+      "level": 2,
+      "order": 3,
+      "planDay": "D13",
+      "title": "Sequences and patterns",
+      "goal": "Find and use the rule in a sequence.",
+      "toy": "1, 4, 7, 10, ...: the 100th term is 298.",
+      "core": [
+        "arithmetic sequences",
+        "1 + 2 + ... + n",
+        "step-by-step (recursive) rules",
+        "repeating patterns"
+      ],
+      "widgetIdea": "Sequence builder: set the start and the step; see terms and their sum.",
+      "prereq": [
+        "A1"
+      ],
+      "sources": [
+        {
+          "resource": "aops-videos",
+          "note": "Algebra videos"
+        }
+      ],
+      "status": "planned",
+      "file": null,
+      "toolbox": null
+    },
+    {
+      "id": "A4",
+      "track": "algebra",
+      "level": 2,
+      "order": 4,
+      "planDay": "D17",
+      "title": "Clever algebra",
+      "goal": "Use identities to calculate fast.",
+      "toy": "99 x 101 = 100² − 1 = 9999.",
+      "core": [
+        "(a + b)²",
+        "a² − b² = (a − b)(a + b)",
+        "take out a common factor"
+      ],
+      "widgetIdea": "Area model: a square of side a + b split into four pieces.",
+      "prereq": [
+        "A1"
+      ],
+      "sources": [
+        {
+          "resource": "aops-videos",
+          "note": "Algebra videos"
+        }
+      ],
+      "status": "planned",
+      "file": null,
+      "toolbox": null
+    },
+    {
+      "id": "A5",
+      "track": "algebra",
+      "level": 3,
+      "order": 5,
+      "planDay": "D36",
+      "title": "Compare without a calculator",
+      "goal": "Decide which number is bigger, fast.",
+      "toy": "2¹⁰ = 1024 is just above 10³ = 1000.",
+      "core": [
+        "compare powers",
+        "compare fractions",
+        "simple inequalities"
+      ],
+      "widgetIdea": "Two-number race on a log scale.",
+      "prereq": [],
+      "sources": [
+        {
+          "resource": "aops-videos",
+          "note": "Algebra videos"
+        }
+      ],
+      "status": "planned",
+      "file": null,
+      "toolbox": null
+    },
+    {
+      "id": "A6",
+      "track": "algebra",
+      "level": 3,
+      "order": 6,
+      "planDay": "D36",
+      "title": "Systems and symmetry",
+      "goal": "Solve systems of equations using sums, products and symmetry.",
+      "toy": "Two numbers with sum 10 and product 21 are 3 and 7.",
+      "core": [
+        "add and subtract equations",
+        "use symmetry",
+        "sum and product"
+      ],
+      "widgetIdea": "Sum-product finder: slide the sum and the product, see the two numbers.",
+      "prereq": [
+        "A4"
+      ],
+      "sources": [
+        {
+          "resource": "aops-videos",
+          "note": "Algebra videos"
+        }
+      ],
+      "status": "planned",
+      "file": null,
+      "toolbox": null
+    },
+    {
+      "id": "L1",
+      "track": "logic",
+      "level": 1,
+      "order": 1,
+      "planDay": "D5",
+      "title": "Truth-tellers and liars",
+      "goal": "Solve truth-teller and liar puzzles by testing cases.",
+      "toy": "'I am a liar' cannot be said by anyone.",
+      "core": [
+        "assume and test",
+        "look for a contradiction",
+        "count true statements"
+      ],
+      "widgetIdea": "Toggle each person between truth-teller and liar; see which statements break.",
+      "prereq": [],
+      "sources": [
+        {
+          "resource": "cemc-psg",
+          "note": "logic and reasoning sets"
+        }
+      ],
+      "status": "planned",
+      "file": null,
+      "toolbox": null
+    },
+    {
+      "id": "L2",
+      "track": "logic",
+      "level": 2,
+      "order": 2,
+      "planDay": "D11",
+      "title": "Logic grids and seating",
+      "goal": "Organise clues in a table or a picture.",
+      "toy": "3 friends, 3 pets, 3 clues.",
+      "core": [
+        "logic tables",
+        "seating in a circle",
+        "order puzzles"
+      ],
+      "widgetIdea": "Clickable logic grid: mark yes or no; the grid fills itself.",
+      "prereq": [
+        "L1"
+      ],
+      "sources": [
+        {
+          "resource": "cemc-psg",
+          "note": "logic and reasoning sets"
+        }
+      ],
+      "status": "planned",
+      "file": null,
+      "toolbox": null
+    },
+    {
+      "id": "L3",
+      "track": "logic",
+      "level": 3,
+      "order": 3,
+      "planDay": "D39",
+      "title": "Games and strategies",
+      "goal": "Find winning strategies and things that never change in games.",
+      "toy": "Take 1 or 2 coins from 10; the player who takes the last coin wins.",
+      "core": [
+        "work backwards",
+        "winning and losing positions",
+        "invariants"
+      ],
+      "widgetIdea": "Play the coin game against the computer.",
+      "prereq": [
+        "L1"
+      ],
+      "sources": [
+        {
+          "resource": "cemc-psg",
+          "note": "logic and reasoning sets"
+        }
+      ],
+      "status": "planned",
+      "file": null,
+      "toolbox": null
+    },
+    {
+      "id": "S1",
+      "track": "exam",
+      "level": 1,
+      "order": 1,
+      "planDay": "D1",
+      "title": "The exam in 10 minutes",
+      "goal": "Know the format, the points and the rules of the WOB.",
+      "toy": "A mini exam: 2 + 2 + 5 points.",
+      "core": [
+        "8 A-problems x 2 points",
+        "4 B-problems x 5 points",
+        "part 2: 10 points, answer only",
+        "no calculator"
+      ],
+      "widgetIdea": "wob-score: enter what you got right, see your score.",
+      "prereq": [],
+      "sources": [
+        {
+          "resource": "testing-strategy",
+          "note": "skip, return, guess"
+        }
+      ],
+      "status": "ready",
+      "file": "lessons/exam-1-format.html",
+      "toolbox": "Answer every A-problem. B-problems carry most points. Part 2: answer only."
+    },
+    {
+      "id": "S2",
+      "track": "exam",
+      "level": 1,
+      "order": 2,
+      "planDay": "D5",
+      "title": "Multiple-choice tricks",
+      "goal": "Use the five options to save time.",
+      "toy": "Which of 5 numbers is a square? Test the options.",
+      "core": [
+        "test the options",
+        "rule out impossible options",
+        "try a special case",
+        "estimate"
+      ],
+      "widgetIdea": "Option tester: cross out options one by one.",
+      "prereq": [
+        "S1"
+      ],
+      "sources": [
+        {
+          "resource": "testing-strategy",
+          "note": "skip, return, guess"
+        }
+      ],
+      "status": "planned",
+      "file": null,
+      "toolbox": null
+    },
+    {
+      "id": "S3",
+      "track": "exam",
+      "level": 2,
+      "order": 4,
+      "planDay": "D17",
+      "title": "The 5-minute budget",
+      "goal": "Plan your 60 minutes: what to do first and what to skip.",
+      "toy": "12 problems, 60 minutes: about 5 minutes each.",
+      "core": [
+        "first pass, second pass",
+        "skip after about 3 stuck minutes",
+        "guess the A-problems you skipped"
+      ],
+      "widgetIdea": "Triage simulator: sort problems into now, later and guess.",
+      "prereq": [
+        "S1"
+      ],
+      "sources": [
+        {
+          "resource": "holden-mui",
+          "note": "time yourself; skip without fear"
+        }
+      ],
+      "status": "planned",
+      "file": null,
+      "toolbox": null
+    },
+    {
+      "id": "S4",
+      "track": "exam",
+      "level": 2,
+      "order": 5,
+      "planDay": "D18",
+      "title": "No silly mistakes",
+      "goal": "Stop losing points on problems you can solve.",
+      "toy": "The answer is 1/3, but you wrote 0.33.",
+      "core": [
+        "read the question twice",
+        "exact, simplified answers",
+        "check with a second method"
+      ],
+      "widgetIdea": "Answer-format checker: is this answer exact and simplified?",
+      "prereq": [
+        "S1"
+      ],
+      "sources": [
+        {
+          "resource": "stupid-mistakes",
+          "note": "reading and checking habits"
+        }
+      ],
+      "status": "planned",
+      "file": null,
+      "toolbox": null
+    },
+    {
+      "id": "S5",
+      "track": "exam",
+      "level": 1,
+      "order": 3,
+      "planDay": "D7",
+      "title": "Mental maths without a calculator",
+      "goal": "Calculate fast by hand.",
+      "toy": "48 x 25 = 12 x 100 = 1200.",
+      "core": [
+        "break numbers apart",
+        "squares up to 25",
+        "fractions and decimals",
+        "roots: 2 is about 1.414, 3 is about 1.732"
+      ],
+      "widgetIdea": "Flash cards with a timer.",
+      "prereq": [],
+      "sources": [
+        {
+          "resource": "testing-strategy",
+          "note": "skip, return, guess"
+        }
+      ],
+      "status": "planned",
+      "file": null,
+      "toolbox": null
+    },
+    {
+      "id": "P1",
+      "track": "closing",
+      "level": 1,
+      "order": 1,
+      "planDay": "D18",
+      "title": "How the closing problem works",
+      "goal": "Know what part 2 asks and how it is scored.",
+      "toy": "A problem with parts a, b and c, each easier than the last part.",
+      "core": [
+        "answer only",
+        "parts a to c build up",
+        "partial credit rules change by year"
+      ],
+      "widgetIdea": "Timeline of 20 minutes with suggested time per part.",
+      "prereq": [
+        "S1"
+      ],
+      "sources": [
+        {
+          "resource": "aime",
+          "note": "answer-only problems at a similar level"
+        }
+      ],
+      "status": "planned",
+      "file": null,
+      "toolbox": null
+    },
+    {
+      "id": "P2",
+      "track": "closing",
+      "level": 3,
+      "order": 2,
+      "planDay": "D32",
+      "title": "Final-level number theory",
+      "goal": "Handle number theory at the level of the final.",
+      "toy": "Which n make n² + 1 divisible by 5?",
+      "core": [
+        "factorials and primes",
+        "arguments with remainders",
+        "factor tricks"
+      ],
+      "widgetIdea": "Remainder table explorer for n² + 1.",
+      "prereq": [
+        "N3",
+        "N5"
+      ],
+      "sources": [
+        {
+          "resource": "aime",
+          "note": "answer-only problems at a similar level"
+        }
+      ],
+      "status": "planned",
+      "file": null,
+      "toolbox": null
+    },
+    {
+      "id": "P3",
+      "track": "closing",
+      "level": 3,
+      "order": 3,
+      "planDay": "D33",
+      "title": "Final-level counting",
+      "goal": "Handle counting at the level of the final.",
+      "toy": "Pair up 6 people: 5 x 3 x 1 = 15 ways.",
+      "core": [
+        "one-to-one matching",
+        "invariants",
+        "extreme cases"
+      ],
+      "widgetIdea": "Pairing builder.",
+      "prereq": [
+        "C3",
+        "C5"
+      ],
+      "sources": [
+        {
+          "resource": "aime",
+          "note": "answer-only problems at a similar level"
+        }
+      ],
+      "status": "planned",
+      "file": null,
+      "toolbox": null
+    },
+    {
+      "id": "P4",
+      "track": "closing",
+      "level": 3,
+      "order": 4,
+      "planDay": "D34",
+      "title": "Final-level geometry",
+      "goal": "Handle geometry at the level of the final.",
+      "toy": "A circle that touches two others: use the centre distances.",
+      "core": [
+        "ratios",
+        "touching circles",
+        "coordinates"
+      ],
+      "widgetIdea": "Touching-circles explorer.",
+      "prereq": [
+        "G4",
+        "G5"
+      ],
+      "sources": [
+        {
+          "resource": "aime",
+          "note": "answer-only problems at a similar level"
+        }
+      ],
+      "status": "planned",
+      "file": null,
+      "toolbox": null
+    },
+    {
+      "id": "P5",
+      "track": "closing",
+      "level": 3,
+      "order": 5,
+      "planDay": "D35",
+      "title": "Final-level algebra",
+      "goal": "Handle algebra at the level of the final.",
+      "toy": "A sequence that repeats after a few steps.",
+      "core": [
+        "step-by-step sequences",
+        "systems of equations",
+        "polynomial tricks"
+      ],
+      "widgetIdea": "Sequence stepper with a cycle detector.",
+      "prereq": [
+        "A3",
+        "A6"
+      ],
+      "sources": [
+        {
+          "resource": "aime",
+          "note": "answer-only problems at a similar level"
+        }
+      ],
+      "status": "planned",
+      "file": null,
+      "toolbox": null
+    }
+  ]
+}

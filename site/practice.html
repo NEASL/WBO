@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Practice · WOB prep</title>
+  <meta name="description" content="272 real past problems, tagged by topic and level, linked to the official papers.">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script type="module" src="assets/js/pages/practice.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header" data-shell="header"></header>
+  <main id="main">
+    <div class="wrap">
+      <noscript><p class="callout callout--note">This site needs JavaScript.</p></noscript>
+      <h1>Practice</h1>
+      <p class="lead">Real problems from past papers, sorted by topic and level. Open the paper, find the problem number, solve it, then check the official solution.</p>
+
+      <div class="card stack" data-slot="filters" aria-label="Filters"></div>
+
+      <div class="row row--between" style="margin:var(--s4) 0 var(--s2)">
+        <p class="muted" data-slot="count" aria-live="polite" style="margin:0"></p>
+        <button type="button" class="btn btn--small btn--ghost" data-action="reset">Reset filters</button>
+      </div>
+      <ul class="list card" data-slot="list"></ul>
+      <p class="small muted" data-slot="more"></p>
+
+      <details class="small muted" style="margin-top:var(--s5)">
+        <summary>About topics and levels</summary>
+        <p>Topic labels are our own reading of each problem. Levels are estimated from the problem's place in the paper. A1–A4 are level 1. A5–A8, B1 and B2 are level 2. B3, B4, closing problems and final problems are level 3.</p>
+        <p>Papers saved for a timed mock are hidden until you have taken that mock.</p>
+      </details>
+    </div>
+  </main>
+  <footer class="site-footer" data-shell="footer"></footer>
+</body>
+</html>

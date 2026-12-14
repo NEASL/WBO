@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>C1 Count by multiplying · WOB prep</title>
+  <meta name="description" content="The multiplication rule for counting, with a choice tree you can grow.">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <script type="module" src="../assets/js/pages/lesson.js"></script>
+</head>
+<body data-unit="C1">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header" data-shell="header"></header>
+  <main id="main" class="lesson" data-topic="counting">
+    <div class="wrap narrow">
+
+      <section data-section="intro">
+        <p class="eyebrow"><a href="../topics.html#counting">Counting</a> · Lesson C1 · Level 1</p>
+        <h1>Count by multiplying</h1>
+        <p class="lead">Goal: count choices that you make one after another, without listing them all.</p>
+        <div data-slot="meta"></div>
+      </section>
+
+      <section data-section="toy">
+        <h2><span class="num">1</span> Toy example</h2>
+        <p>You have 3 shirts: red, blue and green. You have 2 trousers: jeans and shorts. How many outfits can you make?</p>
+        <figure class="figure">
+          <svg viewBox="0 0 640 260" role="img" aria-label="A tree: start, then 3 shirts, then 2 trousers under each shirt, which gives 6 outfits.">
+            <g class="d-line" style="stroke:var(--muted);stroke-width:1.5">
+              <line x1="320" y1="30" x2="110" y2="100"/><line x1="320" y1="30" x2="320" y2="100"/><line x1="320" y1="30" x2="530" y2="100"/>
+              <line x1="110" y1="100" x2="65" y2="180"/><line x1="110" y1="100" x2="155" y2="180"/>
+              <line x1="320" y1="100" x2="275" y2="180"/><line x1="320" y1="100" x2="365" y2="180"/>
+              <line x1="530" y1="100" x2="485" y2="180"/><line x1="530" y1="100" x2="575" y2="180"/>
+            </g>
+            <circle cx="320" cy="30" r="7" style="fill:var(--ink)"/>
+            <text x="320" y="14" text-anchor="middle" class="d-text d-text--muted">start</text>
+            <circle cx="110" cy="100" r="13" style="fill:var(--t-logic)"/>
+            <circle cx="320" cy="100" r="13" style="fill:var(--t-counting)"/>
+            <circle cx="530" cy="100" r="13" style="fill:var(--t-geometry)"/>
+            <text x="90" y="105" text-anchor="end" class="d-text">red</text>
+            <text x="300" y="105" text-anchor="end" class="d-text">blue</text>
+            <text x="510" y="105" text-anchor="end" class="d-text">green</text>
+            <g style="fill:var(--t-algebra)">
+              <rect x="56" y="171" width="18" height="18" rx="3"/><rect x="146" y="171" width="18" height="18" rx="3"/>
+              <rect x="266" y="171" width="18" height="18" rx="3"/><rect x="356" y="171" width="18" height="18" rx="3"/>
+              <rect x="476" y="171" width="18" height="18" rx="3"/><rect x="566" y="171" width="18" height="18" rx="3"/>
+            </g>
+            <g class="d-text d-text--muted" style="font-size:12px" text-anchor="middle">
+              <text x="65" y="206">jeans</text><text x="155" y="206">shorts</text>
+              <text x="275" y="206">jeans</text><text x="365" y="206">shorts</text>
+              <text x="485" y="206">jeans</text><text x="575" y="206">shorts</text>
+            </g>
+            <g class="d-text" style="font-weight:700" text-anchor="middle">
+              <text x="65" y="232">1</text><text x="155" y="232">2</text><text x="275" y="232">3</text>
+              <text x="365" y="232">4</text><text x="485" y="232">5</text><text x="575" y="232">6</text>
+            </g>
+          </svg>
+          <figcaption>Each shirt starts a branch. Each branch splits into 2 trousers. The tree has 6 ends, so there are 6 outfits.</figcaption>
+        </figure>
+        <p>3 branches, each with 2 ends: 3 × 2 = <span class="answer">6</span> outfits.</p>
+      </section>
+
+      <section data-section="idea">
+        <h2><span class="num">2</span> The idea</h2>
+        <div class="rule">You make choices one after another. Each step has the same number of options, whatever you chose before. Then multiply the numbers of options.</div>
+        <p>A handy picture is a row of <dfn>slots</dfn>: one box for each choice. Write the number of options in each box, then multiply.</p>
+        <p>Example: in how many orders can 4 books stand on a shelf?</p>
+        <figure class="figure">
+          <svg viewBox="0 0 640 140" role="img" aria-label="Four slots with 4, 3, 2 and 1 options. 4 times 3 times 2 times 1 is 24.">
+            <g class="d-box"><rect x="20" y="20" width="100" height="64" rx="8"/><rect x="160" y="20" width="100" height="64" rx="8"/><rect x="300" y="20" width="100" height="64" rx="8"/><rect x="440" y="20" width="100" height="64" rx="8"/></g>
+            <g class="d-text d-text--big" text-anchor="middle" style="fill:var(--t-counting)">
+              <text x="70" y="60">4</text><text x="210" y="60">3</text><text x="350" y="60">2</text><text x="490" y="60">1</text>
+            </g>
+            <g class="d-text d-text--big" text-anchor="middle"><text x="140" y="60">×</text><text x="280" y="60">×</text><text x="420" y="60">×</text><text x="592" y="60">= 24</text></g>
+            <g class="d-text d-text--muted" style="font-size:12px" text-anchor="middle">
+              <text x="70" y="106">1st place</text><text x="210" y="106">2nd place</text><text x="350" y="106">3rd place</text><text x="490" y="106">4th place</text>
+              <text x="70" y="124">any book</text><text x="210" y="124">3 are left</text><text x="350" y="124">2 are left</text><text x="490" y="124">1 is left</text>
+            </g>
+          </svg>
+          <figcaption>Fill the slots from left to right. 4 × 3 × 2 × 1 = 24 orders.</figcaption>
+        </figure>
+      </section>
+
+      <section data-section="see">
+        <h2><span class="num">3</span> See it</h2>
+        <p>Grow your own tree. Change the number of options, or add a step. Watch the leaves and the product.</p>
+        <div data-widget="tree-counter" data-steps="Shirt:3,Trousers:2" data-max="4" data-max-steps="3"></div>
+        <p class="small muted">The colours of the numbers match the levels of the tree.</p>
+      </section>
+
+      <section data-section="core">
+        <h2><span class="num">4</span> Core example: three-digit numbers</h2>
+        <p>This is the kind of counting the exam asks for. Press <em>Next step</em>.</p>
+        <div class="stepper" data-widget="stepper">
+          <div class="step">
+            <p><strong>Question 1.</strong> How many three-digit numbers use only odd digits? (Like 135 or 997.)</p>
+            <p>Three slots: hundreds, tens, ones. Each slot can be 1, 3, 5, 7 or 9. That is 5 options each time.</p>
+            <p>5 × 5 × 5 = <span class="answer">125</span>.</p>
+          </div>
+          <div class="step">
+            <p><strong>Question 2.</strong> How many three-digit numbers have three different digits? (Like 307, but not 330.)</p>
+            <p>First slot: 1 to 9, because a number cannot start with 0. That is 9 options.</p>
+            <p>Second slot: any digit 0 to 9, except the first one. Again 9 options.</p>
+            <p>Third slot: any digit except the two used. 8 options.</p>
+            <p>9 × 9 × 8 = <span class="answer">648</span>.</p>
+          </div>
+          <div class="step">
+            <p><strong>Tip.</strong> Fill the slot with the strictest rule first. Here the first digit is strict (no 0), so we started there.</p>
+          </div>
+          <div class="step">
+            <p><strong>Harder: a look ahead to lesson C2.</strong> How many <em>even</em> three-digit numbers have three different digits?</p>
+            <p>Now two slots are strict: the last digit must be even, and the first digit cannot be 0. The number of options for the first digit depends on whether the last digit is 0. So split into two cases:</p>
+            <ul>
+              <li>Last digit 0: first digit 9 options, middle 8. That gives 9 × 8 = 72.</li>
+              <li>Last digit 2, 4, 6 or 8: 4 options. First digit: not 0 and not the last digit, so 8 options. Middle: 8 options. That gives 4 × 8 × 8 = 256.</li>
+            </ul>
+            <p>Total: 72 + 256 = <span class="answer">328</span>.</p>
+          </div>
+        </div>
+      </section>
+
+      <section data-section="check">
+        <h2><span class="num">5</span> Check yourself</h2>
+        <div class="quiz" data-widget="quiz">
+          <div class="q" data-answer="90">
+            <p>1. A lock code has three signs: a letter (A, B or C), another letter (A, B or C), and a digit (0 to 9). How many codes are there?</p>
+            <div class="explain"><p>3 × 3 × 10 = 90. The two letters may be the same.</p></div>
+          </div>
+          <div class="q" data-answer="60">
+            <p>2. Five runners race. In how many ways can the gold, silver and bronze medals go to them?</p>
+            <div class="explain"><p>Gold: 5 options. Silver: 4 are left. Bronze: 3 are left. 5 × 4 × 3 = 60.</p></div>
+          </div>
+          <div class="q" data-answer="36">
+            <p>3. A fence has 3 boards in a row. You paint each board in one of 4 colours. Boards next to each other must have different colours. How many ways are there?</p>
+            <div class="explain"><p>First board: 4. Second board: not the colour of the first, so 3. Third board: not the colour of the second, so 3. 4 × 3 × 3 = 36.</p></div>
+          </div>
+          <div class="q" data-answer="67600">
+            <p>4. A number plate has 2 letters (A to Z), then 2 digits. How many plates are there?</p>
+            <div class="explain"><p>26 × 26 × 10 × 10 = 676 × 100 = 67600.</p></div>
+          </div>
+          <div class="q" data-choices="12|6" data-answer="6">
+            <p>5. You pick 2 of your 4 friends for a team. Is the number of teams 4 × 3 = 12, or 6?</p>
+            <div class="explain"><p>6. The product 4 × 3 counts "Ann then Ben" and "Ben then Ann" as two different picks. In a team the order does not matter, so every team is counted twice: 12 / 2 = 6. Lesson C3 is about this.</p></div>
+          </div>
+        </div>
+      </section>
+
+      <section data-section="practice">
+        <h2><span class="num">6</span> Practice on real problems</h2>
+        <p>Real first-round counting problems at level 1. Not every one is a pure multiplication, but each one starts with "count the options". Give each problem at most 5 minutes.</p>
+        <div data-widget="practice-list" data-filter="topic=counting&amp;level=1&amp;from=2009&amp;to=2016&amp;limit=4"></div>
+      </section>
+
+      <section data-section="recap">
+        <h2><span class="num">7</span> Recap</h2>
+        <p class="toolbox">Choices one after another: multiply the options.</p>
+        <ul>
+          <li>For a small case, draw the tree. For a big one, draw slots and multiply.</li>
+          <li>Fill the slot with the strictest rule first (for example, "the first digit is not 0").</li>
+          <li>Check the rule: does each step have the same number of options, whatever came before?</li>
+        </ul>
+        <div class="callout callout--trap">
+          <p><strong>Traps.</strong> If the order does not matter, the product counts each group more than once (lesson C3). If the options depend on an earlier choice, split into cases (lesson C2).</p>
+        </div>
+      </section>
+
+      <div data-slot="end"></div>
+    </div>
+  </main>
+  <footer class="site-footer" data-shell="footer"></footer>
+</body>
+</html>

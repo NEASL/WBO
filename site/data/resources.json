@@ -1,0 +1,246 @@
+{
+  "groups": [
+    {
+      "id": "official",
+      "name": "Official, in English"
+    },
+    {
+      "id": "practice-en",
+      "name": "Free English practice at a similar level"
+    },
+    {
+      "id": "books",
+      "name": "Books (paid)"
+    },
+    {
+      "id": "strategy",
+      "name": "Speed and exam strategy"
+    },
+    {
+      "id": "wob",
+      "name": "Reports from past WOB editions"
+    }
+  ],
+  "resources": [
+    {
+      "id": "booklet-latest",
+      "group": "official",
+      "title": "Yearly booklet 2025–2026: all rounds of one season in English",
+      "lang": "en",
+      "cost": "free",
+      "level": "All",
+      "url": "https://www.wiskundeolympiade.nl/phocadownload/jaarverslagen/DMO64-2025-2026.pdf",
+      "note": "First round with answers; finals with full solutions."
+    },
+    {
+      "id": "instructions-en",
+      "group": "official",
+      "title": "First-round instructions",
+      "lang": "en",
+      "cost": "free",
+      "level": "First round",
+      "url": "https://www.wiskundeolympiade.nl/docenten/instructions-first-round",
+      "note": "Points, tools and time, from the organisers."
+    },
+    {
+      "id": "aops-intro",
+      "group": "books",
+      "title": "AoPS Introduction books (Counting & Probability, Number Theory, Geometry, Algebra)",
+      "lang": "en",
+      "cost": "paid",
+      "level": "First round",
+      "url": "https://artofproblemsolving.com/store/list/introductory",
+      "note": "Solutions included."
+    },
+    {
+      "id": "zeitz",
+      "group": "books",
+      "title": "Zeitz: The Art and Craft of Problem Solving (3rd ed.)",
+      "lang": "en",
+      "cost": "paid",
+      "level": "Final",
+      "url": "https://www.schweitzer-online.de/en/buch/Zeitz/Art-Craft-Problem-Solving/9781119239901/A39579177/",
+      "note": "Strategy-first book. Print stock unclear."
+    },
+    {
+      "id": "primer",
+      "group": "books",
+      "title": "UKMT: A Mathematical Olympiad Primer",
+      "lang": "en",
+      "cost": "paid",
+      "level": "Final",
+      "url": "https://ukmt.org.uk/textbooks/2-a-mathematical-olympiad-primer-2nd-edition",
+      "note": "BMO1 problems with solutions."
+    },
+    {
+      "id": "alcumus",
+      "group": "practice-en",
+      "title": "AoPS Alcumus",
+      "lang": "en",
+      "cost": "free",
+      "level": "First round",
+      "url": "https://artofproblemsolving.com/alcumus",
+      "note": "Free adaptive practice."
+    },
+    {
+      "id": "aops-videos",
+      "group": "practice-en",
+      "title": "AoPS free videos",
+      "lang": "en",
+      "cost": "free",
+      "level": "First round",
+      "url": "https://artofproblemsolving.com/videos",
+      "note": "Counting & Probability, Algebra, AMC."
+    },
+    {
+      "id": "amc",
+      "group": "practice-en",
+      "title": "AMC 10/12 problems and solutions",
+      "lang": "en",
+      "cost": "free",
+      "level": "First round (A-problems)",
+      "url": "https://artofproblemsolving.com/wiki/index.php/AMC_Problems_and_Solutions",
+      "note": "25 multiple-choice in 75 minutes."
+    },
+    {
+      "id": "aime",
+      "group": "practice-en",
+      "title": "AIME problems and solutions",
+      "lang": "en",
+      "cost": "free",
+      "level": "B-problems and part 2",
+      "url": "https://artofproblemsolving.com/wiki/index.php/AIME_Problems_and_Solutions",
+      "note": "Answer-only problems."
+    },
+    {
+      "id": "cemc",
+      "group": "practice-en",
+      "title": "CEMC past contests (Pascal, Cayley, Fermat, Euclid)",
+      "lang": "en",
+      "cost": "free",
+      "level": "First round",
+      "url": "https://cemc.uwaterloo.ca/resources/past-contests",
+      "note": "25 multiple-choice in 60 minutes."
+    },
+    {
+      "id": "cemc-psg",
+      "group": "practice-en",
+      "title": "CEMC Problem Set Generator",
+      "lang": "en",
+      "cost": "free",
+      "level": "First round",
+      "url": "https://cemc.uwaterloo.ca/resources/psg",
+      "note": "Sets by topic and difficulty."
+    },
+    {
+      "id": "ukmt",
+      "group": "practice-en",
+      "title": "UKMT competition papers",
+      "lang": "en",
+      "cost": "free",
+      "level": "First round",
+      "url": "https://ukmt.org.uk/competition-papers",
+      "note": "Senior Mathematical Challenge and more."
+    },
+    {
+      "id": "bmo",
+      "group": "practice-en",
+      "title": "British Mathematical Olympiad round 1",
+      "lang": "en",
+      "cost": "free",
+      "level": "Final",
+      "url": "https://bmos.ukmt.org.uk/home/bmo",
+      "note": "Papers from 1973. Video solutions."
+    },
+    {
+      "id": "bmo-videos",
+      "group": "practice-en",
+      "title": "BMO1 video solutions",
+      "lang": "en",
+      "cost": "free",
+      "level": "Final",
+      "url": "https://bmos.ukmt.org.uk/solutions/",
+      "note": "From 2005/06."
+    },
+    {
+      "id": "testing-strategy",
+      "group": "strategy",
+      "title": "AoPS Wiki: Testing strategy",
+      "lang": "en",
+      "cost": "free",
+      "level": "All",
+      "url": "https://artofproblemsolving.com/wiki/index.php/Testing_strategy",
+      "note": "Skip, return, guess."
+    },
+    {
+      "id": "stupid-mistakes",
+      "group": "strategy",
+      "title": "AoPS: Stop Making Stupid Mistakes",
+      "lang": "en",
+      "cost": "free",
+      "level": "All",
+      "url": "https://artofproblemsolving.com/news/articles/stop-making-stupid-mistakes",
+      "note": "Reading and checking habits."
+    },
+    {
+      "id": "evan-chen",
+      "group": "strategy",
+      "title": "Evan Chen: Math contest platitudes, v3",
+      "lang": "en",
+      "cost": "free",
+      "level": "All",
+      "url": "https://blog.evanchen.cc/2019/01/31/math-contest-platitudes-v3",
+      "note": "Get better, not only faster."
+    },
+    {
+      "id": "holden-mui",
+      "group": "strategy",
+      "title": "Holden Mui: AMC preparation tips",
+      "lang": "en",
+      "cost": "free",
+      "level": "All",
+      "url": "https://holdenmui.com/files/handouts/mathcircle/amc.pdf",
+      "note": "Time yourself; do not be afraid to skip."
+    },
+    {
+      "id": "cbs-2017",
+      "group": "wob",
+      "title": "CBS: Two CBS teams at the Mathematics Olympiad for Businesses (2017)",
+      "lang": "en",
+      "cost": "free",
+      "level": "WOB",
+      "url": "https://www.cbs.nl/en-gb/corporate/2017/05/two-cbs-teams-at-mathematics-olympiad-for-businesses",
+      "note": "Logic and speed; do not overthink."
+    },
+    {
+      "id": "optiver-2023",
+      "group": "wob",
+      "title": "Optiver takes first place (2023)",
+      "lang": "en",
+      "cost": "free",
+      "level": "WOB",
+      "url": "https://optiver.com/optiver-takes-first-place-at-the-dutch-mathematical-olympiad-for-businesses/",
+      "note": "Winning team 129 of 138."
+    },
+    {
+      "id": "optiver-2024",
+      "group": "wob",
+      "title": "Optiver leads at the 2024 Olympiad for Businesses",
+      "lang": "en",
+      "cost": "free",
+      "level": "WOB",
+      "url": "https://www.optiver.com/insights/news/optiver-leads-at-the-2024-dutch-mathematical-olympiad-for-businesses/",
+      "note": "Detailed scores: 46, 36 + 5."
+    },
+    {
+      "id": "ortec-2024",
+      "group": "wob",
+      "title": "ORTEC at the Dutch Mathematical Olympiad 2024",
+      "lang": "en",
+      "cost": "free",
+      "level": "WOB",
+      "url": "https://ortec.com/en/news/ortec-dutch-mathematical-olympiad-2024",
+      "note": "How one company ran its internal selection."
+    }
+  ]
+}

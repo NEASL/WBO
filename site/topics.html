@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Topics · WOB prep</title>
+  <meta name="description" content="Seven tracks of short lessons, each from simple to exam level.">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script type="module" src="assets/js/pages/topics.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header" data-shell="header"></header>
+  <main id="main">
+    <div class="wrap">
+      <noscript><p class="callout callout--note">This site needs JavaScript.</p></noscript>
+      <h1>Topics</h1>
+      <p class="lead">Five maths topics and two exam skills. Each track climbs from level 1 (simple) to level 3 (exam level).</p>
+
+      <div class="card">
+        <h3 style="margin-top:0">Every lesson has the same 7 steps</h3>
+        <div class="steps-strip" data-slot="strip"></div>
+      </div>
+
+      <div class="grid grid--wide" style="margin-top:var(--s5)" data-slot="tracks"></div>
+
+      <div class="card" style="margin-top:var(--s5)" id="toolbox">
+        <h3 style="margin-top:0">Your toolbox</h3>
+        <p class="small muted">One line per written lesson. Read it before a mock, and on the last days.</p>
+        <ul class="list" data-slot="toolbox"></ul>
+      </div>
+
+      <div class="card" style="margin-top:var(--s5)">
+        <h3 style="margin-top:0">How often each topic appears</h3>
+        <div data-slot="mix"></div>
+      </div>
+    </div>
+  </main>
+  <footer class="site-footer" data-shell="footer"></footer>
+</body>
+</html>

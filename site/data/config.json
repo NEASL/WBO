@@ -1,0 +1,64 @@
+{
+  "version": 1,
+  "siteTitle": "WOB 2027 prep",
+  "events": [
+    {
+      "id": "internal",
+      "name": "Internal round",
+      "label": "the internal round",
+      "date": "2027-01-13",
+      "afterDay": "D30",
+      "note": "Your company's selection round (date from the announcement)."
+    },
+    {
+      "id": "wob",
+      "name": "WOB 2027",
+      "label": "the WOB",
+      "date": "2027-01-29",
+      "afterDay": "D45",
+      "note": "Hosted by IMC Trading."
+    }
+  ],
+  "exam": {
+    "part1": {
+      "minutes": 60,
+      "aCount": 8,
+      "aPoints": 2,
+      "bCount": 4,
+      "bPoints": 5,
+      "max": 36,
+      "options": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E"
+      ]
+    },
+    "part2": {
+      "minutes": 20,
+      "max": 10
+    },
+    "total": 46,
+    "teamSize": 3,
+    "tools": "Pen, ruler or set square, compass. No calculator, no formula sheet, no phone."
+  },
+  "winningTeams": [
+    {
+      "year": 2023,
+      "team": "Optiver 1",
+      "points": 129
+    },
+    {
+      "year": 2024,
+      "team": "Optiver 1",
+      "points": 116
+    },
+    {
+      "year": 2025,
+      "team": "Da Vinci Derivatives",
+      "points": 108
+    }
+  ],
+  "contact": "info@wiskundeolympiade.nl"
+}

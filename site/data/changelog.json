@@ -1,0 +1,21 @@
+{
+  "entries": [
+    {
+      "date": "2026-12-14",
+      "items": [
+        {
+          "text": "The site is live: plan, practice, exams, mock and sources",
+          "href": "index.html"
+        },
+        {
+          "text": "Lesson S1: The exam in 10 minutes",
+          "href": "lessons/exam-1-format.html"
+        },
+        {
+          "text": "Lesson C1: Count by multiplying",
+          "href": "lessons/counting-1-multiply.html"
+        }
+      ]
+    }
+  ]
+}

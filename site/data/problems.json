@@ -1,0 +1,2746 @@
+{
+  "problems": [
+    {
+      "id": "R1-2026-A1",
+      "paper": "R1-2026",
+      "no": "A1",
+      "type": "A",
+      "points": 2,
+      "topic": "counting",
+      "level": 1,
+      "desc": "Longest path on a grid without revisiting a cell"
+    },
+    {
+      "id": "R1-2026-A2",
+      "paper": "R1-2026",
+      "no": "A2",
+      "type": "A",
+      "points": 2,
+      "topic": "counting",
+      "level": 1,
+      "desc": "Which domino to leave out of a chain"
+    },
+    {
+      "id": "R1-2026-A3",
+      "paper": "R1-2026",
+      "no": "A3",
+      "type": "A",
+      "points": 2,
+      "topic": "logic",
+      "level": 1,
+      "desc": "How many people always tell the truth"
+    },
+    {
+      "id": "R1-2026-A4",
+      "paper": "R1-2026",
+      "no": "A4",
+      "type": "A",
+      "points": 2,
+      "topic": "logic",
+      "level": 1,
+      "desc": "Seat position from clues around a circle"
+    },
+    {
+      "id": "R1-2026-A5",
+      "paper": "R1-2026",
+      "no": "A5",
+      "type": "A",
+      "points": 2,
+      "topic": "algebra",
+      "level": 2,
+      "desc": "Ball total from ratio and divisibility clues"
+    },
+    {
+      "id": "R1-2026-A6",
+      "paper": "R1-2026",
+      "no": "A6",
+      "type": "A",
+      "points": 2,
+      "topic": "geometry",
+      "level": 2,
+      "desc": "Area of two triangles as squares grow"
+    },
+    {
+      "id": "R1-2026-A7",
+      "paper": "R1-2026",
+      "no": "A7",
+      "type": "A",
+      "points": 2,
+      "topic": "counting",
+      "level": 2,
+      "desc": "Sequences of 100 numbers with spacing rules"
+    },
+    {
+      "id": "R1-2026-A8",
+      "paper": "R1-2026",
+      "no": "A8",
+      "type": "A",
+      "points": 2,
+      "topic": "number",
+      "level": 2,
+      "desc": "Starting digit from a chain of operations"
+    },
+    {
+      "id": "R1-2026-B1",
+      "paper": "R1-2026",
+      "no": "B1",
+      "type": "B",
+      "points": 5,
+      "topic": "number",
+      "level": 2,
+      "desc": "Five two-digit numbers using each digit once: largest sum"
+    },
+    {
+      "id": "R1-2026-B2",
+      "paper": "R1-2026",
+      "no": "B2",
+      "type": "B",
+      "points": 5,
+      "topic": "geometry",
+      "level": 2,
+      "desc": "Area of a grey tile in a floor pattern"
+    },
+    {
+      "id": "R1-2026-B3",
+      "paper": "R1-2026",
+      "no": "B3",
+      "type": "B",
+      "points": 5,
+      "topic": "counting",
+      "level": 3,
+      "desc": "Four-digit numbers that are a time, a date and a year"
+    },
+    {
+      "id": "R1-2026-B4",
+      "paper": "R1-2026",
+      "no": "B4",
+      "type": "B",
+      "points": 5,
+      "topic": "algebra",
+      "level": 3,
+      "desc": "Missing value in a division pyramid"
+    },
+    {
+      "id": "R1-2025-A1",
+      "paper": "R1-2025",
+      "no": "A1",
+      "type": "A",
+      "points": 2,
+      "topic": "logic",
+      "level": 1,
+      "desc": "Gnomes reason about hat colours"
+    },
+    {
+      "id": "R1-2025-A2",
+      "paper": "R1-2025",
+      "no": "A2",
+      "type": "A",
+      "points": 2,
+      "topic": "number",
+      "level": 1,
+      "desc": "Ages glued together as digits"
+    },
+    {
+      "id": "R1-2025-A3",
+      "paper": "R1-2025",
+      "no": "A3",
+      "type": "A",
+      "points": 2,
+      "topic": "algebra",
+      "level": 1,
+      "desc": "Flour and sugar in two recipes"
+    },
+    {
+      "id": "R1-2025-A4",
+      "paper": "R1-2025",
+      "no": "A4",
+      "type": "A",
+      "points": 2,
+      "topic": "number",
+      "level": 1,
+      "desc": "Which expression plus one is a square"
+    },
+    {
+      "id": "R1-2025-A5",
+      "paper": "R1-2025",
+      "no": "A5",
+      "type": "A",
+      "points": 2,
+      "topic": "counting",
+      "level": 2,
+      "desc": "Fewest moves on a grid"
+    },
+    {
+      "id": "R1-2025-A6",
+      "paper": "R1-2025",
+      "no": "A6",
+      "type": "A",
+      "points": 2,
+      "topic": "geometry",
+      "level": 2,
+      "desc": "Right triangle from hypotenuse and perimeter"
+    },
+    {
+      "id": "R1-2025-A7",
+      "paper": "R1-2025",
+      "no": "A7",
+      "type": "A",
+      "points": 2,
+      "topic": "geometry",
+      "level": 2,
+      "desc": "Angle between a pentagon and a nonagon"
+    },
+    {
+      "id": "R1-2025-A8",
+      "paper": "R1-2025",
+      "no": "A8",
+      "type": "A",
+      "points": 2,
+      "topic": "counting",
+      "level": 2,
+      "desc": "Points with the largest total distance"
+    },
+    {
+      "id": "R1-2025-B1",
+      "paper": "R1-2025",
+      "no": "B1",
+      "type": "B",
+      "points": 5,
+      "topic": "counting",
+      "level": 2,
+      "desc": "Rose arrangements on a ring"
+    },
+    {
+      "id": "R1-2025-B2",
+      "paper": "R1-2025",
+      "no": "B2",
+      "type": "B",
+      "points": 5,
+      "topic": "counting",
+      "level": 2,
+      "desc": "Biggest gap between clock times"
+    },
+    {
+      "id": "R1-2025-B3",
+      "paper": "R1-2025",
+      "no": "B3",
+      "type": "B",
+      "points": 5,
+      "topic": "geometry",
+      "level": 3,
+      "desc": "Cut a triangle to keep one fifth of the area"
+    },
+    {
+      "id": "R1-2025-B4",
+      "paper": "R1-2025",
+      "no": "B4",
+      "type": "B",
+      "points": 5,
+      "topic": "counting",
+      "level": 3,
+      "desc": "Fewest starting digits to show all of 1 to 9"
+    },
+    {
+      "id": "R1-2024-A1",
+      "paper": "R1-2024",
+      "no": "A1",
+      "type": "A",
+      "points": 2,
+      "topic": "number",
+      "level": 1,
+      "desc": "Longest number whose digit pairs are squares"
+    },
+    {
+      "id": "R1-2024-A2",
+      "paper": "R1-2024",
+      "no": "A2",
+      "type": "A",
+      "points": 2,
+      "topic": "logic",
+      "level": 1,
+      "desc": "Dry days from forecasts and umbrellas"
+    },
+    {
+      "id": "R1-2024-A3",
+      "paper": "R1-2024",
+      "no": "A3",
+      "type": "A",
+      "points": 2,
+      "topic": "algebra",
+      "level": 1,
+      "desc": "Far term of a ratio-based sequence"
+    },
+    {
+      "id": "R1-2024-A4",
+      "paper": "R1-2024",
+      "no": "A4",
+      "type": "A",
+      "points": 2,
+      "topic": "counting",
+      "level": 1,
+      "desc": "Different totals from digits on a 3x3 grid"
+    },
+    {
+      "id": "R1-2024-A5",
+      "paper": "R1-2024",
+      "no": "A5",
+      "type": "A",
+      "points": 2,
+      "topic": "geometry",
+      "level": 2,
+      "desc": "Most lines through five points with rules"
+    },
+    {
+      "id": "R1-2024-A6",
+      "paper": "R1-2024",
+      "no": "A6",
+      "type": "A",
+      "points": 2,
+      "topic": "geometry",
+      "level": 2,
+      "desc": "Ball radius from its height above a holder"
+    },
+    {
+      "id": "R1-2024-A7",
+      "paper": "R1-2024",
+      "no": "A7",
+      "type": "A",
+      "points": 2,
+      "topic": "algebra",
+      "level": 2,
+      "desc": "The one true inequality"
+    },
+    {
+      "id": "R1-2024-A8",
+      "paper": "R1-2024",
+      "no": "A8",
+      "type": "A",
+      "points": 2,
+      "topic": "logic",
+      "level": 2,
+      "desc": "Longest burning time for candles with rules"
+    },
+    {
+      "id": "R1-2024-B1",
+      "paper": "R1-2024",
+      "no": "B1",
+      "type": "B",
+      "points": 5,
+      "topic": "algebra",
+      "level": 2,
+      "desc": "Route length from midpoint clues"
+    },
+    {
+      "id": "R1-2024-B2",
+      "paper": "R1-2024",
+      "no": "B2",
+      "type": "B",
+      "points": 5,
+      "topic": "counting",
+      "level": 2,
+      "desc": "Lowest possible score with all totals different"
+    },
+    {
+      "id": "R1-2024-B3",
+      "paper": "R1-2024",
+      "no": "B3",
+      "type": "B",
+      "points": 5,
+      "topic": "geometry",
+      "level": 3,
+      "desc": "Overlap of two lit areas in a square"
+    },
+    {
+      "id": "R1-2024-B4",
+      "paper": "R1-2024",
+      "no": "B4",
+      "type": "B",
+      "points": 5,
+      "topic": "algebra",
+      "level": 3,
+      "desc": "Drain time from tap filling times"
+    },
+    {
+      "id": "R1-2023-A1",
+      "paper": "R1-2023",
+      "no": "A1",
+      "type": "A",
+      "points": 2,
+      "topic": "counting",
+      "level": 1,
+      "desc": "Fewest masts to connect cells to a power plant"
+    },
+    {
+      "id": "R1-2023-A2",
+      "paper": "R1-2023",
+      "no": "A2",
+      "type": "A",
+      "points": 2,
+      "topic": "algebra",
+      "level": 1,
+      "desc": "Teddy bears sold from total sales"
+    },
+    {
+      "id": "R1-2023-A3",
+      "paper": "R1-2023",
+      "no": "A3",
+      "type": "A",
+      "points": 2,
+      "topic": "counting",
+      "level": 1,
+      "desc": "Knight step counts on a chessboard"
+    },
+    {
+      "id": "R1-2023-A4",
+      "paper": "R1-2023",
+      "no": "A4",
+      "type": "A",
+      "points": 2,
+      "topic": "geometry",
+      "level": 1,
+      "desc": "Length from equal angles in a triangle"
+    },
+    {
+      "id": "R1-2023-A5",
+      "paper": "R1-2023",
+      "no": "A5",
+      "type": "A",
+      "points": 2,
+      "topic": "counting",
+      "level": 2,
+      "desc": "Count letter-A shapes in a figure"
+    },
+    {
+      "id": "R1-2023-A6",
+      "paper": "R1-2023",
+      "no": "A6",
+      "type": "A",
+      "points": 2,
+      "topic": "logic",
+      "level": 2,
+      "desc": "Knaves around a round table"
+    },
+    {
+      "id": "R1-2023-A7",
+      "paper": "R1-2023",
+      "no": "A7",
+      "type": "A",
+      "points": 2,
+      "topic": "number",
+      "level": 2,
+      "desc": "Pairs a < b with a reciprocal sum"
+    },
+    {
+      "id": "R1-2023-A8",
+      "paper": "R1-2023",
+      "no": "A8",
+      "type": "A",
+      "points": 2,
+      "topic": "counting",
+      "level": 2,
+      "desc": "Share six pencils among three people"
+    },
+    {
+      "id": "R1-2023-B1",
+      "paper": "R1-2023",
+      "no": "B1",
+      "type": "B",
+      "points": 5,
+      "topic": "counting",
+      "level": 2,
+      "desc": "Values at position 3000 in a median sequence"
+    },
+    {
+      "id": "R1-2023-B2",
+      "paper": "R1-2023",
+      "no": "B2",
+      "type": "B",
+      "points": 5,
+      "topic": "number",
+      "level": 2,
+      "desc": "Three-digit number equal to 5 times its digit product"
+    },
+    {
+      "id": "R1-2023-B3",
+      "paper": "R1-2023",
+      "no": "B3",
+      "type": "B",
+      "points": 5,
+      "topic": "geometry",
+      "level": 3,
+      "desc": "Grey area in nested squares and circles"
+    },
+    {
+      "id": "R1-2023-B4",
+      "paper": "R1-2023",
+      "no": "B4",
+      "type": "B",
+      "points": 5,
+      "topic": "number",
+      "level": 3,
+      "desc": "Four-digit numbers whose reverse squares nicely"
+    },
+    {
+      "id": "R1-2022-A1",
+      "paper": "R1-2022",
+      "no": "A1",
+      "type": "A",
+      "points": 2,
+      "topic": "algebra",
+      "level": 1,
+      "desc": "Island area from total and difference"
+    },
+    {
+      "id": "R1-2022-A2",
+      "paper": "R1-2022",
+      "no": "A2",
+      "type": "A",
+      "points": 2,
+      "topic": "counting",
+      "level": 1,
+      "desc": "Fewest lines through a point to force a narrow angle"
+    },
+    {
+      "id": "R1-2022-A3",
+      "paper": "R1-2022",
+      "no": "A3",
+      "type": "A",
+      "points": 2,
+      "topic": "number",
+      "level": 1,
+      "desc": "Grandmother's ages with a divisibility pattern"
+    },
+    {
+      "id": "R1-2022-A4",
+      "paper": "R1-2022",
+      "no": "A4",
+      "type": "A",
+      "points": 2,
+      "topic": "counting",
+      "level": 1,
+      "desc": "Four-digit numbers with digit sum 6"
+    },
+    {
+      "id": "R1-2022-A5",
+      "paper": "R1-2022",
+      "no": "A5",
+      "type": "A",
+      "points": 2,
+      "topic": "geometry",
+      "level": 2,
+      "desc": "Hexagon in an equilateral triangle: areas"
+    },
+    {
+      "id": "R1-2022-A6",
+      "paper": "R1-2022",
+      "no": "A6",
+      "type": "A",
+      "points": 2,
+      "topic": "algebra",
+      "level": 2,
+      "desc": "Ball total from colour ratios"
+    },
+    {
+      "id": "R1-2022-A7",
+      "paper": "R1-2022",
+      "no": "A7",
+      "type": "A",
+      "points": 2,
+      "topic": "logic",
+      "level": 2,
+      "desc": "The one true claim about a tournament"
+    },
+    {
+      "id": "R1-2022-A8",
+      "paper": "R1-2022",
+      "no": "A8",
+      "type": "A",
+      "points": 2,
+      "topic": "logic",
+      "level": 2,
+      "desc": "Hidden faces of stacked dice"
+    },
+    {
+      "id": "R1-2022-B1",
+      "paper": "R1-2022",
+      "no": "B1",
+      "type": "B",
+      "points": 5,
+      "topic": "counting",
+      "level": 2,
+      "desc": "Order numbers so neighbours make squares"
+    },
+    {
+      "id": "R1-2022-B2",
+      "paper": "R1-2022",
+      "no": "B2",
+      "type": "B",
+      "points": 5,
+      "topic": "geometry",
+      "level": 2,
+      "desc": "Triangle area in a square-and-circle figure"
+    },
+    {
+      "id": "R1-2022-B3",
+      "paper": "R1-2022",
+      "no": "B3",
+      "type": "B",
+      "points": 5,
+      "topic": "counting",
+      "level": 3,
+      "desc": "Count people from acquaintance counts"
+    },
+    {
+      "id": "R1-2022-B4",
+      "paper": "R1-2022",
+      "no": "B4",
+      "type": "B",
+      "points": 5,
+      "topic": "counting",
+      "level": 3,
+      "desc": "Most empty squares after beetles move"
+    },
+    {
+      "id": "R1-2021-A1",
+      "paper": "R1-2021",
+      "no": "A1",
+      "type": "A",
+      "points": 2,
+      "topic": "number",
+      "level": 1,
+      "desc": "Possible end differences in a chain with fixed gaps"
+    },
+    {
+      "id": "R1-2021-A2",
+      "paper": "R1-2021",
+      "no": "A2",
+      "type": "A",
+      "points": 2,
+      "topic": "algebra",
+      "level": 1,
+      "desc": "Missing value in a sum pyramid"
+    },
+    {
+      "id": "R1-2021-A3",
+      "paper": "R1-2021",
+      "no": "A3",
+      "type": "A",
+      "points": 2,
+      "topic": "counting",
+      "level": 1,
+      "desc": "Count all triangles in a figure"
+    },
+    {
+      "id": "R1-2021-A4",
+      "paper": "R1-2021",
+      "no": "A4",
+      "type": "A",
+      "points": 2,
+      "topic": "logic",
+      "level": 1,
+      "desc": "Tower heights from visibility clues"
+    },
+    {
+      "id": "R1-2021-A5",
+      "paper": "R1-2021",
+      "no": "A5",
+      "type": "A",
+      "points": 2,
+      "topic": "number",
+      "level": 2,
+      "desc": "Fewest doubling or minus-one steps"
+    },
+    {
+      "id": "R1-2021-A6",
+      "paper": "R1-2021",
+      "no": "A6",
+      "type": "A",
+      "points": 2,
+      "topic": "geometry",
+      "level": 2,
+      "desc": "Angle from equal segments"
+    },
+    {
+      "id": "R1-2021-A7",
+      "paper": "R1-2021",
+      "no": "A7",
+      "type": "A",
+      "points": 2,
+      "topic": "algebra",
+      "level": 2,
+      "desc": "Removed number from the new average"
+    },
+    {
+      "id": "R1-2021-A8",
+      "paper": "R1-2021",
+      "no": "A8",
+      "type": "A",
+      "points": 2,
+      "topic": "counting",
+      "level": 2,
+      "desc": "Find a number in a diagonal pattern grid"
+    },
+    {
+      "id": "R1-2021-B1",
+      "paper": "R1-2021",
+      "no": "B1",
+      "type": "B",
+      "points": 5,
+      "topic": "number",
+      "level": 2,
+      "desc": "Two-digit pairs where reversing changes the sum"
+    },
+    {
+      "id": "R1-2021-B2",
+      "paper": "R1-2021",
+      "no": "B2",
+      "type": "B",
+      "points": 5,
+      "topic": "algebra",
+      "level": 2,
+      "desc": "Values on circles with given edge sums"
+    },
+    {
+      "id": "R1-2021-B3",
+      "paper": "R1-2021",
+      "no": "B3",
+      "type": "B",
+      "points": 5,
+      "topic": "geometry",
+      "level": 3,
+      "desc": "Square side when a unit circle touches it"
+    },
+    {
+      "id": "R1-2021-B4",
+      "paper": "R1-2021",
+      "no": "B4",
+      "type": "B",
+      "points": 5,
+      "topic": "counting",
+      "level": 3,
+      "desc": "Fewest colours for four-digit codes"
+    },
+    {
+      "id": "R1-2020-A1",
+      "paper": "R1-2020",
+      "no": "A1",
+      "type": "A",
+      "points": 2,
+      "topic": "geometry",
+      "level": 1,
+      "desc": "Rectangle and square with equal area"
+    },
+    {
+      "id": "R1-2020-A2",
+      "paper": "R1-2020",
+      "no": "A2",
+      "type": "A",
+      "points": 2,
+      "topic": "logic",
+      "level": 1,
+      "desc": "Which nephew took the sweets"
+    },
+    {
+      "id": "R1-2020-A3",
+      "paper": "R1-2020",
+      "no": "A3",
+      "type": "A",
+      "points": 2,
+      "topic": "number",
+      "level": 1,
+      "desc": "Two-digit numbers where digit sum is at least digit product"
+    },
+    {
+      "id": "R1-2020-A4",
+      "paper": "R1-2020",
+      "no": "A4",
+      "type": "A",
+      "points": 2,
+      "topic": "geometry",
+      "level": 1,
+      "desc": "Ladder over two stacked boxes"
+    },
+    {
+      "id": "R1-2020-A5",
+      "paper": "R1-2020",
+      "no": "A5",
+      "type": "A",
+      "points": 2,
+      "topic": "counting",
+      "level": 2,
+      "desc": "Most empty cells after grasshoppers hop"
+    },
+    {
+      "id": "R1-2020-A6",
+      "paper": "R1-2020",
+      "no": "A6",
+      "type": "A",
+      "points": 2,
+      "topic": "number",
+      "level": 2,
+      "desc": "Letter-digit puzzle in a grid"
+    },
+    {
+      "id": "R1-2020-A7",
+      "paper": "R1-2020",
+      "no": "A7",
+      "type": "A",
+      "points": 2,
+      "topic": "geometry",
+      "level": 2,
+      "desc": "Six-square shape with the smallest circle around it"
+    },
+    {
+      "id": "R1-2020-A8",
+      "paper": "R1-2020",
+      "no": "A8",
+      "type": "A",
+      "points": 2,
+      "topic": "counting",
+      "level": 2,
+      "desc": "Count bracelets up to turning and flipping"
+    },
+    {
+      "id": "R1-2020-B1",
+      "paper": "R1-2020",
+      "no": "B1",
+      "type": "B",
+      "points": 5,
+      "topic": "algebra",
+      "level": 2,
+      "desc": "Choose plus and minus signs in 1 to 2020"
+    },
+    {
+      "id": "R1-2020-B2",
+      "paper": "R1-2020",
+      "no": "B2",
+      "type": "B",
+      "points": 5,
+      "topic": "geometry",
+      "level": 2,
+      "desc": "Angle in a triangle split into isosceles parts"
+    },
+    {
+      "id": "R1-2020-B3",
+      "paper": "R1-2020",
+      "no": "B3",
+      "type": "B",
+      "points": 5,
+      "topic": "number",
+      "level": 3,
+      "desc": "Favourite number from sum and product clues"
+    },
+    {
+      "id": "R1-2020-B4",
+      "paper": "R1-2020",
+      "no": "B4",
+      "type": "B",
+      "points": 5,
+      "topic": "counting",
+      "level": 3,
+      "desc": "Coin rows of length 2020 with spacing rules"
+    },
+    {
+      "id": "R1-2019-A1",
+      "paper": "R1-2019",
+      "no": "A1",
+      "type": "A",
+      "points": 2,
+      "topic": "logic",
+      "level": 1,
+      "desc": "Five small numbers, no two adding to ten"
+    },
+    {
+      "id": "R1-2019-A2",
+      "paper": "R1-2019",
+      "no": "A2",
+      "type": "A",
+      "points": 2,
+      "topic": "counting",
+      "level": 1,
+      "desc": "Infection spreading on a big board"
+    },
+    {
+      "id": "R1-2019-A3",
+      "paper": "R1-2019",
+      "no": "A3",
+      "type": "A",
+      "points": 2,
+      "topic": "geometry",
+      "level": 1,
+      "desc": "Area after cutting and turning a disc"
+    },
+    {
+      "id": "R1-2019-A4",
+      "paper": "R1-2019",
+      "no": "A4",
+      "type": "A",
+      "points": 2,
+      "topic": "number",
+      "level": 1,
+      "desc": "Chain of two-digit multiples of 7"
+    },
+    {
+      "id": "R1-2019-A5",
+      "paper": "R1-2019",
+      "no": "A5",
+      "type": "A",
+      "points": 2,
+      "topic": "counting",
+      "level": 2,
+      "desc": "Colour a table with neighbour rules"
+    },
+    {
+      "id": "R1-2019-A6",
+      "paper": "R1-2019",
+      "no": "A6",
+      "type": "A",
+      "points": 2,
+      "topic": "algebra",
+      "level": 2,
+      "desc": "Largest value from operations between 1 and 5"
+    },
+    {
+      "id": "R1-2019-A7",
+      "paper": "R1-2019",
+      "no": "A7",
+      "type": "A",
+      "points": 2,
+      "topic": "logic",
+      "level": 2,
+      "desc": "Which bike claim must be true"
+    },
+    {
+      "id": "R1-2019-A8",
+      "paper": "R1-2019",
+      "no": "A8",
+      "type": "A",
+      "points": 2,
+      "topic": "geometry",
+      "level": 2,
+      "desc": "Segment between midpoints of a quadrilateral"
+    },
+    {
+      "id": "R1-2019-B1",
+      "paper": "R1-2019",
+      "no": "B1",
+      "type": "B",
+      "points": 5,
+      "topic": "algebra",
+      "level": 2,
+      "desc": "Commute time: longer route, higher speed"
+    },
+    {
+      "id": "R1-2019-B2",
+      "paper": "R1-2019",
+      "no": "B2",
+      "type": "B",
+      "points": 5,
+      "topic": "number",
+      "level": 2,
+      "desc": "Smallest number that makes 2019 with a part of itself"
+    },
+    {
+      "id": "R1-2019-B3",
+      "paper": "R1-2019",
+      "no": "B3",
+      "type": "B",
+      "points": 5,
+      "topic": "geometry",
+      "level": 3,
+      "desc": "Third circle inside an equilateral triangle"
+    },
+    {
+      "id": "R1-2019-B4",
+      "paper": "R1-2019",
+      "no": "B4",
+      "type": "B",
+      "points": 5,
+      "topic": "counting",
+      "level": 3,
+      "desc": "Fewest three-letter cards covering all letter pairs"
+    },
+    {
+      "id": "R1-2018-A1",
+      "paper": "R1-2018",
+      "no": "A1",
+      "type": "A",
+      "points": 2,
+      "topic": "algebra",
+      "level": 1,
+      "desc": "Chairs, stools and legs"
+    },
+    {
+      "id": "R1-2018-A2",
+      "paper": "R1-2018",
+      "no": "A2",
+      "type": "A",
+      "points": 2,
+      "topic": "logic",
+      "level": 1,
+      "desc": "Find the one liar among five"
+    },
+    {
+      "id": "R1-2018-A3",
+      "paper": "R1-2018",
+      "no": "A3",
+      "type": "A",
+      "points": 2,
+      "topic": "geometry",
+      "level": 1,
+      "desc": "Do squares and pentagons close into a ring"
+    },
+    {
+      "id": "R1-2018-A4",
+      "paper": "R1-2018",
+      "no": "A4",
+      "type": "A",
+      "points": 2,
+      "topic": "number",
+      "level": 1,
+      "desc": "Most numbers where none divides another"
+    },
+    {
+      "id": "R1-2018-A5",
+      "paper": "R1-2018",
+      "no": "A5",
+      "type": "A",
+      "points": 2,
+      "topic": "counting",
+      "level": 2,
+      "desc": "Handshakes from all-different answers"
+    },
+    {
+      "id": "R1-2018-A6",
+      "paper": "R1-2018",
+      "no": "A6",
+      "type": "A",
+      "points": 2,
+      "topic": "number",
+      "level": 2,
+      "desc": "Numbers below 2018 with three divisibility rules"
+    },
+    {
+      "id": "R1-2018-A7",
+      "paper": "R1-2018",
+      "no": "A7",
+      "type": "A",
+      "points": 2,
+      "topic": "number",
+      "level": 2,
+      "desc": "Points a jumping frog can reach"
+    },
+    {
+      "id": "R1-2018-A8",
+      "paper": "R1-2018",
+      "no": "A8",
+      "type": "A",
+      "points": 2,
+      "topic": "geometry",
+      "level": 2,
+      "desc": "Which area rule holds in any trapezium"
+    },
+    {
+      "id": "R1-2018-B1",
+      "paper": "R1-2018",
+      "no": "B1",
+      "type": "B",
+      "points": 5,
+      "topic": "algebra",
+      "level": 2,
+      "desc": "Mother's age from past and present"
+    },
+    {
+      "id": "R1-2018-B2",
+      "paper": "R1-2018",
+      "no": "B2",
+      "type": "B",
+      "points": 5,
+      "topic": "number",
+      "level": 2,
+      "desc": "Five-digit number with a sixfold ratio"
+    },
+    {
+      "id": "R1-2018-B3",
+      "paper": "R1-2018",
+      "no": "B3",
+      "type": "B",
+      "points": 5,
+      "topic": "geometry",
+      "level": 3,
+      "desc": "Area between a square's two circles"
+    },
+    {
+      "id": "R1-2018-B4",
+      "paper": "R1-2018",
+      "no": "B4",
+      "type": "B",
+      "points": 5,
+      "topic": "counting",
+      "level": 3,
+      "desc": "Possible sums of dice with face rules"
+    },
+    {
+      "id": "R1-2017-A1",
+      "paper": "R1-2017",
+      "no": "A1",
+      "type": "A",
+      "points": 2,
+      "topic": "logic",
+      "level": 1,
+      "desc": "Weekday of 31 August from Monday counts"
+    },
+    {
+      "id": "R1-2017-A2",
+      "paper": "R1-2017",
+      "no": "A2",
+      "type": "A",
+      "points": 2,
+      "topic": "number",
+      "level": 1,
+      "desc": "Which number fits the hexagon pattern"
+    },
+    {
+      "id": "R1-2017-A3",
+      "paper": "R1-2017",
+      "no": "A3",
+      "type": "A",
+      "points": 2,
+      "topic": "logic",
+      "level": 1,
+      "desc": "How many suspects are guilty"
+    },
+    {
+      "id": "R1-2017-A4",
+      "paper": "R1-2017",
+      "no": "A4",
+      "type": "A",
+      "points": 2,
+      "topic": "geometry",
+      "level": 1,
+      "desc": "Grey areas next to hexagons in a parallelogram"
+    },
+    {
+      "id": "R1-2017-A5",
+      "paper": "R1-2017",
+      "no": "A5",
+      "type": "A",
+      "points": 2,
+      "topic": "counting",
+      "level": 2,
+      "desc": "Place digits to make the largest result"
+    },
+    {
+      "id": "R1-2017-A6",
+      "paper": "R1-2017",
+      "no": "A6",
+      "type": "A",
+      "points": 2,
+      "topic": "counting",
+      "level": 2,
+      "desc": "Last digit of a corner cell in a route grid"
+    },
+    {
+      "id": "R1-2017-A7",
+      "paper": "R1-2017",
+      "no": "A7",
+      "type": "A",
+      "points": 2,
+      "topic": "geometry",
+      "level": 2,
+      "desc": "Rectangle side from its square tiling"
+    },
+    {
+      "id": "R1-2017-A8",
+      "paper": "R1-2017",
+      "no": "A8",
+      "type": "A",
+      "points": 2,
+      "topic": "geometry",
+      "level": 2,
+      "desc": "Which cube net fits the vertex sums"
+    },
+    {
+      "id": "R1-2017-B1",
+      "paper": "R1-2017",
+      "no": "B1",
+      "type": "B",
+      "points": 5,
+      "topic": "number",
+      "level": 2,
+      "desc": "Largest three-digit number from permutation sums"
+    },
+    {
+      "id": "R1-2017-B2",
+      "paper": "R1-2017",
+      "no": "B2",
+      "type": "B",
+      "points": 5,
+      "topic": "algebra",
+      "level": 2,
+      "desc": "Two triples solving two equations"
+    },
+    {
+      "id": "R1-2017-B3",
+      "paper": "R1-2017",
+      "no": "B3",
+      "type": "B",
+      "points": 5,
+      "topic": "geometry",
+      "level": 3,
+      "desc": "Quadrilateral area in a right isosceles triangle"
+    },
+    {
+      "id": "R1-2017-B4",
+      "paper": "R1-2017",
+      "no": "B4",
+      "type": "B",
+      "points": 5,
+      "topic": "counting",
+      "level": 3,
+      "desc": "Possible final scores in a branching quiz"
+    },
+    {
+      "id": "R1-2016-A1",
+      "paper": "R1-2016",
+      "no": "A1",
+      "type": "A",
+      "points": 2,
+      "topic": "number",
+      "level": 1,
+      "desc": "Even and odd in successive sums"
+    },
+    {
+      "id": "R1-2016-A2",
+      "paper": "R1-2016",
+      "no": "A2",
+      "type": "A",
+      "points": 2,
+      "topic": "geometry",
+      "level": 1,
+      "desc": "Area of a star inside a square"
+    },
+    {
+      "id": "R1-2016-A3",
+      "paper": "R1-2016",
+      "no": "A3",
+      "type": "A",
+      "points": 2,
+      "topic": "number",
+      "level": 1,
+      "desc": "Two-digit numbers divisible by their digits"
+    },
+    {
+      "id": "R1-2016-A4",
+      "paper": "R1-2016",
+      "no": "A4",
+      "type": "A",
+      "points": 2,
+      "topic": "counting",
+      "level": 1,
+      "desc": "Pairs of touching circles in a triangle"
+    },
+    {
+      "id": "R1-2016-A5",
+      "paper": "R1-2016",
+      "no": "A5",
+      "type": "A",
+      "points": 2,
+      "topic": "number",
+      "level": 2,
+      "desc": "Multiples of 3 around a circle"
+    },
+    {
+      "id": "R1-2016-A6",
+      "paper": "R1-2016",
+      "no": "A6",
+      "type": "A",
+      "points": 2,
+      "topic": "geometry",
+      "level": 2,
+      "desc": "Wire length for a big cube frame"
+    },
+    {
+      "id": "R1-2016-A7",
+      "paper": "R1-2016",
+      "no": "A7",
+      "type": "A",
+      "points": 2,
+      "topic": "counting",
+      "level": 2,
+      "desc": "Most blue squares with one white neighbour"
+    },
+    {
+      "id": "R1-2016-A8",
+      "paper": "R1-2016",
+      "no": "A8",
+      "type": "A",
+      "points": 2,
+      "topic": "algebra",
+      "level": 2,
+      "desc": "Which inequality must hold"
+    },
+    {
+      "id": "R1-2016-B1",
+      "paper": "R1-2016",
+      "no": "B1",
+      "type": "B",
+      "points": 5,
+      "topic": "number",
+      "level": 2,
+      "desc": "Seventh largest divisor of a number"
+    },
+    {
+      "id": "R1-2016-B2",
+      "paper": "R1-2016",
+      "no": "B2",
+      "type": "B",
+      "points": 5,
+      "topic": "counting",
+      "level": 2,
+      "desc": "A balanced A/O word with a removal rule"
+    },
+    {
+      "id": "R1-2016-B3",
+      "paper": "R1-2016",
+      "no": "B3",
+      "type": "B",
+      "points": 5,
+      "topic": "geometry",
+      "level": 3,
+      "desc": "Angle in a square with an isosceles triangle"
+    },
+    {
+      "id": "R1-2016-B4",
+      "paper": "R1-2016",
+      "no": "B4",
+      "type": "B",
+      "points": 5,
+      "topic": "logic",
+      "level": 3,
+      "desc": "Find the thief from what detectives know"
+    },
+    {
+      "id": "R1-2015-A1",
+      "paper": "R1-2015",
+      "no": "A1",
+      "type": "A",
+      "points": 2,
+      "topic": "geometry",
+      "level": 1,
+      "desc": "Square cut into rectangles: side from perimeters"
+    },
+    {
+      "id": "R1-2015-A2",
+      "paper": "R1-2015",
+      "no": "A2",
+      "type": "A",
+      "points": 2,
+      "topic": "logic",
+      "level": 1,
+      "desc": "Who arrived fourth, from conflicting statements"
+    },
+    {
+      "id": "R1-2015-A3",
+      "paper": "R1-2015",
+      "no": "A3",
+      "type": "A",
+      "points": 2,
+      "topic": "counting",
+      "level": 1,
+      "desc": "Shaded squares on diagonals of a big grid"
+    },
+    {
+      "id": "R1-2015-A4",
+      "paper": "R1-2015",
+      "no": "A4",
+      "type": "A",
+      "points": 2,
+      "topic": "algebra",
+      "level": 1,
+      "desc": "Two integers ten apart: which product"
+    },
+    {
+      "id": "R1-2015-A5",
+      "paper": "R1-2015",
+      "no": "A5",
+      "type": "A",
+      "points": 2,
+      "topic": "counting",
+      "level": 2,
+      "desc": "Patterned cube: fewest mostly-black corners"
+    },
+    {
+      "id": "R1-2015-A6",
+      "paper": "R1-2015",
+      "no": "A6",
+      "type": "A",
+      "points": 2,
+      "topic": "number",
+      "level": 2,
+      "desc": "Write 100 as a sum of consecutive integers"
+    },
+    {
+      "id": "R1-2015-A7",
+      "paper": "R1-2015",
+      "no": "A7",
+      "type": "A",
+      "points": 2,
+      "topic": "counting",
+      "level": 2,
+      "desc": "Colour four points avoiding lines and circles"
+    },
+    {
+      "id": "R1-2015-A8",
+      "paper": "R1-2015",
+      "no": "A8",
+      "type": "A",
+      "points": 2,
+      "topic": "counting",
+      "level": 2,
+      "desc": "Leaves on a branching tree after ten days"
+    },
+    {
+      "id": "R1-2015-B1",
+      "paper": "R1-2015",
+      "no": "B1",
+      "type": "B",
+      "points": 5,
+      "topic": "algebra",
+      "level": 2,
+      "desc": "First term of a recursive sequence"
+    },
+    {
+      "id": "R1-2015-B2",
+      "paper": "R1-2015",
+      "no": "B2",
+      "type": "B",
+      "points": 5,
+      "topic": "geometry",
+      "level": 2,
+      "desc": "Angle in a circle-and-line figure"
+    },
+    {
+      "id": "R1-2015-B3",
+      "paper": "R1-2015",
+      "no": "B3",
+      "type": "B",
+      "points": 5,
+      "topic": "number",
+      "level": 3,
+      "desc": "Four-digit numbers with alternating even and odd digits"
+    },
+    {
+      "id": "R1-2015-B4",
+      "paper": "R1-2015",
+      "no": "B4",
+      "type": "B",
+      "points": 5,
+      "topic": "counting",
+      "level": 3,
+      "desc": "Card draws: sum of one player's numbers"
+    },
+    {
+      "id": "R1-2014-A1",
+      "paper": "R1-2014",
+      "no": "A1",
+      "type": "A",
+      "points": 2,
+      "topic": "counting",
+      "level": 1,
+      "desc": "Placements on a 4x4 grid without diagonal touching"
+    },
+    {
+      "id": "R1-2014-A2",
+      "paper": "R1-2014",
+      "no": "A2",
+      "type": "A",
+      "points": 2,
+      "topic": "algebra",
+      "level": 1,
+      "desc": "Share of male red carp in a pond"
+    },
+    {
+      "id": "R1-2014-A3",
+      "paper": "R1-2014",
+      "no": "A3",
+      "type": "A",
+      "points": 2,
+      "topic": "counting",
+      "level": 1,
+      "desc": "Starting pads for a frog's tour"
+    },
+    {
+      "id": "R1-2014-A4",
+      "paper": "R1-2014",
+      "no": "A4",
+      "type": "A",
+      "points": 2,
+      "topic": "geometry",
+      "level": 1,
+      "desc": "Square made by flattening a paper ring"
+    },
+    {
+      "id": "R1-2014-A5",
+      "paper": "R1-2014",
+      "no": "A5",
+      "type": "A",
+      "points": 2,
+      "topic": "logic",
+      "level": 2,
+      "desc": "Number of runners from two rankings"
+    },
+    {
+      "id": "R1-2014-A6",
+      "paper": "R1-2014",
+      "no": "A6",
+      "type": "A",
+      "points": 2,
+      "topic": "counting",
+      "level": 2,
+      "desc": "Colour a hexagon garden with three colours"
+    },
+    {
+      "id": "R1-2014-A7",
+      "paper": "R1-2014",
+      "no": "A7",
+      "type": "A",
+      "points": 2,
+      "topic": "geometry",
+      "level": 2,
+      "desc": "A length in a quadrilateral"
+    },
+    {
+      "id": "R1-2014-A8",
+      "paper": "R1-2014",
+      "no": "A8",
+      "type": "A",
+      "points": 2,
+      "topic": "algebra",
+      "level": 2,
+      "desc": "River current speed from equal times"
+    },
+    {
+      "id": "R1-2014-B1",
+      "paper": "R1-2014",
+      "no": "B1",
+      "type": "B",
+      "points": 5,
+      "topic": "geometry",
+      "level": 2,
+      "desc": "Square split into six equal rectangles"
+    },
+    {
+      "id": "R1-2014-B2",
+      "paper": "R1-2014",
+      "no": "B2",
+      "type": "B",
+      "points": 5,
+      "topic": "counting",
+      "level": 2,
+      "desc": "Fruit rows with no pear between apples"
+    },
+    {
+      "id": "R1-2014-B3",
+      "paper": "R1-2014",
+      "no": "B3",
+      "type": "B",
+      "points": 5,
+      "topic": "number",
+      "level": 3,
+      "desc": "Digit sum of a product of long 9s and 4s"
+    },
+    {
+      "id": "R1-2014-B4",
+      "paper": "R1-2014",
+      "no": "B4",
+      "type": "B",
+      "points": 5,
+      "topic": "counting",
+      "level": 3,
+      "desc": "Fewest cells below the centre in special 5x5 tables"
+    },
+    {
+      "id": "R1-2013-A1",
+      "paper": "R1-2013",
+      "no": "A1",
+      "type": "A",
+      "points": 2,
+      "topic": "logic",
+      "level": 1,
+      "desc": "Traffic light colour cycles"
+    },
+    {
+      "id": "R1-2013-A2",
+      "paper": "R1-2013",
+      "no": "A2",
+      "type": "A",
+      "points": 2,
+      "topic": "geometry",
+      "level": 1,
+      "desc": "Rectangle split into five equal rectangles"
+    },
+    {
+      "id": "R1-2013-A3",
+      "paper": "R1-2013",
+      "no": "A3",
+      "type": "A",
+      "points": 2,
+      "topic": "algebra",
+      "level": 1,
+      "desc": "Largest variable in five linked equations"
+    },
+    {
+      "id": "R1-2013-A4",
+      "paper": "R1-2013",
+      "no": "A4",
+      "type": "A",
+      "points": 2,
+      "topic": "counting",
+      "level": 1,
+      "desc": "Fewest presses to switch off a bulb grid"
+    },
+    {
+      "id": "R1-2013-A5",
+      "paper": "R1-2013",
+      "no": "A5",
+      "type": "A",
+      "points": 2,
+      "topic": "logic",
+      "level": 2,
+      "desc": "Share of empty boxes"
+    },
+    {
+      "id": "R1-2013-A6",
+      "paper": "R1-2013",
+      "no": "A6",
+      "type": "A",
+      "points": 2,
+      "topic": "geometry",
+      "level": 2,
+      "desc": "Hexagon and triangle with equal perimeter: areas"
+    },
+    {
+      "id": "R1-2013-A7",
+      "paper": "R1-2013",
+      "no": "A7",
+      "type": "A",
+      "points": 2,
+      "topic": "number",
+      "level": 2,
+      "desc": "Last four digits of a power of 5"
+    },
+    {
+      "id": "R1-2013-A8",
+      "paper": "R1-2013",
+      "no": "A8",
+      "type": "A",
+      "points": 2,
+      "topic": "counting",
+      "level": 2,
+      "desc": "Fewest questions for 20 different scores"
+    },
+    {
+      "id": "R1-2013-B1",
+      "paper": "R1-2013",
+      "no": "B1",
+      "type": "B",
+      "points": 5,
+      "topic": "number",
+      "level": 2,
+      "desc": "Smallest number with digit rules, not divisible by 4"
+    },
+    {
+      "id": "R1-2013-B2",
+      "paper": "R1-2013",
+      "no": "B2",
+      "type": "B",
+      "points": 5,
+      "topic": "geometry",
+      "level": 2,
+      "desc": "Rectangle side ratio from a split diagonal"
+    },
+    {
+      "id": "R1-2013-B3",
+      "paper": "R1-2013",
+      "no": "B3",
+      "type": "B",
+      "points": 5,
+      "topic": "algebra",
+      "level": 3,
+      "desc": "Bus stops: cycling versus running"
+    },
+    {
+      "id": "R1-2013-B4",
+      "paper": "R1-2013",
+      "no": "B4",
+      "type": "B",
+      "points": 5,
+      "topic": "number",
+      "level": 3,
+      "desc": "Count a digit string in a long chain of numbers"
+    },
+    {
+      "id": "R1-2012-A1",
+      "paper": "R1-2012",
+      "no": "A1",
+      "type": "A",
+      "points": 2,
+      "topic": "number",
+      "level": 1,
+      "desc": "Multiplication grid: largest repeated entry"
+    },
+    {
+      "id": "R1-2012-A2",
+      "paper": "R1-2012",
+      "no": "A2",
+      "type": "A",
+      "points": 2,
+      "topic": "counting",
+      "level": 1,
+      "desc": "The 12th five-digit palindrome"
+    },
+    {
+      "id": "R1-2012-A3",
+      "paper": "R1-2012",
+      "no": "A3",
+      "type": "A",
+      "points": 2,
+      "topic": "counting",
+      "level": 1,
+      "desc": "Isosceles triangles from corners of a 9-gon"
+    },
+    {
+      "id": "R1-2012-A4",
+      "paper": "R1-2012",
+      "no": "A4",
+      "type": "A",
+      "points": 2,
+      "topic": "geometry",
+      "level": 1,
+      "desc": "Which net points meet when folded"
+    },
+    {
+      "id": "R1-2012-A5",
+      "paper": "R1-2012",
+      "no": "A5",
+      "type": "A",
+      "points": 2,
+      "topic": "counting",
+      "level": 2,
+      "desc": "Sock drawer: pigeonhole count"
+    },
+    {
+      "id": "R1-2012-A6",
+      "paper": "R1-2012",
+      "no": "A6",
+      "type": "A",
+      "points": 2,
+      "topic": "geometry",
+      "level": 2,
+      "desc": "Quadrilateral area inside a square"
+    },
+    {
+      "id": "R1-2012-A7",
+      "paper": "R1-2012",
+      "no": "A7",
+      "type": "A",
+      "points": 2,
+      "topic": "algebra",
+      "level": 2,
+      "desc": "Smallest card from triple sums"
+    },
+    {
+      "id": "R1-2012-A8",
+      "paper": "R1-2012",
+      "no": "A8",
+      "type": "A",
+      "points": 2,
+      "topic": "algebra",
+      "level": 2,
+      "desc": "Term 2013 in a sequence with sum rules"
+    },
+    {
+      "id": "R1-2012-B1",
+      "paper": "R1-2012",
+      "no": "B1",
+      "type": "B",
+      "points": 5,
+      "topic": "counting",
+      "level": 2,
+      "desc": "Five-digit numbers by digit product: compare counts"
+    },
+    {
+      "id": "R1-2012-B2",
+      "paper": "R1-2012",
+      "no": "B2",
+      "type": "B",
+      "points": 5,
+      "topic": "geometry",
+      "level": 2,
+      "desc": "Grey area from a triangle and a semicircle"
+    },
+    {
+      "id": "R1-2012-B3",
+      "paper": "R1-2012",
+      "no": "B3",
+      "type": "B",
+      "points": 5,
+      "topic": "number",
+      "level": 3,
+      "desc": "Rectangles with equal border and inside cells"
+    },
+    {
+      "id": "R1-2012-B4",
+      "paper": "R1-2012",
+      "no": "B4",
+      "type": "B",
+      "points": 5,
+      "topic": "algebra",
+      "level": 3,
+      "desc": "A custom operation with three rules"
+    },
+    {
+      "id": "R1-2011-A1",
+      "paper": "R1-2011",
+      "no": "A1",
+      "type": "A",
+      "points": 2,
+      "topic": "counting",
+      "level": 1,
+      "desc": "Black-white colourings of a 4x4 grid with line rules"
+    },
+    {
+      "id": "R1-2011-A2",
+      "paper": "R1-2011",
+      "no": "A2",
+      "type": "A",
+      "points": 2,
+      "topic": "number",
+      "level": 1,
+      "desc": "Next date with all different digits"
+    },
+    {
+      "id": "R1-2011-A3",
+      "paper": "R1-2011",
+      "no": "A3",
+      "type": "A",
+      "points": 2,
+      "topic": "geometry",
+      "level": 1,
+      "desc": "Area of a 7-gon with equal sides"
+    },
+    {
+      "id": "R1-2011-A4",
+      "paper": "R1-2011",
+      "no": "A4",
+      "type": "A",
+      "points": 2,
+      "topic": "logic",
+      "level": 1,
+      "desc": "Who answered fewest, from false predictions"
+    },
+    {
+      "id": "R1-2011-A5",
+      "paper": "R1-2011",
+      "no": "A5",
+      "type": "A",
+      "points": 2,
+      "topic": "counting",
+      "level": 2,
+      "desc": "Largest selection from 1 to 100 avoiding pair sums"
+    },
+    {
+      "id": "R1-2011-A6",
+      "paper": "R1-2011",
+      "no": "A6",
+      "type": "A",
+      "points": 2,
+      "topic": "number",
+      "level": 2,
+      "desc": "Remainder of a long 111...1 number"
+    },
+    {
+      "id": "R1-2011-A7",
+      "paper": "R1-2011",
+      "no": "A7",
+      "type": "A",
+      "points": 2,
+      "topic": "algebra",
+      "level": 2,
+      "desc": "Time between closest and farthest positions"
+    },
+    {
+      "id": "R1-2011-A8",
+      "paper": "R1-2011",
+      "no": "A8",
+      "type": "A",
+      "points": 2,
+      "topic": "geometry",
+      "level": 2,
+      "desc": "Angle between diagonals of a regular 15-gon"
+    },
+    {
+      "id": "R1-2011-B1",
+      "paper": "R1-2011",
+      "no": "B1",
+      "type": "B",
+      "points": 5,
+      "topic": "algebra",
+      "level": 2,
+      "desc": "A difference from a self-referring fraction"
+    },
+    {
+      "id": "R1-2011-B2",
+      "paper": "R1-2011",
+      "no": "B2",
+      "type": "B",
+      "points": 5,
+      "topic": "algebra",
+      "level": 2,
+      "desc": "Escalator steps from two walkers"
+    },
+    {
+      "id": "R1-2011-B3",
+      "paper": "R1-2011",
+      "no": "B3",
+      "type": "B",
+      "points": 5,
+      "topic": "counting",
+      "level": 3,
+      "desc": "Pairings of six scouts with no repeats"
+    },
+    {
+      "id": "R1-2011-B4",
+      "paper": "R1-2011",
+      "no": "B4",
+      "type": "B",
+      "points": 5,
+      "topic": "geometry",
+      "level": 3,
+      "desc": "Inscribed circle of a pointed arch"
+    },
+    {
+      "id": "R1-2010-A1",
+      "paper": "R1-2010",
+      "no": "A1",
+      "type": "A",
+      "points": 2,
+      "topic": "geometry",
+      "level": 1,
+      "desc": "Most crossing points of 3 circles and 2 lines"
+    },
+    {
+      "id": "R1-2010-A2",
+      "paper": "R1-2010",
+      "no": "A2",
+      "type": "A",
+      "points": 2,
+      "topic": "counting",
+      "level": 1,
+      "desc": "Totals from plus/minus sums of weights 1 to 6"
+    },
+    {
+      "id": "R1-2010-A3",
+      "paper": "R1-2010",
+      "no": "A3",
+      "type": "A",
+      "points": 2,
+      "topic": "geometry",
+      "level": 1,
+      "desc": "Kite area inside a regular hexagon"
+    },
+    {
+      "id": "R1-2010-A4",
+      "paper": "R1-2010",
+      "no": "A4",
+      "type": "A",
+      "points": 2,
+      "topic": "counting",
+      "level": 1,
+      "desc": "Chips left when a 3-player game ends"
+    },
+    {
+      "id": "R1-2010-A5",
+      "paper": "R1-2010",
+      "no": "A5",
+      "type": "A",
+      "points": 2,
+      "topic": "number",
+      "level": 2,
+      "desc": "Last digit of a nested power"
+    },
+    {
+      "id": "R1-2010-A6",
+      "paper": "R1-2010",
+      "no": "A6",
+      "type": "A",
+      "points": 2,
+      "topic": "algebra",
+      "level": 2,
+      "desc": "A difference with nested square roots"
+    },
+    {
+      "id": "R1-2010-A7",
+      "paper": "R1-2010",
+      "no": "A7",
+      "type": "A",
+      "points": 2,
+      "topic": "counting",
+      "level": 2,
+      "desc": "Real distance from an odometer that skips 4"
+    },
+    {
+      "id": "R1-2010-A8",
+      "paper": "R1-2010",
+      "no": "A8",
+      "type": "A",
+      "points": 2,
+      "topic": "logic",
+      "level": 2,
+      "desc": "Impossible place in a height order"
+    },
+    {
+      "id": "R1-2010-B1",
+      "paper": "R1-2010",
+      "no": "B1",
+      "type": "B",
+      "points": 5,
+      "topic": "geometry",
+      "level": 2,
+      "desc": "Angle made by seven matchsticks"
+    },
+    {
+      "id": "R1-2010-B2",
+      "paper": "R1-2010",
+      "no": "B2",
+      "type": "B",
+      "points": 5,
+      "topic": "number",
+      "level": 2,
+      "desc": "Divisors that leave a fixed remainder"
+    },
+    {
+      "id": "R1-2010-B3",
+      "paper": "R1-2010",
+      "no": "B3",
+      "type": "B",
+      "points": 5,
+      "topic": "geometry",
+      "level": 3,
+      "desc": "Circle around a square and a semicircle"
+    },
+    {
+      "id": "R1-2010-B4",
+      "paper": "R1-2010",
+      "no": "B4",
+      "type": "B",
+      "points": 5,
+      "topic": "number",
+      "level": 3,
+      "desc": "Positions where two numberings match"
+    },
+    {
+      "id": "R1-2009-A1",
+      "paper": "R1-2009",
+      "no": "A1",
+      "type": "A",
+      "points": 2,
+      "topic": "algebra",
+      "level": 1,
+      "desc": "Overall score over three tests"
+    },
+    {
+      "id": "R1-2009-A2",
+      "paper": "R1-2009",
+      "no": "A2",
+      "type": "A",
+      "points": 2,
+      "topic": "number",
+      "level": 1,
+      "desc": "Two-digit numbers whose digit sum is a square"
+    },
+    {
+      "id": "R1-2009-A3",
+      "paper": "R1-2009",
+      "no": "A3",
+      "type": "A",
+      "points": 2,
+      "topic": "counting",
+      "level": 1,
+      "desc": "Chance that a dice total is odd"
+    },
+    {
+      "id": "R1-2009-A4",
+      "paper": "R1-2009",
+      "no": "A4",
+      "type": "A",
+      "points": 2,
+      "topic": "algebra",
+      "level": 1,
+      "desc": "Largest minus smallest of a placement sum"
+    },
+    {
+      "id": "R1-2009-A5",
+      "paper": "R1-2009",
+      "no": "A5",
+      "type": "A",
+      "points": 2,
+      "topic": "geometry",
+      "level": 2,
+      "desc": "Rhombus perimeter from its diagonals"
+    },
+    {
+      "id": "R1-2009-A6",
+      "paper": "R1-2009",
+      "no": "A6",
+      "type": "A",
+      "points": 2,
+      "topic": "algebra",
+      "level": 2,
+      "desc": "Walking versus cycling to the gym"
+    },
+    {
+      "id": "R1-2009-A7",
+      "paper": "R1-2009",
+      "no": "A7",
+      "type": "A",
+      "points": 2,
+      "topic": "geometry",
+      "level": 2,
+      "desc": "Triangle side from squares on its sides"
+    },
+    {
+      "id": "R1-2009-A8",
+      "paper": "R1-2009",
+      "no": "A8",
+      "type": "A",
+      "points": 2,
+      "topic": "number",
+      "level": 2,
+      "desc": "Digit orders divisible by 44"
+    },
+    {
+      "id": "R1-2009-B1",
+      "paper": "R1-2009",
+      "no": "B1",
+      "type": "B",
+      "points": 5,
+      "topic": "counting",
+      "level": 2,
+      "desc": "Grey squares in a stepped chain"
+    },
+    {
+      "id": "R1-2009-B2",
+      "paper": "R1-2009",
+      "no": "B2",
+      "type": "B",
+      "points": 5,
+      "topic": "number",
+      "level": 2,
+      "desc": "Number of digits of a huge cube"
+    },
+    {
+      "id": "R1-2009-B3",
+      "paper": "R1-2009",
+      "no": "B3",
+      "type": "B",
+      "points": 5,
+      "topic": "geometry",
+      "level": 3,
+      "desc": "Tile side from a half-painted diagonal"
+    },
+    {
+      "id": "R1-2009-B4",
+      "paper": "R1-2009",
+      "no": "B4",
+      "type": "B",
+      "points": 5,
+      "topic": "algebra",
+      "level": 3,
+      "desc": "Integer triple from sum and square rules"
+    },
+    {
+      "id": "CP-2026",
+      "paper": "CP-2026",
+      "no": "Closing",
+      "type": "P",
+      "points": 10,
+      "topic": "geometry",
+      "level": 3,
+      "parts": 3,
+      "minutes": 20,
+      "desc": "Points that divide a segment in a ratio, and a circle"
+    },
+    {
+      "id": "CP-2025",
+      "paper": "CP-2025",
+      "no": "Closing",
+      "type": "P",
+      "points": 10,
+      "topic": "number",
+      "level": 3,
+      "parts": 1,
+      "minutes": 20,
+      "desc": "When a quadratic is divisible by a linear term"
+    },
+    {
+      "id": "CP-2024",
+      "paper": "CP-2024",
+      "no": "Closing",
+      "type": "P",
+      "points": 10,
+      "topic": "counting",
+      "level": 3,
+      "parts": 3,
+      "minutes": 20,
+      "desc": "Seating people with empty chairs between them"
+    },
+    {
+      "id": "CP-2023",
+      "paper": "CP-2023",
+      "no": "Closing",
+      "type": "P",
+      "points": 10,
+      "topic": "geometry",
+      "level": 3,
+      "parts": 3,
+      "minutes": 20,
+      "desc": "A circle wedged between touching circles"
+    },
+    {
+      "id": "CP-2022",
+      "paper": "CP-2022",
+      "no": "Closing",
+      "type": "P",
+      "points": 10,
+      "topic": "number",
+      "level": 3,
+      "parts": 1,
+      "minutes": 20,
+      "desc": "Palindromes that stay palindromes after adding 2022"
+    },
+    {
+      "id": "CP-2020",
+      "paper": "CP-2020",
+      "no": "Closing",
+      "type": "P",
+      "points": 10,
+      "topic": "algebra",
+      "level": 3,
+      "parts": 2,
+      "minutes": 20,
+      "desc": "Terms of two recursive sequences"
+    },
+    {
+      "id": "CP-2019",
+      "paper": "CP-2019",
+      "no": "Closing",
+      "type": "P",
+      "points": 10,
+      "topic": "number",
+      "level": 3,
+      "parts": 3,
+      "minutes": 20,
+      "desc": "Possible values of a greatest common divisor"
+    },
+    {
+      "id": "CP-2018",
+      "paper": "CP-2018",
+      "no": "Closing",
+      "type": "P",
+      "points": 10,
+      "topic": "counting",
+      "level": 3,
+      "parts": 2,
+      "minutes": 20,
+      "desc": "Scores in a round-robin tournament"
+    },
+    {
+      "id": "CP-2017",
+      "paper": "CP-2017",
+      "no": "Closing",
+      "type": "P",
+      "points": 10,
+      "topic": "geometry",
+      "level": 3,
+      "parts": 3,
+      "minutes": 20,
+      "desc": "Area cut off by lines through a square"
+    },
+    {
+      "id": "CP-2016",
+      "paper": "CP-2016",
+      "no": "Closing",
+      "type": "P",
+      "points": 10,
+      "topic": "counting",
+      "level": 3,
+      "parts": 3,
+      "minutes": 25,
+      "desc": "Five numbers with few different subset sums"
+    },
+    {
+      "id": "CP-2015",
+      "paper": "CP-2015",
+      "no": "Closing",
+      "type": "P",
+      "points": 10,
+      "topic": "algebra",
+      "level": 3,
+      "parts": 1,
+      "minutes": 25,
+      "desc": "Real solutions of a system of polynomial equations"
+    },
+    {
+      "id": "F-2026-P1",
+      "paper": "F-2026",
+      "no": "P1",
+      "type": "F",
+      "points": 10,
+      "topic": "number",
+      "level": 3,
+      "desc": "n cubed minus n and divisibility by 1000"
+    },
+    {
+      "id": "F-2026-P2",
+      "paper": "F-2026",
+      "no": "P2",
+      "type": "F",
+      "points": 10,
+      "topic": "counting",
+      "level": 3,
+      "desc": "Round-robin with ten teams per day: fewest days"
+    },
+    {
+      "id": "F-2026-P3",
+      "paper": "F-2026",
+      "no": "P3",
+      "type": "F",
+      "points": 10,
+      "topic": "number",
+      "level": 3,
+      "desc": "The only prime in a digit-append sequence"
+    },
+    {
+      "id": "F-2026-P4",
+      "paper": "F-2026",
+      "no": "P4",
+      "type": "F",
+      "points": 10,
+      "topic": "geometry",
+      "level": 3,
+      "desc": "Trapezium: ratio of the parallel sides"
+    },
+    {
+      "id": "F-2026-P5",
+      "paper": "F-2026",
+      "no": "P5",
+      "type": "F",
+      "points": 10,
+      "topic": "counting",
+      "level": 3,
+      "desc": "Bridge colourings with a parity rule"
+    },
+    {
+      "id": "F-2025-P1",
+      "paper": "F-2025",
+      "no": "P1",
+      "type": "F",
+      "points": 10,
+      "topic": "counting",
+      "level": 3,
+      "desc": "Fewest scratches to hit a hidden strip"
+    },
+    {
+      "id": "F-2025-P2",
+      "paper": "F-2025",
+      "no": "P2",
+      "type": "F",
+      "points": 10,
+      "topic": "number",
+      "level": 3,
+      "desc": "Integer and prime pairs with factorials"
+    },
+    {
+      "id": "F-2025-P3",
+      "paper": "F-2025",
+      "no": "P3",
+      "type": "F",
+      "points": 10,
+      "topic": "counting",
+      "level": 3,
+      "desc": "Grid fillings by row and column counts"
+    },
+    {
+      "id": "F-2025-P4",
+      "paper": "F-2025",
+      "no": "P4",
+      "type": "F",
+      "points": 10,
+      "topic": "geometry",
+      "level": 3,
+      "desc": "Point on a median from angle conditions"
+    },
+    {
+      "id": "F-2025-P5",
+      "paper": "F-2025",
+      "no": "P5",
+      "type": "F",
+      "points": 10,
+      "topic": "counting",
+      "level": 3,
+      "desc": "Pawns with all distances different"
+    },
+    {
+      "id": "F-2024-P1",
+      "paper": "F-2024",
+      "no": "P1",
+      "type": "F",
+      "points": 10,
+      "topic": "counting",
+      "level": 3,
+      "desc": "Seating rounds where pairs meet at most once"
+    },
+    {
+      "id": "F-2024-P2",
+      "paper": "F-2024",
+      "no": "P2",
+      "type": "F",
+      "points": 10,
+      "topic": "counting",
+      "level": 3,
+      "desc": "Jump sequences that return to the start"
+    },
+    {
+      "id": "F-2024-P3",
+      "paper": "F-2024",
+      "no": "P3",
+      "type": "F",
+      "points": 10,
+      "topic": "number",
+      "level": 3,
+      "desc": "Smallest sum making two fractions whole numbers"
+    },
+    {
+      "id": "F-2024-P4",
+      "paper": "F-2024",
+      "no": "P4",
+      "type": "F",
+      "points": 10,
+      "topic": "geometry",
+      "level": 3,
+      "desc": "A 30 degree angle with equilateral triangles"
+    },
+    {
+      "id": "F-2024-P5",
+      "paper": "F-2024",
+      "no": "P5",
+      "type": "F",
+      "points": 10,
+      "topic": "number",
+      "level": 3,
+      "desc": "Numbers whose square ends in the same digits"
+    },
+    {
+      "id": "F-2023-P1",
+      "paper": "F-2023",
+      "no": "P1",
+      "type": "F",
+      "points": 10,
+      "topic": "number",
+      "level": 3,
+      "desc": "Numbers with zeros removed and a product condition"
+    },
+    {
+      "id": "F-2023-P2",
+      "paper": "F-2023",
+      "no": "P2",
+      "type": "F",
+      "points": 10,
+      "topic": "algebra",
+      "level": 3,
+      "desc": "Notes in vases with an averaging rule"
+    },
+    {
+      "id": "F-2023-P3",
+      "paper": "F-2023",
+      "no": "P3",
+      "type": "F",
+      "points": 10,
+      "topic": "number",
+      "level": 3,
+      "desc": "Halve-or-shift sequences that stay small"
+    },
+    {
+      "id": "F-2023-P4",
+      "paper": "F-2023",
+      "no": "P4",
+      "type": "F",
+      "points": 10,
+      "topic": "geometry",
+      "level": 3,
+      "desc": "Parallel lines from a circle and a bisector"
+    },
+    {
+      "id": "F-2023-P5",
+      "paper": "F-2023",
+      "no": "P5",
+      "type": "F",
+      "points": 10,
+      "topic": "counting",
+      "level": 3,
+      "desc": "Two equal counts of card orders"
+    },
+    {
+      "id": "F-2022-P1",
+      "paper": "F-2022",
+      "no": "P1",
+      "type": "F",
+      "points": 10,
+      "topic": "number",
+      "level": 3,
+      "desc": "Largest number whose divisors sit next to primes"
+    },
+    {
+      "id": "F-2022-P2",
+      "paper": "F-2022",
+      "no": "P2",
+      "type": "F",
+      "points": 10,
+      "topic": "counting",
+      "level": 3,
+      "desc": "Averages of sets with maximum 100"
+    },
+    {
+      "id": "F-2022-P3",
+      "paper": "F-2022",
+      "no": "P3",
+      "type": "F",
+      "points": 10,
+      "topic": "algebra",
+      "level": 3,
+      "desc": "A fraction sequence reduced each step"
+    },
+    {
+      "id": "F-2022-P4",
+      "paper": "F-2022",
+      "no": "P4",
+      "type": "F",
+      "points": 10,
+      "topic": "geometry",
+      "level": 3,
+      "desc": "Angle and length facts with bisectors"
+    },
+    {
+      "id": "F-2022-P5",
+      "paper": "F-2022",
+      "no": "P5",
+      "type": "F",
+      "points": 10,
+      "topic": "counting",
+      "level": 3,
+      "desc": "Different gaps between equal letters"
+    },
+    {
+      "id": "F-2021-P1",
+      "paper": "F-2021",
+      "no": "P1",
+      "type": "F",
+      "points": 10,
+      "topic": "counting",
+      "level": 3,
+      "desc": "Scores of a two-colour 4x4 grid"
+    },
+    {
+      "id": "F-2021-P2",
+      "paper": "F-2021",
+      "no": "P2",
+      "type": "F",
+      "points": 10,
+      "topic": "counting",
+      "level": 3,
+      "desc": "Most teams where every 4 play exactly 3 matches"
+    },
+    {
+      "id": "F-2021-P3",
+      "paper": "F-2021",
+      "no": "P3",
+      "type": "F",
+      "points": 10,
+      "topic": "counting",
+      "level": 3,
+      "desc": "Frog jumps that return to the start"
+    },
+    {
+      "id": "F-2021-P4",
+      "paper": "F-2021",
+      "no": "P4",
+      "type": "F",
+      "points": 10,
+      "topic": "geometry",
+      "level": 3,
+      "desc": "Similar triangles and perpendicular lines"
+    },
+    {
+      "id": "F-2021-P5",
+      "paper": "F-2021",
+      "no": "P5",
+      "type": "F",
+      "points": 10,
+      "topic": "number",
+      "level": 3,
+      "desc": "A divisor condition that forces a prime"
+    },
+    {
+      "id": "F-2020-P1",
+      "paper": "F-2020",
+      "no": "P1",
+      "type": "F",
+      "points": 10,
+      "topic": "counting",
+      "level": 3,
+      "desc": "Medians in a 3x3 grid of 1 to 9"
+    },
+    {
+      "id": "F-2020-P2",
+      "paper": "F-2020",
+      "no": "P2",
+      "type": "F",
+      "points": 10,
+      "topic": "algebra",
+      "level": 3,
+      "desc": "A recursive sequence for two values of t"
+    },
+    {
+      "id": "F-2020-P3",
+      "paper": "F-2020",
+      "no": "P3",
+      "type": "F",
+      "points": 10,
+      "topic": "geometry",
+      "level": 3,
+      "desc": "Equal angles in a parallelogram via a circle"
+    },
+    {
+      "id": "F-2020-P4",
+      "paper": "F-2020",
+      "no": "P4",
+      "type": "F",
+      "points": 10,
+      "topic": "number",
+      "level": 3,
+      "desc": "Pairs giving a square and a prime"
+    },
+    {
+      "id": "F-2020-P5",
+      "paper": "F-2020",
+      "no": "P5",
+      "type": "F",
+      "points": 10,
+      "topic": "number",
+      "level": 3,
+      "desc": "Shells removed at square positions"
+    },
+    {
+      "id": "F-2019-P1",
+      "paper": "F-2019",
+      "no": "P1",
+      "type": "F",
+      "points": 10,
+      "topic": "counting",
+      "level": 3,
+      "desc": "Nine-digit orders with alternating differences"
+    },
+    {
+      "id": "F-2019-P2",
+      "paper": "F-2019",
+      "no": "P2",
+      "type": "F",
+      "points": 10,
+      "topic": "counting",
+      "level": 3,
+      "desc": "Guest numbers where everyone has 4 friends"
+    },
+    {
+      "id": "F-2019-P3",
+      "paper": "F-2019",
+      "no": "P3",
+      "type": "F",
+      "points": 10,
+      "topic": "geometry",
+      "level": 3,
+      "desc": "Product of lengths on a circle with bisectors"
+    },
+    {
+      "id": "F-2019-P4",
+      "paper": "F-2019",
+      "no": "P4",
+      "type": "F",
+      "points": 10,
+      "topic": "algebra",
+      "level": 3,
+      "desc": "A bound on sums of reciprocal Fibonacci products"
+    },
+    {
+      "id": "F-2019-P5",
+      "paper": "F-2019",
+      "no": "P5",
+      "type": "F",
+      "points": 10,
+      "topic": "counting",
+      "level": 3,
+      "desc": "Card game decided by divisibility by 3"
+    },
+    {
+      "id": "F-2018-P1",
+      "paper": "F-2018",
+      "no": "P1",
+      "type": "F",
+      "points": 10,
+      "topic": "number",
+      "level": 3,
+      "desc": "Ten-digit numbers divisible by 12 in every order"
+    },
+    {
+      "id": "F-2018-P2",
+      "paper": "F-2018",
+      "no": "P2",
+      "type": "F",
+      "points": 10,
+      "topic": "counting",
+      "level": 3,
+      "desc": "Red/blue labels of 1 to 15 with sum and product rules"
+    },
+    {
+      "id": "F-2018-P3",
+      "paper": "F-2018",
+      "no": "P3",
+      "type": "F",
+      "points": 10,
+      "topic": "algebra",
+      "level": 3,
+      "desc": "System of three quadratic equations"
+    },
+    {
+      "id": "F-2018-P4",
+      "paper": "F-2018",
+      "no": "P4",
+      "type": "F",
+      "points": 10,
+      "topic": "geometry",
+      "level": 3,
+      "desc": "Equal segments with bisectors and parallels"
+    },
+    {
+      "id": "F-2018-P5",
+      "paper": "F-2018",
+      "no": "P5",
+      "type": "F",
+      "points": 10,
+      "topic": "counting",
+      "level": 3,
+      "desc": "Fewest questions to find a prize when one answer may lie"
+    }
+  ]
+}

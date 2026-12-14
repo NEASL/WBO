@@ -1,0 +1,94 @@
+// plan-tasks.js: how plan tasks are shown and when they count as done. Used by Home and Plan.
+import { h, url, store } from './core.js';
+
+export const KIND_LABEL = { lesson: 'Lesson', practice: 'Practice', mock: 'Mock', paper: 'Paper', review: 'Review', rest: 'Rest', read: 'Read' };
+
+export const taskKey = (day, i) => `task:${day.id}:${i}`;
+
+/** A task is done when you tick it, or when its lesson or mock is done elsewhere on the site. */
+export function isTaskDone(task, key) {
+  if (store.mark(key) === 'done') return true;
+  if (task.type === 'lesson') return store.mark(`unit:${task.unit}`) === 'done';
+  if (task.type === 'mock' && task.r1) return store.mark(`paper:${task.r1}`) === 'done';
+  return false;
+}
+export const isDayDone = (day) => day.tasks.every((t, i) => isTaskDone(t, taskKey(day, i)));
+
+function setTaskDone(task, key, done) {
+  store.setMark(key, done ? 'done' : null);
+  if (!done && task.type === 'lesson') store.setMark(`unit:${task.unit}`, null);
+  if (!done && task.type === 'mock' && task.r1) store.setMark(`paper:${task.r1}`, null);
+}
+
+export function mockHref(task) {
+  const q = new URLSearchParams();
+  if (task.r1) q.set('r1', task.r1);
+  if (task.cp) q.set('cp', task.cp);
+  return url(`mock.html?${q}`);
+}
+
+/** The main content of a task: a link where there is one. */
+export function taskBody(task, ctx) {
+  const { unitsById, papersById, resourcesById } = ctx;
+  if (task.type === 'lesson') {
+    const u = unitsById[task.unit];
+    if (!u) return h('span', {}, `Lesson ${task.unit}`);
+    if (u.status === 'ready' && u.file) {
+      return h('span', {}, h('a', { href: url(u.file) }, u.title), ' ', h('span', { class: 'pill-id' }, u.id));
+    }
+    // Until the lesson exists, point to real practice of the same topic, or to an English source.
+    const src = (u.sources || [])[0];
+    const r = src && resourcesById[src.resource];
+    const isTopic = ['counting', 'geometry', 'number', 'algebra', 'logic'].includes(u.track);
+    const meanwhile = isTopic
+      ? h('a', { href: url(`practice.html?topic=${u.track}&level=${u.level}&from=2009&to=2016&limit=3`) }, `3 ${u.track === 'number' ? 'number theory' : u.track} problems at level ${u.level}`)
+      : r ? h('a', { href: r.url, target: '_blank', rel: 'noopener' }, r.title) : null;
+    return h('span', {},
+      h('span', { class: 'muted' }, u.title), ' ', h('span', { class: 'pill-id' }, u.id), ' ',
+      h('span', { class: 'tag tag--warn' }, 'lesson coming soon'),
+      meanwhile ? h('span', { class: 'small muted' }, ' Meanwhile: ', meanwhile) : null);
+  }
+  if (task.type === 'practice') {
+    const q = new URLSearchParams();
+    for (const [k, v] of Object.entries(task.filter || {})) q.set(k, v);
+    return h('a', { href: url(`practice.html?${q}`) }, task.label);
+  }
+  if (task.type === 'mock') return h('a', { href: mockHref(task) }, task.label);
+  if (task.type === 'paper') {
+    const p = papersById[task.paper];
+    const en = p?.links?.en || {};
+    const sol = p ? (en.solutions || (p.ownSolution && p.ownSolutionStatus === 'ready' ? url(p.ownSolution) : null)) : null;
+    return h('span', {}, task.label, ' ',
+      en.problems ? h('a', { href: en.problems, target: '_blank', rel: 'noopener' }, 'Problems') : null,
+      sol ? [' · ', h('a', { href: sol, target: '_blank', rel: 'noopener' }, 'Solutions')] : null);
+  }
+  if (task.type === 'read') {
+    const r = resourcesById[task.resource];
+    return r ? h('a', { href: r.url, target: '_blank', rel: 'noopener' }, task.label) : h('span', {}, task.label);
+  }
+  return h('span', {}, task.label);
+}
+
+/** One task row with a tick box. */
+export function renderTask(day, i, ctx) {
+  const task = day.tasks[i];
+  const key = taskKey(day, i);
+  const box = h('input', { type: 'checkbox', 'aria-label': `Done: ${task.label || task.unit || task.type}`, 'data-focus-key': key });
+  box.checked = isTaskDone(task, key);
+  box.addEventListener('change', () => { setTaskDone(task, key, box.checked); ctx.onChange?.(); });
+  return h('li', {}, box, h('span', { class: 'kind' }, KIND_LABEL[task.type] || task.type), taskBody(task, ctx));
+}
+
+export async function planContext(loadData) {
+  const [plan, units, papers, resources, config] = await Promise.all([
+    loadData('plan'), loadData('units'), loadData('papers'), loadData('resources'), loadData('config'),
+  ]);
+  return {
+    plan, config,
+    units: units.units, tracks: units.tracks,
+    unitsById: Object.fromEntries(units.units.map((u) => [u.id, u])),
+    tracksById: Object.fromEntries(units.tracks.map((t) => [t.id, t])),
+    papersById: Object.fromEntries(papers.papers.map((p) => [p.id, p])),
+    resourcesById: Object.fromEntries(resources.resources.map((r) => [r.id, r])),
+  };
+}

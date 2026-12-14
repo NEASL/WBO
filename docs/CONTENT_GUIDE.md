@@ -1,0 +1,258 @@
+# Content guide
+
+How to write a lesson, or our own English solution of a closing problem. Read it fully before you write. `make check` tests many of these rules; the rest are your job.
+
+**The short way:** `make lesson ID=G1` → write the page → check every number → `make finish ID=G1` → `make check` → commit.
+
+The two finished lessons are the models:
+- `site/lessons/counting-1-multiply.html` (C1): a maths lesson.
+- `site/lessons/exam-1-format.html` (S1): an exam-skill lesson.
+
+---
+
+## 1. Who you write for
+
+- An adult who wants to do well at the WOB. School maths may be rusty.
+- A **visual learner.** Show a picture before you write a formula.
+- **English is a second language.** Use simple words and short sentences.
+- **Little time.** A lesson takes 25–40 minutes, including practice.
+
+---
+
+## 2. The 7 steps of every lesson
+
+Every lesson uses the same shape, so the learner always knows where they are. The sections are `<section data-section="...">` blocks, in this exact order (the validator checks it).
+
+| # | Heading | `data-section` | Purpose | Must contain | Length |
+|---|---|---|---|---|---|
+| – | (title) | `intro` | Name and goal | eyebrow, `h1`, `p.lead` with "Goal: …", `<div data-slot="meta">` | 3 lines |
+| 1 | Toy example | `toy` | Meet the idea with tiny numbers | a concrete mini-problem, its answer, an SVG picture | 3–6 sentences |
+| 2 | The idea | `idea` | Name the rule | a `.rule` box with the rule in 1–2 sentences, then "why" in plain words | 3–8 sentences |
+| 3 | See it | `see` | Play with the idea | an interactive widget; often a figure too | 1–3 sentences + widget |
+| 4 | Core example | `core` | One exam-style problem, step by step | a `stepper` with 3–5 steps; the result in `.answer` | 5–15 sentences |
+| 5 | Check yourself | `check` | Test understanding | a `quiz` with 3–5 original questions | – |
+| 6 | Practice on real problems | `practice` | Use the idea on past papers | one sentence on what to do and how long, a `practice-list` | 1–2 sentences + list |
+| 7 | Recap | `recap` | Keep the idea | `p.toolbox` (one line), 3 bullets, a `.callout--trap` | 5 lines |
+| – | (end) | – | Done button, next lesson | `<div data-slot="end"></div>` | – |
+
+Start every lesson with `make lesson ID=<UNIT_ID>`. It copies `site/lessons/_template.html`, fills in the id, title, track, level and goal, and marks the unit `draft`. When the page is written, `make finish ID=<UNIT_ID>` reads the toolbox line, marks the unit `ready`, adds it to "What's new" on Home, and runs the checks.
+
+### What `units.json` gives you
+
+Each unit in `site/data/units.json` has:
+- `goal`: copy it into the lead line;
+- `toy`: an idea for the toy example (you may improve it);
+- `core`: the tools the lesson must cover, in order;
+- `widgetIdea`: an idea for the "see it" widget;
+- `prereq`: lessons the learner has done before (you may use their tools);
+- `sources`: where the learner can read more.
+
+You do not edit `status` or `toolbox` by hand: `make finish` does it.
+
+---
+
+## 3. Toy examples
+
+The toy example is the most important part. It makes the idea obvious before any rule is named.
+
+**Rules**
+- Use the smallest numbers that still show the idea: 2 to 4 things, a 3 × 3 grid, a clock with 6 hours.
+- Use everyday objects: shirts, coins, books, chairs, cards, dice, clocks, pizza slices.
+- The learner can check the answer by counting the picture.
+- Give the answer, in `<span class="answer">`.
+- End with one sentence that links it to the rule: "3 branches, each with 2 ends: 3 × 2 = 6."
+- Draw it. The toy example nearly always has an SVG.
+
+**Good:** "You have 3 shirts and 2 trousers. How many outfits?" (Small, concrete, countable, and the tree picture shows the answer.)
+
+**Bad:** "Let A be a set of n elements and B a set of m elements. Then |A × B| = nm." (Abstract, no picture, a formula first.)
+
+---
+
+## 4. Gradual difficulty
+
+**Levels.** Each unit and each past problem has a level:
+
+| Level | Meaning | Like these problems |
+|---|---|---|
+| 1 | Warm-up; one idea, one step | A1–A4 |
+| 2 | One idea, used with care, or two ideas | A5–A8, B1–B2 |
+| 3 | Exam level; several ideas, a trap, or a clever trick | B3–B4, the closing problem |
+
+The levels of past problems are an **estimate from the problem's position** in the paper. Say so if you mention them.
+
+**Inside one lesson**, the difficulty climbs:
+1. toy example: easier than level 1;
+2. core example: the lesson's level; the last step may preview the next lesson (as C1 does with "split into cases");
+3. quiz: about two easy questions, one or two at the lesson's level, and one trap;
+4. practice: real problems at the lesson's level.
+
+**Across lessons:**
+- Only use tools from the `prereq` lessons, or from earlier lessons in the same track.
+- If you need a tool that comes later, say so: "We meet this properly in lesson C3." Do not teach it on the side.
+- Do not skip levels: a level-3 lesson needs the level-1 and level-2 lessons of its track.
+
+---
+
+## 5. Plain English
+
+The learner reads English as a second language. Write for them.
+
+- **Short sentences.** Aim for 15 words. The validator warns above 25.
+- **One idea per sentence.** Split long sentences.
+- **Active voice:** "Count the ends of the tree", not "The ends of the tree are to be counted".
+- **Address the learner as "you".** Use "we" for shared steps: "Now we split into cases."
+- **Common words.** Use "so" (not hence or thus), "about" (not approximately), "use" (not utilise), "show" (not demonstrate).
+- **Explain a technical word the first time,** with `<dfn>`: `a row of <dfn>slots</dfn>: one box for each choice`.
+- **Never write** "obviously", "clearly", "trivially", "it is easy to see", "WLOG". If it were obvious, you would not need to write it. The validator warns about these words.
+- **British spelling:** colour, centre, favourite.
+- **English only.** No Dutch words at all. Say "closing problem", "first round", "final". `make check` fails on common Dutch words.
+
+### Maths in text
+
+- Write numbers as digits: "3 shirts".
+- Use the real signs: × for times, − for minus, ≤ and ≥, ² for squares. Example: `9 × 9 × 8 = 648`.
+- Fractions: `1/3` in running text, or `<span class="frac"><span>1</span><span>3</span></span>` when it must look like a fraction.
+- Keep formulas on one line. If a formula needs more, it belongs in a stepper step or a picture.
+- Wrap short formulas that must not break in `<span class="math">`.
+- Mark final answers with `<span class="answer">`.
+
+---
+
+## 6. Visuals
+
+Every lesson has **at least one inline SVG** (the validator checks the toy, idea and see sections).
+
+**When to draw.** Draw the toy example. Draw the rule if it has a shape: a tree, slots, a grid, a number line, a circle. Draw anything the learner would otherwise have to imagine.
+
+**How to draw.** Follow `docs/DESIGN_SYSTEM.md`, section "Diagrams". The short version:
+- `viewBox="0 0 640 H"`, no width or height, inside `<figure class="figure">`.
+- `role="img"` and an `aria-label` that says what the picture shows.
+- Classes for lines and text: `d-line`, `d-box`, `d-soft`, `d-text`, `d-text--muted`, `d-text--big`.
+- Colours only as `style="fill:var(--t-counting)"` and the other tokens.
+- Label things directly. Avoid legends.
+- One idea per picture. Two pictures are better than one busy one.
+- Text at 12px or more.
+- A `<figcaption>` that says what to notice.
+
+**Colour has meaning.** The same thing keeps the same colour in the whole lesson. Example: in C1 each level of the tree has its own colour, and the numbers in the product use the same colours.
+
+---
+
+## 7. Interactivity
+
+The "see it" section needs a widget where the learner **changes something and sees the effect**: a slider, a click, a drag. A quiz does not count.
+
+### Widgets you can use now
+
+| Widget | Markup | Use it for |
+|---|---|---|
+| `stepper` | `<div class="stepper" data-widget="stepper"><div class="step">…</div>…</div>` | Worked examples, one step at a time |
+| `quiz` | see section 8 | Check questions |
+| `practice-list` | `<div data-widget="practice-list" data-filter="topic=counting&amp;level=1&amp;from=2009&amp;to=2016&amp;limit=4"></div>` | Real past problems |
+| `tree-counter` | `<div data-widget="tree-counter" data-steps="Shirt:3,Trousers:2" data-max="4" data-max-steps="3"></div>` | Choice trees |
+| `wob-score` | `<div data-widget="wob-score" data-a="6" data-b="2" data-p="4"></div>` | Scores out of 46 |
+| `timer` | `<div data-widget="timer" data-minutes="25" data-label="A-sprint"></div>` | Timed sprints (used in S1) |
+
+### A new widget
+
+Many lessons need a new widget. The `widgetIdea` in `units.json` is a starting point. Build it by the rules in `docs/ARCHITECTURE.md`, section "Widgets". In short:
+- one file `site/assets/js/widgets/<name>.js`, ideally under 150 lines, no libraries;
+- options come from `data-*` attributes, so other lessons can reuse it;
+- it works with a keyboard and has labels for screen readers;
+- it respects "reduced motion";
+- it uses only the design tokens.
+
+Prefer a **reusable** widget ("number-grid" that shades cells by a rule) over a one-off ("the C2 widget").
+
+---
+
+## 8. Quiz questions
+
+```html
+<div class="quiz" data-widget="quiz">
+  <div class="q" data-answer="90">
+    <p>1. A lock code is a letter (A, B or C), then another letter, then a digit. How many codes are there?</p>
+    <div class="explain"><p>3 × 3 × 10 = 90.</p></div>
+  </div>
+  <div class="q" data-choices="12|6" data-answer="6">
+    <p>2. You pick 2 of your 4 friends for a team. Is the number of teams 12 or 6?</p>
+    <div class="explain"><p>6. The product 4 × 3 counts every team twice.</p></div>
+  </div>
+</div>
+```
+
+- 3 to 5 questions. All **original**: never a past-paper problem.
+- Each question has an exact answer: a number, a short word, or 2–4 choices (`data-choices`, separated by `|`).
+- `data-answer` may list several accepted forms: `data-answer="1/3|2/6"`. Numbers and fractions are compared by value, so `0.5` and `1/2` both match `1/2`.
+- The `.explain` block shows the calculation in 1–3 sentences. It appears after a right answer or "Show answer".
+- At least one question targets a typical trap (as C1 question 5 does).
+- Number the questions in the text: "1.", "2.", …
+
+---
+
+## 9. Practice on real problems
+
+- Use the `practice-list` widget. It shows real problems with links to the official PDFs and right/wrong buttons.
+- Filter by the lesson's topic and level. Use the **practice bank**, years 2009–2016: `from=2009&amp;to=2016`. Show 3–5 problems (`limit=4`).
+- **Never link mock papers** in a lesson: the first-round papers 2017–2026 and the closing problems with `"use": "mock"` in `papers.json`.
+- Tell the learner what to do and how long: "Give each problem at most 5 minutes."
+- Filter keys: `topic`, `type` (A, B, P = closing problem, F = final), `level` (`1`, `2-3`), `from`, `to`, `status` (new, right, wrong), `paper` (for example `R1-2014`), `limit`.
+
+---
+
+## 10. Copying and sources
+
+- **Never copy** a problem statement, a solution, a figure or a passage of a book. Not even a translation.
+- **English sources only.** Dutch material is parked in `docs/PARKED.md`; do not link it.
+- You may **describe** a past problem in your own words in one short line, as the `desc` field in `problems.json` does.
+- You may **use the same idea** as a past problem in a new problem of your own, with new numbers and a new story.
+- Facts about the exam come from `docs/research/sources.md`. If you need a new fact, check the official site, then add the link and the date to `sources.md`.
+- The `sources` of a unit point to further reading. Mention them in the recap only if they really help.
+
+---
+
+## 11. Our own English solutions
+
+Seven closing problems used in mocks and drills have official solutions in Dutch only. We write our own English solution for each, before the day it is needed (`make next` shows when).
+
+1. `make solution ID=CP-2019` creates `site/solutions/closing-2019.html` from `site/solutions/_template.html`.
+2. Read the **official English problem** (linked on the page). Solve it yourself.
+3. Check your answers: against the official answers, and with a script (brute force where you can).
+4. Write it in 4 sections, in this order (`make check` tests them):
+
+| `data-section` | Contains |
+|---|---|
+| `intro` | One line about the problem in your own words; the link to the official problem (added by the page script) |
+| `answer` | The final answers, hidden in `<details>` so the learner can try first; each in `<span class="answer">` |
+| `steps` | Your own solution in a stepper, 3–8 steps, simple English, a picture if it helps |
+| `idea` | The key idea in one `<p class="toolbox">` line, and how you checked the answers |
+
+5. `make finish ID=CP-2019`. From then on, the Exams, Mock and Plan pages link to it.
+
+Do not translate the official Dutch solution sentence by sentence. Use it only to confirm your answers.
+
+## 12. Check your maths
+
+- Compute every number in the lesson with a short script: the toy answer, each step of the core example, every quiz answer.
+- Brute force when you can (list all cases and count), and compare with the formula.
+- Write in your session log what you checked, for example: "C2: checked 14, 72, 256, 328 and all quiz answers by brute force."
+
+---
+
+## 13. Checklist before you finish
+
+- [ ] The toy example comes first, uses tiny numbers, has a picture and an answer.
+- [ ] The rule is in a `.rule` box, in 1–2 sentences.
+- [ ] "See it" has a widget the learner can change.
+- [ ] The core example is exam-style and uses a stepper with 3–5 steps.
+- [ ] The quiz has 3–5 original questions, with at least one trap.
+- [ ] Practice links to 2009–2016 problems of the right topic and level. No mock papers.
+- [ ] The recap has the toolbox line, 3 bullets and the traps.
+- [ ] Only tools from prerequisite lessons are used.
+- [ ] Every number was checked with a script.
+- [ ] No sentence over 25 words. No "obviously" or "clearly".
+- [ ] All colours come from tokens. The SVGs have `role="img"` and an `aria-label`.
+- [ ] English only: no Dutch words or links.
+- [ ] `make finish ID=...` passed, and `make check` passes.
+- [ ] You looked at the page at full width and at phone width.

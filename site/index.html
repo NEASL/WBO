@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>WOB 2027 prep</title>
+  <meta name="description" content="A 45-day, step-by-step preparation for the Mathematical Olympiad for Companies (WOB).">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script type="module" src="assets/js/pages/home.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header" data-shell="header"></header>
+  <main id="main">
+    <div class="wrap">
+      <noscript><p class="callout callout--note">This site needs JavaScript.</p></noscript>
+
+      <section>
+        <p class="eyebrow">Mathematical Olympiad for Companies</p>
+        <h1>WOB 2027 prep</h1>
+        <p class="lead">45 days. Simple first, then exam level. One small step every day.</p>
+        <div class="countdown" data-slot="countdown"></div>
+      </section>
+
+      <section>
+        <h2>What's new</h2>
+        <div class="card" data-slot="news"></div>
+      </section>
+
+      <section>
+        <h2>Next step</h2>
+        <div data-slot="next"></div>
+      </section>
+
+      <section>
+        <h2>Your progress</h2>
+        <div class="grid grid--fit" data-slot="progress"></div>
+      </section>
+
+      <section>
+        <h2>Choose</h2>
+        <div class="grid grid--3">
+          <a class="tile" href="plan.html"><strong>Plan</strong><span>45 days, step by step. Each day has a goal and a few tasks.</span></a>
+          <a class="tile" href="topics.html"><strong>Topics</strong><span>7 tracks, each from simple to exam level.</span></a>
+          <a class="tile" href="practice.html"><strong>Practice</strong><span>272 real past problems, by topic and level.</span></a>
+          <a class="tile" href="exams.html"><strong>Exams</strong><span>Every useful past paper, in English.</span></a>
+          <a class="tile" href="mock.html"><strong>Mock</strong><span>60 + 20 minute timer, answer sheet, score.</span></a>
+          <a class="tile" href="sources.html"><strong>Sources</strong><span>The best books, sites and reports.</span></a>
+        </div>
+      </section>
+
+      <section class="grid grid--2" style="margin-top:var(--s6)">
+        <div class="card">
+          <h3 style="margin-top:0">Where you lose points</h3>
+          <div data-slot="weak"></div>
+        </div>
+        <div class="card">
+          <h3 style="margin-top:0">What the exam looks like</h3>
+          <div data-slot="points"></div>
+          <h3>Topics in real papers</h3>
+          <div data-slot="mix"></div>
+        </div>
+      </section>
+
+      <section class="card card--soft" style="margin-top:var(--s6)">
+        <p class="small muted">Your progress is saved in this browser only. Make a backup now and then.</p>
+        <div class="row">
+          <button type="button" class="btn btn--small" data-action="export">Export backup</button>
+          <label class="btn btn--small">Import backup <input type="file" accept="application/json" data-action="import" class="visually-hidden"></label>
+        </div>
+      </section>
+    </div>
+  </main>
+  <footer class="site-footer" data-shell="footer"></footer>
+</body>
+</html>

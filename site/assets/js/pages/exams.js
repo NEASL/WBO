@@ -1,0 +1,68 @@
+import { renderShell, loadData, store, h, url, showError, keepFocus } from '../core.js';
+import { paperLinks } from '../problems.js';
+
+renderShell();
+
+const SECTIONS = [
+  { id: 'first', round: 'first', title: 'First round (WOB part 1)', note: '2017–2026 are saved for the ten mocks. 2009–2016 are your practice bank.' },
+  { id: 'closing', round: 'closing', title: 'Closing problems (WOB part 2)', note: 'Official English solutions exist for 2025 and 2026. For the other years we write our own English solutions, in time for each mock.' },
+  { id: 'second', round: 'second', title: 'Second round (bonus)', note: 'Use the B-problems: answer only, a step harder than the first round.' },
+  { id: 'final', round: 'final', title: 'Final', note: 'The hardest round. Part 2 of the WOB is set at this level. From 2014 the link is the hardest of the three final papers.' },
+];
+
+async function main() {
+  const [{ papers }, { problems }, { tracks }] = await Promise.all([loadData('papers'), loadData('problems'), loadData('units')]);
+  const tracksById = Object.fromEntries(tracks.map((t) => [t.id, t]));
+  const cpTopic = Object.fromEntries(problems.filter((p) => p.type === 'P').map((p) => [p.paper, p]));
+  const box = document.querySelector('[data-slot="sections"]');
+
+  function useTag(p) {
+    if (p.use === 'mock') return h('span', { class: 'tag tag--warn' }, `Mock · Day ${p.planDay.slice(1)}`);
+    if (p.planDay) return h('span', { class: 'tag tag--accent' }, `Drill · Day ${p.planDay.slice(1)}`);
+    if (p.use === 'practice') return h('span', { class: 'tag tag--plain' }, 'Practice bank');
+    return h('span', { class: 'tag tag--plain' }, 'Phase 2');
+  }
+
+  function row(p) {
+    const doneKey = `paper:${p.id}`;
+    const done = store.mark(doneKey) === 'done';
+    const toggle = h('button', { type: 'button', class: 'btn btn--small btn--done', 'aria-pressed': String(done), 'data-focus-key': doneKey, 'aria-label': `${p.title}: done` },
+      done ? 'Done' : 'Mark done');
+    toggle.addEventListener('click', () => store.toggleDone(doneKey));
+    const cp = cpTopic[p.id];
+    const mockBtn = p.round === 'first' && p.use === 'mock'
+      ? h('a', { class: 'btn btn--small btn--primary', href: url(`mock.html?r1=${p.id}${p.mockCp ? `&cp=${p.mockCp}` : ''}`) }, 'Start mock') : null;
+    return h('li', { class: 'item', id: p.id },
+      h('div', { class: 'stack' },
+        h('div', { class: 'item__top' },
+          h('strong', {}, String(p.year)), useTag(p),
+          cp ? h('span', { class: 'tag', 'data-topic': cp.topic }, tracksById[cp.topic].short) : null,
+          p.minutes && p.minutes !== 20 ? h('span', { class: 'tag tag--plain' }, `${p.minutes} min`) : null),
+        cp ? h('div', { class: 'small' }, cp.desc) : null,
+        h('div', { class: 'item__links' }, paperLinks(p))),
+      h('div', { class: 'item__actions' }, mockBtn, toggle));
+  }
+
+  function render() {
+    box.replaceChildren(...SECTIONS.map((s) => {
+      const list = papers.filter((p) => p.round === s.round).sort((a, b) => b.year - a.year);
+      return h('section', { id: s.id },
+        h('h2', {}, s.title, ' ', h('span', { class: 'small muted' }, `${list.length} papers`)),
+        h('p', { class: 'muted' }, s.note),
+        h('ul', { class: 'list card' }, list.map(row)));
+    }));
+  }
+
+  // Link each first-round mock to the closing problem planned with it.
+  const plan = await loadData('plan');
+  for (const t of plan.days.flatMap((d) => d.tasks)) {
+    if (t.type === 'mock' && t.r1 && t.cp) {
+      const p = papers.find((x) => x.id === t.r1);
+      if (p) p.mockCp = t.cp;
+    }
+  }
+  render();
+  store.onChange(keepFocus(render));
+  if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView();
+}
+main().catch(showError);

@@ -1,0 +1,107 @@
+<!doctype html>
+<!--
+  LESSON TEMPLATE. Copy this file, or run:  python3 scripts/new_lesson.py <UNIT_ID>
+  Rules: docs/CONTENT_GUIDE.md (read it first). Look at lessons/counting-1-multiply.html for a finished example.
+  Replace every ALL-CAPS placeholder. Delete these comments in the finished lesson if you like.
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>UNIT_ID LESSON_TITLE · WOB prep</title>
+  <meta name="description" content="ONE_SENTENCE_SUMMARY">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <script type="module" src="../assets/js/pages/lesson.js"></script>
+</head>
+<body data-unit="UNIT_ID">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header" data-shell="header"></header>
+  <!-- data-topic sets the colour: counting | geometry | number | algebra | logic | exam | closing -->
+  <main id="main" class="lesson" data-topic="TRACK_ID">
+    <div class="wrap narrow">
+
+      <section data-section="intro">
+        <p class="eyebrow"><a href="../topics.html#TRACK_ID">TRACK_NAME</a> · Lesson UNIT_ID · Level LEVEL</p>
+        <h1>LESSON_TITLE</h1>
+        <p class="lead">Goal: GOAL_FROM_UNITS_JSON</p>
+        <div data-slot="meta"></div>
+      </section>
+
+      <!-- 1. A tiny, concrete example with small numbers. No formula yet. The reader can check it by hand. -->
+      <section data-section="toy">
+        <h2><span class="num">1</span> Toy example</h2>
+        <p>TOY_EXAMPLE_IN_TWO_OR_THREE_SHORT_SENTENCES</p>
+        <figure class="figure">
+          <svg viewBox="0 0 640 200" role="img" aria-label="DESCRIBE_THE_PICTURE">
+            <!-- Inline SVG only. Colours through CSS variables, for example style="fill:var(--t-counting)". -->
+          </svg>
+          <figcaption>WHAT_TO_NOTICE_IN_THE_PICTURE</figcaption>
+        </figure>
+        <p>ANSWER_OF_THE_TOY: <span class="answer">ANSWER</span></p>
+      </section>
+
+      <!-- 2. The rule in one or two sentences, then a short "why". -->
+      <section data-section="idea">
+        <h2><span class="num">2</span> The idea</h2>
+        <div class="rule">THE_RULE_IN_ONE_OR_TWO_SENTENCES</div>
+        <p>WHY_IT_WORKS_IN_PLAIN_WORDS</p>
+      </section>
+
+      <!-- 3. A visual and an interactive widget. The reader changes something and sees the effect. -->
+      <section data-section="see">
+        <h2><span class="num">3</span> See it</h2>
+        <p>WHAT_TO_TRY_IN_THE_WIDGET</p>
+        <div data-widget="WIDGET_NAME"></div>
+      </section>
+
+      <!-- 4. One exam-style example, solved step by step. The last step may preview the next lesson. -->
+      <section data-section="core">
+        <h2><span class="num">4</span> Core example: SHORT_NAME</h2>
+        <div class="stepper" data-widget="stepper">
+          <div class="step"><p>STEP_1</p></div>
+          <div class="step"><p>STEP_2</p></div>
+          <div class="step"><p>STEP_3 with the result: <span class="answer">ANSWER</span></p></div>
+        </div>
+      </section>
+
+      <!-- 5. Three to five short questions with exact answers. Original questions only. -->
+      <section data-section="check">
+        <h2><span class="num">5</span> Check yourself</h2>
+        <div class="quiz" data-widget="quiz">
+          <div class="q" data-answer="ANSWER">
+            <p>1. QUESTION</p>
+            <div class="explain"><p>SHORT_SOLUTION</p></div>
+          </div>
+          <div class="q" data-choices="OPTION_A|OPTION_B" data-answer="OPTION_B">
+            <p>2. QUESTION_WITH_CHOICES</p>
+            <div class="explain"><p>SHORT_SOLUTION</p></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. Real past problems. Link only: never copy the problem text. Use years 2009-2016 (the practice bank). -->
+      <section data-section="practice">
+        <h2><span class="num">6</span> Practice on real problems</h2>
+        <p>WHAT_TO_DO_AND_HOW_LONG</p>
+        <div data-widget="practice-list" data-filter="topic=TRACK_ID&amp;level=LEVEL&amp;from=2009&amp;to=2016&amp;limit=4"></div>
+      </section>
+
+      <!-- 7. The one-line toolbox (same text as "toolbox" in units.json), three bullets, the traps. -->
+      <section data-section="recap">
+        <h2><span class="num">7</span> Recap</h2>
+        <p class="toolbox">TOOLBOX_LINE</p>
+        <ul>
+          <li>POINT_1</li>
+          <li>POINT_2</li>
+          <li>POINT_3</li>
+        </ul>
+        <div class="callout callout--trap"><p><strong>Traps.</strong> COMMON_MISTAKES</p></div>
+      </section>
+
+      <div data-slot="end"></div>
+    </div>
+  </main>
+  <footer class="site-footer" data-shell="footer"></footer>
+</body>
+</html>

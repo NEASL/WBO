@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mock · WOB prep</title>
+  <meta name="description" content="Timed mock exam with answer sheet, self-marking and score history.">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script type="module" src="assets/js/pages/mock.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header" data-shell="header"></header>
+  <main id="main">
+    <div class="wrap">
+      <noscript><p class="callout callout--note">This site needs JavaScript.</p></noscript>
+      <h1>Mock exam</h1>
+      <p class="lead">Real WOB conditions: 60 minutes for part 1, then 20 minutes for part 2. Pen, paper, ruler or set square, compass. No calculator, no phone.</p>
+
+      <div class="grid grid--2">
+        <section class="card stack" data-slot="setup" aria-label="Choose the papers"></section>
+        <section class="card stack" data-slot="clock" aria-label="Timer"></section>
+      </div>
+
+      <h2>Answer sheet</h2>
+      <p class="muted">Write your working on paper. Put only the final answers here.</p>
+      <section class="card" data-slot="sheet"></section>
+
+      <h2>Mark and save</h2>
+      <section class="card stack" data-slot="marking"></section>
+
+      <h2>Your mocks</h2>
+      <section data-slot="history"></section>
+    </div>
+  </main>
+  <footer class="site-footer" data-shell="footer"></footer>
+</body>
+</html>

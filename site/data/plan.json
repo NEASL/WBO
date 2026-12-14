@@ -1,0 +1,1206 @@
+{
+  "phases": [
+    {
+      "id": "P1",
+      "name": "Build the toolbox",
+      "days": "D1-D30",
+      "goal": "From simple to competition level, with a mock every week. Ends before the internal round.",
+      "endsWith": "internal"
+    },
+    {
+      "id": "P2",
+      "name": "WOB sprint",
+      "days": "D31-D45",
+      "goal": "Final-level tools for part 2, more full mocks, then rest.",
+      "endsWith": "wob"
+    }
+  ],
+  "weeks": [
+    {
+      "id": "W1",
+      "phase": "P1",
+      "name": "Start simple",
+      "note": "Level 1. One topic per day. First mock on day 6."
+    },
+    {
+      "id": "W2",
+      "phase": "P1",
+      "name": "Core tools",
+      "note": "Level 2. Holiday days are light."
+    },
+    {
+      "id": "W3",
+      "phase": "P1",
+      "name": "Competition level",
+      "note": "Level 2-3. First full WOB-format mock."
+    },
+    {
+      "id": "W4",
+      "phase": "P1",
+      "name": "Exam mode",
+      "note": "A mock every second day. Fix weak topics in between."
+    },
+    {
+      "id": "W5",
+      "phase": "P1",
+      "name": "Taper",
+      "note": "Error log, then rest before the internal round."
+    },
+    {
+      "id": "W6",
+      "phase": "P2",
+      "name": "Final-level tools",
+      "note": "One part-2 topic per day with a drill."
+    },
+    {
+      "id": "W7",
+      "phase": "P2",
+      "name": "Final mocks and rest",
+      "note": "Three full mocks, then rest before the WOB."
+    }
+  ],
+  "days": [
+    {
+      "id": "D1",
+      "day": 1,
+      "date": "2026-12-14",
+      "phase": "P1",
+      "week": "W1",
+      "kind": "learn",
+      "minutes": 60,
+      "title": "Meet the exam, then your first counting tool",
+      "goal": "Know the format and the points. Count choices by multiplying.",
+      "tasks": [
+        {
+          "type": "lesson",
+          "unit": "S1"
+        },
+        {
+          "type": "lesson",
+          "unit": "C1"
+        },
+        {
+          "type": "practice",
+          "label": "Try 3 counting problems (level 1)",
+          "filter": {
+            "topic": "counting",
+            "from": 2009,
+            "to": 2016,
+            "level": "1",
+            "limit": 3
+          }
+        }
+      ]
+    },
+    {
+      "id": "D2",
+      "day": 2,
+      "date": "2026-12-15",
+      "phase": "P1",
+      "week": "W1",
+      "kind": "learn",
+      "minutes": 60,
+      "title": "Angles and areas",
+      "goal": "Find angles and areas with a few simple facts.",
+      "tasks": [
+        {
+          "type": "lesson",
+          "unit": "G1"
+        },
+        {
+          "type": "lesson",
+          "unit": "G2"
+        },
+        {
+          "type": "practice",
+          "label": "Try 3 geometry problems (level 1)",
+          "filter": {
+            "topic": "geometry",
+            "from": 2009,
+            "to": 2016,
+            "level": "1",
+            "limit": 3
+          }
+        }
+      ]
+    },
+    {
+      "id": "D3",
+      "day": 3,
+      "date": "2026-12-16",
+      "phase": "P1",
+      "week": "W1",
+      "kind": "learn",
+      "minutes": 60,
+      "title": "Digits and divisibility",
+      "goal": "Use place value, digit sums and divisibility rules.",
+      "tasks": [
+        {
+          "type": "lesson",
+          "unit": "N1"
+        },
+        {
+          "type": "lesson",
+          "unit": "N2"
+        },
+        {
+          "type": "practice",
+          "label": "Try 3 number problems (level 1)",
+          "filter": {
+            "topic": "number",
+            "from": 2009,
+            "to": 2016,
+            "level": "1",
+            "limit": 3
+          }
+        }
+      ]
+    },
+    {
+      "id": "D4",
+      "day": 4,
+      "date": "2026-12-17",
+      "phase": "P1",
+      "week": "W1",
+      "kind": "learn",
+      "minutes": 60,
+      "title": "Turn words into equations",
+      "goal": "Write equations for word problems and use rates.",
+      "tasks": [
+        {
+          "type": "lesson",
+          "unit": "A1"
+        },
+        {
+          "type": "lesson",
+          "unit": "A2"
+        },
+        {
+          "type": "practice",
+          "label": "Try 3 algebra problems (level 1)",
+          "filter": {
+            "topic": "algebra",
+            "from": 2009,
+            "to": 2016,
+            "level": "1",
+            "limit": 3
+          }
+        }
+      ]
+    },
+    {
+      "id": "D5",
+      "day": 5,
+      "date": "2026-12-18",
+      "phase": "P1",
+      "week": "W1",
+      "kind": "learn",
+      "minutes": 60,
+      "title": "Logic and multiple-choice tricks",
+      "goal": "Solve liar puzzles. Use the five options to save time.",
+      "tasks": [
+        {
+          "type": "lesson",
+          "unit": "L1"
+        },
+        {
+          "type": "lesson",
+          "unit": "S2"
+        },
+        {
+          "type": "practice",
+          "label": "Try 3 logic problems",
+          "filter": {
+            "topic": "logic",
+            "from": 2009,
+            "to": 2016,
+            "level": "1-2",
+            "limit": 3
+          }
+        },
+        {
+          "type": "practice",
+          "label": "Try 3 A-problems with the option tricks",
+          "filter": {
+            "type": "A",
+            "from": 2009,
+            "to": 2012,
+            "level": "1",
+            "limit": 3
+          }
+        }
+      ]
+    },
+    {
+      "id": "D6",
+      "day": 6,
+      "date": "2026-12-19",
+      "phase": "P1",
+      "week": "W1",
+      "kind": "mock",
+      "minutes": 90,
+      "title": "Mock 1: your first real paper",
+      "goal": "Feel the 60-minute pace. The score does not matter yet.",
+      "tasks": [
+        {
+          "type": "mock",
+          "label": "Mock 1: first round 2019, part 1 (60 min)",
+          "r1": "R1-2019"
+        },
+        {
+          "type": "review",
+          "label": "Check with the official solutions. Mark each problem right or wrong in the Mock page. Redo the wrong ones."
+        }
+      ]
+    },
+    {
+      "id": "D7",
+      "day": 7,
+      "date": "2026-12-20",
+      "phase": "P1",
+      "week": "W1",
+      "kind": "learn",
+      "minutes": 60,
+      "title": "Add, subtract and calculate by hand",
+      "goal": "Count by cases or by the opposite. Calculate fast without a calculator.",
+      "tasks": [
+        {
+          "type": "lesson",
+          "unit": "C2"
+        },
+        {
+          "type": "lesson",
+          "unit": "S5"
+        },
+        {
+          "type": "review",
+          "label": "Redo every problem you got wrong in Mock 1."
+        }
+      ]
+    },
+    {
+      "id": "D8",
+      "day": 8,
+      "date": "2026-12-21",
+      "phase": "P1",
+      "week": "W2",
+      "kind": "learn",
+      "minutes": 60,
+      "title": "Orders and choices",
+      "goal": "Know when order matters.",
+      "tasks": [
+        {
+          "type": "lesson",
+          "unit": "C3"
+        },
+        {
+          "type": "practice",
+          "label": "Try 3 counting problems (level 2)",
+          "filter": {
+            "topic": "counting",
+            "from": 2009,
+            "to": 2016,
+            "level": "2",
+            "limit": 3
+          }
+        }
+      ]
+    },
+    {
+      "id": "D9",
+      "day": 9,
+      "date": "2026-12-22",
+      "phase": "P1",
+      "week": "W2",
+      "kind": "learn",
+      "minutes": 75,
+      "title": "Pythagoras and similar triangles",
+      "goal": "Find hidden lengths and scale shapes.",
+      "tasks": [
+        {
+          "type": "lesson",
+          "unit": "G3"
+        },
+        {
+          "type": "lesson",
+          "unit": "G4"
+        },
+        {
+          "type": "practice",
+          "label": "Try 3 geometry problems (level 2)",
+          "filter": {
+            "topic": "geometry",
+            "from": 2009,
+            "to": 2016,
+            "level": "2",
+            "limit": 3
+          }
+        }
+      ]
+    },
+    {
+      "id": "D10",
+      "day": 10,
+      "date": "2026-12-23",
+      "phase": "P1",
+      "week": "W2",
+      "kind": "learn",
+      "minutes": 75,
+      "title": "Remainders, GCD and LCM",
+      "goal": "Work with remainders, cycles and common divisors.",
+      "tasks": [
+        {
+          "type": "lesson",
+          "unit": "N3"
+        },
+        {
+          "type": "lesson",
+          "unit": "N4"
+        },
+        {
+          "type": "practice",
+          "label": "Try 3 number problems (level 2)",
+          "filter": {
+            "topic": "number",
+            "from": 2009,
+            "to": 2016,
+            "level": "2",
+            "limit": 3
+          }
+        }
+      ]
+    },
+    {
+      "id": "D11",
+      "day": 11,
+      "date": "2026-12-24",
+      "phase": "P1",
+      "week": "W2",
+      "kind": "light",
+      "minutes": 30,
+      "title": "Light day: logic puzzles",
+      "goal": "Have fun with logic grids and seating puzzles.",
+      "tasks": [
+        {
+          "type": "lesson",
+          "unit": "L2"
+        },
+        {
+          "type": "practice",
+          "label": "Try 2 logic problems",
+          "filter": {
+            "topic": "logic",
+            "from": 2009,
+            "to": 2016,
+            "level": "1-2",
+            "limit": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "D12",
+      "day": 12,
+      "date": "2026-12-25",
+      "phase": "P1",
+      "week": "W2",
+      "kind": "rest",
+      "minutes": 0,
+      "title": "Rest day",
+      "goal": "No study today.",
+      "tasks": [
+        {
+          "type": "rest",
+          "label": "No study. Enjoy the day."
+        }
+      ]
+    },
+    {
+      "id": "D13",
+      "day": 13,
+      "date": "2026-12-26",
+      "phase": "P1",
+      "week": "W2",
+      "kind": "light",
+      "minutes": 40,
+      "title": "Light day: patterns",
+      "goal": "Find the rule in a sequence.",
+      "tasks": [
+        {
+          "type": "lesson",
+          "unit": "A3"
+        },
+        {
+          "type": "practice",
+          "label": "Try 2 algebra problems (level 2)",
+          "filter": {
+            "topic": "algebra",
+            "from": 2009,
+            "to": 2016,
+            "level": "2",
+            "limit": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "D14",
+      "day": 14,
+      "date": "2026-12-27",
+      "phase": "P1",
+      "week": "W2",
+      "kind": "mock",
+      "minutes": 90,
+      "title": "Mock 2",
+      "goal": "Use what you learned this week under time.",
+      "tasks": [
+        {
+          "type": "mock",
+          "label": "Mock 2: first round 2020, part 1 (60 min)",
+          "r1": "R1-2020"
+        },
+        {
+          "type": "review",
+          "label": "Check with the official solutions. Mark each problem right or wrong in the Mock page. Redo the wrong ones."
+        }
+      ]
+    },
+    {
+      "id": "D15",
+      "day": 15,
+      "date": "2026-12-28",
+      "phase": "P1",
+      "week": "W3",
+      "kind": "learn",
+      "minutes": 75,
+      "title": "Counting with rules, and the pigeonhole idea",
+      "goal": "Count with restrictions. Prove that something must happen.",
+      "tasks": [
+        {
+          "type": "lesson",
+          "unit": "C4"
+        },
+        {
+          "type": "lesson",
+          "unit": "C5"
+        },
+        {
+          "type": "practice",
+          "label": "Try 3 counting problems (level 2-3)",
+          "filter": {
+            "topic": "counting",
+            "from": 2009,
+            "to": 2016,
+            "level": "2-3",
+            "limit": 3
+          }
+        }
+      ]
+    },
+    {
+      "id": "D16",
+      "day": 16,
+      "date": "2026-12-29",
+      "phase": "P1",
+      "week": "W3",
+      "kind": "learn",
+      "minutes": 60,
+      "title": "Circle tricks",
+      "goal": "Use radii, tangents and angles in circles.",
+      "tasks": [
+        {
+          "type": "lesson",
+          "unit": "G5"
+        },
+        {
+          "type": "practice",
+          "label": "Try 3 geometry B-problems",
+          "filter": {
+            "topic": "geometry",
+            "type": "B",
+            "from": 2009,
+            "to": 2016,
+            "limit": 3
+          }
+        }
+      ]
+    },
+    {
+      "id": "D17",
+      "day": 17,
+      "date": "2026-12-30",
+      "phase": "P1",
+      "week": "W3",
+      "kind": "learn",
+      "minutes": 75,
+      "title": "Clever algebra and the 5-minute budget",
+      "goal": "Calculate with identities. Plan your 60 minutes.",
+      "tasks": [
+        {
+          "type": "lesson",
+          "unit": "A4"
+        },
+        {
+          "type": "lesson",
+          "unit": "S3"
+        },
+        {
+          "type": "paper",
+          "label": "Sprint: first round 2015, A1 to A6 in 30 minutes",
+          "paper": "R1-2015"
+        }
+      ]
+    },
+    {
+      "id": "D18",
+      "day": 18,
+      "date": "2026-12-31",
+      "phase": "P1",
+      "week": "W3",
+      "kind": "light",
+      "minutes": 40,
+      "title": "Light day: no silly mistakes, and part 2",
+      "goal": "Stop losing easy points. Meet the closing problem.",
+      "tasks": [
+        {
+          "type": "lesson",
+          "unit": "S4"
+        },
+        {
+          "type": "lesson",
+          "unit": "P1"
+        }
+      ]
+    },
+    {
+      "id": "D19",
+      "day": 19,
+      "date": "2027-01-01",
+      "phase": "P1",
+      "week": "W3",
+      "kind": "rest",
+      "minutes": 0,
+      "title": "Rest day",
+      "goal": "No study today.",
+      "tasks": [
+        {
+          "type": "rest",
+          "label": "No study. Enjoy the day."
+        }
+      ]
+    },
+    {
+      "id": "D20",
+      "day": 20,
+      "date": "2027-01-02",
+      "phase": "P1",
+      "week": "W3",
+      "kind": "mock",
+      "minutes": 100,
+      "title": "Mock 3: the full WOB format for the first time",
+      "goal": "Do part 1 and part 2 back to back, like the real day.",
+      "tasks": [
+        {
+          "type": "mock",
+          "label": "Mock 3: first round 2021 (60 min) + closing problem 2015 (20 min)",
+          "r1": "R1-2021",
+          "cp": "CP-2015"
+        },
+        {
+          "type": "review",
+          "label": "Check with the official solutions. Mark each problem right or wrong in the Mock page. Redo the wrong ones."
+        }
+      ]
+    },
+    {
+      "id": "D21",
+      "day": 21,
+      "date": "2027-01-03",
+      "phase": "P1",
+      "week": "W3",
+      "kind": "learn",
+      "minutes": 60,
+      "title": "Whole-number equations, then review",
+      "goal": "Solve equations in whole numbers by factoring.",
+      "tasks": [
+        {
+          "type": "lesson",
+          "unit": "N5"
+        },
+        {
+          "type": "review",
+          "label": "Redo the wrong problems from Mock 3."
+        }
+      ]
+    },
+    {
+      "id": "D22",
+      "day": 22,
+      "date": "2027-01-04",
+      "phase": "P1",
+      "week": "W4",
+      "kind": "mock",
+      "minutes": 100,
+      "title": "Mock 4",
+      "goal": "Real conditions: 60 + 20 minutes.",
+      "tasks": [
+        {
+          "type": "mock",
+          "label": "Mock 4: first round 2022 + closing problem 2022",
+          "r1": "R1-2022",
+          "cp": "CP-2022"
+        },
+        {
+          "type": "review",
+          "label": "Check with the official solutions. Mark each problem right or wrong in the Mock page. Redo the wrong ones."
+        }
+      ]
+    },
+    {
+      "id": "D23",
+      "day": 23,
+      "date": "2027-01-05",
+      "phase": "P1",
+      "week": "W4",
+      "kind": "learn",
+      "minutes": 60,
+      "title": "Fix your weakest topic",
+      "goal": "Home shows where you lose points. Fix the biggest leak.",
+      "tasks": [
+        {
+          "type": "review",
+          "label": "Open Home > Where you lose points. Redo the wrong problems of your weakest topic."
+        },
+        {
+          "type": "lesson",
+          "unit": "C6"
+        },
+        {
+          "type": "review",
+          "label": "If counting is not your weakest topic, do a lesson from your weakest track instead."
+        }
+      ]
+    },
+    {
+      "id": "D24",
+      "day": 24,
+      "date": "2027-01-06",
+      "phase": "P1",
+      "week": "W4",
+      "kind": "mock",
+      "minutes": 100,
+      "title": "Mock 5",
+      "goal": "Real conditions: 60 + 20 minutes.",
+      "tasks": [
+        {
+          "type": "mock",
+          "label": "Mock 5: first round 2023 + closing problem 2023",
+          "r1": "R1-2023",
+          "cp": "CP-2023"
+        },
+        {
+          "type": "review",
+          "label": "Check with the official solutions. Mark each problem right or wrong in the Mock page. Redo the wrong ones."
+        }
+      ]
+    },
+    {
+      "id": "D25",
+      "day": 25,
+      "date": "2027-01-07",
+      "phase": "P1",
+      "week": "W4",
+      "kind": "learn",
+      "minutes": 60,
+      "title": "Fix your second-weakest topic",
+      "goal": "Same as Day 23, for the next topic.",
+      "tasks": [
+        {
+          "type": "lesson",
+          "unit": "G6"
+        },
+        {
+          "type": "review",
+          "label": "Redo the wrong problems of your second-weakest topic."
+        }
+      ]
+    },
+    {
+      "id": "D26",
+      "day": 26,
+      "date": "2027-01-08",
+      "phase": "P1",
+      "week": "W4",
+      "kind": "mock",
+      "minutes": 100,
+      "title": "Mock 6",
+      "goal": "Real conditions: 60 + 20 minutes.",
+      "tasks": [
+        {
+          "type": "mock",
+          "label": "Mock 6: first round 2024 + closing problem 2024",
+          "r1": "R1-2024",
+          "cp": "CP-2024"
+        },
+        {
+          "type": "review",
+          "label": "Check with the official solutions. Mark each problem right or wrong in the Mock page. Redo the wrong ones."
+        }
+      ]
+    },
+    {
+      "id": "D27",
+      "day": 27,
+      "date": "2027-01-09",
+      "phase": "P1",
+      "week": "W4",
+      "kind": "learn",
+      "minutes": 75,
+      "title": "Symmetry and parity, then a B-problem marathon",
+      "goal": "Learn two level-3 tools. Practise hard B-problems.",
+      "tasks": [
+        {
+          "type": "lesson",
+          "unit": "C7"
+        },
+        {
+          "type": "lesson",
+          "unit": "N6"
+        },
+        {
+          "type": "practice",
+          "label": "B-problem marathon: 4 problems in 40 minutes",
+          "filter": {
+            "type": "B",
+            "from": 2009,
+            "to": 2016,
+            "level": "3",
+            "limit": 4
+          }
+        }
+      ]
+    },
+    {
+      "id": "D28",
+      "day": 28,
+      "date": "2027-01-10",
+      "phase": "P1",
+      "week": "W4",
+      "kind": "mock",
+      "minutes": 100,
+      "title": "Mock 7",
+      "goal": "Last full mock before the internal round.",
+      "tasks": [
+        {
+          "type": "mock",
+          "label": "Mock 7: first round 2025 + closing problem 2025",
+          "r1": "R1-2025",
+          "cp": "CP-2025"
+        },
+        {
+          "type": "review",
+          "label": "Check with the official solutions. Mark each problem right or wrong in the Mock page. Redo the wrong ones."
+        }
+      ]
+    },
+    {
+      "id": "D29",
+      "day": 29,
+      "date": "2027-01-11",
+      "phase": "P1",
+      "week": "W5",
+      "kind": "review",
+      "minutes": 60,
+      "title": "Error-log day",
+      "goal": "Turn your mistakes into points.",
+      "tasks": [
+        {
+          "type": "practice",
+          "label": "Redo your wrong problems without looking at the solutions",
+          "filter": {
+            "status": "wrong",
+            "from": 2009,
+            "to": 2026
+          }
+        },
+        {
+          "type": "review",
+          "label": "For each one, write one line in its note (+ Note button): what was the key idea?"
+        }
+      ]
+    },
+    {
+      "id": "D30",
+      "day": 30,
+      "date": "2027-01-12",
+      "phase": "P1",
+      "week": "W5",
+      "kind": "light",
+      "minutes": 30,
+      "title": "Calm day before the internal round",
+      "goal": "Stay sharp, stay calm.",
+      "tasks": [
+        {
+          "type": "practice",
+          "label": "Warm-up: 4 easy A-problems",
+          "filter": {
+            "type": "A",
+            "from": 2009,
+            "to": 2016,
+            "level": "1",
+            "limit": 4
+          }
+        },
+        {
+          "type": "rest",
+          "label": "Pack: pen, ruler or set square, compass. No calculator. Sleep well."
+        }
+      ]
+    },
+    {
+      "id": "D31",
+      "day": 31,
+      "date": "2027-01-14",
+      "phase": "P2",
+      "week": "W6",
+      "kind": "review",
+      "minutes": 45,
+      "title": "Debrief the internal round",
+      "goal": "Learn from the internal round while it is fresh.",
+      "tasks": [
+        {
+          "type": "review",
+          "label": "Write 3 lines: what went well, what went wrong, which topic cost most points."
+        },
+        {
+          "type": "review",
+          "label": "Mark the problems you remember as right or wrong, so Home shows your weak topics."
+        }
+      ]
+    },
+    {
+      "id": "D32",
+      "day": 32,
+      "date": "2027-01-15",
+      "phase": "P2",
+      "week": "W6",
+      "kind": "learn",
+      "minutes": 75,
+      "title": "Final-level number theory",
+      "goal": "Tools for number theory at final level.",
+      "tasks": [
+        {
+          "type": "lesson",
+          "unit": "P2"
+        },
+        {
+          "type": "paper",
+          "label": "Closing problem 2019 as a drill: 20 minutes, answer only. Then read the solution.",
+          "paper": "CP-2019"
+        }
+      ]
+    },
+    {
+      "id": "D33",
+      "day": 33,
+      "date": "2027-01-16",
+      "phase": "P2",
+      "week": "W6",
+      "kind": "learn",
+      "minutes": 75,
+      "title": "Final-level counting",
+      "goal": "Tools for counting at final level.",
+      "tasks": [
+        {
+          "type": "lesson",
+          "unit": "P3"
+        },
+        {
+          "type": "paper",
+          "label": "Closing problem 2016 as a drill: 20 minutes, answer only.",
+          "paper": "CP-2016"
+        }
+      ]
+    },
+    {
+      "id": "D34",
+      "day": 34,
+      "date": "2027-01-17",
+      "phase": "P2",
+      "week": "W6",
+      "kind": "learn",
+      "minutes": 75,
+      "title": "Final-level geometry",
+      "goal": "Tools for geometry at final level.",
+      "tasks": [
+        {
+          "type": "lesson",
+          "unit": "P4"
+        },
+        {
+          "type": "paper",
+          "label": "Second round 2014: the B-problems with a figure, about 8 minutes each, answer only.",
+          "paper": "R2-2014"
+        }
+      ]
+    },
+    {
+      "id": "D35",
+      "day": 35,
+      "date": "2027-01-18",
+      "phase": "P2",
+      "week": "W6",
+      "kind": "learn",
+      "minutes": 75,
+      "title": "Final-level algebra",
+      "goal": "Tools for algebra at final level.",
+      "tasks": [
+        {
+          "type": "lesson",
+          "unit": "P5"
+        },
+        {
+          "type": "paper",
+          "label": "Closing problem 2020 as a drill: 20 minutes, answer only.",
+          "paper": "CP-2020"
+        }
+      ]
+    },
+    {
+      "id": "D36",
+      "day": 36,
+      "date": "2027-01-19",
+      "phase": "P2",
+      "week": "W6",
+      "kind": "learn",
+      "minutes": 75,
+      "title": "Compare fast and solve systems",
+      "goal": "Two level-3 algebra tools, then a B-problem sprint.",
+      "tasks": [
+        {
+          "type": "lesson",
+          "unit": "A5"
+        },
+        {
+          "type": "lesson",
+          "unit": "A6"
+        },
+        {
+          "type": "practice",
+          "label": "B-sprint: B1 to B4 of 2015 and 2016 in 40 minutes",
+          "filter": {
+            "type": "B",
+            "from": 2015,
+            "to": 2016
+          }
+        }
+      ]
+    },
+    {
+      "id": "D37",
+      "day": 37,
+      "date": "2027-01-20",
+      "phase": "P2",
+      "week": "W6",
+      "kind": "learn",
+      "minutes": 60,
+      "title": "Small cases, pattern, rule",
+      "goal": "Solve big problems by starting small.",
+      "tasks": [
+        {
+          "type": "lesson",
+          "unit": "C8"
+        },
+        {
+          "type": "paper",
+          "label": "Second round 2015: the five B-problems in 40 minutes, answer only.",
+          "paper": "R2-2015"
+        }
+      ]
+    },
+    {
+      "id": "D38",
+      "day": 38,
+      "date": "2027-01-21",
+      "phase": "P2",
+      "week": "W7",
+      "kind": "mock",
+      "minutes": 100,
+      "title": "Mock 8",
+      "goal": "Real conditions: 60 + 20 minutes.",
+      "tasks": [
+        {
+          "type": "mock",
+          "label": "Mock 8: first round 2017 + closing problem 2017",
+          "r1": "R1-2017",
+          "cp": "CP-2017"
+        },
+        {
+          "type": "review",
+          "label": "Check with the official solutions. Mark each problem right or wrong in the Mock page. Redo the wrong ones."
+        }
+      ]
+    },
+    {
+      "id": "D39",
+      "day": 39,
+      "date": "2027-01-22",
+      "phase": "P2",
+      "week": "W7",
+      "kind": "learn",
+      "minutes": 60,
+      "title": "Games and strategies, then review",
+      "goal": "A fun logic tool. Then fix Mock 8.",
+      "tasks": [
+        {
+          "type": "lesson",
+          "unit": "L3"
+        },
+        {
+          "type": "review",
+          "label": "Redo the wrong problems from Mock 8."
+        }
+      ]
+    },
+    {
+      "id": "D40",
+      "day": 40,
+      "date": "2027-01-23",
+      "phase": "P2",
+      "week": "W7",
+      "kind": "learn",
+      "minutes": 75,
+      "title": "Circles and triangles, plus a final-level drill",
+      "goal": "Touching circles and circles in shapes.",
+      "tasks": [
+        {
+          "type": "lesson",
+          "unit": "G7"
+        },
+        {
+          "type": "paper",
+          "label": "Final 2019: pick one problem that asks you to find a number. 20 minutes, answer only.",
+          "paper": "F-2019"
+        }
+      ]
+    },
+    {
+      "id": "D41",
+      "day": 41,
+      "date": "2027-01-24",
+      "phase": "P2",
+      "week": "W7",
+      "kind": "mock",
+      "minutes": 100,
+      "title": "Mock 9",
+      "goal": "Real conditions: 60 + 20 minutes.",
+      "tasks": [
+        {
+          "type": "mock",
+          "label": "Mock 9: first round 2018 + closing problem 2018",
+          "r1": "R1-2018",
+          "cp": "CP-2018"
+        },
+        {
+          "type": "review",
+          "label": "Check with the official solutions. Mark each problem right or wrong in the Mock page. Redo the wrong ones."
+        }
+      ]
+    },
+    {
+      "id": "D42",
+      "day": 42,
+      "date": "2027-01-25",
+      "phase": "P2",
+      "week": "W7",
+      "kind": "review",
+      "minutes": 60,
+      "title": "Speed drill and error log",
+      "goal": "Fast A-problems, then your mistakes.",
+      "tasks": [
+        {
+          "type": "practice",
+          "label": "A-sprint: A1 to A8 of 2013 in 25 minutes",
+          "filter": {
+            "type": "A",
+            "from": 2013,
+            "to": 2013
+          }
+        },
+        {
+          "type": "review",
+          "label": "Redo the wrong problems from Mocks 8 and 9."
+        }
+      ]
+    },
+    {
+      "id": "D43",
+      "day": 43,
+      "date": "2027-01-26",
+      "phase": "P2",
+      "week": "W7",
+      "kind": "mock",
+      "minutes": 100,
+      "title": "Mock 10: dress rehearsal",
+      "goal": "Same time of day as the WOB. Real conditions.",
+      "tasks": [
+        {
+          "type": "mock",
+          "label": "Mock 10: first round 2026 + closing problem 2026",
+          "r1": "R1-2026",
+          "cp": "CP-2026"
+        },
+        {
+          "type": "review",
+          "label": "Check with the official solutions. Mark each problem right or wrong in the Mock page. Redo the wrong ones."
+        }
+      ]
+    },
+    {
+      "id": "D44",
+      "day": 44,
+      "date": "2027-01-27",
+      "phase": "P2",
+      "week": "W7",
+      "kind": "light",
+      "minutes": 30,
+      "title": "Light review",
+      "goal": "Calm, short, confident.",
+      "tasks": [
+        {
+          "type": "review",
+          "label": "Read your toolbox (Topics page) and the notes on your wrong problems (Practice, status Wrong)."
+        },
+        {
+          "type": "practice",
+          "label": "4 easy A-problems you have done before",
+          "filter": {
+            "type": "A",
+            "status": "right",
+            "from": 2009,
+            "to": 2016,
+            "level": "1",
+            "limit": 4
+          }
+        }
+      ]
+    },
+    {
+      "id": "D45",
+      "day": 45,
+      "date": "2027-01-28",
+      "phase": "P2",
+      "week": "W7",
+      "kind": "rest",
+      "minutes": 0,
+      "title": "Rest before the WOB",
+      "goal": "Arrive fresh.",
+      "tasks": [
+        {
+          "type": "rest",
+          "label": "No new problems. Pack pen, ruler or set square, compass. Sleep well."
+        }
+      ]
+    }
+  ]
+}

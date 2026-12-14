@@ -1,0 +1,907 @@
+{
+  "papers": [
+    {
+      "id": "R1-2026",
+      "round": "first",
+      "year": 2026,
+      "title": "First round 2026",
+      "links": {
+        "en": {
+          "problems": "https://www.wiskundeolympiade.nl/phocadownload/opgaven/1e-ronde/2026/Problems.pdf",
+          "solutions": "https://www.wiskundeolympiade.nl/phocadownload/opgaven/1e-ronde/2026/Solutions.pdf"
+        }
+      },
+      "use": "mock",
+      "planDay": "D43",
+      "note": "Mock 10. Keep it fresh until D43."
+    },
+    {
+      "id": "R1-2025",
+      "round": "first",
+      "year": 2025,
+      "title": "First round 2025",
+      "links": {
+        "en": {
+          "problems": "https://www.wiskundeolympiade.nl/phocadownload/opgaven/1e-ronde/2025/Problems.pdf",
+          "solutions": "https://www.wiskundeolympiade.nl/phocadownload/opgaven/1e-ronde/2025/Solutions.pdf"
+        }
+      },
+      "use": "mock",
+      "planDay": "D28",
+      "note": "Mock 7. Keep it fresh until D28."
+    },
+    {
+      "id": "R1-2024",
+      "round": "first",
+      "year": 2024,
+      "title": "First round 2024",
+      "links": {
+        "en": {
+          "problems": "https://www.wiskundeolympiade.nl/phocadownload/opgaven/1e-ronde/2024/Problems.pdf",
+          "solutions": "https://www.wiskundeolympiade.nl/phocadownload/opgaven/1e-ronde/2024/Solutions.pdf"
+        }
+      },
+      "use": "mock",
+      "planDay": "D26",
+      "note": "Mock 6. Keep it fresh until D26."
+    },
+    {
+      "id": "R1-2023",
+      "round": "first",
+      "year": 2023,
+      "title": "First round 2023",
+      "links": {
+        "en": {
+          "problems": "https://www.wiskundeolympiade.nl/phocadownload/opgaven/1e-ronde/2023/Problems.pdf",
+          "solutions": "https://www.wiskundeolympiade.nl/phocadownload/opgaven/1e-ronde/2023/Solutions.pdf"
+        }
+      },
+      "use": "mock",
+      "planDay": "D24",
+      "note": "Mock 5. Keep it fresh until D24."
+    },
+    {
+      "id": "R1-2022",
+      "round": "first",
+      "year": 2022,
+      "title": "First round 2022",
+      "links": {
+        "en": {
+          "problems": "https://www.wiskundeolympiade.nl/phocadownload/opgaven/1e-ronde/2022/Problems.pdf",
+          "solutions": "https://www.wiskundeolympiade.nl/phocadownload/opgaven/1e-ronde/2022/Solutions.pdf"
+        }
+      },
+      "use": "mock",
+      "planDay": "D22",
+      "note": "Mock 4. Keep it fresh until D22."
+    },
+    {
+      "id": "R1-2021",
+      "round": "first",
+      "year": 2021,
+      "title": "First round 2021",
+      "links": {
+        "en": {
+          "problems": "https://www.wiskundeolympiade.nl/phocadownload/opgaven/1e-ronde/2021/Problems.pdf",
+          "solutions": "https://www.wiskundeolympiade.nl/phocadownload/opgaven/1e-ronde/2021/Solutions.pdf"
+        }
+      },
+      "use": "mock",
+      "planDay": "D20",
+      "note": "Mock 3. Keep it fresh until D20."
+    },
+    {
+      "id": "R1-2020",
+      "round": "first",
+      "year": 2020,
+      "title": "First round 2020",
+      "links": {
+        "en": {
+          "problems": "https://www.wiskundeolympiade.nl/phocadownload/opgaven/1e-ronde/2020/Problems.pdf",
+          "solutions": "https://www.wiskundeolympiade.nl/phocadownload/opgaven/1e-ronde/2020/Solutions.pdf"
+        }
+      },
+      "use": "mock",
+      "planDay": "D14",
+      "note": "Mock 2. Keep it fresh until D14."
+    },
+    {
+      "id": "R1-2019",
+      "round": "first",
+      "year": 2019,
+      "title": "First round 2019",
+      "links": {
+        "en": {
+          "problems": "https://www.wiskundeolympiade.nl/phocadownload/opgaven/1e-ronde/2019/Problems.pdf",
+          "solutions": "https://www.wiskundeolympiade.nl/phocadownload/opgaven/1e-ronde/2019/Solutions.pdf"
+        }
+      },
+      "use": "mock",
+      "planDay": "D6",
+      "note": "Mock 1. Keep it fresh until D6."
+    },
+    {
+      "id": "R1-2018",
+      "round": "first",
+      "year": 2018,
+      "title": "First round 2018",
+      "links": {
+        "en": {
+          "problems": "https://www.wiskundeolympiade.nl/phocadownload/opgaven/1e-ronde/2018/Problems.pdf",
+          "solutions": "https://www.wiskundeolympiade.nl/phocadownload/opgaven/1e-ronde/2018/Solutions.pdf"
+        }
+      },
+      "use": "mock",
+      "planDay": "D41",
+      "note": "Mock 9. Keep it fresh until D41."
+    },
+    {
+      "id": "R1-2017",
+      "round": "first",
+      "year": 2017,
+      "title": "First round 2017",
+      "links": {
+        "en": {
+          "problems": "https://www.wiskundeolympiade.nl/phocadownload/opgaven/1e-ronde/2017/Problems.pdf",
+          "solutions": "https://www.wiskundeolympiade.nl/phocadownload/opgaven/1e-ronde/2017/Solutions.pdf"
+        }
+      },
+      "use": "mock",
+      "planDay": "D38",
+      "note": "Mock 8. Keep it fresh until D38."
+    },
+    {
+      "id": "R1-2016",
+      "round": "first",
+      "year": 2016,
+      "title": "First round 2016",
+      "links": {
+        "en": {
+          "problems": "https://www.wiskundeolympiade.nl/phocadownload/opgaven/1e-ronde/2016/opgaven_en.pdf",
+          "solutions": "https://www.wiskundeolympiade.nl/phocadownload/opgaven/1e-ronde/2016/uitwerkingen_en.pdf"
+        }
+      },
+      "use": "practice",
+      "note": "Practice bank: use it for topic practice."
+    },
+    {
+      "id": "R1-2015",
+      "round": "first",
+      "year": 2015,
+      "title": "First round 2015",
+      "links": {
+        "en": {
+          "problems": "https://www.wiskundeolympiade.nl/files/opgaven/1e-ronde/2015/opgaven_en.pdf",
+          "solutions": "https://www.wiskundeolympiade.nl/files/opgaven/1e-ronde/2015/uitwerkingen_en.pdf"
+        }
+      },
+      "use": "practice",
+      "note": "Practice bank: use it for topic practice."
+    },
+    {
+      "id": "R1-2014",
+      "round": "first",
+      "year": 2014,
+      "title": "First round 2014",
+      "links": {
+        "en": {
+          "problems": "https://www.wiskundeolympiade.nl/files/opgaven/1e-ronde/2014/opgaven_en.pdf",
+          "solutions": "https://www.wiskundeolympiade.nl/files/opgaven/1e-ronde/2014/uitwerkingen_en.pdf"
+        }
+      },
+      "use": "practice",
+      "note": "Practice bank: use it for topic practice."
+    },
+    {
+      "id": "R1-2013",
+      "round": "first",
+      "year": 2013,
+      "title": "First round 2013",
+      "links": {
+        "en": {
+          "problems": "https://www.wiskundeolympiade.nl/files/opgaven/1e-ronde/2013/opgaven_en.pdf",
+          "solutions": "https://www.wiskundeolympiade.nl/files/opgaven/1e-ronde/2013/uitwerkingen_en.pdf"
+        }
+      },
+      "use": "practice",
+      "note": "Practice bank: use it for topic practice."
+    },
+    {
+      "id": "R1-2012",
+      "round": "first",
+      "year": 2012,
+      "title": "First round 2012",
+      "links": {
+        "en": {
+          "problems": "https://www.wiskundeolympiade.nl/files/opgaven/1e-ronde/2012/opgaven_en.pdf",
+          "solutions": "https://www.wiskundeolympiade.nl/phocadownload/opgaven/1e-ronde/2012/Solutions.pdf"
+        }
+      },
+      "use": "practice",
+      "note": "Practice bank: use it for topic practice."
+    },
+    {
+      "id": "R1-2011",
+      "round": "first",
+      "year": 2011,
+      "title": "First round 2011",
+      "links": {
+        "en": {
+          "problems": "https://www.wiskundeolympiade.nl/files/opgaven/1e-ronde/2011/opgaven_en.pdf",
+          "solutions": "https://www.wiskundeolympiade.nl/files/opgaven/1e-ronde/2011/uitwerkingen_en.pdf"
+        }
+      },
+      "use": "practice",
+      "note": "Practice bank: use it for topic practice."
+    },
+    {
+      "id": "R1-2010",
+      "round": "first",
+      "year": 2010,
+      "title": "First round 2010",
+      "links": {
+        "en": {
+          "problems": "https://www.wiskundeolympiade.nl/files/opgaven/1e-ronde/2010/opgaven_en.pdf",
+          "solutions": "https://www.wiskundeolympiade.nl/files/opgaven/1e-ronde/2010/uitwerkingen_en.pdf"
+        }
+      },
+      "use": "practice",
+      "note": "Practice bank: use it for topic practice."
+    },
+    {
+      "id": "R1-2009",
+      "round": "first",
+      "year": 2009,
+      "title": "First round 2009",
+      "links": {
+        "en": {
+          "problems": "https://www.wiskundeolympiade.nl/files/opgaven/1e-ronde/2009/opgaven_en.pdf",
+          "solutions": "https://www.wiskundeolympiade.nl/files/opgaven/1e-ronde/2009/uitwerkingen_en.pdf"
+        }
+      },
+      "use": "practice",
+      "note": "Practice bank: use it for topic practice."
+    },
+    {
+      "id": "CP-2026",
+      "round": "closing",
+      "year": 2026,
+      "title": "Closing problem 2026",
+      "links": {
+        "en": {
+          "problems": "https://www.wiskundeolympiade.nl/phocadownload/opgaven/1e-ronde/2026/WOB_uitsmijter_engels_2026.pdf",
+          "solutions": "https://www.wiskundeolympiade.nl/phocadownload/opgaven/1e-ronde/2026/WOB_uitsmijter_uitwerking_engels_2026.pdf"
+        }
+      },
+      "minutes": 20,
+      "use": "mock",
+      "planDay": "D43",
+      "note": "Part 2 of mock 10."
+    },
+    {
+      "id": "CP-2025",
+      "round": "closing",
+      "year": 2025,
+      "title": "Closing problem 2025",
+      "links": {
+        "en": {
+          "problems": "https://www.wiskundeolympiade.nl/phocadownload/opgaven/1e-ronde/2025/WOB_uitsmijter_engels_2025.pdf",
+          "solutions": "https://www.wiskundeolympiade.nl/phocadownload/opgaven/1e-ronde/2025/WOB_uitsmijter_uitwerking_engels_2025.pdf"
+        }
+      },
+      "minutes": 20,
+      "use": "mock",
+      "planDay": "D28",
+      "note": "Part 2 of mock 7."
+    },
+    {
+      "id": "CP-2024",
+      "round": "closing",
+      "year": 2024,
+      "title": "Closing problem 2024",
+      "links": {
+        "en": {
+          "problems": "https://www.wiskundeolympiade.nl/phocadownload/opgaven/1e-ronde/2024/WOB_uitsmijter_engels_2024.pdf"
+        }
+      },
+      "minutes": 20,
+      "use": "mock",
+      "planDay": "D26",
+      "note": "Part 2 of mock 6.",
+      "ownSolution": null
+    },
+    {
+      "id": "CP-2023",
+      "round": "closing",
+      "year": 2023,
+      "title": "Closing problem 2023",
+      "links": {
+        "en": {
+          "problems": "https://www.wiskundeolympiade.nl/phocadownload/opgaven/1e-ronde/2023/WOB_uitsmijter_definitief_engels_2023.pdf"
+        }
+      },
+      "minutes": 20,
+      "use": "mock",
+      "planDay": "D24",
+      "note": "Part 2 of mock 5.",
+      "ownSolution": null
+    },
+    {
+      "id": "CP-2022",
+      "round": "closing",
+      "year": 2022,
+      "title": "Closing problem 2022",
+      "links": {
+        "en": {
+          "problems": "https://www.wiskundeolympiade.nl/phocadownload/opgaven/1e-ronde/2022/WOB_uitsmijter2022_Engels.pdf"
+        }
+      },
+      "minutes": 20,
+      "use": "mock",
+      "planDay": "D22",
+      "note": "Part 2 of mock 4.",
+      "ownSolution": null
+    },
+    {
+      "id": "CP-2020",
+      "round": "closing",
+      "year": 2020,
+      "title": "Closing problem 2020",
+      "links": {
+        "en": {
+          "problems": "https://www.wiskundeolympiade.nl/phocadownload/opgaven/1e-ronde/2020/WOB_uitsmijter2020_Engels.pdf"
+        }
+      },
+      "minutes": 20,
+      "use": "drill",
+      "planDay": "D35",
+      "note": "Drill: 20 minutes, answer only.",
+      "ownSolution": null
+    },
+    {
+      "id": "CP-2019",
+      "round": "closing",
+      "year": 2019,
+      "title": "Closing problem 2019",
+      "links": {
+        "en": {
+          "problems": "https://www.wiskundeolympiade.nl/phocadownload/opgaven/1e-ronde/2019/WOB_uitsmijter2019_Engels.pdf"
+        }
+      },
+      "minutes": 20,
+      "use": "drill",
+      "planDay": "D32",
+      "note": "Drill: 20 minutes, answer only.",
+      "ownSolution": null
+    },
+    {
+      "id": "CP-2018",
+      "round": "closing",
+      "year": 2018,
+      "title": "Closing problem 2018",
+      "links": {
+        "en": {
+          "problems": "https://www.wiskundeolympiade.nl/phocadownload/opgaven/1e-ronde/2018/WOB_uitsmijter2018_Engels.pdf"
+        }
+      },
+      "minutes": 20,
+      "use": "mock",
+      "planDay": "D41",
+      "note": "Part 2 of mock 9.",
+      "ownSolution": null
+    },
+    {
+      "id": "CP-2017",
+      "round": "closing",
+      "year": 2017,
+      "title": "Closing problem 2017",
+      "links": {
+        "en": {
+          "problems": "https://www.wiskundeolympiade.nl/phocadownload/opgaven/1e-ronde/2017/WOB_uitsmijter2017_Engels.pdf"
+        }
+      },
+      "minutes": 20,
+      "use": "mock",
+      "planDay": "D38",
+      "note": "Part 2 of mock 8.",
+      "ownSolution": null
+    },
+    {
+      "id": "CP-2016",
+      "round": "closing",
+      "year": 2016,
+      "title": "Closing problem 2016",
+      "links": {
+        "en": {
+          "problems": "https://www.wiskundeolympiade.nl/phocadownload/opgaven/1e-ronde/2016/WOB_uitsmijter2016_Engels.pdf"
+        }
+      },
+      "minutes": 25,
+      "use": "drill",
+      "planDay": "D33",
+      "note": "Drill: 20 minutes, answer only.",
+      "ownSolution": null
+    },
+    {
+      "id": "CP-2015",
+      "round": "closing",
+      "year": 2015,
+      "title": "Closing problem 2015",
+      "links": {
+        "en": {
+          "problems": "https://www.wiskundeolympiade.nl/phocadownload/opgaven/1e-ronde/2015/WOB_uitsmijter2015_Engels.pdf"
+        }
+      },
+      "minutes": 25,
+      "use": "mock",
+      "planDay": "D20",
+      "note": "Part 2 of mock 3.",
+      "ownSolution": null
+    },
+    {
+      "id": "F-2026",
+      "round": "final",
+      "year": 2026,
+      "title": "Final 2026",
+      "links": {
+        "en": {
+          "problems": "https://www.wiskundeolympiade.nl/phocadownload/opgaven/finale/2026/ProblemsKlas6.pdf",
+          "solutions": "https://www.wiskundeolympiade.nl/phocadownload/opgaven/finale/2026/Solutions.pdf"
+        }
+      },
+      "use": "phase2",
+      "note": "Final level (from 2014: the hardest of the three final papers). Use in phase 2."
+    },
+    {
+      "id": "F-2025",
+      "round": "final",
+      "year": 2025,
+      "title": "Final 2025",
+      "links": {
+        "en": {
+          "problems": "https://www.wiskundeolympiade.nl/phocadownload/opgaven/finale/2025/ProblemsKlas6.pdf",
+          "solutions": "https://www.wiskundeolympiade.nl/phocadownload/opgaven/finale/2025/Solutionsv1.pdf"
+        }
+      },
+      "use": "phase2",
+      "note": "Final level (from 2014: the hardest of the three final papers). Use in phase 2."
+    },
+    {
+      "id": "F-2024",
+      "round": "final",
+      "year": 2024,
+      "title": "Final 2024",
+      "links": {
+        "en": {
+          "problems": "https://www.wiskundeolympiade.nl/phocadownload/opgaven/finale/2024/ProblemsKlas6.pdf",
+          "solutions": "https://www.wiskundeolympiade.nl/phocadownload/opgaven/finale/2024/Solutions.pdf"
+        }
+      },
+      "use": "phase2",
+      "note": "Final level (from 2014: the hardest of the three final papers). Use in phase 2."
+    },
+    {
+      "id": "F-2023",
+      "round": "final",
+      "year": 2023,
+      "title": "Final 2023",
+      "links": {
+        "en": {
+          "problems": "https://www.wiskundeolympiade.nl/phocadownload/opgaven/finale/2023/ProblemsKlas6.pdf",
+          "solutions": "https://www.wiskundeolympiade.nl/phocadownload/opgaven/finale/2023/Solutions.pdf"
+        }
+      },
+      "use": "phase2",
+      "note": "Final level (from 2014: the hardest of the three final papers). Use in phase 2."
+    },
+    {
+      "id": "F-2022",
+      "round": "final",
+      "year": 2022,
+      "title": "Final 2022",
+      "links": {
+        "en": {
+          "problems": "https://www.wiskundeolympiade.nl/phocadownload/opgaven/finale/2022/ProblemsKlas6.pdf",
+          "solutions": "https://www.wiskundeolympiade.nl/phocadownload/opgaven/finale/2022/Solutions.pdf"
+        }
+      },
+      "use": "phase2",
+      "note": "Final level (from 2014: the hardest of the three final papers). Use in phase 2."
+    },
+    {
+      "id": "F-2021",
+      "round": "final",
+      "year": 2021,
+      "title": "Final 2021",
+      "links": {
+        "en": {
+          "problems": "https://www.wiskundeolympiade.nl/phocadownload/opgaven/finale/2021/ProblemsKlas6.pdf",
+          "solutions": "https://www.wiskundeolympiade.nl/phocadownload/opgaven/finale/2021/Solutions.pdf"
+        }
+      },
+      "use": "phase2",
+      "note": "Final level (from 2014: the hardest of the three final papers). Use in phase 2."
+    },
+    {
+      "id": "F-2020",
+      "round": "final",
+      "year": 2020,
+      "title": "Final 2020",
+      "links": {
+        "en": {
+          "problems": "https://www.wiskundeolympiade.nl/phocadownload/opgaven/finale/2020/ProblemsKlas6.pdf",
+          "solutions": "https://www.wiskundeolympiade.nl/phocadownload/opgaven/finale/2020/Solutions.pdf"
+        }
+      },
+      "use": "phase2",
+      "note": "Final level (from 2014: the hardest of the three final papers). Use in phase 2."
+    },
+    {
+      "id": "F-2019",
+      "round": "final",
+      "year": 2019,
+      "title": "Final 2019",
+      "links": {
+        "en": {
+          "problems": "https://www.wiskundeolympiade.nl/phocadownload/opgaven/finale/2019/ProblemsKlas6.pdf",
+          "solutions": "https://www.wiskundeolympiade.nl/phocadownload/opgaven/finale/2019/Solutions.pdf"
+        }
+      },
+      "use": "phase2",
+      "note": "Final level (from 2014: the hardest of the three final papers). Use in phase 2.",
+      "planDay": "D40"
+    },
+    {
+      "id": "F-2018",
+      "round": "final",
+      "year": 2018,
+      "title": "Final 2018",
+      "links": {
+        "en": {
+          "problems": "https://www.wiskundeolympiade.nl/phocadownload/opgaven/finale/2018/ProblemsKlas6.pdf",
+          "solutions": "https://www.wiskundeolympiade.nl/phocadownload/opgaven/finale/2018/Solutions.pdf"
+        }
+      },
+      "use": "phase2",
+      "note": "Final level (from 2014: the hardest of the three final papers). Use in phase 2."
+    },
+    {
+      "id": "F-2017",
+      "round": "final",
+      "year": 2017,
+      "title": "Final 2017",
+      "links": {
+        "en": {
+          "problems": "https://www.wiskundeolympiade.nl/phocadownload/opgaven/finale/2017/ProblemsKlas6.pdf",
+          "solutions": "https://www.wiskundeolympiade.nl/phocadownload/opgaven/finale/2017/Solutions.pdf"
+        }
+      },
+      "use": "phase2",
+      "note": "Final level (from 2014: the hardest of the three final papers). Use in phase 2."
+    },
+    {
+      "id": "F-2016",
+      "round": "final",
+      "year": 2016,
+      "title": "Final 2016",
+      "links": {
+        "en": {
+          "problems": "https://www.wiskundeolympiade.nl/phocadownload/opgaven/finale/2016/ProblemsKlas6.pdf",
+          "solutions": "https://www.wiskundeolympiade.nl/phocadownload/opgaven/finale/2016/Solutions.pdf"
+        }
+      },
+      "use": "phase2",
+      "note": "Final level (from 2014: the hardest of the three final papers). Use in phase 2."
+    },
+    {
+      "id": "F-2015",
+      "round": "final",
+      "year": 2015,
+      "title": "Final 2015",
+      "links": {
+        "en": {
+          "problems": "https://www.wiskundeolympiade.nl/phocadownload/opgaven/finale/2015/ProblemsKlas6.pdf",
+          "solutions": "https://www.wiskundeolympiade.nl/phocadownload/opgaven/finale/2015/Solutions.pdf"
+        }
+      },
+      "use": "phase2",
+      "note": "Final level (from 2014: the hardest of the three final papers). Use in phase 2."
+    },
+    {
+      "id": "F-2014",
+      "round": "final",
+      "year": 2014,
+      "title": "Final 2014",
+      "links": {
+        "en": {
+          "problems": "https://www.wiskundeolympiade.nl/phocadownload/opgaven/finale/2014/ProblemsKlas6.pdf",
+          "solutions": "https://www.wiskundeolympiade.nl/files/opgaven/finale/2014/uitwerkingen_en.pdf"
+        }
+      },
+      "use": "phase2",
+      "note": "Final level (from 2014: the hardest of the three final papers). Use in phase 2."
+    },
+    {
+      "id": "F-2013",
+      "round": "final",
+      "year": 2013,
+      "title": "Final 2013",
+      "links": {
+        "en": {
+          "problems": "https://www.wiskundeolympiade.nl/files/opgaven/finale/2013/opgaven_en.pdf",
+          "solutions": "https://www.wiskundeolympiade.nl/files/opgaven/finale/2013/uitwerkingen_en.pdf"
+        }
+      },
+      "use": "phase2",
+      "note": "Final level (from 2014: the hardest of the three final papers). Use in phase 2."
+    },
+    {
+      "id": "F-2012",
+      "round": "final",
+      "year": 2012,
+      "title": "Final 2012",
+      "links": {
+        "en": {
+          "problems": "https://www.wiskundeolympiade.nl/files/opgaven/finale/2012/opgaven_en.pdf",
+          "solutions": "https://www.wiskundeolympiade.nl/files/opgaven/finale/2012/uitwerkingen_en.pdf"
+        }
+      },
+      "use": "phase2",
+      "note": "Final level (from 2014: the hardest of the three final papers). Use in phase 2."
+    },
+    {
+      "id": "F-2011",
+      "round": "final",
+      "year": 2011,
+      "title": "Final 2011",
+      "links": {
+        "en": {
+          "problems": "https://www.wiskundeolympiade.nl/files/opgaven/finale/2011/opgaven_en.pdf",
+          "solutions": "https://www.wiskundeolympiade.nl/files/opgaven/finale/2011/uitwerkingen_en.pdf"
+        }
+      },
+      "use": "phase2",
+      "note": "Final level (from 2014: the hardest of the three final papers). Use in phase 2."
+    },
+    {
+      "id": "F-2010",
+      "round": "final",
+      "year": 2010,
+      "title": "Final 2010",
+      "links": {
+        "en": {
+          "problems": "https://www.wiskundeolympiade.nl/files/opgaven/finale/2010/opgaven_en.pdf",
+          "solutions": "https://www.wiskundeolympiade.nl/files/opgaven/finale/2010/uitwerkingen_en.pdf"
+        }
+      },
+      "use": "phase2",
+      "note": "Final level (from 2014: the hardest of the three final papers). Use in phase 2."
+    },
+    {
+      "id": "R2-2026",
+      "round": "second",
+      "year": 2026,
+      "title": "Second round 2026",
+      "links": {
+        "en": {
+          "problems": "https://www.wiskundeolympiade.nl/phocadownload/opgaven/2e-ronde/2026/Problems.pdf",
+          "solutions": "https://www.wiskundeolympiade.nl/phocadownload/opgaven/2e-ronde/2026/Solutions.pdf"
+        }
+      },
+      "use": "phase2",
+      "note": "B-problems are answer-only drills for part 2."
+    },
+    {
+      "id": "R2-2025",
+      "round": "second",
+      "year": 2025,
+      "title": "Second round 2025",
+      "links": {
+        "en": {
+          "problems": "https://www.wiskundeolympiade.nl/phocadownload/opgaven/2e-ronde/2025/Problems.pdf",
+          "solutions": "https://www.wiskundeolympiade.nl/phocadownload/opgaven/2e-ronde/2025/Solutions.pdf"
+        }
+      },
+      "use": "phase2",
+      "note": "B-problems are answer-only drills for part 2."
+    },
+    {
+      "id": "R2-2024",
+      "round": "second",
+      "year": 2024,
+      "title": "Second round 2024",
+      "links": {
+        "en": {
+          "problems": "https://www.wiskundeolympiade.nl/phocadownload/opgaven/2e-ronde/2024/Problems.pdf",
+          "solutions": "https://www.wiskundeolympiade.nl/phocadownload/opgaven/2e-ronde/2024/Solutions.pdf"
+        }
+      },
+      "use": "phase2",
+      "note": "B-problems are answer-only drills for part 2."
+    },
+    {
+      "id": "R2-2023",
+      "round": "second",
+      "year": 2023,
+      "title": "Second round 2023",
+      "links": {
+        "en": {
+          "problems": "https://www.wiskundeolympiade.nl/phocadownload/opgaven/2e-ronde/2023/Problems.pdf",
+          "solutions": "https://www.wiskundeolympiade.nl/phocadownload/opgaven/2e-ronde/2023/Solutions.pdf"
+        }
+      },
+      "use": "phase2",
+      "note": "B-problems are answer-only drills for part 2."
+    },
+    {
+      "id": "R2-2022",
+      "round": "second",
+      "year": 2022,
+      "title": "Second round 2022",
+      "links": {
+        "en": {
+          "problems": "https://www.wiskundeolympiade.nl/phocadownload/opgaven/2e-ronde/2022/Problems.pdf",
+          "solutions": "https://www.wiskundeolympiade.nl/phocadownload/opgaven/2e-ronde/2022/Solutions.pdf"
+        }
+      },
+      "use": "phase2",
+      "note": "B-problems are answer-only drills for part 2."
+    },
+    {
+      "id": "R2-2021",
+      "round": "second",
+      "year": 2021,
+      "title": "Second round 2021",
+      "links": {
+        "en": {
+          "problems": "https://www.wiskundeolympiade.nl/phocadownload/opgaven/2e-ronde/2021/Problems.pdf",
+          "solutions": "https://www.wiskundeolympiade.nl/phocadownload/opgaven/2e-ronde/2021/Solutions.pdf"
+        }
+      },
+      "use": "phase2",
+      "note": "B-problems are answer-only drills for part 2."
+    },
+    {
+      "id": "R2-2020",
+      "round": "second",
+      "year": 2020,
+      "title": "Second round 2020",
+      "links": {
+        "en": {
+          "problems": "https://www.wiskundeolympiade.nl/phocadownload/opgaven/2e-ronde/2020/Problems.pdf",
+          "solutions": "https://www.wiskundeolympiade.nl/phocadownload/opgaven/2e-ronde/2020/Solutions.pdf"
+        }
+      },
+      "use": "phase2",
+      "note": "B-problems are answer-only drills for part 2."
+    },
+    {
+      "id": "R2-2019",
+      "round": "second",
+      "year": 2019,
+      "title": "Second round 2019",
+      "links": {
+        "en": {
+          "problems": "https://www.wiskundeolympiade.nl/phocadownload/opgaven/2e-ronde/2019/Problems.pdf",
+          "solutions": "https://www.wiskundeolympiade.nl/phocadownload/opgaven/2e-ronde/2019/Solutions.pdf"
+        }
+      },
+      "use": "phase2",
+      "note": "B-problems are answer-only drills for part 2."
+    },
+    {
+      "id": "R2-2018",
+      "round": "second",
+      "year": 2018,
+      "title": "Second round 2018",
+      "links": {
+        "en": {
+          "problems": "https://www.wiskundeolympiade.nl/phocadownload/opgaven/2e-ronde/2018/Problems.pdf",
+          "solutions": "https://www.wiskundeolympiade.nl/phocadownload/opgaven/2e-ronde/2018/Solutions.pdf"
+        }
+      },
+      "use": "phase2",
+      "note": "B-problems are answer-only drills for part 2."
+    },
+    {
+      "id": "R2-2017",
+      "round": "second",
+      "year": 2017,
+      "title": "Second round 2017",
+      "links": {
+        "en": {
+          "problems": "https://www.wiskundeolympiade.nl/phocadownload/opgaven/2e-ronde/2017/Problems.pdf",
+          "solutions": "https://www.wiskundeolympiade.nl/phocadownload/opgaven/2e-ronde/2017/Solutions.pdf"
+        }
+      },
+      "use": "phase2",
+      "note": "B-problems are answer-only drills for part 2."
+    },
+    {
+      "id": "R2-2016",
+      "round": "second",
+      "year": 2016,
+      "title": "Second round 2016",
+      "links": {
+        "en": {
+          "problems": "https://www.wiskundeolympiade.nl/phocadownload/opgaven/2e-ronde/2016/opgaven_en.pdf",
+          "solutions": "https://www.wiskundeolympiade.nl/phocadownload/opgaven/2e-ronde/2016/uitwerkingen_en.pdf"
+        }
+      },
+      "use": "phase2",
+      "note": "B-problems are answer-only drills for part 2."
+    },
+    {
+      "id": "R2-2015",
+      "round": "second",
+      "year": 2015,
+      "title": "Second round 2015",
+      "links": {
+        "en": {
+          "problems": "https://www.wiskundeolympiade.nl/files/opgaven/rtr/2015/opgaven_en.pdf",
+          "solutions": "https://www.wiskundeolympiade.nl/files/opgaven/rtr/2015/uitwerkingen_en.pdf"
+        }
+      },
+      "use": "phase2",
+      "note": "B-problems are answer-only drills for part 2.",
+      "planDay": "D37"
+    },
+    {
+      "id": "R2-2014",
+      "round": "second",
+      "year": 2014,
+      "title": "Second round 2014",
+      "links": {
+        "en": {
+          "problems": "https://www.wiskundeolympiade.nl/files/opgaven/rtr/2014/opgaven_en.pdf",
+          "solutions": "https://www.wiskundeolympiade.nl/files/opgaven/rtr/2014/uitwerkingen_en.pdf"
+        }
+      },
+      "use": "phase2",
+      "note": "B-problems are answer-only drills for part 2.",
+      "planDay": "D34"
+    },
+    {
+      "id": "R2-2013",
+      "round": "second",
+      "year": 2013,
+      "title": "Second round 2013",
+      "links": {
+        "en": {
+          "problems": "https://www.wiskundeolympiade.nl/files/opgaven/rtr/2013/opgaven_en.pdf",
+          "solutions": "https://www.wiskundeolympiade.nl/files/opgaven/rtr/2013/uitwerkingen_en.pdf"
+        }
+      },
+      "use": "phase2",
+      "note": "B-problems are answer-only drills for part 2."
+    },
+    {
+      "id": "R2-2012",
+      "round": "second",
+      "year": 2012,
+      "title": "Second round 2012",
+      "links": {
+        "en": {
+          "problems": "https://www.wiskundeolympiade.nl/files/opgaven/rtr/2012/opgaven_en.pdf",
+          "solutions": "https://www.wiskundeolympiade.nl/files/opgaven/rtr/2012/uitwerkingen_en.pdf"
+        }
+      },
+      "use": "phase2",
+      "note": "B-problems are answer-only drills for part 2."
+    },
+    {
+      "id": "R2-2011",
+      "round": "second",
+      "year": 2011,
+      "title": "Second round 2011",
+      "links": {
+        "en": {
+          "problems": "https://www.wiskundeolympiade.nl/files/opgaven/rtr/2011/opgaven_en.pdf",
+          "solutions": "https://www.wiskundeolympiade.nl/files/opgaven/rtr/2011/uitwerkingen_en.pdf"
+        }
+      },
+      "use": "phase2",
+      "note": "B-problems are answer-only drills for part 2."
+    }
+  ]
+}
