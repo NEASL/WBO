@@ -158,6 +158,7 @@ The "see it" section needs a widget where the learner **changes something and se
 | `shear-area` | `<div data-widget="shear-area" data-base="6" data-height="4" data-max-height="6"></div>` | Slide a triangle's top corner along a line: the area stays base × height / 2 (G2) |
 | `place-value` | `<div data-widget="place-value" data-digits="2" data-start="73"></div>` | Digit sliders: place value, the reversed number, the difference and the digit sum (N1) |
 | `factor-tree` | `<div data-widget="factor-tree" data-n="60" data-presets="12,60,72,360"></div>` | Split a number into primes step by step; then the number of divisors and a table of all divisors (N2) |
+| `balance` | `<div data-widget="balance" data-a="3" data-b="4" data-c="19"></div>` | An equation a·x + b = c as a scale: do the same to both sides; a one-sided move tips it (A1) |
 
 ### A new widget
 

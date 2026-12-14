@@ -658,9 +658,9 @@
           "note": "Algebra videos"
         }
       ],
-      "status": "planned",
-      "file": null,
-      "toolbox": null
+      "status": "ready",
+      "file": "lessons/algebra-1-letters-unknowns.html",
+      "toolbox": "Name the unknown, one equation per fact, do the same to both sides, check in the story."
     },
     {
       "id": "A2",
