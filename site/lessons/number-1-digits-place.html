@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>N1 Digits and place value · WOB prep</title>
+  <meta name="description" content="Write a number by its digits: 100a + 10b + c. Then reversed numbers and digit sums show their tricks.">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <script type="module" src="../assets/js/pages/lesson.js"></script>
+</head>
+<body data-unit="N1">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header" data-shell="header"></header>
+  <main id="main" class="lesson" data-topic="number">
+    <div class="wrap narrow">
+
+      <section data-section="intro">
+        <p class="eyebrow"><a href="../topics.html#number">Number theory</a> · Lesson N1 · Level 1</p>
+        <h1>Digits and place value</h1>
+        <p class="lead">Goal: Write numbers as 100a + 10b + c and use digit sums.</p>
+        <div data-slot="meta"></div>
+      </section>
+
+      <section data-section="toy">
+        <h2><span class="num">1</span> Toy example</h2>
+        <p>Take 73 and swap its two digits: 37. Subtract: 73 − 37 = 36. Now try 82 − 28 and 91 − 19. What do the three answers have in common?</p>
+        <figure class="figure">
+          <svg viewBox="0 0 640 320" role="img" aria-label="Blocks for 73: 7 rods of ten and 3 single ones. Blocks for 37: 3 rods of ten and 7 single ones. 73 has 4 more tens, and 37 has 4 more ones.">
+            <rect x="70" y="36" width="16" height="120" rx="2" class="d-box" style="stroke:var(--muted)"/>
+            <rect x="94" y="36" width="16" height="120" rx="2" class="d-box" style="stroke:var(--muted)"/>
+            <rect x="118" y="36" width="16" height="120" rx="2" class="d-box" style="stroke:var(--muted)"/>
+            <rect x="142" y="36" width="16" height="120" rx="2" class="d-soft" style="--tc:var(--t-number)"/>
+            <rect x="166" y="36" width="16" height="120" rx="2" class="d-soft" style="--tc:var(--t-number)"/>
+            <rect x="190" y="36" width="16" height="120" rx="2" class="d-soft" style="--tc:var(--t-number)"/>
+            <rect x="214" y="36" width="16" height="120" rx="2" class="d-soft" style="--tc:var(--t-number)"/>
+            <path d="M70 48h16m-16 12h16m-16 12h16m-16 12h16m-16 12h16m-16 12h16m-16 12h16m-16 12h16m-16 12h16M94 48h16m-16 12h16m-16 12h16m-16 12h16m-16 12h16m-16 12h16m-16 12h16m-16 12h16m-16 12h16M118 48h16m-16 12h16m-16 12h16m-16 12h16m-16 12h16m-16 12h16m-16 12h16m-16 12h16m-16 12h16M142 48h16m-16 12h16m-16 12h16m-16 12h16m-16 12h16m-16 12h16m-16 12h16m-16 12h16m-16 12h16M166 48h16m-16 12h16m-16 12h16m-16 12h16m-16 12h16m-16 12h16m-16 12h16m-16 12h16m-16 12h16M190 48h16m-16 12h16m-16 12h16m-16 12h16m-16 12h16m-16 12h16m-16 12h16m-16 12h16m-16 12h16M214 48h16m-16 12h16m-16 12h16m-16 12h16m-16 12h16m-16 12h16m-16 12h16m-16 12h16m-16 12h16" style="stroke:var(--line);stroke-width:1"/>
+            <rect x="250" y="144" width="16" height="12" rx="2" class="d-box" style="stroke:var(--muted)"/>
+            <rect x="250" y="130" width="16" height="12" rx="2" class="d-box" style="stroke:var(--muted)"/>
+            <rect x="250" y="116" width="16" height="12" rx="2" class="d-box" style="stroke:var(--muted)"/>
+            <rect x="70" y="186" width="16" height="120" rx="2" class="d-box" style="stroke:var(--muted)"/>
+            <rect x="94" y="186" width="16" height="120" rx="2" class="d-box" style="stroke:var(--muted)"/>
+            <rect x="118" y="186" width="16" height="120" rx="2" class="d-box" style="stroke:var(--muted)"/>
+            <path d="M70 198h16m-16 12h16m-16 12h16m-16 12h16m-16 12h16m-16 12h16m-16 12h16m-16 12h16m-16 12h16M94 198h16m-16 12h16m-16 12h16m-16 12h16m-16 12h16m-16 12h16m-16 12h16m-16 12h16m-16 12h16M118 198h16m-16 12h16m-16 12h16m-16 12h16m-16 12h16m-16 12h16m-16 12h16m-16 12h16m-16 12h16" style="stroke:var(--line);stroke-width:1"/>
+            <rect x="250" y="294" width="16" height="12" rx="2" class="d-box" style="stroke:var(--muted)"/>
+            <rect x="250" y="280" width="16" height="12" rx="2" class="d-box" style="stroke:var(--muted)"/>
+            <rect x="250" y="266" width="16" height="12" rx="2" class="d-box" style="stroke:var(--muted)"/>
+            <rect x="250" y="252" width="16" height="12" rx="2" class="d-soft" style="--tc:var(--t-algebra)"/>
+            <rect x="250" y="238" width="16" height="12" rx="2" class="d-soft" style="--tc:var(--t-algebra)"/>
+            <rect x="250" y="224" width="16" height="12" rx="2" class="d-soft" style="--tc:var(--t-algebra)"/>
+            <rect x="250" y="210" width="16" height="12" rx="2" class="d-soft" style="--tc:var(--t-algebra)"/>
+            <g class="d-text d-text--big"><text x="14" y="104">73</text><text x="14" y="254">37</text></g>
+            <text x="186" y="26" text-anchor="middle" class="d-text" style="fill:var(--t-number);font-weight:700">4 more tens</text>
+            <text x="276" y="242" class="d-text" style="fill:var(--t-algebra);font-weight:700">4 more ones</text>
+            <g class="d-text">
+              <text x="390" y="90">7 tens + 3 ones</text>
+              <text x="390" y="240">3 tens + 7 ones</text>
+            </g>
+            <g class="d-text d-text--muted" style="font-size:12px"><text x="70" y="172">a rod is ten ones</text></g>
+          </svg>
+          <figcaption>Swapping the digits turns 4 tens into 4 ones. Each ten that becomes a one loses 9.</figcaption>
+        </figure>
+        <p>All three answers are in the 9 times table: 36 = 9 × 4, 54 = 9 × 6 and 72 = 9 × 8. And the 4, 6 and 8 are the differences of the digits: 7 − 3, 8 − 2 and 9 − 1. So 73 − 37 = 9 × 4 = <span class="answer">36</span>.</p>
+      </section>
+
+      <section data-section="idea">
+        <h2><span class="num">2</span> The idea</h2>
+        <div class="rule">Each digit is worth its place: 752 = 7 × 100 + 5 × 10 + 2. Write a number this way, and digit puzzles become simple sums.</div>
+        <p>Use letters for the digits. A two-digit number with digits a and b is worth 10a + b. (10a means 10 × a.) A three-digit number with digits a, b, c is worth 100a + 10b + c.</p>
+        <p><strong>Reversed numbers.</strong> Swap the two digits, and the number is worth 10b + a. The difference is (10a + b) − (10b + a) = 9a − 9b = 9 × (a − b). With three digits, the difference is 99 × (a − c): the middle digit drops out.</p>
+        <p><strong>Digit sum.</strong> The <dfn>digit sum</dfn> of 752 is 7 + 5 + 2 = 14. A number minus its digit sum is always a multiple of 9. Here 752 − 14 = 738 = 9 × 82. The reason: 752 − 14 = 7 × 99 + 5 × 9.</p>
+        <p>So a number is a multiple of 9 exactly when its digit sum is. The same works for 3. Lesson N2 uses this as a fast test.</p>
+      </section>
+
+      <section data-section="see">
+        <h2><span class="num">3</span> See it</h2>
+        <p>Move the digit sliders. Watch the reversed number and the difference: is it always in the 9 times table? Then switch to 3 digits.</p>
+        <div data-widget="place-value" data-digits="2" data-start="73"></div>
+      </section>
+
+      <section data-section="core">
+        <h2><span class="num">4</span> Core example: swap and grow</h2>
+        <p>The exam likes questions about numbers and their digits. Press <em>Next step</em>.</p>
+        <div class="stepper" data-widget="stepper">
+          <div class="step">
+            <p><strong>Question.</strong> You swap the two digits of a two-digit number. The new number is 27 more than the old one. How many two-digit numbers do this?</p>
+          </div>
+          <div class="step">
+            <p><strong>Name the digits.</strong> Call the first digit a and the last digit b. The number is 10a + b. After the swap, it is 10b + a.</p>
+          </div>
+          <div class="step">
+            <p><strong>The difference.</strong> The new number is bigger by (10b + a) − (10a + b) = 9b − 9a = 9 × (b − a). This must be 27. So b − a = 3: the last digit is 3 more than the first digit.</p>
+          </div>
+          <div class="step">
+            <p><strong>List them.</strong> The first digit a is at least 1, because a number does not start with 0. The last digit b = a + 3 is at most 9. So a is 1, 2, 3, 4, 5 or 6.</p>
+            <p>The numbers are 14, 25, 36, 47, 58 and 69: <span class="answer">6 numbers</span>. Check one: 47 becomes 74, and 74 − 47 = 27.</p>
+          </div>
+          <div class="step">
+            <p><strong>Three digits.</strong> The same idea works: 100a + 10b + c and 100c + 10b + a differ by 99 × (a − c). The middle digit drops out, so it can be anything.</p>
+          </div>
+        </div>
+      </section>
+
+      <section data-section="check">
+        <h2><span class="num">5</span> Check yourself</h2>
+        <div class="quiz" data-widget="quiz">
+          <div class="q" data-answer="54">
+            <p>1. Find 93 − 39 without long subtraction.</p>
+            <div class="explain"><p>The digits are swapped, so the answer is 9 × (9 − 3) = 9 × 6 = 54.</p></div>
+          </div>
+          <div class="q" data-answer="5">
+            <p>2. How many two-digit numbers have a digit sum of 5?</p>
+            <div class="explain"><p>14, 23, 32, 41 and 50: that is 5. The trap: 05 is not a two-digit number.</p></div>
+          </div>
+          <div class="q" data-answer="38">
+            <p>3. A two-digit number has a digit sum of 11. When you swap its digits, it grows by 45. What is the number?</p>
+            <div class="explain"><p>It grows by 9 × (b − a) = 45, so b − a = 5. Also a + b = 11. So a = 3 and b = 8: the number is 38. Check: 83 − 38 = 45.</p></div>
+          </div>
+          <div class="q" data-answer="5">
+            <p>4. The four-digit number 81?4 is a multiple of 9. The ? is one digit. Which digit is it?</p>
+            <div class="explain"><p>The digit sum 8 + 1 + ? + 4 = 13 + ? must be a multiple of 9. So 13 + ? = 18, and ? = 5. Indeed 8154 = 9 × 906.</p></div>
+          </div>
+          <div class="q" data-answer="6">
+            <p>5. A three-digit number minus its reverse is 594. What is its first digit minus its last digit?</p>
+            <div class="explain"><p>The difference is 99 × (first − last). 594 / 99 = 6.</p></div>
+          </div>
+        </div>
+      </section>
+
+      <section data-section="practice">
+        <h2><span class="num">6</span> Practice on real problems</h2>
+        <p>Real first-round problems about digits. Give each problem at most 5 minutes. The last one is a hard B-problem: write the number by its digits and look for a pattern.</p>
+        <div data-widget="practice-list" data-filter="topic=number&amp;from=2009&amp;to=2016&amp;ids=R1-2009-A2,R1-2011-A2,R1-2009-B2,R1-2014-B3"></div>
+      </section>
+
+      <section data-section="recap">
+        <h2><span class="num">7</span> Recap</h2>
+        <p class="toolbox">Write digits by place: 100a + 10b + c. Reverse and subtract, or subtract the digit sum: a multiple of 9.</p>
+        <ul>
+          <li>Give each digit a letter, and write the number by place value.</li>
+          <li>Two digits swapped: the difference is 9 × (difference of the digits). Three digits reversed: 99 × (first − last).</li>
+          <li>A number and its digit sum differ by a multiple of 9. So the tests for 9 and 3 only need the digit sum.</li>
+        </ul>
+        <div class="callout callout--trap">
+          <p><strong>Traps.</strong> The first digit is never 0, so start counting at 1. The number with digits a and b is 10a + b, not a × b.</p>
+        </div>
+      </section>
+
+      <div data-slot="end"></div>
+    </div>
+  </main>
+  <footer class="site-footer" data-shell="footer"></footer>
+</body>
+</html>

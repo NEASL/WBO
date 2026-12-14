@@ -155,6 +155,7 @@ The "see it" section needs a widget where the learner **changes something and se
 | `timer` | `<div data-widget="timer" data-minutes="25" data-label="A-sprint"></div>` | Timed sprints (used in S1) |
 | `triangle-angles` | `<div data-widget="triangle-angles" data-a="50" data-b="60"></div>` | Drag a corner: the angles change, the sum stays 180°; equal angles mark equal sides (G1) |
 | `shear-area` | `<div data-widget="shear-area" data-base="6" data-height="4" data-max-height="6"></div>` | Slide a triangle's top corner along a line: the area stays base × height / 2 (G2) |
+| `place-value` | `<div data-widget="place-value" data-digits="2" data-start="73"></div>` | Digit sliders: place value, the reversed number, the difference and the digit sum (N1) |
 
 ### A new widget
 
