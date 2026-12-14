@@ -31,7 +31,7 @@ async function main() {
     toggle.addEventListener('click', () => store.toggleDone(doneKey));
     const cp = cpTopic[p.id];
     const mockBtn = p.round === 'first' && p.use === 'mock'
-      ? h('a', { class: 'btn btn--small btn--primary', href: url(`mock.html?r1=${p.id}${p.mockCp ? `&cp=${p.mockCp}` : ''}`) }, 'Start mock') : null;
+      ? h('a', { class: 'btn btn--small', href: url(`mock.html?r1=${p.id}${p.mockCp ? `&cp=${p.mockCp}` : ''}`) }, 'Start mock') : null;
     return h('li', { class: 'item', id: p.id },
       h('div', { class: 'stack' },
         h('div', { class: 'item__top' },

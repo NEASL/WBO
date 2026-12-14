@@ -1,4 +1,4 @@
-import { renderShell, loadData, store, h, url, parseDate, today, daysBetween, fmtDate, progressBar, showError, keepFocus } from '../core.js';
+import { renderShell, loadData, store, h, url, parseDate, today, daysBetween, fmtDate, progressBar, showError, keepFocus, timeLeft, everyMinute } from '../core.js';
 import { planContext, renderTask, isDayDone, startButton } from '../plan-tasks.js';
 import { loadBank } from '../problems.js';
 import { stackedBar, topicMix, weakTopicBars, pointsSplit } from '../charts.js';
@@ -11,14 +11,21 @@ async function main() {
   const { plan, config } = ctx;
   const slot = (name) => document.querySelector(`[data-slot="${name}"]`);
 
-  // Countdown to the two events.
-  slot('countdown').replaceChildren(...config.events.map((e) => {
-    const d = daysBetween(today(), parseDate(e.date));
-    const big = d > 0 ? String(d) : d === 0 ? 'Today' : '✓';
-    return h('div', { class: 'card' },
-      h('span', { class: 'big' }, big),
-      h('div', {}, h('strong', {}, d > 0 ? `${d === 1 ? 'day' : 'days'} to ${e.label}` : e.name),
-        h('div', { class: 'small muted' }, `${fmtDate(parseDate(e.date))} · ${e.note}`)));
+  // Countdown to the two events: days in big, then days, hours and minutes. It updates every minute.
+  const counts = config.events.map((e) => {
+    const num = h('span', { class: 'count__num' }); const unit = h('span', { class: 'count__unit' });
+    const title = h('strong', {}); const live = h('div', { class: 'count__live', 'aria-live': 'off' });
+    const card = h('div', { class: 'card count' }, h('div', { class: 'count__big' }, num, unit),
+      h('div', { class: 'count__body' }, title, live, h('div', { class: 'small muted' }, `${fmtDate(parseDate(e.date))} · ${e.note}`)));
+    return { e, num, unit, title, live, card };
+  });
+  slot('countdown').replaceChildren(...counts.map((c) => c.card));
+  everyMinute(() => counts.forEach(({ e, num, unit, title, live }) => {
+    const t = timeLeft(e.date);
+    num.textContent = t.past ? '✓' : String(t.days);
+    unit.textContent = t.past ? 'done' : t.today ? 'today' : t.days === 1 ? 'day' : 'days';
+    title.textContent = t.past || t.today ? e.name : `to ${e.label}`;
+    live.textContent = t.past ? 'Done.' : t.today ? 'It is today. Good luck!' : `${t.days} d ${t.hours} h ${t.minutes} min left`;
   }));
 
   function render() {

@@ -176,36 +176,36 @@ export function showError(err) {
 }
 
 /* ---------------- Colour theme ---------------- */
-// 'auto' follows the device; 'light' and 'dark' are the learner's pick (assets/js/theme.js applies it early).
+// Dark is the default. The theme button switches to light and back; the pick is stored per browser.
+// assets/js/theme.js applies a stored "light" before the page paints.
 const THEME_KEY = 'wobprep.theme';
-const THEMES = ['auto', 'light', 'dark'];
-const THEME_NAME = { auto: 'Auto (like your device)', light: 'Light', dark: 'Dark' };
 export function getTheme() {
-  try { const t = localStorage.getItem(THEME_KEY); return t === 'light' || t === 'dark' ? t : 'auto'; } catch { return 'auto'; }
+  try { return localStorage.getItem(THEME_KEY) === 'light' ? 'light' : 'dark'; } catch { return 'dark'; }
 }
 function applyTheme(t) {
-  if (t === 'auto') document.documentElement.removeAttribute('data-theme');
-  else document.documentElement.dataset.theme = t;
+  if (t === 'light') document.documentElement.dataset.theme = 'light';
+  else document.documentElement.removeAttribute('data-theme');
 }
 export function setTheme(t) {
-  try { if (t === 'auto') localStorage.removeItem(THEME_KEY); else localStorage.setItem(THEME_KEY, t); } catch { /* not saved */ }
+  try { if (t === 'light') localStorage.setItem(THEME_KEY, 'light'); else localStorage.removeItem(THEME_KEY); } catch { /* not saved */ }
   applyTheme(t);
 }
 const ICON_ATTRS = { viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor', 'stroke-width': '2', 'stroke-linecap': 'round', 'stroke-linejoin': 'round', 'aria-hidden': 'true' };
-function themeIcon(t) {
-  if (t === 'light') return svg('svg', ICON_ATTRS, svg('circle', { cx: 12, cy: 12, r: 4 }), svg('path', { d: 'M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4' }));
-  if (t === 'dark') return svg('svg', ICON_ATTRS, svg('path', { d: 'M20.5 14.2A8.5 8.5 0 1 1 9.8 3.5a6.6 6.6 0 0 0 10.7 10.7z' }));
-  return svg('svg', ICON_ATTRS, svg('circle', { cx: 12, cy: 12, r: 8.5 }), svg('path', { d: 'M12 3.5a8.5 8.5 0 0 1 0 17z', fill: 'currentColor', stroke: 'none' }));
-}
+const ICONS = {
+  sun: () => svg('svg', ICON_ATTRS, svg('circle', { cx: 12, cy: 12, r: 4 }), svg('path', { d: 'M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4' })),
+  moon: () => svg('svg', ICON_ATTRS, svg('path', { d: 'M20.5 14.2A8.5 8.5 0 1 1 9.8 3.5a6.6 6.6 0 0 0 10.7 10.7z' })),
+  menu: () => svg('svg', ICON_ATTRS, svg('path', { d: 'M4 7h16M4 12h16M4 17h16' })),
+  close: () => svg('svg', ICON_ATTRS, svg('path', { d: 'M6 6l12 12M18 6L6 18' })),
+};
 function themeButton() {
-  const btn = h('button', { type: 'button', class: 'theme-toggle', 'data-focus-key': 'theme-toggle' });
+  const btn = h('button', { type: 'button', class: 'icon-btn theme-toggle', 'data-focus-key': 'theme-toggle' });
   const draw = () => {
-    const t = getTheme(); const next = THEMES[(THEMES.indexOf(t) + 1) % THEMES.length];
-    btn.setAttribute('aria-label', `Colour theme: ${THEME_NAME[t]}. Press for ${THEME_NAME[next]}.`);
-    btn.title = `Theme: ${THEME_NAME[t]}`;
-    btn.replaceChildren(themeIcon(t));
+    const dark = getTheme() === 'dark';
+    btn.setAttribute('aria-label', dark ? 'Colour theme: dark. Switch to light.' : 'Colour theme: light. Switch to dark.');
+    btn.title = dark ? 'Switch to light' : 'Switch to dark';
+    btn.replaceChildren(dark ? ICONS.moon() : ICONS.sun());
   };
-  btn.addEventListener('click', () => { setTheme(THEMES[(THEMES.indexOf(getTheme()) + 1) % THEMES.length]); draw(); });
+  btn.addEventListener('click', () => { setTheme(getTheme() === 'dark' ? 'light' : 'dark'); draw(); });
   window.addEventListener('storage', (e) => { if (e.key === THEME_KEY) { applyTheme(getTheme()); draw(); } });
   draw();
   return btn;
@@ -214,6 +214,30 @@ function brandMark() {
   return svg('svg', { viewBox: '0 0 32 32', 'aria-hidden': 'true' },
     svg('rect', { width: 32, height: 32, rx: 8, class: 'brand__mark' }),
     svg('path', { d: 'M10 8h12v3.2h-7.6l5.2 4.8-5.2 4.8H22V24H10v-2.6l6-5.4-6-5.4z', class: 'brand__letter' }));
+}
+
+/* ---------------- Time left ---------------- */
+/** Time from now until the start of a date (local midnight): { days, hours, minutes, past, today }. */
+export function timeLeft(iso, now = new Date()) {
+  const ms = parseDate(iso) - now;
+  const mins = Math.max(0, Math.floor(ms / 60000));
+  return { days: Math.floor(mins / 1440), hours: Math.floor((mins % 1440) / 60), minutes: mins % 60,
+    today: ms <= 0 && ms > -86400000, past: ms <= -86400000 };
+}
+/** Run fn now and then every minute, so countdowns stay right while the page is open. */
+export function everyMinute(fn) {
+  fn();
+  setTimeout(() => { fn(); setInterval(fn, 60000); }, 60000 - (Date.now() % 60000) + 50);
+}
+async function fillHeaderCount(wide, menu) {
+  const { events } = await loadData('config');
+  const wob = events.find((e) => e.id === 'wob'); const internal = events.find((e) => e.id === 'internal');
+  const say = (e) => { const t = timeLeft(e.date); return t.past ? null : t.today ? 'today' : `${t.days} day${t.days === 1 ? '' : 's'}`; };
+  everyMinute(() => {
+    const w = wob && say(wob); const i = internal && say(internal);
+    fill(wide, w ? [h('b', {}, w), ' to the WOB'] : null);
+    fill(menu, [i ? [h('b', {}, i), ' to the internal round'] : null, w && i ? ' · ' : null, w ? [h('b', {}, w), ' to the WOB'] : null]);
+  });
 }
 
 /* ---------------- Page shell ---------------- */
@@ -228,11 +252,27 @@ export function renderShell() {
   const active = path.includes('/lessons/') ? 'topics.html' : file;
   const header = document.querySelector('[data-shell="header"]');
   if (header) {
+    // Wide screens: the pages in a row. Compact screens (under 900 px): a menu button opens them as a grid.
+    const menuCount = h('div', { class: 'nav__count', 'aria-live': 'polite' });
+    const nav = h('nav', { class: 'nav', id: 'site-nav', 'aria-label': 'Main' }, menuCount,
+      NAV.map(([href, label]) => h('a', { href: url(href), 'aria-current': href === active ? 'page' : null }, label)));
+    const wideCount = h('span', { class: 'hdr-count' });
+    const menu = h('button', { type: 'button', class: 'icon-btn menu-toggle', 'aria-controls': 'site-nav', 'aria-expanded': 'false', 'aria-label': 'Open the menu' }, ICONS.menu());
+    const setOpen = (open) => {
+      header.classList.toggle('is-open', open);
+      menu.setAttribute('aria-expanded', String(open));
+      menu.setAttribute('aria-label', open ? 'Close the menu' : 'Open the menu');
+      menu.replaceChildren(open ? ICONS.close() : ICONS.menu());
+    };
+    menu.addEventListener('click', () => setOpen(!header.classList.contains('is-open')));
+    nav.addEventListener('click', (e) => { if (e.target.closest('a')) setOpen(false); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && header.classList.contains('is-open')) { setOpen(false); menu.focus(); } });
+    // composedPath() is fixed when the tap starts, so a redrawn icon still counts as inside the header.
+    document.addEventListener('click', (e) => { if (!e.composedPath().includes(header)) setOpen(false); });
+    window.matchMedia('(min-width: 900px)').addEventListener('change', (m) => { if (m.matches) setOpen(false); });
     header.replaceChildren(h('div', { class: 'wrap' },
-      h('a', { class: 'brand', href: url('index.html') }, brandMark(), 'WOB prep'),
-      h('nav', { class: 'nav', 'aria-label': 'Main' },
-        NAV.map(([href, label]) => h('a', { href: url(href), 'aria-current': href === active ? 'page' : null }, label))),
-      themeButton()));
+      h('a', { class: 'brand', href: url('index.html') }, brandMark(), 'WOB prep'), nav, wideCount, themeButton(), menu));
+    fillHeaderCount(wideCount, menuCount).catch(() => {});
   }
   const footer = document.querySelector('[data-shell="footer"]');
   if (footer) {

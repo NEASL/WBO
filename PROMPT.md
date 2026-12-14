@@ -35,7 +35,7 @@ You work on this repository: a study website that prepares me for the **WOB 2027
 - Every lesson: toy example → idea → see it (widget) → core example (stepper) → check (quiz) → practice (2009–2016 problems) → recap (toolbox line). At least one picture.
 - Gradual: level 1, 2, 3. Only tools from prerequisite lessons.
 - Short sentences (never over 25 words). No "obviously" or "clearly".
-- No frameworks, outside scripts, fonts or images. No new colours. Relative paths only.
+- No frameworks, outside scripts or images. The design is locked: dark by default, tokens only, no new colours or fonts (`docs/DESIGN_SYSTEM.md`). Relative paths only.
 - Never rename ids. Never use the 2017–2026 first-round papers or mock closing problems in lessons.
 - Ask me before you change the plan's dates, the mock papers or the order of lessons. Put such questions in `docs/BACKLOG.md` under "Questions for the learner".
 

@@ -260,7 +260,7 @@ Do not translate the official Dutch solution sentence by sentence. Use it only t
 - [ ] Only tools from prerequisite lessons are used.
 - [ ] Every number was checked with a script.
 - [ ] No sentence over 25 words. No "obviously" or "clearly".
-- [ ] All colours come from tokens. The SVGs have `role="img"` and an `aria-label`.
+- [ ] All colours come from tokens. The SVGs have `role="img"` and an `aria-label`. The pictures read well in dark (the default) and in light.
 - [ ] English only: no Dutch words or links.
 - [ ] `make finish ID=...` passed, and `make check` passes.
 - [ ] You looked at the page at full width and at phone width.

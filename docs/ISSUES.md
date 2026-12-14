@@ -15,6 +15,11 @@ None.
 
 ## Fixed
 
+### I-007 · fixed 14 Dec 2026 · The phone menu closed as soon as it opened
+Problem: tapping the menu icon opened the menu, and the "tap outside closes it" rule closed it again: the icon was redrawn during the tap, so the tap looked like it came from outside.
+Fix: the outside check uses `e.composedPath()` (fixed when the tap starts), and icons inside buttons ignore taps (`pointer-events: none`).
+Remember: test menus with a real tap on the icon (Playwright `tap()` with a phone device), not `button.click()` in code.
+
 ### I-001 · fixed 14 Dec 2026 · Push refused with HTTP 403
 Problem: every `git push` failed: Claude had no write access to the repository.
 Fix: the learner connected the Claude GitHub App; then `make push` worked.

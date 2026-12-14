@@ -39,8 +39,8 @@ Act like the owner, not a visitor.
 5. **Visual and interactive.** At least one picture (inline SVG) and one widget the learner can change.
 6. **Gradual.** Level 1, then 2, then 3. Only use tools from the prerequisite lessons.
 7. **Check every number** with a short script before you publish it.
-8. **No build step, no outside code.** Plain HTML, CSS, JavaScript modules and JSON. No frameworks, CDNs, web fonts or outside images. Relative paths only.
-9. **Design tokens only.** No new colours, fonts or decoration.
+8. **No build step, no outside code.** Plain HTML, CSS, JavaScript modules and JSON. No frameworks, CDNs or outside images. The one web font (Inter) is self-hosted in `site/assets/fonts/`. Relative paths only.
+9. **The design is locked** (`docs/DESIGN_SYSTEM.md`): dark by default, tokens only, no new colours, fonts or decoration. `make check` fails if the tokens or the font change; change them only when the learner asks.
 10. **Never rename ids** (`C1`, `D1`, `R1-2019`, `R1-2012-A5`): the learner's progress is stored under them.
 11. **Keep mock papers unseen.** Lessons and practice use the 2009–2016 papers only.
 

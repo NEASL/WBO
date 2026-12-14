@@ -1,4 +1,4 @@
-import { renderShell, loadData, store, h, parseDate, fmtDate, showError, keepFocus } from '../core.js';
+import { renderShell, loadData, store, h, fill, parseDate, fmtDate, showError, keepFocus, timeLeft, everyMinute } from '../core.js';
 import { planContext, renderTask, isDayDone, taskKey, startButton } from '../plan-tasks.js';
 
 renderShell();
@@ -11,6 +11,15 @@ async function main() {
   const timeline = document.querySelector('[data-slot="timeline"]');
   const weeksBox = document.querySelector('[data-slot="weeks"]');
   const eventAfter = Object.fromEntries(config.events.map((e) => [e.afterDay, e]));
+
+  // Time left until the two real events, kept up to date while the page is open.
+  const left = document.querySelector('[data-slot="timeleft"]');
+  if (left) {
+    everyMinute(() => fill(left, config.events.map((e) => {
+      const t = timeLeft(e.date);
+      return h('span', {}, t.past ? `${e.name}: done` : t.today ? [h('b', {}, 'Today'), `: ${e.name}`] : [h('b', {}, `${t.days} day${t.days === 1 ? '' : 's'}`), ` to ${e.label}`]);
+    })));
+  }
 
   function render() {
     const next = plan.days.find((d) => !isDayDone(d));

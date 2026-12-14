@@ -87,7 +87,7 @@ def main():
     failures = []
     with sync_playwright() as pw:
         browser = launch(pw, args.chrome)
-        for width, tag in ((1280, "desktop"), (390, "mobile")):
+        for width, tag in ((1280, "desktop"), (768, "tablet"), (390, "mobile")):
             ctx = browser.new_context(viewport={"width": width, "height": 900})
             for path in pages():
                 page = ctx.new_page()

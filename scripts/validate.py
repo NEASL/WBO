@@ -446,12 +446,46 @@ def check_css():
     without_tokens = re.sub(r":root[^{]*\{[^}]*\}", "", css)  # :root, :root[data-theme=...], :root:not(...)
     for m in re.finditer(r"#[0-9a-fA-F]{3,8}\b", without_tokens):
         err("assets/css/style.css", f"colour {m.group(0)} outside :root; add a token instead")
-    # Dark mode is written twice: for the device setting and for the learner's pick. Keep them the same.
-    blocks = [re.sub(r"\s+", " ", b).strip() for b in re.findall(r":root(?::not\(\[data-theme=\"light\"\]\)|\[data-theme=\"dark\"\])\s*\{([^}]*)\}", css)]
-    if len(blocks) != 2:
-        err("assets/css/style.css", "needs two dark-theme blocks: :root:not([data-theme=\"light\"]) in the dark media query, and :root[data-theme=\"dark\"]")
-    elif blocks[0] != blocks[1]:
-        err("assets/css/style.css", "the two dark-theme blocks differ; keep them identical")
+    check_design(css)
+
+
+# The design is locked (docs/DESIGN_SYSTEM.md, section 1): the font and the two token blocks of style.css.
+# Change them only when the learner asks. Then run: python3 scripts/validate.py --lock  and paste the new value here.
+DESIGN_LOCK = "6b0adc66a2c11c6e"
+
+
+def design_blocks(css):
+    font = re.findall(r"@font-face\s*\{[^}]*\}", css)
+    dark = re.findall(r"(?m)^:root\s*\{[^}]*\}", css)
+    light = re.findall(r':root\[data-theme="light"\]\s*\{[^}]*\}', css)
+    return font, dark, light
+
+
+def design_hash(css):
+    import hashlib
+    font, dark, light = design_blocks(css)
+    return hashlib.sha256(re.sub(r"\s+", " ", " ".join(font + dark + light)).encode()).hexdigest()[:16]
+
+
+def check_design(css):
+    where = "assets/css/style.css"
+    font, dark, light = design_blocks(css)
+    if len(dark) != 1 or len(light) != 1:
+        err(where, 'needs one :root block (the dark default) and one :root[data-theme="light"] block')
+        return
+    if "prefers-color-scheme" in css:
+        err(where, "no automatic theme: dark is the default, light only by the theme button (DECISIONS.md, D21)")
+    names = lambda block: set(re.findall(r"(--[a-z0-9-]+)\s*:", block))
+    colour = lambda block: {n for n, v in re.findall(r"(--[a-z0-9-]+)\s*:\s*([^;]+);", block) if re.match(r"\s*(#|rgba?\(|\d+(px)? \d)", v) or n.startswith("--shadow")}
+    missing = colour(dark[0]) - names(light[0])
+    extra = names(light[0]) - names(dark[0])
+    if missing:
+        err(where, f"the light theme lacks {sorted(missing)}: every colour token needs a light value too")
+    if extra:
+        err(where, f"the light theme has tokens that the dark theme lacks: {sorted(extra)}")
+    if design_hash(css) != DESIGN_LOCK:
+        err(where, "the design tokens or the font changed, but the design is locked (docs/DESIGN_SYSTEM.md, section 1). "
+                   "Undo the change. Only if the learner asked for it: run python3 scripts/validate.py --lock and update DESIGN_LOCK")
 
 
 def check_js():
@@ -600,4 +634,7 @@ def main():
 
 
 if __name__ == "__main__":
+    if "--lock" in sys.argv:
+        print(design_hash((SITE / "assets" / "css" / "style.css").read_text(encoding="utf-8")))
+        sys.exit(0)
     sys.exit(main())

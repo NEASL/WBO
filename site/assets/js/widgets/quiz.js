@@ -63,7 +63,7 @@ export default function mount(el, { h }) {
       answerBox.append(...buttons, reveal);
     } else {
       const input = h('input', { type: 'text', inputmode: 'decimal', autocomplete: 'off', 'aria-label': `Answer to question ${i + 1}`, placeholder: 'Your answer' });
-      const check = h('button', { type: 'button', class: 'btn btn--small btn--primary' }, 'Check');
+      const check = h('button', { type: 'button', class: 'btn btn--small' }, 'Check');
       const run = () => finish(isRight(input.value, accepted), input.value.trim());
       check.addEventListener('click', run);
       input.addEventListener('keydown', (e) => { if (e.key === 'Enter') run(); });

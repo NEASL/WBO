@@ -92,3 +92,7 @@ Short records of choices that shape the repo. Do not undo one without a good rea
 **Choice:** asked by the learner. The Plan page and Home show "Day N" only; each day has a Start button and the Plan page has a numbered day picker. The dates stay in `plan.json` for agents.
 **Why:** the learner chooses when to study; a missed calendar date should never make the plan feel late.
 
+## D21. Design v2: dark by default, compact screens, countdown, locked (14 Dec 2026)
+**Choice:** asked by the learner. Dark is the default; the automatic theme of D18 is gone, and the header button switches to light and back. Hairline dividers, tints instead of solid colour, one primary button per area. Under 900 px a menu button opens the pages as a grid. A live countdown on Home, Plan and in the header. The Apple system font on Apple devices, self-hosted Inter elsewhere (the one exception to "no web fonts"). The font and tokens are locked by `make check` (`DESIGN_LOCK`).
+**Why:** a calm, modern site that stays clear on an iPhone and an iPad mini, and stays the same for every agent run.
+
