@@ -331,6 +331,11 @@ input:focus-visible, select:focus-visible, textarea:focus-visible { outline: non
 .drag-ring { fill: none; stroke: none; }
 .drag-handle:focus-visible .drag-ring { stroke: var(--accent); stroke-width: 3; }
 
+/* A clickable part of an SVG picture (for example the next number in factor-tree) */
+.svg-button { cursor: pointer; outline: none; }
+.svg-button:hover circle { stroke-width: 4; }
+.svg-button:focus-visible circle { stroke: var(--accent); stroke-width: 5; }
+
 /* ---------- Timer ---------- */
 .clock { font-family: var(--mono); font-size: 3rem; font-weight: 700; line-height: 1; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
 .clock--small { font-size: 1.8rem; }

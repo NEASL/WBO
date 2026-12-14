@@ -26,6 +26,10 @@
         {
           "text": "Lesson N1: Digits and place value",
           "href": "lessons/number-1-digits-place.html"
+        },
+        {
+          "text": "Lesson N2: Divisibility and primes",
+          "href": "lessons/number-2-divisibility-primes.html"
         }
       ]
     }

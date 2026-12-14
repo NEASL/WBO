@@ -509,16 +509,18 @@
         "number of divisors"
       ],
       "widgetIdea": "Factor tree builder: split a number until only primes are left.",
-      "prereq": [],
+      "prereq": [
+        "C1"
+      ],
       "sources": [
         {
           "resource": "alcumus",
           "note": "choose a number theory topic"
         }
       ],
-      "status": "planned",
-      "file": null,
-      "toolbox": null
+      "status": "ready",
+      "file": "lessons/number-2-divisibility-primes.html",
+      "toolbox": "Split into primes. Divisors: add 1 to each power, then multiply. Tests: last digits for 2, 4, 5, 8; digit sum for 3, 9; + − + − for 11."
     },
     {
       "id": "N3",

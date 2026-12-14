@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>N2 Divisibility and primes · WOB prep</title>
+  <meta name="description" content="Fast tests for 2, 3, 4, 5, 8, 9 and 11. Split a number into primes, and count its divisors without listing them.">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <script src="../assets/js/theme.js"></script>
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <script type="module" src="../assets/js/pages/lesson.js"></script>
+</head>
+<body data-unit="N2">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header" data-shell="header"></header>
+  <main id="main" class="lesson" data-topic="number">
+    <div class="wrap narrow">
+
+      <section data-section="intro">
+        <p class="eyebrow"><a href="../topics.html#number">Number theory</a> · Lesson N2 · Level 1</p>
+        <h1>Divisibility and primes</h1>
+        <p class="lead">Goal: Test divisibility fast and split numbers into primes.</p>
+        <div data-slot="meta"></div>
+      </section>
+
+      <section data-section="toy">
+        <h2><span class="num">1</span> Toy example</h2>
+        <p>You bake 12 cookies. You want to share them fairly: everyone gets the same number, and none are left. Among how many people can you share them?</p>
+        <figure class="figure">
+          <svg viewBox="0 0 640 210" role="img" aria-label="12 cookies laid out as rectangles: 1 row of 12, 2 rows of 6, and 3 rows of 4.">
+            <g class="d-soft" style="--tc:var(--t-algebra)"><circle cx="40" cy="40" r="10"/><circle cx="66" cy="40" r="10"/><circle cx="92" cy="40" r="10"/><circle cx="118" cy="40" r="10"/><circle cx="144" cy="40" r="10"/><circle cx="170" cy="40" r="10"/><circle cx="196" cy="40" r="10"/><circle cx="222" cy="40" r="10"/><circle cx="248" cy="40" r="10"/><circle cx="274" cy="40" r="10"/><circle cx="300" cy="40" r="10"/><circle cx="326" cy="40" r="10"/></g>
+            <g class="d-soft" style="--tc:var(--t-algebra)"><circle cx="40" cy="116" r="10"/><circle cx="66" cy="116" r="10"/><circle cx="92" cy="116" r="10"/><circle cx="118" cy="116" r="10"/><circle cx="144" cy="116" r="10"/><circle cx="170" cy="116" r="10"/><circle cx="40" cy="142" r="10"/><circle cx="66" cy="142" r="10"/><circle cx="92" cy="142" r="10"/><circle cx="118" cy="142" r="10"/><circle cx="144" cy="142" r="10"/><circle cx="170" cy="142" r="10"/></g>
+            <g class="d-soft" style="--tc:var(--t-algebra)"><circle cx="380" cy="104" r="10"/><circle cx="406" cy="104" r="10"/><circle cx="432" cy="104" r="10"/><circle cx="458" cy="104" r="10"/><circle cx="380" cy="130" r="10"/><circle cx="406" cy="130" r="10"/><circle cx="432" cy="130" r="10"/><circle cx="458" cy="130" r="10"/><circle cx="380" cy="156" r="10"/><circle cx="406" cy="156" r="10"/><circle cx="432" cy="156" r="10"/><circle cx="458" cy="156" r="10"/></g>
+            <g class="d-text">
+              <text x="372" y="45">1 × 12: shares of 1 or 12</text>
+              <text x="40" y="186">2 × 6: shares of 2 or 6</text>
+              <text x="380" y="198">3 × 4: shares of 3 or 4</text>
+            </g>
+          </svg>
+          <figcaption>Each rectangle of cookies gives two fair shares. 2 rows of 6: 2 people get 6 each, or 6 people get 2 each.</figcaption>
+        </figure>
+        <p>You can share them among <span class="answer">1, 2, 3, 4, 6 or 12 people</span>. These are the <dfn>divisors</dfn> of 12: the numbers that divide 12 with nothing left over. Never 5, 7, 8, 9, 10 or 11 people.</p>
+      </section>
+
+      <section data-section="idea">
+        <h2><span class="num">2</span> The idea</h2>
+        <div class="rule">Split a number into primes: 12 = 2 × 2 × 3. Every divisor of 12 is made from some of these primes, and nothing else.</div>
+        <p>A <dfn>prime</dfn> is a whole number above 1 with only two divisors: 1 and itself. The first primes are 2, 3, 5, 7, 11 and 13. The number 1 is not a prime. Look at the toy: 4 = 2 × 2 and 6 = 2 × 3 are made from the primes of 12.</p>
+        <p><strong>Split into primes.</strong> Split off the smallest prime, again and again: 72 = 2 × 36 = 2 × 2 × 18 = … = 2 × 2 × 2 × 3 × 3. We write this as 2³ × 3² (2³ means 2 × 2 × 2).</p>
+        <p><strong>Count the divisors.</strong> A divisor of 72 uses 0, 1, 2 or 3 twos (4 choices), and 0, 1 or 2 threes (3 choices). Multiply, as in lesson C1: 4 × 3 = 12 divisors.</p>
+        <figure class="figure">
+          <svg viewBox="0 0 640 210" role="img" aria-label="A table of the 12 divisors of 72. Rows: 1, 2, 4, 8, the powers of 2. Columns: 1, 3, 9, the powers of 3. Each cell is row times column.">
+            <text x="264" y="14" text-anchor="middle" class="d-text d-text--muted" style="font-size:12px">times a power of 3</text>
+            <text x="178" y="128" text-anchor="end" class="d-text d-text--muted" style="font-size:12px">a power of 2</text>
+            <text x="264" y="36" text-anchor="middle" class="d-text" style="font-weight:700;fill:var(--t-geometry)">1</text>
+            <text x="344" y="36" text-anchor="middle" class="d-text" style="font-weight:700;fill:var(--t-geometry)">3</text>
+            <text x="424" y="36" text-anchor="middle" class="d-text" style="font-weight:700;fill:var(--t-geometry)">9</text>
+            <text x="206" y="70" text-anchor="middle" class="d-text" style="font-weight:700;fill:var(--t-counting)">1</text>
+            <rect x="228" y="48" width="72" height="30" rx="6" class="d-box"/>
+            <text x="264" y="69" text-anchor="middle" class="d-text">1</text>
+            <rect x="308" y="48" width="72" height="30" rx="6" class="d-box"/>
+            <text x="344" y="69" text-anchor="middle" class="d-text">3</text>
+            <rect x="388" y="48" width="72" height="30" rx="6" class="d-box"/>
+            <text x="424" y="69" text-anchor="middle" class="d-text">9</text>
+            <text x="206" y="108" text-anchor="middle" class="d-text" style="font-weight:700;fill:var(--t-counting)">2</text>
+            <rect x="228" y="86" width="72" height="30" rx="6" class="d-box"/>
+            <text x="264" y="107" text-anchor="middle" class="d-text">2</text>
+            <rect x="308" y="86" width="72" height="30" rx="6" class="d-box"/>
+            <text x="344" y="107" text-anchor="middle" class="d-text">6</text>
+            <rect x="388" y="86" width="72" height="30" rx="6" class="d-box"/>
+            <text x="424" y="107" text-anchor="middle" class="d-text">18</text>
+            <text x="206" y="146" text-anchor="middle" class="d-text" style="font-weight:700;fill:var(--t-counting)">4</text>
+            <rect x="228" y="124" width="72" height="30" rx="6" class="d-box"/>
+            <text x="264" y="145" text-anchor="middle" class="d-text">4</text>
+            <rect x="308" y="124" width="72" height="30" rx="6" class="d-box"/>
+            <text x="344" y="145" text-anchor="middle" class="d-text">12</text>
+            <rect x="388" y="124" width="72" height="30" rx="6" class="d-box"/>
+            <text x="424" y="145" text-anchor="middle" class="d-text">36</text>
+            <text x="206" y="184" text-anchor="middle" class="d-text" style="font-weight:700;fill:var(--t-counting)">8</text>
+            <rect x="228" y="162" width="72" height="30" rx="6" class="d-box"/>
+            <text x="264" y="183" text-anchor="middle" class="d-text">8</text>
+            <rect x="308" y="162" width="72" height="30" rx="6" class="d-box"/>
+            <text x="344" y="183" text-anchor="middle" class="d-text">24</text>
+            <rect x="388" y="162" width="72" height="30" rx="6" class="d-box"/>
+            <text x="424" y="183" text-anchor="middle" class="d-text">72</text>
+            <text x="500" y="110" class="d-text" style="font-weight:700">4 × 3 = 12</text>
+            <text x="500" y="130" class="d-text d-text--muted">divisors of 72</text>
+          </svg>
+          <figcaption>Every divisor of 72 = 2³ × 3² is a power of 2 (row) times a power of 3 (column). 4 rows × 3 columns = 12 divisors.</figcaption>
+        </figure>
+        <p><strong>Fast tests.</strong> They tell you which small primes to try, without dividing.</p>
+        <div class="table-scroll">
+          <table class="table">
+            <thead><tr><th scope="col">Divisible by</th><th scope="col">Test</th><th scope="col">Example</th></tr></thead>
+            <tbody>
+              <tr><td>2 and 5</td><td>the last digit (2: even; 5: 0 or 5)</td><td>1358 ends in 8, so it is even</td></tr>
+              <tr><td>4</td><td>the last 2 digits</td><td>7316: 16 = 4 × 4, so yes</td></tr>
+              <tr><td>8</td><td>the last 3 digits</td><td>5128: 128 = 8 × 16, so yes</td></tr>
+              <tr><td>3 and 9</td><td>the digit sum (lesson N1)</td><td>4725: 4 + 7 + 2 + 5 = 18, so both</td></tr>
+              <tr><td>11</td><td>add and subtract the digits in turn: + − + −</td><td>9163: 9 − 1 + 6 − 3 = 11, so yes</td></tr>
+              <tr><td>6</td><td>the tests for 2 and for 3</td><td>522: even, digit sum 9, so yes</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>Why the end digits? 100 is a multiple of 4, and 1000 is a multiple of 8. So the digits in front of them do not matter. For 11, the result of + − + − must be 0, 11, 22, and so on (or minus these).</p>
+      </section>
+
+      <section data-section="see">
+        <h2><span class="num">3</span> See it</h2>
+        <p>Pick a number. Press <em>Split</em> until only primes are left. Then look at the table under the tree: it lists every divisor. Try 60, then 360.</p>
+        <div data-widget="factor-tree" data-n="60" data-presets="12,60,72,84,360"></div>
+      </section>
+
+      <section data-section="core">
+        <h2><span class="num">4</span> Core example: count the divisors</h2>
+        <p>Counting divisors is a common A-problem. Press <em>Next step</em>.</p>
+        <div class="stepper" data-widget="stepper">
+          <div class="step">
+            <p><strong>Question.</strong> How many divisors does 1188 have? Count 1 and 1188 too.</p>
+          </div>
+          <div class="step">
+            <p><strong>Fast tests.</strong> 1188 ends in 88 = 4 × 22, so 4 divides it. The digit sum is 1 + 1 + 8 + 8 = 18, so 9 divides it. And 1 − 1 + 8 − 8 = 0, so 11 divides it too.</p>
+          </div>
+          <div class="step">
+            <p><strong>Split into primes.</strong> 1188 = 4 × 297, and 297 = 27 × 11. So 1188 = 2² × 3³ × 11. Check: 4 × 27 × 11 = 108 × 11 = 1188.</p>
+          </div>
+          <div class="step">
+            <p><strong>Count.</strong> A divisor uses 0, 1 or 2 twos (3 choices), 0 to 3 threes (4 choices), and 0 or 1 eleven (2 choices). So 1188 has 3 × 4 × 2 = <span class="answer">24 divisors</span>.</p>
+          </div>
+          <div class="step">
+            <p><strong>Check the method on a small case.</strong> 12 = 2² × 3 gives (2 + 1) × (1 + 1) = 6 divisors. The toy example found 6 too: 1, 2, 3, 4, 6 and 12.</p>
+          </div>
+        </div>
+      </section>
+
+      <section data-section="check">
+        <h2><span class="num">5</span> Check yourself</h2>
+        <div class="quiz" data-widget="quiz">
+          <div class="q" data-choices="3514|3516" data-answer="3516">
+            <p>1. Which number is divisible by 4: 3514 or 3516?</p>
+            <div class="explain"><p>3516. Look at the last 2 digits: 16 = 4 × 4, but 14 is not a multiple of 4.</p></div>
+          </div>
+          <div class="q" data-choices="Yes|No" data-answer="Yes">
+            <p>2. Is 8294 divisible by 11?</p>
+            <div class="explain"><p>Yes. 8 − 2 + 9 − 4 = 11, a multiple of 11. Indeed 8294 = 11 × 754.</p></div>
+          </div>
+          <div class="q" data-answer="9">
+            <p>3. How many divisors does 36 have?</p>
+            <div class="explain"><p>36 = 2² × 3², so (2 + 1) × (2 + 1) = 9: they are 1, 2, 3, 4, 6, 9, 12, 18 and 36.</p></div>
+          </div>
+          <div class="q" data-answer="4">
+            <p>4. What is the smallest number with exactly 3 divisors?</p>
+            <div class="explain"><p>4, with divisors 1, 2 and 4. The numbers 2 and 3 have only 2 divisors each.</p></div>
+          </div>
+          <div class="q" data-choices="Yes|No" data-answer="No">
+            <p>5. A number is divisible by 4 and by 6. Must it be divisible by 24?</p>
+            <div class="explain"><p>No. 12 is divisible by 4 and by 6, but not by 24. Use the primes: 4 = 2² and 6 = 2 × 3 only force 2² × 3 = 12.</p></div>
+          </div>
+        </div>
+      </section>
+
+      <section data-section="practice">
+        <h2><span class="num">6</span> Practice on real problems</h2>
+        <p>Real first-round problems about divisors and divisibility. Split into primes, or use a fast test. Give each problem at most 5 minutes.</p>
+        <div data-widget="practice-list" data-filter="topic=number&amp;from=2009&amp;to=2016&amp;ids=R1-2016-A3,R1-2009-A8,R1-2013-B1,R1-2016-B1"></div>
+      </section>
+
+      <section data-section="recap">
+        <h2><span class="num">7</span> Recap</h2>
+        <p class="toolbox">Split into primes. Divisors: add 1 to each power, then multiply. Tests: last digits for 2, 4, 5, 8; digit sum for 3, 9; + − + − for 11.</p>
+        <ul>
+          <li>Split off the smallest prime again and again. Then multiply the primes back to check.</li>
+          <li>A divisor uses some of the primes. Count the choices for each prime and multiply.</li>
+          <li>Use a fast test first: it tells you which prime to split off.</li>
+        </ul>
+        <div class="callout callout--trap">
+          <p><strong>Traps.</strong> 1 is not a prime. "Divisible by 4 and by 6" does not mean "divisible by 24": the primes only force 2² × 3 = 12.</p>
+        </div>
+      </section>
+
+      <div data-slot="end"></div>
+    </div>
+  </main>
+  <footer class="site-footer" data-shell="footer"></footer>
+</body>
+</html>
