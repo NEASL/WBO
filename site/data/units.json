@@ -321,9 +321,9 @@
           "note": "choose a geometry topic"
         }
       ],
-      "status": "planned",
-      "file": null,
-      "toolbox": null
+      "status": "ready",
+      "file": "lessons/geometry-2-area-cut.html",
+      "toolbox": "Triangle = base × height / 2. Same base and height, same area. Cut, move and fill."
     },
     {
       "id": "G3",

@@ -154,6 +154,7 @@ The "see it" section needs a widget where the learner **changes something and se
 | `wob-score` | `<div data-widget="wob-score" data-a="6" data-b="2" data-p="4"></div>` | Scores out of 46 |
 | `timer` | `<div data-widget="timer" data-minutes="25" data-label="A-sprint"></div>` | Timed sprints (used in S1) |
 | `triangle-angles` | `<div data-widget="triangle-angles" data-a="50" data-b="60"></div>` | Drag a corner: the angles change, the sum stays 180°; equal angles mark equal sides (G1) |
+| `shear-area` | `<div data-widget="shear-area" data-base="6" data-height="4" data-max-height="6"></div>` | Slide a triangle's top corner along a line: the area stays base × height / 2 (G2) |
 
 ### A new widget
 
