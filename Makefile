@@ -9,13 +9,8 @@ PORT ?= 8000
 help:            ## Show the commands
 	@grep -E '^[a-z]+:.*## ' Makefile | sed 's/:.*## /\t/' | expand -t 14
 
-setup:           ## Create .venv with Playwright and Chromium (once)
-	python3 -m venv .venv
-	.venv/bin/pip install --quiet --upgrade pip
-	.venv/bin/pip install --quiet -r requirements-dev.txt
-	@.venv/bin/python -m playwright install chromium >/dev/null 2>&1 && echo "Chromium installed." || \
-	  echo "Could not download Chromium. That is fine if Chrome is installed: the smoke test finds it (or set CHROME_PATH)."
-	@echo "Ready. Run: make check"
+setup:           ## Create .venv with Playwright and a browser (once; reuses a pre-installed browser)
+	@python3 scripts/setup.py
 
 serve:           ## Preview the site at http://localhost:8000
 	cd site && $(PY) -m http.server $(PORT)
@@ -49,9 +44,14 @@ check:           ## Everything before a commit: refresh STATUS.md, strict rules,
 links:           ## Open every outside link (needs internet)
 	@$(PY) scripts/check_links.py
 
-push:            ## End of a session: sync with main, check everything, push to main
+push:            ## End of a session: sync with main, check everything, push to main (and your branch)
+	@test -z "$$(git status --porcelain)" || { echo "Commit your work first (git status shows uncommitted changes)."; exit 1; }
 	git fetch origin main
 	git rebase origin/main
 	@$(MAKE) --no-print-directory check
-	@test -z "$$(git status --porcelain)" || { echo "Uncommitted changes (make check may have refreshed docs/STATUS.md). Commit them, then run make push again."; exit 1; }
+	@if [ -n "$$(git status --porcelain docs/STATUS.md)" ]; then git add docs/STATUS.md && git commit -q -m "Refresh docs/STATUS.md" && echo "Committed the refreshed docs/STATUS.md."; fi
+	@test -z "$$(git status --porcelain)" || { echo "make check changed files. Commit them, then run make push again."; exit 1; }
 	git push origin HEAD:main
+	@b=$$(git rev-parse --abbrev-ref HEAD); if [ "$$b" != main ] && [ "$$b" != HEAD ]; then \
+	  git push -u origin "$$b" -q 2>/dev/null && echo "Also pushed branch $$b." || echo "Note: branch $$b was not pushed. That is fine: main has the work."; fi
+	@echo "Done: main is up to date. The site publishes in a few minutes (Actions: Check and publish)."

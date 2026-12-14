@@ -38,6 +38,7 @@ scripts/                      Standard-library Python (smoke_test.py also needs 
   check_links.py              Opens every outside link (needs internet)
   next.py                     The to-do list, from the data (with today's date and the pace)
   status.py                   Writes docs/STATUS.md: done, next, open questions, last sessions
+  setup.py                    make setup: .venv with Playwright; reuses a pre-installed browser (cloud sessions)
   new.py                      Starts a lesson or a solution from its template
   finish.py                   Marks it ready, adds it to "What's new", runs the checks
   common.py                   Shared helpers

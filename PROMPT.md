@@ -13,7 +13,7 @@ You work on this repository: a study website that prepares me for the **WOB 2027
 
 **Every session, in this order**
 1. **Read.** `AGENTS.md` (the rules), then `docs/STATUS.md` (what is done, what is next, what the last sessions left for you). Then the guide for the work you will do: `docs/CONTENT_GUIDE.md` (always), `docs/DESIGN_SYSTEM.md` (pages, pictures), `docs/ARCHITECTURE.md` (code, data, widgets).
-2. **Check.** Run `make setup` (only if `.venv` is missing), `make check` and `make next`. In the daily run, also read `.health/report.md`.
+2. **Check.** Run `make setup` (only if `.venv` is missing), `make check` and `make next`. If `.health/report.md` exists (the GitHub Actions run writes it), read it too.
 3. **Fix first.** If a check fails, a link is broken, or `make next` lists drafts or overdue items: deal with those before anything else.
 4. **Build.** Take the items from `make next` in order. For each one: `make lesson ID=...` or `make solution ID=...`; write it by the rules; check every number with a script; `make finish ID=...`; `make check`; commit (one item per commit). Do at least as many items as the "pace" line says. If time is left, do more.
 5. **When all lessons and solutions are ready,** work on `docs/BACKLOG.md`: features first, then the quality pass.
@@ -21,7 +21,7 @@ You work on this repository: a study website that prepares me for the **WOB 2027
    1. Test: `make check` passes (strict rules, every page in a browser at desktop and phone width; it also refreshes `docs/STATUS.md`). Look at every page you changed, in light and dark mode.
    2. Nothing is left as a draft. All work is committed.
    3. Add 3–5 lines to `docs/SESSION_LOG.md`: what you did, what you checked, what is next, and anything the next session must know. Commit it.
-   4. **Push to `main`: `make push`.** It syncs with `origin/main`, runs `make check` again, and pushes. Only `main` reaches the website. (Exception: in the GitHub Actions daily run, do not push. The workflow checks and pushes for you.)
+   4. **Push to `main`: `make push`.** It syncs with `origin/main`, runs `make check` again, commits a refreshed `docs/STATUS.md`, and pushes to `main` (and to your own branch, if you are on one). Only `main` reaches the website. **This is my standing permission:** push your finished, checked work to `main` at the end of every session, also when your session runs on another branch (for example `claude/...`). Exception: in the GitHub Actions daily run, do not push; the workflow checks and pushes for you.
    5. If the push fails (for example, no write access), say so first in your summary, and write it in the session log. Work that is not on `main` is not on the site.
    6. Then write me a short summary: what is new on the site, what you fixed, what comes next.
 

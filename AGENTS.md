@@ -49,7 +49,7 @@ Run `make help` to see them all.
 
 | Command | What it does |
 |---|---|
-| `make setup` | Once: creates `.venv` with Playwright and a browser |
+| `make setup` | Once: creates `.venv` with Playwright; reuses a browser that is already installed, else downloads one |
 | `make next` | **Your to-do list**, in order, from the data |
 | `make lesson ID=G1` | Starts a lesson from the template (status: draft) |
 | `make solution ID=CP-2019` | Starts our own English solution of a closing problem |
@@ -62,7 +62,7 @@ Run `make help` to see them all.
 
 ## 5. How every session runs
 
-1. **Start.** Read `docs/STATUS.md`: what is done, what is next, and the last session log entries. Then `make setup` (first time only), `make check` and `make next`. In the daily run, also read `.health/report.md`.
+1. **Start.** Read `docs/STATUS.md`: what is done, what is next, and the last session log entries. Then `make setup` (first time only), `make check` and `make next`. If `.health/report.md` exists (the GitHub Actions run writes it), read it too.
 2. **Fix.** If anything is red or broken, fix it first and commit the fix.
 3. **Work.** Take the items from `make next`, in order: drafts first, then overdue, then the next ones. Do at least the number of items the "pace" line asks for.
 4. **Per item:**
