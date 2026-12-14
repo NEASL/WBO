@@ -21,9 +21,9 @@ Fix: the learner connected the Claude GitHub App; then `make push` worked.
 Remember: if a push fails, say so first in your summary and in the session log. Never end silently with unpushed work.
 
 ### I-002 · fixed 14 Dec 2026 · Publish failed: no artifact named "github-pages"
-Problem: `deploy-pages` could not find the page bundle that `upload-pages-artifact` had uploaded one second before. The check job had passed.
-Fix: none needed. It was a passing GitHub error; the next run published fine.
-Remember: when only the publish step fails like this, re-run the failed jobs (`gh api -X POST repos/NEASL/WBO/actions/runs/<run id>/rerun-failed-jobs`) before you change any workflow.
+Problem: `deploy-pages` could not find the page bundle that `upload-pages-artifact` had uploaded seconds before (2 of 5 runs on 14 Dec). The bundle was there a moment later.
+Fix: in `deploy.yml`, a failed first deploy now waits 30 seconds and tries once more.
+Remember: if the publish step still fails, re-run the failed jobs (`gh api -X POST repos/NEASL/WBO/actions/runs/<run id>/rerun-failed-jobs`) before you change the workflow again.
 
 ### I-003 · fixed 14 Dec 2026 · `make setup` downloaded a second browser
 Problem: cloud sessions already have Chromium for Playwright; a different Playwright version cannot use it.
