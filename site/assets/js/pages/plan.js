@@ -1,7 +1,9 @@
-import { renderShell, loadData, store, h, parseDate, today, sameDay, fmtDate, showError, keepFocus } from '../core.js';
-import { planContext, renderTask, isDayDone, taskKey } from '../plan-tasks.js';
+import { renderShell, loadData, store, h, parseDate, fmtDate, showError, keepFocus } from '../core.js';
+import { planContext, renderTask, isDayDone, taskKey, startButton } from '../plan-tasks.js';
 
 renderShell();
+
+const KIND = { learn: 'Learn', mock: 'Mock exam', review: 'Review', light: 'Light day', rest: 'Rest' };
 
 async function main() {
   const ctx = await planContext(loadData);
@@ -24,10 +26,10 @@ async function main() {
           return h('button', {
             type: 'button',
             class: `k-${d.kind}${done ? ' is-done' : ''}${next && d.id === next.id ? ' is-today' : ''}${i && weekStart.has(d.id) ? ' wk' : ''}`,
-            title: `Day ${d.day} · ${fmtDate(parseDate(d.date))} · ${d.title}`,
-            'aria-label': `Day ${d.day}: ${d.title}${done ? ', done' : ''}`,
-            onclick: () => document.getElementById(d.id)?.scrollIntoView({ behavior: 'smooth', block: 'start' }),
-          });
+            title: `Day ${d.day} · ${d.title}`,
+            'aria-label': `Day ${d.day}: ${d.title}${done ? ', done' : ''}${next && d.id === next.id ? ', next' : ''}`,
+            onclick: () => { const el = document.getElementById(d.id); el?.scrollIntoView({ behavior: 'smooth', block: 'start' }); el?.focus({ preventScroll: true }); },
+          }, String(d.day));
         })),
         ev ? h('span', { class: 'event' }, `${ev.id === 'wob' ? 'WOB' : 'Internal round'} · ${fmtDate(parseDate(ev.date), false)}`) : null);
     }));
@@ -51,7 +53,7 @@ async function main() {
 
   function dayCard(d, next) {
     const done = isDayDone(d);
-    const date = parseDate(d.date);
+    const isNext = next && d.id === next.id;
     const all = h('button', { type: 'button', class: 'btn btn--small btn--ghost', 'data-focus-key': `day:${d.id}` }, done ? 'Undo day' : 'Mark whole day done');
     all.addEventListener('click', () => {
       d.tasks.forEach((t, i) => {
@@ -59,16 +61,17 @@ async function main() {
         if (done && t.type === 'lesson') store.setMark(`unit:${t.unit}`, null);
       });
     });
-    return h('article', { class: `card day k-${d.kind}${done ? ' is-done' : ''}${next && d.id === next.id ? ' is-today' : ''}`, id: d.id, style: 'border-left:4px solid var(--kc)' },
-      h('div', { class: 'row row--between' },
-        h('span', { class: 'eyebrow', style: 'margin:0' },
-          `Day ${d.day} · ${fmtDate(date)}${sameDay(date, today()) ? ' · today' : ''} · ${d.minutes ? `about ${d.minutes} min` : 'rest'}`),
-        h('span', { class: 'row' }, done ? h('span', { class: 'tag tag--good' }, 'Done') : null,
-          next && d.id === next.id ? h('span', { class: 'tag tag--accent' }, 'Next step') : null)),
-      h('h3', { style: 'margin:6px 0 2px' }, d.title),
-      h('p', { class: 'muted', style: 'margin:0' }, d.goal),
+    return h('article', { class: `card day k-${d.kind}${done ? ' is-done' : ''}${isNext ? ' is-today' : ''}`, id: d.id, tabindex: '-1' },
+      h('div', { class: 'day__head' },
+        h('span', { class: 'day__no', 'aria-hidden': 'true' }, String(d.day)),
+        h('div', { class: 'day__title' },
+          h('span', { class: 'eyebrow', style: 'margin:0' }, `Day ${d.day} · ${KIND[d.kind]} · ${d.minutes ? `about ${d.minutes} min` : 'rest'}`),
+          h('h3', { style: 'margin:2px 0 0' }, d.title)),
+        h('span', { class: 'row' }, done ? h('span', { class: 'tag tag--good' }, '✓ Done') : null,
+          isNext ? h('span', { class: 'tag tag--accent' }, 'Next') : null)),
+      h('p', { class: 'muted', style: 'margin:var(--s2) 0 0' }, d.goal),
       h('ul', { class: 'tasks' }, d.tasks.map((_, i) => renderTask(d, i, ctx))),
-      h('div', { class: 'row', style: 'justify-content:flex-end' }, all));
+      h('div', { class: 'row row--between', style: 'margin-top:var(--s3)' }, startButton(d, ctx, { primary: Boolean(isNext) }) || h('span'), all));
   }
 
   function eventCard(ev) {

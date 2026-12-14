@@ -10,6 +10,8 @@ The plan lives in `site/data/plan.json`. The Plan page shows it. This file expla
 | Internal round | Wed 13 Jan 2027 | After Day 30. Format not confirmed; the plan assumes it is like WOB part 1 |
 | WOB 2027 | Fri 29 Jan 2027 | After Day 45. Hosted by IMC Trading |
 
+**Dates:** the site shows days by number only, so the learner can start any day when they like. The dates in this file and in `plan.json` pace the agents (`make next`), and show how the 45 days fit before the WOB.
+
 **Time budget:** about 60 minutes a day; 90–100 minutes on mock days; 30–40 minutes on light days; two rest days (25 Dec and 1 Jan).
 
 ## 2. The shape: learn a few tools, then test them

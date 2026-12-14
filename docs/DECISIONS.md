@@ -88,3 +88,7 @@ Short records of choices that shape the repo. Do not undo one without a good rea
 **Choice:** asked by the learner. Commit messages are a subject and a short description: no links, no trailer lines (`make push` strips them). Only `main` on GitHub. Technical problems go to `docs/ISSUES.md`, with a "Remember" line. The learner's requests go to `docs/BACKLOG.md`, section 1, and come first. `make check` fails on stray files. AGENTS.md sections 8 and 9 hold the rules.
 **Why:** 30 days of daily agent runs must stay on the learning content, and leave a repo that is easy to read and use.
 
+## D20. Plan days by number, not by date (14 Dec 2026)
+**Choice:** asked by the learner. The Plan page and Home show "Day N" only; each day has a Start button and the Plan page has a numbered day picker. The dates stay in `plan.json` for agents.
+**Why:** the learner chooses when to study; a missed calendar date should never make the plan feel late.
+

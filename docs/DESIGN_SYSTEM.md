@@ -166,3 +166,13 @@ Pictures are hand-written inline SVG inside the lesson HTML, or drawn by a widge
 
 - Below 680 px the header has two rows: the brand and the theme button, then the scrolling page menu.
 - Figures lose some padding on phones, so pictures get more width. Pictures still scale with the screen: keep their text at 12 px or more.
+
+## 12. The plan: days by number, never by date
+
+The learner starts a day whenever they want. So the site shows **Day 1 … Day 45**, never a calendar date for a plan day.
+
+- **Day picker** (top of the Plan page): one numbered button per day, in the colour of its kind. Filled = done, ring = next. A tap jumps to the day.
+- **Day card:** a number badge, then "Day 4 · Learn · about 60 min", the title, the goal, the tasks with tick boxes, and a **Start Day 4** button. The button opens the first unfinished task, and says "Continue" once a task is ticked. Only the next day's button is primary.
+- **Home** shows the next day the same way, with the same button.
+- Real dates appear only for the two real events (the internal round and the WOB), and in the docs and logs for agents (`make next` paces the work by them).
+

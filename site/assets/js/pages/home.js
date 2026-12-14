@@ -1,5 +1,5 @@
 import { renderShell, loadData, store, h, url, parseDate, today, daysBetween, fmtDate, progressBar, showError, keepFocus } from '../core.js';
-import { planContext, renderTask, isDayDone } from '../plan-tasks.js';
+import { planContext, renderTask, isDayDone, startButton } from '../plan-tasks.js';
 import { loadBank } from '../problems.js';
 import { stackedBar, topicMix, weakTopicBars, pointsSplit } from '../charts.js';
 
@@ -28,19 +28,16 @@ async function main() {
     if (!next) {
       nextBox.replaceChildren(h('div', { class: 'card card--accent' }, h('strong', {}, 'All 45 days done. '), 'Rest, sleep well, and enjoy the WOB.'));
     } else {
-      const date = parseDate(next.date);
-      const diff = daysBetween(today(), date);
-      const pace = diff < 0 ? `You are ${-diff} day${diff === -1 ? '' : 's'} behind the calendar. That is fine: merge a light day, or skip a review.`
-        : diff > 0 ? `You are ${diff} day${diff === 1 ? '' : 's'} ahead of the calendar.` : 'This is the plan for today.';
       const ul = h('ul', { class: 'tasks' }, next.tasks.map((_, i) => renderTask(next, i, ctx)));
       nextBox.replaceChildren(h('div', { class: 'card card--accent stack' },
         h('div', { class: 'row row--between' },
-          h('span', { class: 'eyebrow', style: 'margin:0' }, `Day ${next.day} of ${plan.days.length} · ${fmtDate(date)} · ${next.minutes ? `about ${next.minutes} min` : 'rest'}`),
-          h('a', { href: url(`plan.html#${next.id}`), class: 'small' }, 'Open in plan')),
+          h('span', { class: 'eyebrow', style: 'margin:0' }, `Day ${next.day} of ${plan.days.length} · ${next.minutes ? `about ${next.minutes} min` : 'rest'}`),
+          h('a', { href: url(`plan.html#${next.id}`), class: 'small' }, 'See it in the plan')),
         h('h3', { style: 'margin:0' }, next.title),
         h('p', { class: 'muted', style: 'margin:0' }, next.goal),
         ul,
-        h('p', { class: 'small muted', style: 'margin:0' }, pace)));
+        h('div', { class: 'row row--between' }, startButton(next, ctx),
+          h('span', { class: 'small muted' }, 'Tick each task when you finish it.'))));
     }
 
     // Progress.

@@ -69,6 +69,35 @@ export function taskBody(task, ctx) {
   return h('span', {}, task.label);
 }
 
+/** Where a task starts: the lesson, the practice list, the mock, the paper or the source. Null if it has no link. */
+export function taskHref(task, ctx) {
+  const { unitsById, papersById, resourcesById } = ctx;
+  if (task.type === 'lesson') {
+    const u = unitsById[task.unit];
+    return u?.status === 'ready' && u.file ? url(u.file) : null;
+  }
+  if (task.type === 'practice') {
+    const q = new URLSearchParams();
+    for (const [k, v] of Object.entries(task.filter || {})) q.set(k, v);
+    return url(`practice.html?${q}`);
+  }
+  if (task.type === 'mock') return mockHref(task);
+  if (task.type === 'paper') return papersById[task.paper]?.links?.en?.problems || null;
+  if (task.type === 'read') return resourcesById[task.resource]?.url || null;
+  return null;
+}
+
+/** A button that opens the first unfinished task of a day ("Start Day 4", or "Continue Day 4" when some tasks are done). */
+export function startButton(day, ctx, { primary = true } = {}) {
+  if (isDayDone(day)) return null;
+  const open = day.tasks.map((t, i) => ({ t, i })).filter(({ t, i }) => !isTaskDone(t, taskKey(day, i)));
+  const target = open.map(({ t }) => taskHref(t, ctx)).find(Boolean) || url(`plan.html#${day.id}`);
+  const started = open.length < day.tasks.length;
+  const external = /^https?:/.test(target) && !target.startsWith(url(''));
+  return h('a', { class: `btn ${primary ? 'btn--primary' : ''}`, href: target, target: external ? '_blank' : null, rel: external ? 'noopener' : null },
+    `${started ? 'Continue' : 'Start'} Day ${day.day}`);
+}
+
 /** One task row with a tick box. */
 export function renderTask(day, i, ctx) {
   const task = day.tasks[i];
