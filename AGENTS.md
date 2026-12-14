@@ -70,7 +70,8 @@ Run `make help` to see them all.
    2. Write it. Rules: `docs/CONTENT_GUIDE.md`. Look: `docs/DESIGN_SYSTEM.md`. New widget: `docs/ARCHITECTURE.md`, section 6.
    3. Check every number with a script.
    4. `make finish ID=...` (it runs the checks; fix until it passes).
-   5. `make check`, look at the page wide and narrow, then commit: `Add lesson G1: angles in lines and shapes`.
+   5. `make check`, look at the page wide and narrow, in light and dark, then commit: `Add lesson G1: angles in lines and shapes`.
+   6. `make push`, so the finished item is safe on `main` even if the session stops early (not in the GitHub Actions run).
 5. **When all content is ready,** take the features and the quality pass in `docs/BACKLOG.md`.
 6. **End. Never skip this.**
    - `make check` must pass. Look at the pages you changed, wide and narrow, light and dark.
