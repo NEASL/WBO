@@ -1,0 +1,128 @@
+# Daily agent run: an AI agent writes the next lessons and solutions, fixes what is broken,
+# and the workflow publishes the result. You get new content on the site every morning.
+#
+# Needs ONE repository secret (Settings > Secrets and variables > Actions):
+#   CLAUDE_CODE_OAUTH_TOKEN  (from "claude setup-token", uses your Claude subscription), or
+#   ANTHROPIC_API_KEY        (from console.anthropic.com, paid per use).
+# Without a secret, the run is skipped with a warning.
+#
+# Safety: the agent only commits. This workflow runs the strict checks, and pushes to main only
+# if they pass. If they fail, the work goes to a branch "agent-failed-<date>" and main stays as it was.
+name: Daily agent run
+
+on:
+  schedule:
+    - cron: "17 3 * * *"   # every day at 03:17 UTC (04:17 in the Netherlands)
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: daily-agent
+  cancel-in-progress: false
+
+jobs:
+  agent:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    outputs:
+      pushed: ${{ steps.push.outputs.pushed }}
+    steps:
+      - name: Is an AI secret set?
+        id: key
+        env:
+          A: ${{ secrets.ANTHROPIC_API_KEY }}
+          B: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+        run: |
+          if [ -n "$A$B" ]; then echo "ok=true" >> "$GITHUB_OUTPUT"
+          else echo "ok=false" >> "$GITHUB_OUTPUT"; echo "::warning::No CLAUDE_CODE_OAUTH_TOKEN or ANTHROPIC_API_KEY secret, so the daily run was skipped. See README.md, 'Daily runs'."; fi
+
+      - uses: actions/checkout@v7
+        if: steps.key.outputs.ok == 'true'
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v7
+        if: steps.key.outputs.ok == 'true'
+        with:
+          python-version: "3.12"
+
+      - name: Set up the check tools (.venv with Playwright)
+        if: steps.key.outputs.ok == 'true'
+        run: |
+          make setup
+          .venv/bin/python -m playwright install --with-deps chromium
+
+      - name: Health report before the run
+        if: steps.key.outputs.ok == 'true'
+        run: |
+          mkdir -p .health
+          {
+            echo "# Health report $(date -u +%F)"; echo
+            echo "## make check"; echo '```'; make check 2>&1 | tail -80; echo '```'; echo
+            echo "## make links"; echo '```'; make links 2>&1 | tail -80; echo '```'; echo
+            echo "## make next"; echo '```'; make next 2>&1; echo '```'
+          } > .health/report.md
+          cat .health/report.md
+
+      - name: Agent
+        if: steps.key.outputs.ok == 'true'
+        uses: anthropics/claude-code-action@v1
+        with:
+          anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
+          claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          prompt: |
+            This is the scheduled daily run of this repository.
+            Read PROMPT.md and do the daily run it describes, step by step.
+            The health report from just before this run is in .health/report.md.
+            Use git to commit your work as you go (git add, git commit). Do not push:
+            the workflow runs the strict checks and pushes your commits if they pass.
+          claude_args: |
+            --max-turns 250
+            --allowedTools Bash,Read,Write,Edit,Glob,Grep,WebFetch,TodoWrite
+
+      - name: Strict checks after the run
+        id: final
+        if: steps.key.outputs.ok == 'true'
+        continue-on-error: true
+        run: make check
+
+      - name: Push (or keep the work on a side branch)
+        id: push
+        if: steps.key.outputs.ok == 'true'
+        run: |
+          git config user.name "wob-prep agent"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if [ -n "$(git status --porcelain)" ]; then
+            git add -A
+            git commit -m "Daily run $(date -u +%F): commit work the agent left uncommitted"
+          fi
+          if [ -z "$(git log origin/main..HEAD --oneline)" ]; then
+            echo "Nothing new to publish."; echo "pushed=false" >> "$GITHUB_OUTPUT"; exit 0
+          fi
+          if [ "${{ steps.final.outcome }}" = "success" ]; then
+            git push origin HEAD:main
+            echo "pushed=true" >> "$GITHUB_OUTPUT"
+          else
+            branch="agent-failed-$(date -u +%F)"
+            git push origin "HEAD:refs/heads/$branch"
+            echo "pushed=false" >> "$GITHUB_OUTPUT"
+            echo "::error::The checks failed after the run. The work is on branch $branch; main is unchanged. The next run will start again from main."
+            exit 1
+          fi
+
+  publish:
+    needs: agent
+    if: needs.agent.outputs.pushed == 'true'
+    uses: ./.github/workflows/deploy.yml
+    with:
+      ref: main
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
