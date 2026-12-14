@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>G1 Angles in lines and shapes · WOB prep</title>
+  <meta name="description" content="Angles on a line and in a triangle add up to 180°. Drag a corner and see it, then find angles in regular shapes.">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <script type="module" src="../assets/js/pages/lesson.js"></script>
+</head>
+<body data-unit="G1">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header" data-shell="header"></header>
+  <main id="main" class="lesson" data-topic="geometry">
+    <div class="wrap narrow">
+
+      <section data-section="intro">
+        <p class="eyebrow"><a href="../topics.html#geometry">Geometry</a> · Lesson G1 · Level 1</p>
+        <h1>Angles in lines and shapes</h1>
+        <p class="lead">Goal: Find angles using straight lines, triangles and regular polygons.</p>
+        <div data-slot="meta"></div>
+      </section>
+
+      <section data-section="toy">
+        <h2><span class="num">1</span> Toy example</h2>
+        <p>A paper triangle has corners of 50° and 60°. You do not know the third corner. Tear off all three corners. Put them side by side, with their tips at one point.</p>
+        <figure class="figure">
+          <svg viewBox="0 0 640 260" role="img" aria-label="Left: a triangle with corners of 50 degrees, 60 degrees and an unknown corner. Right: the three torn corners side by side. They fill a straight line.">
+            <path d="M 40.0 222.0 L 76.0 222.0 A 36 36 0 0 0 63.1 194.4 Z" style="fill:var(--t-geometry)"/>
+            <path d="M 290.0 222.0 L 272.0 190.8 A 36 36 0 0 0 254.0 222.0 Z" style="fill:var(--t-counting)"/>
+            <path d="M 188.1 45.5 L 165.0 73.1 A 36 36 0 0 0 206.1 76.7 Z" style="fill:var(--t-algebra)"/>
+            <polygon points="40,222 290,222 188.1,45.5" class="d-line"/>
+            <g class="d-text" style="font-size:16px;font-weight:700" text-anchor="middle">
+              <text x="91" y="204" style="fill:var(--t-geometry)">50°</text>
+              <text x="241" y="200" style="fill:var(--t-counting)">60°</text>
+              <text x="183" y="107" style="fill:var(--t-algebra)">?</text>
+            </g>
+            <line x1="310" y1="150" x2="356" y2="150" class="d-line" style="stroke:var(--muted)"/>
+            <path d="M 366 150 L 354 143 L 354 157 Z" style="fill:var(--muted)"/>
+            <text x="338" y="136" text-anchor="middle" class="d-text d-text--muted" style="font-size:12px">tear</text>
+            <path d="M 500.0 222.0 L 600.0 222.0 A 100 100 0 0 0 550.0 135.4 Z" style="fill:var(--t-counting)"/>
+            <path d="M 500.0 222.0 L 550.0 135.4 A 100 100 0 0 0 435.7 145.4 Z" style="fill:var(--t-algebra)"/>
+            <path d="M 500.0 222.0 L 435.7 145.4 A 100 100 0 0 0 400.0 222.0 Z" style="fill:var(--t-geometry)"/>
+            <line x1="384" y1="222" x2="616" y2="222" class="d-line"/>
+            <g class="d-text" style="font-size:16px;font-weight:700;fill:var(--surface)" text-anchor="middle">
+              <text x="444" y="202">50°</text><text x="495" y="166">?</text><text x="554" y="197">60°</text>
+            </g>
+            <text x="500" y="248" text-anchor="middle" class="d-text d-text--muted">a straight line: 180°</text>
+          </svg>
+          <figcaption>The three corners fit together exactly along a straight line. A straight line is half a turn: 180°.</figcaption>
+        </figure>
+        <p>The pieces fill a straight line, so they add up to 180°. The third corner is 180 − 50 − 60 = <span class="answer">70°</span>.</p>
+      </section>
+
+      <section data-section="idea">
+        <h2><span class="num">2</span> The idea</h2>
+        <div class="rule">Angles on a straight line add up to 180°. The three angles of a triangle add up to 180° too.</div>
+        <p>We measure angles in <dfn>degrees</dfn> (°). A full turn is 360°. A straight line is half a turn: 180°. A square corner is 90°: a <dfn>right angle</dfn>.</p>
+        <p>Why 180° for every triangle? Tear off the corners of any paper triangle. They always fill a straight line, as in the toy example.</p>
+        <p><strong>More sides.</strong> Cut a shape into triangles with lines from one corner. A shape with n sides gives n − 2 triangles. So its angles add up to (n − 2) × 180°.</p>
+        <figure class="figure">
+          <svg viewBox="0 0 640 264" role="img" aria-label="A pentagon cut into 3 triangles from its top corner, and a hexagon cut into 4 triangles from its top corner.">
+            <polygon points="160.0,24.0 68.7,90.3 103.6,197.7 216.4,197.7 251.3,90.3" class="d-soft"/>
+            <g class="d-line" style="stroke:var(--t-geometry);stroke-width:1.5;stroke-dasharray:6 5">
+              <line x1="160" y1="24" x2="103.6" y2="197.7"/><line x1="160" y1="24" x2="216.4" y2="197.7"/>
+            </g>
+            <g class="d-text" text-anchor="middle" style="font-weight:700"><text x="111" y="116">1</text><text x="160" y="152">2</text><text x="209" y="116">3</text></g>
+            <polygon points="480.0,24.0 396.9,72.0 396.9,168.0 480.0,216.0 563.1,168.0 563.1,72.0" class="d-soft"/>
+            <g class="d-line" style="stroke:var(--t-geometry);stroke-width:1.5;stroke-dasharray:6 5">
+              <line x1="480" y1="24" x2="396.9" y2="168"/><line x1="480" y1="24" x2="480" y2="216"/><line x1="480" y1="24" x2="563.1" y2="168"/>
+            </g>
+            <g class="d-text" text-anchor="middle" style="font-weight:700"><text x="425" y="100">1</text><text x="452" y="148">2</text><text x="508" y="148">3</text><text x="535" y="100">4</text></g>
+            <g class="d-text" text-anchor="middle">
+              <text x="160" y="240">5 sides: 3 triangles</text><text x="160" y="258">3 × 180° = 540°</text>
+              <text x="480" y="240">6 sides: 4 triangles</text><text x="480" y="258">4 × 180° = 720°</text>
+            </g>
+          </svg>
+          <figcaption>The triangles fill the shape exactly. Each one gives 180°, so count the triangles: always 2 fewer than the sides.</figcaption>
+        </figure>
+        <p>In a <dfn>regular</dfn> shape, all sides are equal and all angles are equal. So each angle is the sum divided by n. A regular hexagon: 720 / 6 = 120°.</p>
+        <p><strong>Two equal sides.</strong> A triangle with two equal sides is <dfn>isosceles</dfn>. The two angles at its third side (the <dfn>base</dfn>) are equal too. It also works the other way: two equal angles give two equal sides.</p>
+        <figure class="figure">
+          <svg viewBox="0 0 640 210" role="img" aria-label="An isosceles triangle. The two equal sides have marks. The two base angles are both 70 degrees, and the top angle is 40 degrees.">
+            <path d="M 260.0 192.0 L 288.0 192.0 A 28 28 0 0 0 269.6 165.7 Z" style="fill:var(--t-geometry)"/>
+            <path d="M 380.0 192.0 L 370.4 165.7 A 28 28 0 0 0 352.0 192.0 Z" style="fill:var(--t-geometry)"/>
+            <path d="M 320.0 27.2 L 310.4 53.5 A 28 28 0 0 0 329.6 53.5 Z" style="fill:var(--muted)"/>
+            <polygon points="260,192 380,192 320,27.2" class="d-line"/>
+            <g class="d-line"><line x1="281.5" y1="106.5" x2="298.5" y2="112.7"/><line x1="341.5" y1="112.7" x2="358.5" y2="106.5"/></g>
+            <g class="d-text" text-anchor="middle" style="font-weight:700">
+              <text x="298" y="172" style="fill:var(--t-geometry)">70°</text><text x="342" y="172" style="fill:var(--t-geometry)">70°</text>
+              <text x="320" y="80">40°</text>
+            </g>
+            <text x="268" y="96" text-anchor="end" class="d-text d-text--muted">equal side</text>
+            <text x="372" y="96" class="d-text d-text--muted">equal side</text>
+            <text x="320" y="208" text-anchor="middle" class="d-text d-text--muted" style="font-size:12px">base</text>
+          </svg>
+          <figcaption>Two equal sides, so two equal base angles: (180 − 40) / 2 = 70° each.</figcaption>
+        </figure>
+      </section>
+
+      <section data-section="see">
+        <h2><span class="num">3</span> See it</h2>
+        <p>Drag corner C to any place. All three angles change, but look at their sum. Then try to make two angles equal, and watch the sides.</p>
+        <div data-widget="triangle-angles" data-a="50" data-b="60"></div>
+      </section>
+
+      <section data-section="core">
+        <h2><span class="num">4</span> Core example: a corner of a pentagon</h2>
+        <p>Angle questions in the exam often use a regular shape. Press <em>Next step</em>.</p>
+        <div class="stepper" data-widget="stepper">
+          <div class="step">
+            <p><strong>Question.</strong> ABCDE is a regular pentagon: 5 equal sides and 5 equal angles. From corner A, draw lines to C and to D. How big is the angle between them, angle CAD?</p>
+            <figure class="figure">
+              <svg viewBox="0 0 640 260" role="img" aria-label="A regular pentagon ABCDE with lines from A to C and from A to D. The angle CAD at the top is marked with a question mark.">
+                <path d="M 320.0 25.0 L 305.8 68.7 A 46 46 0 0 0 334.2 68.7 Z" style="fill:var(--t-algebra)"/>
+                <polygon points="320.0,25.0 424.6,101.0 384.7,224.0 255.3,224.0 215.4,101.0" class="d-line"/>
+                <g class="d-line" style="stroke-width:1.5"><line x1="320" y1="25" x2="384.7" y2="224"/><line x1="320" y1="25" x2="255.3" y2="224"/></g>
+                <text x="320" y="99" text-anchor="middle" class="d-text" style="font-size:16px;font-weight:700;fill:var(--t-algebra)">?</text>
+                <g class="d-text d-text--muted" text-anchor="middle">
+                  <text x="320" y="14">A</text><text x="446" y="105">B</text><text x="398" y="248">C</text><text x="242" y="248">D</text><text x="194" y="105">E</text>
+                </g>
+              </svg>
+            </figure>
+          </div>
+          <div class="step">
+            <p><strong>Each angle of the pentagon.</strong> 5 sides, so the angles add up to (5 − 2) × 180° = 540°. The 5 angles are equal, so each one is 540 / 5 = 108°.</p>
+          </div>
+          <div class="step">
+            <p><strong>Triangle ABC.</strong> AB and BC are sides of the pentagon, so they are equal. So triangle ABC is isosceles. The angle at B is 108°. The two base angles share the rest: (180 − 108) / 2 = 36° each.</p>
+            <figure class="figure">
+              <svg viewBox="0 0 640 260" role="img" aria-label="The same pentagon with triangle ABC shaded. AB and BC have equal marks. The angle at B is 108 degrees; the angles at A and C are 36 degrees each.">
+                <polygon points="320.0,25.0 424.6,101.0 384.7,224.0 255.3,224.0 215.4,101.0" class="d-muted"/>
+                <polygon points="320.0,25.0 424.6,101.0 384.7,224.0" class="d-soft"/>
+                <path d="M 424.6 101.0 L 400.3 83.4 A 30 30 0 0 0 415.3 129.5 Z" style="fill:var(--muted)"/>
+                <path d="M 320.0 25.0 L 330.5 57.3 A 34 34 0 0 0 347.5 45.0 Z" style="fill:var(--t-geometry)"/>
+                <path d="M 384.7 224.0 L 395.2 191.7 A 34 34 0 0 0 374.1 191.7 Z" style="fill:var(--t-geometry)"/>
+                <g class="d-line"><line x1="377.6" y1="55.7" x2="367.0" y2="70.3"/><line x1="413.2" y1="165.3" x2="396.1" y2="159.7"/></g>
+                <g class="d-text" text-anchor="middle" style="font-weight:700">
+                  <text x="378" y="128">108°</text>
+                  <text x="357" y="88" style="fill:var(--t-geometry)">36°</text>
+                  <text x="385" y="176" style="fill:var(--t-geometry)">36°</text>
+                </g>
+                <g class="d-text d-text--muted" text-anchor="middle">
+                  <text x="320" y="14">A</text><text x="446" y="105">B</text><text x="398" y="248">C</text><text x="242" y="248">D</text><text x="194" y="105">E</text>
+                </g>
+              </svg>
+            </figure>
+            <p>So angle BAC = 36°.</p>
+          </div>
+          <div class="step">
+            <p><strong>The other side.</strong> Triangle AED is the same, so angle EAD = 36° too. The whole angle at A is 108°. So angle CAD = 108 − 36 − 36 = <span class="answer">36°</span>.</p>
+          </div>
+          <div class="step">
+            <p><strong>Look again: a pattern.</strong> All three parts at A are 36°. This works for every regular shape. The lines from one corner cut its angle into equal parts of 180 / n degrees. Here 180 / 5 = 36. Lesson G5 shows why, with a circle.</p>
+          </div>
+        </div>
+      </section>
+
+      <section data-section="check">
+        <h2><span class="num">5</span> Check yourself</h2>
+        <div class="quiz" data-widget="quiz">
+          <div class="q" data-answer="60">
+            <p>1. Two angles of a triangle are 35° and 85°. How many degrees is the third angle?</p>
+            <div class="explain"><p>180 − 35 − 85 = 60.</p></div>
+          </div>
+          <div class="q" data-answer="55">
+            <p>2. A line crosses a straight line. One of the two angles it makes is 125°. How many degrees is the other one?</p>
+            <div class="explain"><p>The two angles together make the straight line: 180 − 125 = 55.</p></div>
+          </div>
+          <div class="q" data-answer="120">
+            <p>3. A shape has 5 sides. Four of its angles are 90°, 100°, 110° and 120°. How many degrees is the fifth angle?</p>
+            <div class="explain"><p>5 sides: the angles add up to 3 × 180 = 540. Then 540 − 90 − 100 − 110 − 120 = 120.</p></div>
+          </div>
+          <div class="q" data-answer="75">
+            <p>4. In an isosceles triangle, the angle between the two equal sides is 30°. How many degrees is each of the other two angles?</p>
+            <div class="explain"><p>The two base angles are equal and share 180 − 30 = 150. So each is 75.</p></div>
+          </div>
+          <div class="q" data-choices="65°|80°|Both are possible" data-answer="Both are possible">
+            <p>5. An isosceles triangle has an angle of 50°. What is its largest angle?</p>
+            <div class="explain"><p>Both. If 50° is the top angle, the base angles are 65° and 65°. If 50° is a base angle, the angles are 50°, 50° and 80°. Always check both cases.</p></div>
+          </div>
+        </div>
+      </section>
+
+      <section data-section="practice">
+        <h2><span class="num">6</span> Practice on real problems</h2>
+        <p>Real angle problems from the first round. They are harder than this lesson (level 2 and 3), because the easy problems of 2009–2016 are not about angles. Draw the figure, write every angle you find on it, and give each problem at most 8 minutes.</p>
+        <div data-widget="practice-list" data-filter="topic=geometry&amp;from=2009&amp;to=2016&amp;ids=R1-2011-A8,R1-2010-B1,R1-2016-B3"></div>
+      </section>
+
+      <section data-section="recap">
+        <h2><span class="num">7</span> Recap</h2>
+        <p class="toolbox">Line or triangle: 180°. A shape with n sides: (n − 2) × 180°. Equal sides, equal base angles.</p>
+        <ul>
+          <li>Write each angle you find on the figure. One angle often leads to the next.</li>
+          <li>A regular shape with n sides has angles of (n − 2) × 180 / n degrees: 60°, 90°, 108°, 120° for 3, 4, 5, 6 sides.</li>
+          <li>Look for equal lengths, such as the sides of a regular shape. They give isosceles triangles.</li>
+        </ul>
+        <div class="callout callout--trap">
+          <p><strong>Traps.</strong> The angle sum of a shape uses n − 2, not n. In an isosceles triangle, a given angle can be the top angle or a base angle: check both cases.</p>
+        </div>
+      </section>
+
+      <div data-slot="end"></div>
+    </div>
+  </main>
+  <footer class="site-footer" data-shell="footer"></footer>
+</body>
+</html>

@@ -295,9 +295,9 @@
           "note": "choose a geometry topic"
         }
       ],
-      "status": "planned",
-      "file": null,
-      "toolbox": null
+      "status": "ready",
+      "file": "lessons/geometry-1-angles-lines.html",
+      "toolbox": "Line or triangle: 180°. A shape with n sides: (n − 2) × 180°. Equal sides, equal base angles."
     },
     {
       "id": "G2",

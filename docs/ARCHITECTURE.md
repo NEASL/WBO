@@ -25,6 +25,7 @@ site/                         published as-is
     js/core.js                Shared: data, progress store, DOM helpers, page shell, widget loader, dates, timer
     js/problems.js            Problem bank: filter, sort, render, right/wrong, notes
     js/charts.js              Small charts in SVG and HTML
+    js/drag.js                Drag a point in an SVG picture (mouse, touch, arrow keys); pie slices for angles
     js/plan-tasks.js          Plan tasks: links, done state
     js/pages/<page>.js        One module per page; lesson.js serves every lesson, solution.js every solution
     js/widgets/<name>.js      One module per widget
@@ -117,7 +118,7 @@ The problem bank: first round 2009–2026 (216), closing problems 2015–2026 (1
 | `type` | Fields | Done when |
 |---|---|---|
 | `lesson` | `unit` | ticked, or the lesson is marked done |
-| `practice` | `label`, `filter` (practice filter keys) | ticked |
+| `practice` | `label`, `filter` (practice filter keys: `docs/CONTENT_GUIDE.md`, section 9) | ticked |
 | `mock` | `label`, `r1`, `cp` | ticked, or the mock was saved |
 | `paper` | `label`, `paper` | ticked |
 | `review`, `rest` | `label` | ticked |
@@ -208,7 +209,7 @@ Rules:
 - English only: no Dutch links in the data, no common Dutch words in any text.
 - "What's new": every ready lesson and solution is listed; every item's link exists.
 - Nothing stranded: drafts are warnings (errors with `--strict`); lesson and solution files must belong to the data; unused widgets are warnings.
-- Every page: `lang="en"`, a viewport tag, a title, no inline `onclick`, no external scripts or images, no broken local links, known widgets only, valid practice filters, quiz questions with answers.
+- Every page: `lang="en"`, a viewport tag, a title, no inline `onclick`, no external scripts or images, no broken local links, known widgets only, valid practice filters (hand-picked `ids` must exist, must not be mock papers and must fit the other keys), quiz questions with answers.
 - CSS: no colour outside `:root`. JS: no imports from the internet, no `alert`.
 - Warnings: long sentences (over 25 words), words like "obviously", hard-coded colours in HTML, toolbox lines that differ from `units.json`.
 - Draft lessons only get warnings, so you can commit work in progress.

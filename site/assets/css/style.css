@@ -245,6 +245,13 @@ input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 3px
 @media (prefers-reduced-motion: no-preference) { .tree-new { animation: fade .35s ease-out; } }
 @keyframes fade { from { opacity: 0; } to { opacity: 1; } }
 
+/* ---------- Drag handles (assets/js/drag.js) ---------- */
+.drag-handle { cursor: grab; touch-action: none; outline: none; }
+.drag-handle.is-dragging { cursor: grabbing; }
+.drag-dot { stroke: var(--surface); stroke-width: 3; }
+.drag-ring { fill: none; stroke: none; }
+.drag-handle:focus-visible .drag-ring { stroke: var(--accent); stroke-width: 3; }
+
 /* ---------- Timer ---------- */
 .clock { font-family: var(--mono); font-size: 3rem; font-weight: 700; line-height: 1; letter-spacing: -0.02em; }
 .clock--small { font-size: 1.8rem; }
