@@ -6,7 +6,8 @@
 
 Everything comes from the data and the docs, so the file is never stale after a run:
   site/data/*.json        lessons, solutions, plan days
-  docs/BACKLOG.md         features (section 3), questions for the learner (section 5)
+  docs/BACKLOG.md         the learner's requests, features, questions for the learner
+  docs/ISSUES.md          open technical issues
   docs/SESSION_LOG.md     the last sessions
 The file has no "today" in it: `make next` is the live, date-aware to-do list.
 """
@@ -39,6 +40,11 @@ def render():
     backlog = (ROOT / "docs" / "BACKLOG.md").read_text(encoding="utf-8")
     features = re.findall(r"^\| (F\d+) \| (.*?) \|.*\| (\w+) \|$", section(backlog, "Features"), re.M)
     questions = [q for q in re.findall(r"^- (.+)$", section(backlog, "Questions for the learner"), re.M) if q.strip() != "(none yet)"]
+    requests = [r.strip() for r in re.findall(r"^- \[ \] (.+)$", section(backlog, "Requests from the learner"), re.M) if r.strip() != "(none yet)"]
+    issues_path = ROOT / "docs" / "ISSUES.md"
+    issues_md = issues_path.read_text(encoding="utf-8") if issues_path.exists() else ""
+    open_part = issues_md.split("## Open", 1)[1].split("## Fixed", 1)[0] if "## Open" in issues_md else ""
+    issues = re.findall(r"^### (I-\d{3}) · open · (.+)$", open_part, re.M)
     log_path = ROOT / "docs" / "SESSION_LOG.md"
     log = re.findall(r"^- \*\*.+?(?=^- \*\*|\Z)", log_path.read_text(encoding="utf-8"), re.S | re.M) if log_path.exists() else []
 
@@ -55,14 +61,23 @@ def render():
            "1. Read `PROMPT.md` (what to do) and `AGENTS.md` (the rules).",
            "2. Read this file: what is done, what is next, what is open.",
            "3. Run `make check` and `make next` (`make next` is the live to-do list, with today's date and the pace).",
-           "4. Fix anything broken first. Then work through **Next** below, in order.",
+           "4. Do **Do first** below (open technical issues, the learner's requests). Then work through **Next**, in order.",
            "5. End: `make check` passes, add 3–5 lines to `docs/SESSION_LOG.md`, commit, and push to `main` (AGENTS.md, section 5).", "",
            "## Where we are", "",
            f"- **Lessons:** {len(ready)} of {len(units)} ready, {len(units) - len(ready) - sum(u['status'] == 'draft' for u in units)} planned.",
            f"- **English solutions of closing problems:** {len(sols_ready)} of {len(sols)} ready.",
            f"- **Drafts left open:** {', '.join(x['id'] for x in drafts) if drafts else 'none'}.",
-           f"- **Features** (`docs/BACKLOG.md`, section 3): {sum(s == 'done' for _, _, s in features)} of {len(features)} done.",
+           f"- **Features** (`docs/BACKLOG.md`, section 4): {sum(s == 'done' for _, _, s in features)} of {len(features)} done.",
            f"- **Widgets:** {len(widgets)}: {', '.join(f'`{w}`' for w in widgets)}.", ""]
+
+    out += ["## Do first", ""]
+    if issues:
+        out += ["**Open technical issues** (`docs/ISSUES.md`): " + "; ".join(f"{i} {t}" for i, t in issues) + "."]
+    if requests:
+        out += ["**Requests from the learner** (`docs/BACKLOG.md`, section 1):", ""] + [f"- {r}" for r in requests]
+    if not issues and not requests:
+        out += ["Nothing: no open technical issues (`docs/ISSUES.md`) and no open requests from the learner (`docs/BACKLOG.md`, section 1)."]
+    out += [""]
 
     out += ["## Next, in order", ""]
     if drafts:
@@ -72,7 +87,7 @@ def render():
                 "| # | Item | Needed for | Start with |", "|---|---|---|---|"]
         out += [f"| {i} | {what} | {need} | `{cmd}` |" for i, (_, what, need, cmd) in enumerate(todo, 1)]
     else:
-        out += ["All planned lessons and solutions are ready. Next: the features in `docs/BACKLOG.md`, section 3, then the quality pass (section 4)."]
+        out += ["All planned lessons and solutions are ready. Next: the features in `docs/BACKLOG.md`, section 4, then the quality pass (section 5)."]
     open_features = [(f, name) for f, name, s in features if s != "done"]
     if open_features:
         out += ["", "**After the content:** the features " + ", ".join(f"{f} ({name})" for f, name in open_features)
@@ -88,7 +103,7 @@ def render():
     out += ["", "English solutions ready: " + (", ".join(p["id"] for p in sols_ready) or "none yet") + ".", ""]
 
     out += ["## Questions for the learner", ""]
-    out += [f"- {q}" for q in questions] if questions else ["None open. Add new ones to `docs/BACKLOG.md`, section 5."]
+    out += [f"- {q}" for q in questions] if questions else ["None open. Add new ones to `docs/BACKLOG.md`, section 6."]
     out += ["", "## Last sessions", "", "Newest last. The full log is `docs/SESSION_LOG.md`.", ""]
     out += [entry.strip() for entry in log[-3:]] or ["(no sessions logged yet)"]
     return "\n".join(out).rstrip() + "\n"

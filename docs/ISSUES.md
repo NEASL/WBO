@@ -1,0 +1,46 @@
+# Technical issues
+
+Short notes on technical problems: what broke, how it was fixed, and what to remember. Agents write here; the learner does not need to read it.
+
+**Rules**
+- When you hit a technical problem (a failing check, a tool that does not work, a bug in a page or widget), add an entry under **Open**. Then try to fix it yourself.
+- An open issue that breaks a check, a page or a push comes first, before new content (AGENTS.md, section 5).
+- When it is fixed, move the entry to **Fixed**, change `open` to `fixed <date>`, and add one **Remember** line for the next agent.
+- Keep each entry to 2–4 lines. Use the next free number. Never reuse or renumber an id.
+- Heading format (`make check` tests it): `### I-007 · open · Short title` or `### I-007 · fixed 16 Dec 2026 · Short title`.
+
+## Open
+
+None.
+
+## Fixed
+
+### I-001 · fixed 14 Dec 2026 · Push refused with HTTP 403
+Problem: every `git push` failed: Claude had no write access to the repository.
+Fix: the learner connected the Claude GitHub App; then `make push` worked.
+Remember: if a push fails, say so first in your summary and in the session log. Never end silently with unpushed work.
+
+### I-002 · fixed 14 Dec 2026 · Publish failed: no artifact named "github-pages"
+Problem: `deploy-pages` could not find the page bundle that `upload-pages-artifact` had uploaded one second before. The check job had passed.
+Fix: none needed. It was a passing GitHub error; the next run published fine.
+Remember: when only the publish step fails like this, re-run the failed jobs (`gh api -X POST repos/NEASL/WBO/actions/runs/<run id>/rerun-failed-jobs`) before you change any workflow.
+
+### I-003 · fixed 14 Dec 2026 · `make setup` downloaded a second browser
+Problem: cloud sessions already have Chromium for Playwright; a different Playwright version cannot use it.
+Fix: `scripts/setup.py` installs the Playwright version that matches the browser on the machine, and downloads nothing.
+Remember: run `make setup` once, never `playwright install` by hand.
+
+### I-004 · fixed 14 Dec 2026 · SVG parts did not hide
+Problem: `el.hidden = true` does nothing on SVG elements; the tick marks in `triangle-angles` stayed visible.
+Fix: use `el.toggleAttribute('hidden', true)`; the CSS rule `[hidden]` then hides SVG elements too.
+Remember: SVG elements have no `hidden` property. Use the attribute.
+
+### I-005 · fixed 14 Dec 2026 · Labels vanished inside coloured shapes
+Problem: a label in the same colour as its pie slice could not be seen.
+Fix: labels inside a filled shape use `fill: var(--surface)`; labels outside use the shape's colour.
+Remember: check every new picture in light and dark mode.
+
+### I-006 · fixed 14 Dec 2026 · Python scripts and older Python versions
+Problem: an f-string with the same quotes nested inside works only in Python 3.12 and newer.
+Fix: rewrote it without nested quotes.
+Remember: scripts use the standard library and must run on any Python 3 that a laptop may have.

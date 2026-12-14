@@ -12,6 +12,7 @@ import datetime as dt
 import json
 import pathlib
 import re
+import subprocess
 import sys
 from html.parser import HTMLParser
 from urllib.parse import parse_qsl, urlparse
@@ -480,6 +481,73 @@ def check_status():
         (err if STRICT else warn)("docs/STATUS.md", "out of date. Run: make status (make check and make finish do it for you)")
 
 
+# Where tracked files may live (AGENTS.md, section 6). Anything else is a stray file.
+TOP_LEVEL = {".editorconfig", ".gitignore", ".github", "AGENTS.md", "CLAUDE.md", "Makefile", "PROMPT.md", "README.md",
+             "requirements-dev.txt", "docs", "scripts", "site"}
+SITE_TOP = {"index.html", "plan.html", "topics.html", "practice.html", "exams.html", "mock.html", "sources.html",
+            "assets", "data", "lessons", "solutions"}
+
+
+def check_tree():
+    """Keep the repo tidy: every tracked file sits where AGENTS.md, section 6 says."""
+    try:
+        out = subprocess.run(["git", "ls-files", "-z"], cwd=ROOT, capture_output=True, text=True, check=True).stdout
+    except Exception:  # noqa: BLE001  (no git: nothing to check)
+        return
+    for f in filter(None, out.split("\0")):
+        parts = f.split("/")
+        where = None
+        if parts[0] not in TOP_LEVEL:
+            where = "the top of the repo"
+        elif parts[0] == "site" and len(parts) > 1 and parts[1] not in SITE_TOP:
+            where = "site/"
+        elif parts[0] == "scripts" and not f.endswith(".py"):
+            where = "scripts/ (Python scripts only)"
+        elif parts[0] == "docs" and not f.endswith(".md"):
+            where = "docs/ (Markdown only)"
+        elif parts[0] == "site" and parts[1] == "lessons" and not f.endswith(".html"):
+            where = "site/lessons/ (lesson pages only)"
+        if where:
+            err(f, f"stray file in {where}. Move it where AGENTS.md, section 6 says, or delete it")
+
+
+def check_issues():
+    """docs/ISSUES.md: one heading per issue, unique ids, open ones under Open, fixed ones under Fixed."""
+    path = ROOT / "docs" / "ISSUES.md"
+    if not path.exists():
+        err("docs/ISSUES.md", "missing. It holds the technical issues (AGENTS.md, section 9)")
+        return
+    md = path.read_text(encoding="utf-8")
+    if "## Open" not in md or "## Fixed" not in md:
+        err("docs/ISSUES.md", "needs the two sections '## Open' and '## Fixed'")
+        return
+    open_part, fixed_part = md.split("## Open", 1)[1].split("## Fixed", 1)
+    seen = set()
+    for part, want in ((open_part, "open"), (fixed_part, "fixed")):
+        for line in re.findall(r"^### .*$", part, re.M):
+            m = re.fullmatch(r"### (I-\d{3}) · (open|fixed \d{1,2} [A-Z][a-z]{2} \d{4}) · \S.*", line)
+            if not m:
+                err("docs/ISSUES.md", f"bad heading '{line}'. Use: ### I-007 · open · Title  or  ### I-007 · fixed 16 Dec 2026 · Title")
+                continue
+            if m.group(1) in seen:
+                err("docs/ISSUES.md", f"{m.group(1)} is used twice. Never reuse an id")
+            seen.add(m.group(1))
+            if not m.group(2).startswith(want):
+                err("docs/ISSUES.md", f"{m.group(1)} is '{m.group(2)}' but sits under '## {want.title()}'. Move it")
+
+
+def check_log():
+    """docs/SESSION_LOG.md: short entries, so the log stays easy to read for 45 days."""
+    path = ROOT / "docs" / "SESSION_LOG.md"
+    if not path.exists():
+        err("docs/SESSION_LOG.md", "missing. Every session adds a short entry (AGENTS.md, section 5)")
+        return
+    for entry in re.findall(r"^- \*\*.+?(?=^- \*\*|\Z)", path.read_text(encoding="utf-8"), re.S | re.M):
+        words = len(re.findall(r"\S+", entry))
+        if words > 120:
+            warn("docs/SESSION_LOG.md", f"an entry has {words} words: \"{entry[:50].strip()}...\". Keep it to 3-5 short lines (about 80 words)")
+
+
 def main():
     ctx = check_data()
     if ctx:
@@ -519,6 +587,9 @@ def main():
               f"English solutions: {sum(p.get('ownSolutionStatus') == 'ready' for p in sols)} of {len(sols)} ready.")
     check_css()
     check_js()
+    check_tree()
+    check_issues()
+    check_log()
     check_status()
     for line in warnings:
         print(line)

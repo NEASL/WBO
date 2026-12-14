@@ -3,6 +3,7 @@
 
 PY := $(if $(wildcard .venv/bin/python),.venv/bin/python,python3)
 PORT ?= 8000
+TRAILERS := ^(co-authored-by|claude-session|signed-off-by):|claude\.ai/|generated with \[?claude
 
 .PHONY: help setup serve next status lesson solution finish validate smoke check links push
 
@@ -44,14 +45,17 @@ check:           ## Everything before a commit: refresh STATUS.md, strict rules,
 links:           ## Open every outside link (needs internet)
 	@$(PY) scripts/check_links.py
 
-push:            ## End of a session: sync with main, check everything, push to main (and your branch)
+push:            ## End of a session (and after each finished item): sync, clean messages, check, push to main
 	@test -z "$$(git status --porcelain)" || { echo "Commit your work first (git status shows uncommitted changes)."; exit 1; }
 	git fetch origin main
+	@if git log origin/main..HEAD --format=%B | grep -qiE "$(TRAILERS)"; then \
+	  echo "Removing links and trailer lines from the new commit messages (AGENTS.md, section 9)."; \
+	  FILTER_BRANCH_SQUELCH_WARNING=1 git filter-branch -f --msg-filter 'grep -viE "$(TRAILERS)" | git stripspace' origin/main..HEAD >/dev/null; \
+	  git for-each-ref --format='%(refname)' refs/original/ | xargs -r -n1 git update-ref -d; fi
 	git rebase origin/main
 	@$(MAKE) --no-print-directory check
 	@if [ -n "$$(git status --porcelain docs/STATUS.md)" ]; then git add docs/STATUS.md && git commit -q -m "Refresh docs/STATUS.md" && echo "Committed the refreshed docs/STATUS.md."; fi
 	@test -z "$$(git status --porcelain)" || { echo "make check changed files. Commit them, then run make push again."; exit 1; }
 	git push origin HEAD:main
-	@b=$$(git rev-parse --abbrev-ref HEAD); if [ "$$b" != main ] && [ "$$b" != HEAD ]; then \
-	  git push -u origin "$$b" -q 2>/dev/null && echo "Also pushed branch $$b." || echo "Note: branch $$b was not pushed. That is fine: main has the work."; fi
+	@b=$$(git rev-parse --abbrev-ref HEAD); if [ "$$b" != main ] && [ "$$b" != HEAD ]; then git branch -q -u origin/main; fi
 	@echo "Done: main is up to date. The site publishes in a few minutes (Actions: Check and publish)."

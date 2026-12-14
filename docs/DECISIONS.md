@@ -84,3 +84,7 @@ Short records of choices that shape the repo. Do not undo one without a good rea
 **Why:** a friendlier, clearer site for daily use; dark mode the learner can choose, not only the device setting.
 **Rules kept:** system fonts only, no outside code or images, colours only as tokens, AA contrast in both themes. Geometry green, algebra orange, logic pink and the good, bad and warn colours were darkened a little in light mode to pass AA.
 
+## D19. Rules for a clean month of agent runs (14 Dec 2026)
+**Choice:** asked by the learner. Commit messages are a subject and a short description: no links, no trailer lines (`make push` strips them). Only `main` on GitHub. Technical problems go to `docs/ISSUES.md`, with a "Remember" line. The learner's requests go to `docs/BACKLOG.md`, section 1, and come first. `make check` fails on stray files. AGENTS.md sections 8 and 9 hold the rules.
+**Why:** 30 days of daily agent runs must stay on the learning content, and leave a repo that is easy to read and use.
+

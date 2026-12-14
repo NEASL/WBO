@@ -1,13 +1,21 @@
 # Backlog
 
-**The to-do list for lessons and solutions is `make next`.** It reads the data, so it is always up to date, and it shows when each item is needed. This file holds everything else: features, the quality pass, questions and ideas. The session log is `docs/SESSION_LOG.md`; the overview is `docs/STATUS.md`.
+**The to-do list for lessons and solutions is `make next`.** It reads the data, so it is always up to date, and it shows when each item is needed. This file holds everything else: the learner's requests, features, the quality pass, questions and ideas. Overview: `docs/STATUS.md`. What sessions did: `docs/SESSION_LOG.md`. Technical problems: `docs/ISSUES.md`.
 
 Order of work in every session (see `AGENTS.md`, section 5):
-1. Fix anything broken (`make check`, `make links`, `.health/report.md`).
-2. Finish drafts, then the items from `make next`.
-3. When `make next` says all content is ready: the features below, then the quality pass.
+1. Fix anything broken (`make check`, open items in `docs/ISSUES.md`, `.health/report.md` if it exists).
+2. The learner's open requests (section 1).
+3. Finish drafts, then the items from `make next`.
+4. When `make next` says all content is ready: the features (section 4), then the quality pass (section 5).
 
-## 1. Target
+## 1. Requests from the learner
+
+The learner writes here: something unclear in a lesson, a wish, a mistake on the site. One line each, as `- [ ] ...`.
+Agents: do these first, then tick them and add the date: `- [x] ... (done 16 Dec 2026)`. If a request would change the plan's dates, the mock papers or the order of lessons, ask first (section 6).
+
+- [ ] (none yet)
+
+## 2. Target
 
 | By | What |
 |---|---|
@@ -18,7 +26,7 @@ Order of work in every session (see `AGENTS.md`, section 5):
 
 At about 4 items a day, all 38 lessons and 9 solutions take about 12 days.
 
-## 2. Widgets: build them so they can be reused
+## 3. Widgets: build them so they can be reused
 
 Build each widget when its first lesson needs it. Prefer one general widget over several one-off widgets.
 
@@ -40,7 +48,7 @@ Build each widget when its first lesson needs it. Prefer one general widget over
 | `bead-ring`: rotate and flip a ring of beads | C7 | – |
 | `coin-game`: take-away game with winning positions | L3 | – |
 
-## 3. Features (after the content)
+## 4. Features (after the content)
 
 | # | Feature | Why | Size | Status |
 |---|---|---|---|---|
@@ -50,26 +58,26 @@ Build each widget when its first lesson needs it. Prefer one general widget over
 | F4 | Tag the finals 2010–2017 in `problems.json` | More final-level ideas | medium | open |
 | F5 | "Minutes spent" per problem in Practice | Speed is the main limit | small | open |
 
-## 4. Quality pass (after the features)
+## 5. Quality pass (after the features)
 
 - Read every lesson as the learner would: is each sentence short and clear? Is the picture the clearest it can be?
 - Check that each lesson only uses tools from its prerequisites.
 - Re-check every number in every lesson and solution with a script.
 - Look at every page on a phone width and in dark mode.
 
-## 5. Questions for the learner
+## 6. Questions for the learner
 
 Write questions here that only the learner can answer. Go on with other work meanwhile.
 
 - (none yet)
 
-## 6. Ideas (not approved; ask the learner first)
+## 7. Ideas (not approved; ask the learner first)
 
 - A short daily warm-up page with 3 random A-problems from the practice bank.
 - A sound at the end of the mock timer.
 - English versions of the parked Dutch sources (`docs/PARKED.md`).
 
-## 7. Known limits
+## 8. Known limits
 
 - Topic labels and levels are our own estimates (levels come from the problem's position).
 - The format of the internal round on 13 Jan is not confirmed.

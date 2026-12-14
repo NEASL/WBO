@@ -8,6 +8,7 @@ A visual study site for the **Mathematical Olympiad for Companies (WOB)** on Fri
 
 - Open the site. Read "What's new", then do "Next step".
 - Where things stand: [`docs/STATUS.md`](docs/STATUS.md). What each session did: [`docs/SESSION_LOG.md`](docs/SESSION_LOG.md).
+- Something unclear, or a wish? Add a line under **Requests from the learner** in [`docs/BACKLOG.md`](docs/BACKLOG.md). The next session does it first.
 
 ## New content comes from AI sessions
 

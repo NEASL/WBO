@@ -44,7 +44,7 @@ scripts/                      Standard-library Python (smoke_test.py also needs 
   common.py                   Shared helpers
 Makefile                      One command for each of the above (make help)
 requirements-dev.txt          Playwright, for the smoke test (installed into .venv by make setup)
-docs/                         STATUS.md (generated), SESSION_LOG.md, guides, plan, backlog, decisions, parked sources, research
+docs/                         STATUS.md (generated), SESSION_LOG.md, ISSUES.md, guides, plan, backlog, decisions, parked sources, research
 .github/workflows/
   deploy.yml                  Check on every push and pull request; publish main to Pages
   daily-agent.yml             Every day: health report, AI agent run, strict checks, push, publish
@@ -217,6 +217,7 @@ Rules:
 - Warnings: long sentences (over 25 words), words like "obviously", hard-coded colours in HTML, toolbox lines that differ from `units.json`.
 - Themes: every page loads `assets/js/theme.js`; the two dark-token blocks in `style.css` are identical.
 - `docs/STATUS.md` matches the data (error with `--strict`; `make check`, `make finish` and `make status` rewrite it).
+- A tidy repo: every tracked file sits where `AGENTS.md`, section 6 says (no stray files); `docs/ISSUES.md` headings have the right form and unique ids; session log entries stay short (a warning above 120 words).
 - Draft lessons only get warnings, so you can commit work in progress.
 
 ### `scripts/smoke_test.py` (`make smoke`)
@@ -227,7 +228,7 @@ Opens every outside link. Broken links (404, 5xx, no answer) fail it; links that
 
 ## 10. Publish and daily runs
 
-- **Every session ends with `make push`** (AGENTS.md, section 5): it rebases on `origin/main`, runs `make check`, and pushes to `main`. Only `main` is published.
+- **Sessions push with `make push`** after each finished item and at the end (AGENTS.md, section 5): it removes links and trailer lines from the new commit messages, rebases on `origin/main`, runs `make check`, and pushes to `main`. Only `main` exists on GitHub and is published.
 - `deploy.yml` checks every push and pull request: the strict rules, then every page in a headless browser (the smoke test). On `main`, it then uploads `site/` to GitHub Pages. `site/index.html` is the front page.
 - `daily-agent.yml` runs every day at 03:17 UTC (and by hand: Actions → Daily agent run → Run workflow):
   1. sets up `.venv` (`make setup`);
