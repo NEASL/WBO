@@ -686,9 +686,9 @@
           "note": "Algebra videos"
         }
       ],
-      "status": "planned",
-      "file": null,
-      "toolbox": null
+      "status": "ready",
+      "file": "lessons/algebra-2-ratios-rates.html",
+      "toolbox": "Rate = amount / time. Together, rates add up. A percent change multiplies: +20% is × 1.2."
     },
     {
       "id": "A3",
