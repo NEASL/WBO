@@ -45,7 +45,8 @@ git push -u origin main
 
 - Open the site. Read "What's new", then do "Next step".
 - If a daily run fails, GitHub emails you. The live site stays as it was. The failed work is kept on a branch named `agent-failed-<date>`; the next run starts again.
-- To check the daily runs: the **Actions** tab. To read what the agent did: `docs/BACKLOG.md`, section "Session log".
+- To check the daily runs: the **Actions** tab. Where things stand: [`docs/STATUS.md`](docs/STATUS.md) (done, next, open questions). What each session did: [`docs/SESSION_LOG.md`](docs/SESSION_LOG.md).
+- Light or dark: the round button at the top right switches between Auto (like your device), Light and Dark.
 
 ## Work on it yourself, or with an AI on your computer
 
@@ -54,9 +55,12 @@ make setup        # once: a .venv with the test tools
 make serve        # preview at http://localhost:8000
 make next         # what to do next
 make check        # all checks, before every commit
+make push         # end of a session: sync, check, push to main (the site updates)
 ```
 
-To start an AI session (for example Claude Code) in this folder, give it the text in [`PROMPT.md`](PROMPT.md).
+To start an AI session (for example Claude Code) in this folder, say: **"Read PROMPT.md and do what it says."** The session reads [`docs/STATUS.md`](docs/STATUS.md) to see where the last one stopped, does the next items, tests everything, writes the session log, and pushes to `main`.
+
+**Claude Code on the web needs write access** to push: install the Claude GitHub App on this repository (github.com/apps/claude). Without it, a session can only commit locally, and it will tell you so.
 
 ## For agents
 

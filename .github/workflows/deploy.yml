@@ -33,6 +33,11 @@ jobs:
           python-version: "3.12"
       - name: Rules, data and local links (strict)
         run: python3 scripts/validate.py --strict
+      - name: Every page in a browser (smoke test)
+        run: |
+          python3 -m pip install --quiet -r requirements-dev.txt
+          python3 -m playwright install --with-deps chromium
+          python3 scripts/smoke_test.py
 
   publish:
     if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'

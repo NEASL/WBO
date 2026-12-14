@@ -25,7 +25,8 @@ Act like the owner, not a visitor.
 - **Broken things come first.** If a check fails, a link is dead, a page shows an error, or data does not match: fix it before you add anything new. You do not need permission to fix.
 - **Leave nothing half done.** Never end with a draft, an unused file, a failing check or uncommitted work. Finish it, or remove it.
 - **Improve what you touch.** If you see unclear English, a confusing picture or a weak quiz question, make it better.
-- **Write down what you did** (section 5, step 6), so the next session can carry on.
+- **Write down what you did** (section 5, step 6), so the next session can carry on. `docs/STATUS.md` and `docs/SESSION_LOG.md` are how sessions hand over.
+- **Push what you finished** to `main` (section 5, step 6). The site is built from `main` only.
 - **Ask the learner only** before you change the plan's dates, the mock papers, the order of lessons, or the design rules.
 
 ## 3. Hard rules
@@ -53,13 +54,15 @@ Run `make help` to see them all.
 | `make lesson ID=G1` | Starts a lesson from the template (status: draft) |
 | `make solution ID=CP-2019` | Starts our own English solution of a closing problem |
 | `make finish ID=G1` | Publishes it: status ready, toolbox line, "What's new", checks |
-| `make check` | Everything before a commit: strict rules + every page in a browser |
+| `make check` | Everything before a commit: refreshes `docs/STATUS.md`, strict rules, every page in a browser |
+| `make status` | Refreshes `docs/STATUS.md` only |
+| `make push` | **End of a session:** syncs with `origin/main`, runs `make check`, pushes to `main` |
 | `make links` | Opens every outside link (needs internet) |
 | `make serve` | Preview at http://localhost:8000 |
 
 ## 5. How every session runs
 
-1. **Start.** `make setup` (first time only), then `make check` and `make next`. In the daily run, also read `.health/report.md`.
+1. **Start.** Read `docs/STATUS.md`: what is done, what is next, and the last session log entries. Then `make setup` (first time only), `make check` and `make next`. In the daily run, also read `.health/report.md`.
 2. **Fix.** If anything is red or broken, fix it first and commit the fix.
 3. **Work.** Take the items from `make next`, in order: drafts first, then overdue, then the next ones. Do at least the number of items the "pace" line asks for.
 4. **Per item:**
@@ -69,7 +72,11 @@ Run `make help` to see them all.
    4. `make finish ID=...` (it runs the checks; fix until it passes).
    5. `make check`, look at the page wide and narrow, then commit: `Add lesson G1: angles in lines and shapes`.
 5. **When all content is ready,** take the features and the quality pass in `docs/BACKLOG.md`.
-6. **End.** `make check` must pass. Add 3–5 lines to the session log in `docs/BACKLOG.md`: what you did, what you checked, what is next. Commit.
+6. **End. Never skip this.**
+   - `make check` must pass. Look at the pages you changed, wide and narrow, light and dark.
+   - Add 3–5 lines to `docs/SESSION_LOG.md`: what you did, what you checked, what is next, and any blocker. Commit.
+   - **Push to `main` with `make push`.** Only `main` is published. The daily GitHub Actions run is the one exception: there, the workflow pushes.
+   - If the push fails, report it first in your summary and in the session log. Never end a session with work that exists only on your machine without saying so.
 
 ## 6. Where things are
 
@@ -78,11 +85,13 @@ AGENTS.md            this file (CLAUDE.md points here)
 PROMPT.md            the prompt for a session (the daily run uses it too)
 Makefile             all commands
 docs/
+  STATUS.md          where we stand: done, next, open questions (generated: make status)  <- read at the start
+  SESSION_LOG.md     what each session did, newest at the bottom                         <- write at the end
   CONTENT_GUIDE.md   how to write lessons and solutions   <- read before writing
   DESIGN_SYSTEM.md   how things look                      <- read before HTML, CSS or SVG
   ARCHITECTURE.md    how code, data and workflows work    <- read before JS or JSON
   STUDY_PLAN.md      why the plan looks like it does
-  BACKLOG.md         features, quality pass, session log
+  BACKLOG.md         features, quality pass, questions for the learner, ideas
   DECISIONS.md       choices not to undo without a reason
   PARKED.md          Dutch sources, parked for later
   research/sources.md  the research behind it all (archive)
@@ -92,7 +101,7 @@ site/                the website (published as-is)
   solutions/         our own English solutions + _template.html
   assets/            css, js (core, pages, widgets), favicon
   data/              all data (JSON): the source of truth
-scripts/             validate, smoke_test, check_links, next, new, finish
+scripts/             validate, smoke_test, check_links, next, status, new, finish
 .github/workflows/   deploy.yml (check + publish), daily-agent.yml (daily run)
 ```
 

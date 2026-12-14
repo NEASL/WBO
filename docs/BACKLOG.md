@@ -1,6 +1,6 @@
 # Backlog
 
-**The to-do list for lessons and solutions is `make next`.** It reads the data, so it is always up to date, and it shows when each item is needed. This file holds everything else: features, the quality pass, questions, and the session log.
+**The to-do list for lessons and solutions is `make next`.** It reads the data, so it is always up to date, and it shows when each item is needed. This file holds everything else: features, the quality pass, questions and ideas. The session log is `docs/SESSION_LOG.md`; the overview is `docs/STATUS.md`.
 
 Order of work in every session (see `AGENTS.md`, section 5):
 1. Fix anything broken (`make check`, `make links`, `.health/report.md`).
@@ -74,10 +74,3 @@ Write questions here that only the learner can answer. Go on with other work mea
 - Topic labels and levels are our own estimates (levels come from the problem's position).
 - The format of the internal round on 13 Jan is not confirmed.
 - Whether the WOB hands out the English paper without asking is not confirmed. The organisers can be asked: info@wiskundeolympiade.nl.
-
-## 8. Session log
-
-Newest at the bottom. 3–5 lines per session: what you did, what you checked, what is next.
-
-- **14 Dec 2026, foundation.** Built the site (7 pages, 6 widgets), the data (62 papers, 272 tagged problems, 40 units, 45 days), the model lessons S1 and C1, the templates, the checks and the workflows. Checked every answer in S1 and C1 by brute force, and every paper link against the research file. Next: lessons G1 and G2.
-- **14 Dec 2026, upload pass.** English only: removed Dutch links and sources (parked in `docs/PARKED.md`); closing problems without an English solution get our own (`make solution`). Added `make` commands, `.venv` setup, `make next`, `make finish`, the link check, "What's new" on Home, strict checks for drafts, and the daily agent workflow. Next: `make next` (G1, G2 first).

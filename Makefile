@@ -4,7 +4,7 @@
 PY := $(if $(wildcard .venv/bin/python),.venv/bin/python,python3)
 PORT ?= 8000
 
-.PHONY: help setup serve next lesson solution finish validate smoke check links
+.PHONY: help setup serve next status lesson solution finish validate smoke check links push
 
 help:            ## Show the commands
 	@grep -E '^[a-z]+:.*## ' Makefile | sed 's/:.*## /\t/' | expand -t 14
@@ -23,6 +23,9 @@ serve:           ## Preview the site at http://localhost:8000
 next:            ## What to do next, in order
 	@$(PY) scripts/next.py
 
+status:          ## Refresh docs/STATUS.md: done, next, open questions, last sessions
+	@$(PY) scripts/status.py
+
 lesson:          ## Start a lesson:  make lesson ID=G1
 	@$(PY) scripts/new.py lesson $(ID)
 
@@ -38,9 +41,17 @@ validate:        ## Rules, data and local links (fast, no browser)
 smoke:           ## Open every page in headless Chromium
 	@$(PY) scripts/smoke_test.py
 
-check:           ## Everything before a commit: strict rules + every page in a browser
+check:           ## Everything before a commit: refresh STATUS.md, strict rules, every page in a browser
+	@$(PY) scripts/status.py
 	@$(PY) scripts/validate.py --strict
 	@$(PY) scripts/smoke_test.py
 
 links:           ## Open every outside link (needs internet)
 	@$(PY) scripts/check_links.py
+
+push:            ## End of a session: sync with main, check everything, push to main
+	git fetch origin main
+	git rebase origin/main
+	@$(MAKE) --no-print-directory check
+	@test -z "$$(git status --porcelain)" || { echo "Uncommitted changes (make check may have refreshed docs/STATUS.md). Commit them, then run make push again."; exit 1; }
+	git push origin HEAD:main

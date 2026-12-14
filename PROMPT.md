@@ -1,6 +1,6 @@
 # Prompt for an AI session
 
-The daily run (`.github/workflows/daily-agent.yml`) uses this file. You can also give the text below the line to any AI session opened in this repository, for example Claude Code.
+The daily run (`.github/workflows/daily-agent.yml`) uses this file. Any AI session opened in this repository (for example Claude Code) can start with one line: **"Read PROMPT.md and do what it says."**
 
 ---
 
@@ -12,12 +12,18 @@ You work on this repository: a study website that prepares me for the **WOB 2027
 - I have about one hour a day.
 
 **Every session, in this order**
-1. Read `AGENTS.md`. Then read the guide for the work you will do: `docs/CONTENT_GUIDE.md` (always), `docs/DESIGN_SYSTEM.md` (pages, pictures), `docs/ARCHITECTURE.md` (code, data, widgets).
-2. Run `make setup` (only if `.venv` is missing), `make check` and `make next`. In the daily run, also read `.health/report.md`.
+1. **Read.** `AGENTS.md` (the rules), then `docs/STATUS.md` (what is done, what is next, what the last sessions left for you). Then the guide for the work you will do: `docs/CONTENT_GUIDE.md` (always), `docs/DESIGN_SYSTEM.md` (pages, pictures), `docs/ARCHITECTURE.md` (code, data, widgets).
+2. **Check.** Run `make setup` (only if `.venv` is missing), `make check` and `make next`. In the daily run, also read `.health/report.md`.
 3. **Fix first.** If a check fails, a link is broken, or `make next` lists drafts or overdue items: deal with those before anything else.
 4. **Build.** Take the items from `make next` in order. For each one: `make lesson ID=...` or `make solution ID=...`; write it by the rules; check every number with a script; `make finish ID=...`; `make check`; commit (one item per commit). Do at least as many items as the "pace" line says. If time is left, do more.
 5. **When all lessons and solutions are ready,** work on `docs/BACKLOG.md`: features first, then the quality pass.
-6. **End.** `make check` passes, nothing is left as a draft, all work is committed. Add 3–5 lines to the session log in `docs/BACKLOG.md`. Then write me a short summary: what is new on the site, what you fixed, what comes next.
+6. **End. Never skip this.**
+   1. Test: `make check` passes (strict rules, every page in a browser at desktop and phone width; it also refreshes `docs/STATUS.md`). Look at every page you changed, in light and dark mode.
+   2. Nothing is left as a draft. All work is committed.
+   3. Add 3–5 lines to `docs/SESSION_LOG.md`: what you did, what you checked, what is next, and anything the next session must know. Commit it.
+   4. **Push to `main`: `make push`.** It syncs with `origin/main`, runs `make check` again, and pushes. Only `main` reaches the website. (Exception: in the GitHub Actions daily run, do not push. The workflow checks and pushes for you.)
+   5. If the push fails (for example, no write access), say so first in your summary, and write it in the session log. Work that is not on `main` is not on the site.
+   6. Then write me a short summary: what is new on the site, what you fixed, what comes next.
 
 **Rules you must keep** (details in `AGENTS.md`)
 - English only on the site. Never copy or translate official text; write your own.

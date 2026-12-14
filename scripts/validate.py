@@ -468,6 +468,18 @@ def check_js():
             err(str(rel), "no alert/confirm/prompt dialogs; show messages in the page")
 
 
+def check_status():
+    """docs/STATUS.md is generated from the data (scripts/status.py). It must match the data."""
+    try:
+        sys.path.insert(0, str(ROOT / "scripts"))
+        from status import OUT, render
+    except Exception as e:  # noqa: BLE001
+        err("scripts/status.py", f"cannot run ({e})")
+        return
+    if not OUT.exists() or OUT.read_text(encoding="utf-8") != render():
+        (err if STRICT else warn)("docs/STATUS.md", "out of date. Run: make status (make check and make finish do it for you)")
+
+
 def main():
     ctx = check_data()
     if ctx:
@@ -507,6 +519,7 @@ def main():
               f"English solutions: {sum(p.get('ownSolutionStatus') == 'ready' for p in sols)} of {len(sols)} ready.")
     check_css()
     check_js()
+    check_status()
     for line in warnings:
         print(line)
     for line in errors:

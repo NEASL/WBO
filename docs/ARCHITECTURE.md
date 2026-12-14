@@ -22,7 +22,8 @@ site/                         published as-is
   assets/
     favicon.svg
     css/style.css             All styles and tokens (docs/DESIGN_SYSTEM.md)
-    js/core.js                Shared: data, progress store, DOM helpers, page shell, widget loader, dates, timer
+    js/theme.js               Applies the learner's light/dark pick before the page paints (a normal script in every <head>)
+    js/core.js                Shared: data, progress store, DOM helpers, page shell (with the theme button), widget loader, dates, timer
     js/problems.js            Problem bank: filter, sort, render, right/wrong, notes
     js/charts.js              Small charts in SVG and HTML
     js/drag.js                Drag a point in an SVG picture (mouse, touch, arrow keys); pie slices for angles
@@ -35,13 +36,14 @@ scripts/                      Standard-library Python (smoke_test.py also needs 
   validate.py                 Rules, data, local links, English only, drafts (CI runs it with --strict)
   smoke_test.py               Opens every page in a headless browser, fails on errors
   check_links.py              Opens every outside link (needs internet)
-  next.py                     The to-do list, from the data
+  next.py                     The to-do list, from the data (with today's date and the pace)
+  status.py                   Writes docs/STATUS.md: done, next, open questions, last sessions
   new.py                      Starts a lesson or a solution from its template
   finish.py                   Marks it ready, adds it to "What's new", runs the checks
   common.py                   Shared helpers
 Makefile                      One command for each of the above (make help)
 requirements-dev.txt          Playwright, for the smoke test (installed into .venv by make setup)
-docs/                         Guides, plan, backlog, decisions, parked sources, research
+docs/                         STATUS.md (generated), SESSION_LOG.md, guides, plan, backlog, decisions, parked sources, research
 .github/workflows/
   deploy.yml                  Check on every push and pull request; publish main to Pages
   daily-agent.yml             Every day: health report, AI agent run, strict checks, push, publish
@@ -212,6 +214,8 @@ Rules:
 - Every page: `lang="en"`, a viewport tag, a title, no inline `onclick`, no external scripts or images, no broken local links, known widgets only, valid practice filters (hand-picked `ids` must exist, must not be mock papers and must fit the other keys), quiz questions with answers.
 - CSS: no colour outside `:root`. JS: no imports from the internet, no `alert`.
 - Warnings: long sentences (over 25 words), words like "obviously", hard-coded colours in HTML, toolbox lines that differ from `units.json`.
+- Themes: every page loads `assets/js/theme.js`; the two dark-token blocks in `style.css` are identical.
+- `docs/STATUS.md` matches the data (error with `--strict`; `make check`, `make finish` and `make status` rewrite it).
 - Draft lessons only get warnings, so you can commit work in progress.
 
 ### `scripts/smoke_test.py` (`make smoke`)
@@ -222,7 +226,8 @@ Opens every outside link. Broken links (404, 5xx, no answer) fail it; links that
 
 ## 10. Publish and daily runs
 
-- `deploy.yml` checks (strict) on every push and pull request. On `main`, it uploads `site/` to GitHub Pages. `site/index.html` is the front page.
+- **Every session ends with `make push`** (AGENTS.md, section 5): it rebases on `origin/main`, runs `make check`, and pushes to `main`. Only `main` is published.
+- `deploy.yml` checks every push and pull request: the strict rules, then every page in a headless browser (the smoke test). On `main`, it then uploads `site/` to GitHub Pages. `site/index.html` is the front page.
 - `daily-agent.yml` runs every day at 03:17 UTC (and by hand: Actions → Daily agent run → Run workflow):
   1. sets up `.venv` (`make setup`);
   2. writes `.health/report.md` (`make check`, `make links`, `make next`);

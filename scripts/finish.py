@@ -70,10 +70,12 @@ def main(item_id):
         add_change(f"Lesson {u['id']}: {u['title']}", u["file"])
         SITE_HREF[0] = u["file"]
         undo = lambda: (u.__setitem__("status", "draft"), save("units", data))
+    subprocess.run([sys.executable, str(ROOT / "scripts" / "status.py")], cwd=ROOT)
     result = subprocess.run([sys.executable, str(ROOT / "scripts" / "validate.py")], cwd=ROOT)
     if result.returncode != 0:
         undo()
         remove_change(SITE_HREF[0])
+        subprocess.run([sys.executable, str(ROOT / "scripts" / "status.py")], cwd=ROOT)
         sys.exit(f"\n{item_id} is not ready: fix the errors above, then run make finish ID={item_id} again. (Status is back to draft.)")
     print(f"\n{item_id} is ready and listed under What's new. Commit it.")
 
