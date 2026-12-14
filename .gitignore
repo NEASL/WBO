@@ -1,0 +1,12 @@
+# Local test output
+shots/
+__pycache__/
+*.pyc
+.DS_Store
+# Progress backups exported from the site (personal data)
+wob-prep-backup-*.json
+
+# Daily health report (made by the daily run; not committed)
+.health/
+# Local virtual environment (make setup)
+.venv/
