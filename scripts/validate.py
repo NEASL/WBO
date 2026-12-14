@@ -366,6 +366,8 @@ def check_html(file, rel, ctx, lesson_unit=None):
         err(rel, "needs a viewport meta tag")
     if "<title>" not in raw:
         err(rel, "needs a <title>")
+    if not re.search(r'<script src="(\.\./)*assets/js/theme\.js"></script>', raw):
+        err(rel, 'needs <script src="assets/js/theme.js"></script> in the <head> (the light/dark switch)')
     if re.search(r"\son[a-z]+=", raw):
         err(rel, "no inline event handlers (onclick=...); put behaviour in a JS module")
     for tag, a in page.tags:
@@ -440,9 +442,15 @@ def check_html(file, rel, ctx, lesson_unit=None):
 
 def check_css():
     css = (SITE / "assets" / "css" / "style.css").read_text(encoding="utf-8")
-    without_tokens = re.sub(r":root\s*\{[^}]*\}", "", css)
+    without_tokens = re.sub(r":root[^{]*\{[^}]*\}", "", css)  # :root, :root[data-theme=...], :root:not(...)
     for m in re.finditer(r"#[0-9a-fA-F]{3,8}\b", without_tokens):
         err("assets/css/style.css", f"colour {m.group(0)} outside :root; add a token instead")
+    # Dark mode is written twice: for the device setting and for the learner's pick. Keep them the same.
+    blocks = [re.sub(r"\s+", " ", b).strip() for b in re.findall(r":root(?::not\(\[data-theme=\"light\"\]\)|\[data-theme=\"dark\"\])\s*\{([^}]*)\}", css)]
+    if len(blocks) != 2:
+        err("assets/css/style.css", "needs two dark-theme blocks: :root:not([data-theme=\"light\"]) in the dark media query, and :root[data-theme=\"dark\"]")
+    elif blocks[0] != blocks[1]:
+        err("assets/css/style.css", "the two dark-theme blocks differ; keep them identical")
 
 
 def check_js():

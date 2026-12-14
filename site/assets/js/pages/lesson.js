@@ -5,6 +5,8 @@ import { renderShell, loadData, store, h, url, levelDots, mountWidgets, showErro
 renderShell();
 mountWidgets().catch(showError);
 
+const STEP_NAME = { toy: 'Toy example', idea: 'Idea', see: 'See it', core: 'Core example', check: 'Quiz', practice: 'Practice', recap: 'Recap' };
+
 async function main() {
   const id = document.body.dataset.unit;
   const { tracks, units } = await loadData('units');
@@ -16,10 +18,18 @@ async function main() {
 
   const meta = document.querySelector('[data-slot="meta"]');
   if (meta) {
+    // A short menu of the 7 steps, so the learner can jump back to the idea or the quiz.
+    const steps = [...document.querySelectorAll('main section[data-section]')].filter((s) => s.dataset.section !== 'intro');
+    const menu = steps.map((s, i) => {
+      if (!s.id) s.id = `step-${s.dataset.section}`;
+      const title = STEP_NAME[s.dataset.section] || (s.querySelector('h2')?.textContent || '').replace(/^\s*\d+\s*/, '').split(':')[0].trim();
+      return h('li', {}, h('a', { href: `#${s.id}` }, h('b', {}, String(i + 1)), title));
+    });
     meta.replaceChildren(h('div', { class: 'row small' },
       levelDots(unit.level),
       h('span', { class: 'muted' }, `Plan: Day ${unit.planDay.slice(1)}`),
-      unit.prereq.length ? h('span', { class: 'muted' }, 'Before this: ', unit.prereq.map((p, i) => [i ? ', ' : '', byId[p] ? link(byId[p]) : p])) : null));
+      unit.prereq.length ? h('span', { class: 'muted' }, 'Before this: ', unit.prereq.map((p, i) => [i ? ', ' : '', byId[p] ? link(byId[p]) : p])) : null),
+      menu.length ? h('nav', { 'aria-label': 'Steps of this lesson' }, h('ol', { class: 'lesson-steps' }, menu)) : null);
   }
 
   const end = document.querySelector('[data-slot="end"]');

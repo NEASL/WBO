@@ -175,6 +175,47 @@ export function showError(err) {
       : String(err?.message || err)));
 }
 
+/* ---------------- Colour theme ---------------- */
+// 'auto' follows the device; 'light' and 'dark' are the learner's pick (assets/js/theme.js applies it early).
+const THEME_KEY = 'wobprep.theme';
+const THEMES = ['auto', 'light', 'dark'];
+const THEME_NAME = { auto: 'Auto (like your device)', light: 'Light', dark: 'Dark' };
+export function getTheme() {
+  try { const t = localStorage.getItem(THEME_KEY); return t === 'light' || t === 'dark' ? t : 'auto'; } catch { return 'auto'; }
+}
+function applyTheme(t) {
+  if (t === 'auto') document.documentElement.removeAttribute('data-theme');
+  else document.documentElement.dataset.theme = t;
+}
+export function setTheme(t) {
+  try { if (t === 'auto') localStorage.removeItem(THEME_KEY); else localStorage.setItem(THEME_KEY, t); } catch { /* not saved */ }
+  applyTheme(t);
+}
+const ICON_ATTRS = { viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor', 'stroke-width': '2', 'stroke-linecap': 'round', 'stroke-linejoin': 'round', 'aria-hidden': 'true' };
+function themeIcon(t) {
+  if (t === 'light') return svg('svg', ICON_ATTRS, svg('circle', { cx: 12, cy: 12, r: 4 }), svg('path', { d: 'M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4' }));
+  if (t === 'dark') return svg('svg', ICON_ATTRS, svg('path', { d: 'M20.5 14.2A8.5 8.5 0 1 1 9.8 3.5a6.6 6.6 0 0 0 10.7 10.7z' }));
+  return svg('svg', ICON_ATTRS, svg('circle', { cx: 12, cy: 12, r: 8.5 }), svg('path', { d: 'M12 3.5a8.5 8.5 0 0 1 0 17z', fill: 'currentColor', stroke: 'none' }));
+}
+function themeButton() {
+  const btn = h('button', { type: 'button', class: 'theme-toggle', 'data-focus-key': 'theme-toggle' });
+  const draw = () => {
+    const t = getTheme(); const next = THEMES[(THEMES.indexOf(t) + 1) % THEMES.length];
+    btn.setAttribute('aria-label', `Colour theme: ${THEME_NAME[t]}. Press for ${THEME_NAME[next]}.`);
+    btn.title = `Theme: ${THEME_NAME[t]}`;
+    btn.replaceChildren(themeIcon(t));
+  };
+  btn.addEventListener('click', () => { setTheme(THEMES[(THEMES.indexOf(getTheme()) + 1) % THEMES.length]); draw(); });
+  window.addEventListener('storage', (e) => { if (e.key === THEME_KEY) { applyTheme(getTheme()); draw(); } });
+  draw();
+  return btn;
+}
+function brandMark() {
+  return svg('svg', { viewBox: '0 0 32 32', 'aria-hidden': 'true' },
+    svg('rect', { width: 32, height: 32, rx: 8, class: 'brand__mark' }),
+    svg('path', { d: 'M10 8h12v3.2h-7.6l5.2 4.8-5.2 4.8H22V24H10v-2.6l6-5.4-6-5.4z', class: 'brand__letter' }));
+}
+
 /* ---------------- Page shell ---------------- */
 const NAV = [
   ['index.html', 'Home'], ['plan.html', 'Plan'], ['topics.html', 'Topics'],
@@ -188,9 +229,10 @@ export function renderShell() {
   const header = document.querySelector('[data-shell="header"]');
   if (header) {
     header.replaceChildren(h('div', { class: 'wrap' },
-      h('a', { class: 'brand', href: url('index.html') }, 'WOB prep'),
+      h('a', { class: 'brand', href: url('index.html') }, brandMark(), 'WOB prep'),
       h('nav', { class: 'nav', 'aria-label': 'Main' },
-        NAV.map(([href, label]) => h('a', { href: url(href), 'aria-current': href === active ? 'page' : null }, label)))));
+        NAV.map(([href, label]) => h('a', { href: url(href), 'aria-current': href === active ? 'page' : null }, label))),
+      themeButton()));
   }
   const footer = document.querySelector('[data-shell="footer"]');
   if (footer) {

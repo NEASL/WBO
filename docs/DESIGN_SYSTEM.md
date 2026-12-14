@@ -1,10 +1,12 @@
 # Design system
 
-The site must feel calm, clean and minimal. The content is the star. Everything here lives in `site/assets/css/style.css`.
+The site must feel calm, clean and modern. The content is the star. Everything here lives in `site/assets/css/style.css`.
+
+**Refresh of 14 Dec 2026 (asked by the learner):** a cooler page background, soft shadow tokens on cards, an icon on each Home tile, a step menu at the top of every lesson, and a theme button (Auto, Light, Dark) in the header. Section 2 has the tokens; section 10 has the theme rules.
 
 ## 1. Principles
 
-1. **Content first.** No decoration, no hero images, no shadows for effect.
+1. **Content first.** No hero images and no decoration for its own sake. Depth comes only from the shadow tokens (`--shadow-sm`, `--shadow`, `--shadow-lg`).
 2. **Colour means something.** The topic colours mark topics. Green means right, red means wrong. Blue is the one accent for links and main buttons.
 3. **One layout language.** Cards, tiles, chips and callouts. Do not invent new components when an existing one fits.
 4. **Readable.** Body text 16–17 px, line height 1.6, lessons at most 720 px wide.
@@ -12,7 +14,7 @@ The site must feel calm, clean and minimal. The content is the star. Everything 
 
 ## 2. Tokens
 
-All colours are CSS variables in `:root`. **Never write a colour value anywhere else.** The validator fails on a hex colour outside `:root`. Dark mode swaps the same variables automatically (`prefers-color-scheme: dark`).
+All colours are CSS variables in the token blocks at the top of the stylesheet. **Never write a colour value anywhere else.** The validator fails on a hex colour outside them. Dark mode swaps the same variables (section 10).
 
 ### Base colours
 
@@ -20,9 +22,12 @@ All colours are CSS variables in `:root`. **Never write a colour value anywhere 
 |---|---|
 | `--bg` | Page background |
 | `--surface` | Cards, inputs, figure backgrounds |
+| `--surface-2` | A quiet fill: hover rows, chips on hover, empty bars |
 | `--ink` | Main text, strong lines |
 | `--muted` | Secondary text, labels, axes |
-| `--line` | Borders, dividers, empty bars |
+| `--line` | Borders, dividers |
+| `--line-strong` | Borders of inputs and buttons, boxes in diagrams (`d-box`) |
+| `--shadow-sm`, `--shadow`, `--shadow-lg` | Depth: cards and figures (`sm`), hover and the next-step card, menus (`lg`) |
 | `--accent`, `--accent-ink`, `--accent-soft` | Links, main buttons, the "next step" card, idea callouts |
 | `--good`, `--good-soft` | Right answers, done, the winners' band |
 | `--bad`, `--bad-soft` | Wrong answers, traps |
@@ -140,9 +145,24 @@ Pictures are hand-written inline SVG inside the lesson HTML, or drawn by a widge
 
 | Do | Don't |
 |---|---|
-| Reuse a component | Add a new colour, font, shadow or gradient |
+| Reuse a component | Add a new colour, font or gradient, or a shadow that is not a token |
+| Check a new page in Light and Dark | Test only the theme your computer uses |
 | Put one picture per idea | Draw a busy picture with a legend |
 | Use topic colours for topics | Use topic colours as decoration |
 | Write "Right!" next to the green state | Rely on colour alone |
 | Use the system font | Load a web font |
 | Keep one accent card per page | Make every card stand out |
+
+## 10. Light and dark themes
+
+- **Three settings:** Auto (follow the device), Light and Dark. The round button at the right of the header cycles through them. The pick is stored in the browser under `wobprep.theme`, apart from the progress.
+- `assets/js/theme.js` applies the pick before the page paints. Every page loads it in the `<head>` as a normal script: `<script src="assets/js/theme.js"></script>` (`../assets/...` in lessons). The validator checks this, and the templates already have it.
+- **Two dark blocks.** The dark tokens are written twice in `style.css`: once for `prefers-color-scheme: dark` (unless the learner picked Light), and once for `data-theme="dark"`. Change both, or the validator fails.
+- `color-scheme` is set in each block, so checkboxes, selects, sliders and scrollbars follow the theme.
+- Check every new page or widget in both themes: `make check` takes no screenshots, so look yourself (the smoke test can save them: `--shots DIR`).
+- Contrast: every text token passes WCAG AA (4.5:1) on `--bg`, `--surface` and `--surface-2` in both themes (checked 14 Dec 2026). Keep it so when you change a token.
+
+## 11. Small screens
+
+- Below 680 px the header has two rows: the brand and the theme button, then the scrolling page menu.
+- Figures lose some padding on phones, so pictures get more width. Pictures still scale with the screen: keep their text at 12 px or more.

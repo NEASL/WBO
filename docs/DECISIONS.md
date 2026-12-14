@@ -78,3 +78,9 @@ Short records of choices that shape the repo. Do not undo one without a good rea
 ## D17. Nothing stranded (14 Dec 2026)
 **Choice:** `make check` fails on drafts, on files that do not belong to the data, and on ready work missing from "What's new". `make finish` does the bookkeeping (status, toolbox line, changelog) in one step.
 **Why:** many short agent sessions; each must leave the repo complete.
+
+## D18. A UI refresh with a theme button (14 Dec 2026)
+**Choice:** the learner asked for a more modern, polished look with full light and dark support. The tokens got a cooler background, `--surface-2`, `--line-strong` and three shadow tokens; Home tiles got simple line icons; lessons got a step menu; the header got an Auto / Light / Dark button.
+**Why:** a friendlier, clearer site for daily use; dark mode the learner can choose, not only the device setting.
+**Rules kept:** system fonts only, no outside code or images, colours only as tokens, AA contrast in both themes. Geometry green, algebra orange, logic pink and the good, bad and warn colours were darkened a little in light mode to pass AA.
+
