@@ -1018,9 +1018,9 @@
           "note": "skip, return, guess"
         }
       ],
-      "status": "planned",
-      "file": null,
-      "toolbox": null
+      "status": "ready",
+      "file": "lessons/exam-3-mental-maths.html",
+      "toolbox": "Look before you calculate: regroup into friendly numbers, break numbers apart, and know squares, fractions and roots by heart."
     },
     {
       "id": "P1",

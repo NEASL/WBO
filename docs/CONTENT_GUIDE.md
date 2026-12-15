@@ -163,6 +163,7 @@ The "see it" section needs a widget where the learner **changes something and se
 | `truth-toggle` | `<div data-widget="truth-toggle" data-people="Ann,Ben,Cat" data-says="L Ben; L Cat; L Ann &amp; L Ben"></div>` | Switch people between truth-teller and liar; a statement that does not fit its speaker breaks; the tried cases are listed. The widget writes the English text from short rules: `T Ben`, `L Ben`, `nL=2`, `nT>=1`, `same Ann Ben`, `diff Ann Ben`, `-` (says nothing), joined by `&` (L1) |
 | `option-tester` | `<div data-widget="option-tester"><div class="ot-q" data-answer="C" data-title="Test"><p>Question</p><ol type="A"><li data-why="Why it is out">9</li>…</ol></div>…</div>` | Multiple-choice questions, one at a time: tap an option to cross it out and read why it can go; the value of a guess grows as options go (S2) |
 | `number-grid` | `<div data-widget="number-grid" data-n="20" data-a="mult:2" data-b="mult:3"></div>` | The numbers 1 to N (20, 30, 50, 100): rule A fills, rule B rings. Shows the opposite (N minus the filled) and A + B − both. Rules: `mult:k`, `digit:d`, `prime`, `square`, `none` (C2) |
+| `flash-cards` | `<div data-widget="flash-cards" data-decks="x25,x99,square,frac"></div>` | Mental-maths cards: type the answer, then see the trick and your time (no ticking clock). Decks: `x25`, `x99`, `square` (11² to 25²), `frac` (fractions as decimals), plus Mixed (S5) |
 
 ### A new widget
 

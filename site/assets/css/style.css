@@ -498,3 +498,10 @@ input:focus-visible, select:focus-visible, textarea:focus-visible { outline: non
 .ng-cell.is-a { background: color-mix(in srgb, var(--t-counting) 26%, var(--surface)); border-color: transparent; color: var(--ink); font-weight: 650; }
 .ng-cell.is-b { outline: 2.5px solid var(--t-algebra); outline-offset: -2.5px; color: var(--ink); font-weight: 650; }
 @media (max-width: 520px) { .ng { gap: 3px; } .ng-cell { height: 30px; font-size: 0.78rem; border-radius: 6px; } }
+
+/* ---------- flash-cards widget ---------- */
+.fc-card { margin: var(--s3) 0; padding: var(--s5) var(--s4); text-align: center; font-size: clamp(1.6rem, 1.2rem + 2vw, 2.2rem); font-weight: 700; font-variant-numeric: tabular-nums; letter-spacing: -0.02em; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); }
+.fc-input { width: 9em; }
+.fc-say { min-height: 1.65em; margin: var(--s3) 0 var(--s2); }
+.fc-say.is-ok { color: var(--good); }
+.fc-say.is-bad { color: var(--bad); }
