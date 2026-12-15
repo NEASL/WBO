@@ -40,6 +40,15 @@
           "href": "lessons/algebra-2-ratios-rates.html"
         }
       ]
+    },
+    {
+      "date": "2026-12-15",
+      "items": [
+        {
+          "text": "Lesson L1: Truth-tellers and liars",
+          "href": "lessons/logic-1-truth-tellers.html"
+        }
+      ]
     }
   ]
 }

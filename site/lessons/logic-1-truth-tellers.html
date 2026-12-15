@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>L1 Truth-tellers and liars · WOB prep</title>
+  <meta name="description" content="Solve truth-teller and liar puzzles: assume a case, follow it, look for a contradiction, and count the true statements.">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <script src="../assets/js/theme.js"></script>
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <script type="module" src="../assets/js/pages/lesson.js"></script>
+</head>
+<body data-unit="L1">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header" data-shell="header"></header>
+  <main id="main" class="lesson" data-topic="logic">
+    <div class="wrap narrow">
+
+      <section data-section="intro">
+        <p class="eyebrow"><a href="../topics.html#logic">Logic</a> · Lesson L1 · Level 1</p>
+        <h1>Truth-tellers and liars</h1>
+        <p class="lead">Goal: Solve truth-teller and liar puzzles by testing cases.</p>
+        <div data-slot="meta"></div>
+      </section>
+
+      <section data-section="toy">
+        <h2><span class="num">1</span> Toy example</h2>
+        <p>On an island, some people always tell the truth. They are <dfn>truth-tellers</dfn>. All the others always lie. They are <dfn>liars</dfn>.</p>
+        <p>Can anyone on the island say “I am a liar”? We do not know who says it, so we test both cases.</p>
+        <figure class="figure">
+          <svg viewBox="0 0 640 288" role="img" aria-label="A person says: I am a liar. Case 1, a truth-teller: then the sentence is true, so the person is a liar. Impossible. Case 2, a liar: then the sentence is false, so the person is a truth-teller. Impossible.">
+            <circle cx="46" cy="34" r="16" class="d-soft"/>
+            <path d="M16 96 a30 26 0 0 1 60 0 z" class="d-soft"/>
+            <path d="M86 52 L110 40 L110 64 Z" class="d-box"/>
+            <rect x="104" y="18" width="230" height="60" rx="16" class="d-box"/>
+            <text x="219" y="57" text-anchor="middle" class="d-text" style="font-size:24px;font-weight:700">I am a liar.</text>
+            <text x="354" y="56" class="d-text d-text--muted" style="font-size:20px">Who can say this?</text>
+
+            <rect x="20" y="124" width="190" height="60" rx="14" class="d-soft" style="--tc:var(--t-counting)"/>
+            <text x="115" y="161" text-anchor="middle" class="d-text" style="font-size:21px;font-weight:700;fill:var(--t-counting)">Truth-teller?</text>
+            <text x="228" y="161" class="d-text" style="font-size:22px">→ true, so a liar</text>
+            <circle cx="596" cy="154" r="24" style="fill:var(--bad-soft);stroke:var(--bad);stroke-width:2"/>
+            <text x="596" y="163" text-anchor="middle" class="d-text" style="font-size:24px;font-weight:700;fill:var(--bad)">✗</text>
+
+            <rect x="20" y="212" width="190" height="60" rx="14" class="d-soft" style="--tc:var(--t-algebra)"/>
+            <text x="115" y="249" text-anchor="middle" class="d-text" style="font-size:21px;font-weight:700;fill:var(--t-algebra)">Liar?</text>
+            <text x="228" y="249" class="d-text" style="font-size:22px">→ false, so a truth-teller</text>
+            <circle cx="596" cy="242" r="24" style="fill:var(--bad-soft);stroke:var(--bad);stroke-width:2"/>
+            <text x="596" y="251" text-anchor="middle" class="d-text" style="font-size:24px;font-weight:700;fill:var(--bad)">✗</text>
+          </svg>
+          <figcaption>If a truth-teller says it, the sentence is true, so the person is a liar. If a liar says it, the sentence is false, so the person is a truth-teller. Each case ends with the opposite of what we assumed.</figcaption>
+        </figure>
+        <p>Both cases are impossible. So <span class="answer">nobody</span> can say “I am a liar”. 2 cases, and both break.</p>
+      </section>
+
+      <section data-section="idea">
+        <h2><span class="num">2</span> The idea</h2>
+        <div class="rule">Assume one case and follow where it leads. If you reach a <dfn>contradiction</dfn> (two facts that cannot both be true), the case is impossible.</div>
+        <p>Every test uses one simple check. A truth-teller only says true things. A liar only says false things. So each statement must fit its speaker:</p>
+        <figure class="figure">
+          <svg viewBox="0 0 640 200" role="img" aria-label="A table. A truth-teller with a true statement fits; with a false statement it breaks. A liar with a true statement breaks; with a false statement it fits.">
+            <text x="330" y="30" text-anchor="middle" class="d-text d-text--muted" style="font-size:19px">Statement true</text>
+            <text x="520" y="30" text-anchor="middle" class="d-text d-text--muted" style="font-size:19px">Statement false</text>
+            <circle cx="30" cy="68" r="8" class="d-soft" style="--tc:var(--t-counting)"/>
+            <path d="M15 96 a15 13 0 0 1 30 0 z" class="d-soft" style="--tc:var(--t-counting)"/>
+            <text x="54" y="86" class="d-text" style="font-size:20px;font-weight:700;fill:var(--t-counting)">Truth-teller</text>
+            <circle cx="30" cy="138" r="8" class="d-soft" style="--tc:var(--t-algebra)"/>
+            <path d="M15 166 a15 13 0 0 1 30 0 z" class="d-soft" style="--tc:var(--t-algebra)"/>
+            <text x="54" y="156" class="d-text" style="font-size:20px;font-weight:700;fill:var(--t-algebra)">Liar</text>
+            <rect x="240" y="48" width="180" height="62" rx="10" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.5"/>
+            <text x="330" y="87" text-anchor="middle" class="d-text" style="font-size:22px;font-weight:700;fill:var(--good)">✓ fits</text>
+            <rect x="430" y="48" width="180" height="62" rx="10" style="fill:var(--bad-soft);stroke:var(--bad);stroke-width:1.5"/>
+            <text x="520" y="87" text-anchor="middle" class="d-text" style="font-size:22px;font-weight:700;fill:var(--bad)">✗ breaks</text>
+            <rect x="240" y="118" width="180" height="62" rx="10" style="fill:var(--bad-soft);stroke:var(--bad);stroke-width:1.5"/>
+            <text x="330" y="157" text-anchor="middle" class="d-text" style="font-size:22px;font-weight:700;fill:var(--bad)">✗ breaks</text>
+            <rect x="430" y="118" width="180" height="62" rx="10" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.5"/>
+            <text x="520" y="157" text-anchor="middle" class="d-text" style="font-size:22px;font-weight:700;fill:var(--good)">✓ fits</text>
+          </svg>
+          <figcaption>A case works only when every statement fits its speaker.</figcaption>
+        </figure>
+        <p>Keep only the cases that survive. In the toy, none survived, so nobody can say the sentence. In most puzzles, exactly one case survives: that is the answer.</p>
+        <p>With more people, you rarely need to test every case. Assume one thing, for example “Ann tells the truth”. Then let the statements tell you the rest.</p>
+        <p>A second tool is <strong>counting</strong>. Two statements that <dfn>clash</dfn> cannot both be true. For example, “exactly 2 of us are liars” and “exactly 3 of us are liars” clash. So at most one of them is true.</p>
+      </section>
+
+      <section data-section="see">
+        <h2><span class="num">3</span> See it</h2>
+        <p>Ann, Ben and Cat each say one thing. Switch each person between truth-teller and liar. A statement that does not fit its speaker turns red. Find the case where nothing breaks.</p>
+        <div data-widget="truth-toggle" data-people="Ann,Ben,Cat" data-says="L Ben; L Cat; L Ann &amp; L Ben"></div>
+        <details class="card" style="margin-top:var(--s4)">
+          <summary>Stuck? The short way</summary>
+          <p style="margin-top:var(--s3)">There are 2 × 2 × 2 = 8 cases. The short way tests only 2 of them.</p>
+          <p><strong>Assume Ann tells the truth.</strong> Then Ben is a liar. Ben's statement is false, so Cat tells the truth. So Cat's statement is true: Ann and Ben are both liars. But we assumed Ann tells the truth. Contradiction!</p>
+          <p><strong>So Ann is a liar.</strong> Ann's statement is false, so Ben tells the truth. Ben's statement is true, so Cat is a liar. Cat says “Ann and Ben are both liars”. That is false, because Ben tells the truth. Nothing breaks.</p>
+        </details>
+      </section>
+
+      <section data-section="core">
+        <h2><span class="num">4</span> Core example: how many tell the truth?</h2>
+        <p>Puzzles like this appear as A-problems in the first round. Press <em>Next step</em>.</p>
+        <div class="stepper" data-widget="stepper">
+          <div class="step">
+            <p><strong>Question.</strong> Five people meet: Ann, Ben, Cat, Dan and Eve. Each one is a truth-teller or a liar. They say:</p>
+            <ul>
+              <li>Ann: “Exactly 1 of us is a liar.”</li>
+              <li>Ben: “Exactly 2 of us are liars.”</li>
+              <li>Cat: “Exactly 3 of us are liars.”</li>
+              <li>Dan: “Exactly 4 of us are liars.”</li>
+              <li>Eve: “All 5 of us are liars.”</li>
+            </ul>
+            <p>How many of the five tell the truth?</p>
+          </div>
+          <div class="step">
+            <p><strong>Look for statements that clash.</strong> The five statements give five different numbers of liars. Only one number can be right. So at most 1 statement is true, and at most 1 person tells the truth.</p>
+          </div>
+          <div class="step">
+            <p><strong>Assume and test: nobody tells the truth.</strong> Then all 5 are liars. But then Eve's statement “All 5 of us are liars” is true. A liar never says something true: contradiction. So this case is impossible.</p>
+          </div>
+          <div class="step">
+            <p><strong>Count.</strong> So exactly 1 person tells the truth, and the other 4 are liars. Dan says “Exactly 4 of us are liars”, and that is true. So <span class="answer">1 person tells the truth: Dan</span>.</p>
+          </div>
+          <div class="step">
+            <p><strong>Check every statement.</strong> Dan tells the truth, and Dan's statement is true. Ann, Ben, Cat and Eve say 1, 2, 3 and 5 liars. These four statements are false, and these four people are liars. Nothing breaks.</p>
+            <p>The two tools worked together. The clash gave “at most 1”, and one test ruled out 0. In the exam, that takes about 2 minutes.</p>
+          </div>
+        </div>
+      </section>
+
+      <section data-section="check">
+        <h2><span class="num">5</span> Check yourself</h2>
+        <p>Everyone in these questions is a truth-teller or a liar.</p>
+        <div class="quiz" data-widget="quiz">
+          <div class="q" data-choices="A truth-teller|A liar|Could be either" data-answer="Could be either">
+            <p>1. Someone says: “I am a truth-teller.” What is this person?</p>
+            <div class="explain"><p>Could be either. A truth-teller can say it, because it is true. A liar can say it too, because it is false. Both cases work, so the sentence tells you nothing.</p></div>
+          </div>
+          <div class="q" data-answer="1">
+            <p>2. Ann says: “Ben is a liar.” Ben says: “Ann is a liar.” How many of the two are liars?</p>
+            <div class="explain"><p>If Ann tells the truth, Ben is a liar. If Ann lies, Ben tells the truth. Both cases work, and each has exactly 1 liar.</p></div>
+          </div>
+          <div class="q" data-choices="Both are liars|Ann is a liar, Ben tells the truth|Ann tells the truth, Ben is a liar" data-answer="Ann is a liar, Ben tells the truth">
+            <p>3. Ann says: “Ben and I are both liars.” What are Ann and Ben?</p>
+            <div class="explain"><p>If Ann told the truth, Ann would be a liar: contradiction. So Ann is a liar, and the statement is false. Ann and Ben are not both liars, so Ben tells the truth.</p></div>
+          </div>
+          <div class="q" data-choices="No dog and no cat|Not both a dog and a cat|Exactly one of the two" data-answer="Not both a dog and a cat">
+            <p>4. A liar says: “I have a dog and a cat.” What do you know for sure?</p>
+            <div class="explain"><p>The statement is false, so the liar does not have both. The liar may have only a dog, only a cat, or neither. “Neither” is the trap: it is possible, but not sure.</p></div>
+          </div>
+          <div class="q" data-choices="Ann|Ben|Cat|Dan|Nobody" data-answer="Cat">
+            <p>5. Who tells the truth? Ann, Ben, Cat and Dan say:</p>
+            <ul>
+              <li>Ann: “Exactly 1 of us is a liar.”</li>
+              <li>Ben: “Exactly 2 of us are liars.”</li>
+              <li>Cat: “Exactly 3 of us are liars.”</li>
+              <li>Dan: “All 4 of us are liars.”</li>
+            </ul>
+            <div class="explain"><p>The statements clash, so at most 1 is true. If all 4 lie, Dan's statement is true: contradiction. So exactly 1 tells the truth and 3 lie. That is Cat's statement.</p></div>
+          </div>
+        </div>
+      </section>
+
+      <section data-section="practice">
+        <h2><span class="num">6</span> Practice on real problems</h2>
+        <p>Real first-round logic problems. Assume a case, follow it, and look for a contradiction. Give each problem at most 5 minutes.</p>
+        <div data-widget="practice-list" data-filter="topic=logic&amp;from=2009&amp;to=2016&amp;ids=R1-2011-A4,R1-2015-A2,R1-2010-A8"></div>
+      </section>
+
+      <section data-section="recap">
+        <h2><span class="num">7</span> Recap</h2>
+        <p class="toolbox">Assume a case, follow it, and drop it at a contradiction. Statements that clash cannot both be true.</p>
+        <ul>
+          <li>A truth-teller's statements are all true. A liar's statements are all false. Each statement must fit its speaker.</li>
+          <li>Assume one thing, like “Ann tells the truth”, and follow the statements. A contradiction rules the case out.</li>
+          <li>Count: “exactly 2 liars” and “exactly 3 liars” clash, so at most one of them is true.</li>
+        </ul>
+        <div class="callout callout--trap">
+          <p><strong>Traps.</strong> “I am a truth-teller” tells you nothing: anyone can say it. A false “a dog and a cat” means “not both”, not “neither”. When a case works, check every statement, not only the ones you used.</p>
+        </div>
+      </section>
+
+      <div data-slot="end"></div>
+    </div>
+  </main>
+  <footer class="site-footer" data-shell="footer"></footer>
+</body>
+</html>

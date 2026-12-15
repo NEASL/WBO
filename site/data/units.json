@@ -823,9 +823,9 @@
           "note": "logic and reasoning sets"
         }
       ],
-      "status": "planned",
-      "file": null,
-      "toolbox": null
+      "status": "ready",
+      "file": "lessons/logic-1-truth-tellers.html",
+      "toolbox": "Assume a case, follow it, and drop it at a contradiction. Statements that clash cannot both be true."
     },
     {
       "id": "L2",
