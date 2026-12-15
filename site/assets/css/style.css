@@ -467,3 +467,20 @@ input:focus-visible, select:focus-visible, textarea:focus-visible { outline: non
 .tt-check.is-ok, .tt-yes { color: var(--good); }
 .tt-check.is-bad, .tt-no { color: var(--bad); }
 .tt-card .chip[aria-pressed="true"] { background: color-mix(in srgb, var(--tc) 16%, transparent); border-color: color-mix(in srgb, var(--tc) 55%, transparent); color: var(--tc); }
+
+/* ---------- option-tester widget ---------- */
+.ot-pick { margin-bottom: var(--s3); }
+.ot-q > p:first-child { font-weight: 600; }
+.ot-opts { display: grid; gap: var(--s2); grid-template-columns: repeat(auto-fit, minmax(min(112px, 100%), 1fr)); margin: var(--s3) 0; }
+.ot-opts--wide { grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr)); }
+.ot-opt { display: flex; align-items: center; gap: var(--s2); min-height: 48px; padding: 6px var(--s3) 6px 6px; font: inherit; font-weight: 600; text-align: left; color: var(--ink); background: var(--surface); border: 1px solid var(--line-strong); border-radius: 12px; cursor: pointer; transition: background-color .15s, border-color .15s, color .15s; }
+.ot-opt:hover { background: var(--surface-2); }
+.ot-opt b { flex: none; display: inline-grid; place-items: center; width: 30px; height: 30px; border-radius: 8px; font-size: 0.85rem; color: var(--tc, var(--accent)); background: color-mix(in srgb, var(--tc, var(--accent)) 14%, transparent); }
+.ot-opt[aria-pressed="true"] { color: var(--muted); background: transparent; border-style: dashed; }
+.ot-opt[aria-pressed="true"] span { text-decoration: line-through; }
+.ot-opt.is-warn { border-color: var(--warn); }
+.ot-opt.is-answer { color: var(--good); background: var(--good-soft); border-color: var(--good); }
+.ot-say { min-height: 1.65em; margin: 0 0 var(--s2); }
+.ot-say.is-ok { color: var(--good); }
+.ot-say.is-warn { color: var(--warn); }
+.ot-meter { display: grid; gap: 6px; font-size: 0.92rem; color: var(--muted); margin-bottom: var(--s3); }

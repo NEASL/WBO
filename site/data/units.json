@@ -935,9 +935,9 @@
           "note": "skip, return, guess"
         }
       ],
-      "status": "planned",
-      "file": null,
-      "toolbox": null
+      "status": "ready",
+      "file": "lessons/exam-2-multiple-choice.html",
+      "toolbox": "Use the five options: test them, rule some out, try a special case, or estimate. Never leave an A-answer empty."
     },
     {
       "id": "S3",
