@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>C2 Add cases, or count the opposite · WOB prep</title>
+  <meta name="description" content="Split a count into cases and add them, or count what you do not want and subtract. Never count the overlap twice.">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <script src="../assets/js/theme.js"></script>
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <script type="module" src="../assets/js/pages/lesson.js"></script>
+</head>
+<body data-unit="C2">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header" data-shell="header"></header>
+  <main id="main" class="lesson" data-topic="counting">
+    <div class="wrap narrow">
+
+      <section data-section="intro">
+        <p class="eyebrow"><a href="../topics.html#counting">Counting</a> · Lesson C2 · Level 1</p>
+        <h1>Add cases, or count the opposite</h1>
+        <p class="lead">Goal: Split a count into cases and add them, or count what you do not want and subtract.</p>
+        <div data-slot="meta"></div>
+      </section>
+
+      <section data-section="toy">
+        <h2><span class="num">1</span> Toy example</h2>
+        <p>How many of the numbers 1 to 20 are <em>not</em> multiples of 3?</p>
+        <p>You could count them one by one: 1, 2, 4, 5, 7, … That is slow, and easy to get wrong. The multiples of 3 are fewer, so count those instead.</p>
+        <figure class="figure">
+          <svg viewBox="0 0 640 222" role="img" aria-label="The numbers 1 to 20 in two rows. The multiples of 3 are shaded: 3, 6, 9, 12, 15 and 18. 20 minus 6 leaves 14.">
+            <rect x="20" y="16" width="56" height="52" rx="10" class="d-box"/>
+            <text x="48" y="50" text-anchor="middle" class="d-text" style="font-size:21px">1</text>
+            <rect x="80" y="16" width="56" height="52" rx="10" class="d-box"/>
+            <text x="108" y="50" text-anchor="middle" class="d-text" style="font-size:21px">2</text>
+            <rect x="140" y="16" width="56" height="52" rx="10" class="d-soft"/>
+            <text x="168" y="50" text-anchor="middle" class="d-text" style="font-size:21px;font-weight:700;fill:var(--t-counting)">3</text>
+            <rect x="200" y="16" width="56" height="52" rx="10" class="d-box"/>
+            <text x="228" y="50" text-anchor="middle" class="d-text" style="font-size:21px">4</text>
+            <rect x="260" y="16" width="56" height="52" rx="10" class="d-box"/>
+            <text x="288" y="50" text-anchor="middle" class="d-text" style="font-size:21px">5</text>
+            <rect x="320" y="16" width="56" height="52" rx="10" class="d-soft"/>
+            <text x="348" y="50" text-anchor="middle" class="d-text" style="font-size:21px;font-weight:700;fill:var(--t-counting)">6</text>
+            <rect x="380" y="16" width="56" height="52" rx="10" class="d-box"/>
+            <text x="408" y="50" text-anchor="middle" class="d-text" style="font-size:21px">7</text>
+            <rect x="440" y="16" width="56" height="52" rx="10" class="d-box"/>
+            <text x="468" y="50" text-anchor="middle" class="d-text" style="font-size:21px">8</text>
+            <rect x="500" y="16" width="56" height="52" rx="10" class="d-soft"/>
+            <text x="528" y="50" text-anchor="middle" class="d-text" style="font-size:21px;font-weight:700;fill:var(--t-counting)">9</text>
+            <rect x="560" y="16" width="56" height="52" rx="10" class="d-box"/>
+            <text x="588" y="50" text-anchor="middle" class="d-text" style="font-size:21px">10</text>
+            <rect x="20" y="76" width="56" height="52" rx="10" class="d-box"/>
+            <text x="48" y="110" text-anchor="middle" class="d-text" style="font-size:21px">11</text>
+            <rect x="80" y="76" width="56" height="52" rx="10" class="d-soft"/>
+            <text x="108" y="110" text-anchor="middle" class="d-text" style="font-size:21px;font-weight:700;fill:var(--t-counting)">12</text>
+            <rect x="140" y="76" width="56" height="52" rx="10" class="d-box"/>
+            <text x="168" y="110" text-anchor="middle" class="d-text" style="font-size:21px">13</text>
+            <rect x="200" y="76" width="56" height="52" rx="10" class="d-box"/>
+            <text x="228" y="110" text-anchor="middle" class="d-text" style="font-size:21px">14</text>
+            <rect x="260" y="76" width="56" height="52" rx="10" class="d-soft"/>
+            <text x="288" y="110" text-anchor="middle" class="d-text" style="font-size:21px;font-weight:700;fill:var(--t-counting)">15</text>
+            <rect x="320" y="76" width="56" height="52" rx="10" class="d-box"/>
+            <text x="348" y="110" text-anchor="middle" class="d-text" style="font-size:21px">16</text>
+            <rect x="380" y="76" width="56" height="52" rx="10" class="d-box"/>
+            <text x="408" y="110" text-anchor="middle" class="d-text" style="font-size:21px">17</text>
+            <rect x="440" y="76" width="56" height="52" rx="10" class="d-soft"/>
+            <text x="468" y="110" text-anchor="middle" class="d-text" style="font-size:21px;font-weight:700;fill:var(--t-counting)">18</text>
+            <rect x="500" y="76" width="56" height="52" rx="10" class="d-box"/>
+            <text x="528" y="110" text-anchor="middle" class="d-text" style="font-size:21px">19</text>
+            <rect x="560" y="76" width="56" height="52" rx="10" class="d-box"/>
+            <text x="588" y="110" text-anchor="middle" class="d-text" style="font-size:21px">20</text>
+            <text x="20" y="166" class="d-text" style="font-size:20px;font-weight:700;fill:var(--t-counting)">6 shaded: the multiples of 3</text>
+            <text x="20" y="204" class="d-text" style="font-size:22px;font-weight:700">20 − 6 = 14 are not shaded</text>
+          </svg>
+          <figcaption>The last multiple of 3 is 18 = 3 × 6, so there are 6 of them. Everything else is not a multiple of 3.</figcaption>
+        </figure>
+        <p>20 numbers, 6 shaded: 20 − 6 = <span class="answer">14</span> numbers are not multiples of 3.</p>
+      </section>
+
+      <section data-section="idea">
+        <h2><span class="num">2</span> The idea</h2>
+        <div class="rule">Split into cases that do not overlap, and add. Or count what you do not want, and subtract it from the total.</div>
+        <p><strong>Add cases.</strong> A café has 4 cakes and 3 pies. You choose one sweet: a cake <em>or</em> a pie. That gives 4 + 3 = 7 choices. In lesson C1, a cake <em>and then</em> a drink meant multiply.</p>
+        <p><strong>Count the <dfn>opposite</dfn></strong> (everything you do not want). Watch for the words “not” and “at least one”: then the opposite is often easier.</p>
+        <p><strong>Do not count twice.</strong> How many numbers from 1 to 20 are multiples of 2 or of 3? <span class="math">10 + 6 = 16</span> is too many:</p>
+        <figure class="figure">
+          <svg viewBox="0 0 640 296" role="img" aria-label="Two overlapping circles. Multiples of 2 up to 20: 10 numbers. Multiples of 3: 6 numbers. 6, 12 and 18 are in both. So 10 plus 6 minus 3 is 13.">
+            <circle cx="255" cy="140" r="105" class="d-soft" style="--tc:var(--t-counting)"/>
+            <circle cx="385" cy="140" r="105" class="d-soft" style="--tc:var(--t-algebra)"/>
+            <text x="200" y="24" text-anchor="middle" class="d-text" style="font-size:19px;font-weight:700;fill:var(--t-counting)">Multiples of 2: 10</text>
+            <text x="440" y="24" text-anchor="middle" class="d-text" style="font-size:19px;font-weight:700;fill:var(--t-algebra)">Multiples of 3: 6</text>
+            <text x="208" y="112" text-anchor="middle" class="d-text" style="font-size:19px">2  4  8</text>
+            <text x="208" y="144" text-anchor="middle" class="d-text" style="font-size:19px">10  14</text>
+            <text x="208" y="176" text-anchor="middle" class="d-text" style="font-size:19px">16  20</text>
+            <text x="320" y="112" text-anchor="middle" class="d-text" style="font-size:19px;font-weight:700">6</text>
+            <text x="320" y="144" text-anchor="middle" class="d-text" style="font-size:19px;font-weight:700">12</text>
+            <text x="320" y="176" text-anchor="middle" class="d-text" style="font-size:19px;font-weight:700">18</text>
+            <text x="430" y="112" text-anchor="middle" class="d-text" style="font-size:19px">3</text>
+            <text x="430" y="144" text-anchor="middle" class="d-text" style="font-size:19px">9</text>
+            <text x="430" y="176" text-anchor="middle" class="d-text" style="font-size:19px">15</text>
+            <text x="320" y="282" text-anchor="middle" class="d-text" style="font-size:22px;font-weight:700">10 + 6 − 3 = 13</text>
+          </svg>
+          <figcaption>6, 12 and 18 sit in both circles. 10 + 6 counts them twice, so take the 3 away once.</figcaption>
+        </figure>
+        <p>So cases must not overlap. If they do, add both groups and take the overlap away once.</p>
+      </section>
+
+      <section data-section="see">
+        <h2><span class="num">3</span> See it</h2>
+        <p>Rule A fills its numbers in blue. Rule B puts an orange ring around its numbers. Start with the multiples of 2 and of 3, then make your own rules. Set rule B to “none” to count the opposite.</p>
+        <div data-widget="number-grid" data-n="20" data-a="mult:2" data-b="mult:3"></div>
+      </section>
+
+      <section data-section="core">
+        <h2><span class="num">4</span> Core example: numbers with a 7</h2>
+        <p>Two ways to the same answer. Press <em>Next step</em>.</p>
+        <div class="stepper" data-widget="stepper">
+          <div class="step">
+            <p><strong>Question.</strong> How many of the numbers from 1 to 100 have at least one digit 7? (Like 7, 72 or 77.)</p>
+          </div>
+          <div class="step">
+            <p><strong>Way 1: cases.</strong> Last digit 7: 7, 17, 27, …, 97. That is 10 numbers. First digit 7: 70, 71, …, 79. That is 10 numbers too.</p>
+          </div>
+          <div class="step">
+            <p><strong>Do not count twice.</strong> 77 is in both lists. So the total is 10 + 10 − 1 = <span class="answer">19</span>.</p>
+          </div>
+          <div class="step">
+            <p><strong>Way 2: count the opposite.</strong> The opposite of “at least one 7” is “no 7 at all”. Write the numbers 0 to 99 with two digits, like 05. Each digit can be anything but 7: 9 options. With slots (lesson C1): 9 × 9 = 81 numbers have no 7.</p>
+          </div>
+          <div class="step">
+            <p><strong>Check the edges, then subtract.</strong> 00 is not in our list, but 100 is. Neither has a 7, so 1 to 100 also has 81 numbers without a 7. 100 − 81 = 19. Both ways agree.</p>
+          </div>
+        </div>
+      </section>
+
+      <section data-section="check">
+        <h2><span class="num">5</span> Check yourself</h2>
+        <div class="quiz" data-widget="quiz">
+          <div class="q" data-answer="24">
+            <p>1. How many of the numbers from 1 to 30 are not multiples of 5?</p>
+            <div class="explain"><p>The multiples of 5 are 5, 10, …, 30: that is 6. So 30 − 6 = 24.</p></div>
+          </div>
+          <div class="q" data-choices="8|15" data-answer="8">
+            <p>2. A menu has 3 soups and 5 salads. You order one starter: a soup or a salad. How many choices do you have?</p>
+            <div class="explain"><p>A soup or a salad: add, 3 + 5 = 8. Multiply (15) only when you take a soup and then a salad.</p></div>
+          </div>
+          <div class="q" data-answer="18">
+            <p>3. How many numbers from 1 to 30 are multiples of 2 or of 5 (or both)?</p>
+            <div class="explain"><p>Multiples of 2: 15. Multiples of 5: 6. Both are multiples of 10: 10, 20 and 30. So 15 + 6 − 3 = 18.</p></div>
+          </div>
+          <div class="q" data-answer="11">
+            <p>4. You roll two dice: there are 6 × 6 = 36 results. In how many of them does at least one die show a 6?</p>
+            <div class="explain"><p>Count the opposite: no 6 at all gives 5 × 5 = 25 results. So 36 − 25 = 11.</p></div>
+          </div>
+          <div class="q" data-answer="17">
+            <p>5. In a club, 12 people play football and 9 play tennis. 4 of them play both. How many play at least one of the two sports?</p>
+            <div class="explain"><p>12 + 9 = 21 counts the 4 people twice. So 21 − 4 = 17. The trap is 21.</p></div>
+          </div>
+        </div>
+      </section>
+
+      <section data-section="practice">
+        <h2><span class="num">6</span> Practice on real problems</h2>
+        <p>Real first-round counting problems. Split into cases or count the opposite, and watch for things you count twice. Give each problem at most 5 minutes.</p>
+        <div data-widget="practice-list" data-filter="topic=counting&amp;from=2009&amp;to=2016&amp;ids=R1-2015-A3,R1-2016-A4,R1-2012-A3,R1-2010-A7"></div>
+      </section>
+
+      <section data-section="recap">
+        <h2><span class="num">7</span> Recap</h2>
+        <p class="toolbox">Cases that do not overlap: add. Easier opposite: total minus unwanted. Overlap: take it away once.</p>
+        <ul>
+          <li>“Or” between choices: add (3 soups or 5 salads: 8). “And then”: multiply (lesson C1).</li>
+          <li>“Not” or “at least one”: count the opposite, and subtract it from the total.</li>
+          <li>Two groups that overlap: A + B − both.</li>
+        </ul>
+        <div class="callout callout--trap">
+          <p><strong>Traps.</strong> Adding groups that overlap counts the overlap twice. Check the edges: does the list start at 0 or at 1, and is the last number in it?</p>
+        </div>
+      </section>
+
+      <div data-slot="end"></div>
+    </div>
+  </main>
+  <footer class="site-footer" data-shell="footer"></footer>
+</body>
+</html>

@@ -101,9 +101,9 @@
           "note": "Counting & Probability videos"
         }
       ],
-      "status": "planned",
-      "file": null,
-      "toolbox": null
+      "status": "ready",
+      "file": "lessons/counting-2-add-cases.html",
+      "toolbox": "Cases that do not overlap: add. Easier opposite: total minus unwanted. Overlap: take it away once."
     },
     {
       "id": "C3",

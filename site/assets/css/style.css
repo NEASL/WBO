@@ -484,3 +484,17 @@ input:focus-visible, select:focus-visible, textarea:focus-visible { outline: non
 .ot-say.is-ok { color: var(--good); }
 .ot-say.is-warn { color: var(--warn); }
 .ot-meter { display: grid; gap: 6px; font-size: 0.92rem; color: var(--muted); margin-bottom: var(--s3); }
+
+/* ---------- number-grid widget ---------- */
+.ng-n { margin-bottom: var(--s3); }
+.ng-controls { display: grid; gap: var(--s3); grid-template-columns: repeat(auto-fit, minmax(min(250px, 100%), 1fr)); }
+.ng-rule__name { display: flex; align-items: center; gap: var(--s2); margin: 0 0 6px; font-weight: 600; }
+.ng-rule select { min-height: 36px; padding: 4px 8px; font-size: 0.92rem; max-width: 100%; }
+.ng-swatch { display: inline-block; width: 18px; height: 18px; border-radius: 5px; }
+.ng-rule--a .ng-swatch { background: color-mix(in srgb, var(--t-counting) 26%, var(--surface)); }
+.ng-rule--b .ng-swatch { outline: 2.5px solid var(--t-algebra); outline-offset: -2.5px; }
+.ng { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 4px; margin: var(--s3) 0; }
+.ng-cell { display: grid; place-items: center; height: 36px; border-radius: 8px; border: 1px solid var(--line); background: var(--surface); color: var(--muted); font-size: 0.9rem; font-variant-numeric: tabular-nums; }
+.ng-cell.is-a { background: color-mix(in srgb, var(--t-counting) 26%, var(--surface)); border-color: transparent; color: var(--ink); font-weight: 650; }
+.ng-cell.is-b { outline: 2.5px solid var(--t-algebra); outline-offset: -2.5px; color: var(--ink); font-weight: 650; }
+@media (max-width: 520px) { .ng { gap: 3px; } .ng-cell { height: 30px; font-size: 0.78rem; border-radius: 6px; } }
