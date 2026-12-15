@@ -128,9 +128,9 @@
           "note": "Counting & Probability videos"
         }
       ],
-      "status": "planned",
-      "file": null,
-      "toolbox": null
+      "status": "ready",
+      "file": "lessons/counting-3-orders-choices.html",
+      "toolbox": "Order matters: multiply the slots. Order does not matter: divide by the orders of one group."
     },
     {
       "id": "C4",

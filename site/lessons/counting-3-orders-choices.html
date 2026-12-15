@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>C3 Orders and choices · WOB prep</title>
+  <meta name="description" content="Know when order matters: arrangements and ordered picks multiply; groups divide by the orders of one group. Pascal's triangle lists the groups.">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <script src="../assets/js/theme.js"></script>
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <script type="module" src="../assets/js/pages/lesson.js"></script>
+</head>
+<body data-unit="C3">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header" data-shell="header"></header>
+  <main id="main" class="lesson" data-topic="counting">
+    <div class="wrap narrow">
+
+      <section data-section="intro">
+        <p class="eyebrow"><a href="../topics.html#counting">Counting</a> · Lesson C3 · Level 2</p>
+        <h1>Orders and choices</h1>
+        <p class="lead">Goal: Know when order matters: arrangements versus choosing a group.</p>
+        <div data-slot="meta"></div>
+      </section>
+
+      <section data-section="toy">
+        <h2><span class="num">1</span> Toy example</h2>
+        <p>You have 4 friends: Ann, Ben, Cat and Dan. You pick 2 of them for a photo: one stands on the left, one on the right. How many different photos are there? And how many different teams of 2?</p>
+        <figure class="figure">
+          <svg viewBox="0 0 640 334" role="img" aria-label="A 4 by 4 table of photos: the row is the person on the left, the column the person on the right. The diagonal is empty. 12 photos. Each team colour appears twice, for example AB and BA, so there are 6 teams.">
+            <text x="344" y="22" text-anchor="middle" class="d-text d-text--muted" style="font-size:18px">Row: who stands left. Column: who stands right.</text>
+            <text x="140" y="56" text-anchor="middle" class="d-text" style="font-size:22px;font-weight:700">A</text>
+            <text x="274" y="56" text-anchor="middle" class="d-text" style="font-size:22px;font-weight:700">B</text>
+            <text x="408" y="56" text-anchor="middle" class="d-text" style="font-size:22px;font-weight:700">C</text>
+            <text x="542" y="56" text-anchor="middle" class="d-text" style="font-size:22px;font-weight:700">D</text>
+            <text x="44" y="106" text-anchor="middle" class="d-text" style="font-size:22px;font-weight:700">A</text>
+            <rect x="76" y="68" width="128" height="60" rx="12" class="d-box"/>
+            <text x="140" y="106" text-anchor="middle" class="d-text d-text--muted" style="font-size:22px">–</text>
+            <rect x="210" y="68" width="128" height="60" rx="12" class="d-soft" style="--tc:var(--t-counting)"/>
+            <text x="274" y="107" text-anchor="middle" class="d-text" style="font-size:24px;font-weight:700;fill:var(--t-counting)">AB</text>
+            <rect x="344" y="68" width="128" height="60" rx="12" class="d-soft" style="--tc:var(--t-geometry)"/>
+            <text x="408" y="107" text-anchor="middle" class="d-text" style="font-size:24px;font-weight:700;fill:var(--t-geometry)">AC</text>
+            <rect x="478" y="68" width="128" height="60" rx="12" class="d-soft" style="--tc:var(--t-number)"/>
+            <text x="542" y="107" text-anchor="middle" class="d-text" style="font-size:24px;font-weight:700;fill:var(--t-number)">AD</text>
+            <text x="44" y="172" text-anchor="middle" class="d-text" style="font-size:22px;font-weight:700">B</text>
+            <rect x="76" y="134" width="128" height="60" rx="12" class="d-soft" style="--tc:var(--t-counting)"/>
+            <text x="140" y="173" text-anchor="middle" class="d-text" style="font-size:24px;font-weight:700;fill:var(--t-counting)">BA</text>
+            <rect x="210" y="134" width="128" height="60" rx="12" class="d-box"/>
+            <text x="274" y="172" text-anchor="middle" class="d-text d-text--muted" style="font-size:22px">–</text>
+            <rect x="344" y="134" width="128" height="60" rx="12" class="d-soft" style="--tc:var(--t-algebra)"/>
+            <text x="408" y="173" text-anchor="middle" class="d-text" style="font-size:24px;font-weight:700;fill:var(--t-algebra)">BC</text>
+            <rect x="478" y="134" width="128" height="60" rx="12" class="d-soft" style="--tc:var(--t-logic)"/>
+            <text x="542" y="173" text-anchor="middle" class="d-text" style="font-size:24px;font-weight:700;fill:var(--t-logic)">BD</text>
+            <text x="44" y="238" text-anchor="middle" class="d-text" style="font-size:22px;font-weight:700">C</text>
+            <rect x="76" y="200" width="128" height="60" rx="12" class="d-soft" style="--tc:var(--t-geometry)"/>
+            <text x="140" y="239" text-anchor="middle" class="d-text" style="font-size:24px;font-weight:700;fill:var(--t-geometry)">CA</text>
+            <rect x="210" y="200" width="128" height="60" rx="12" class="d-soft" style="--tc:var(--t-algebra)"/>
+            <text x="274" y="239" text-anchor="middle" class="d-text" style="font-size:24px;font-weight:700;fill:var(--t-algebra)">CB</text>
+            <rect x="344" y="200" width="128" height="60" rx="12" class="d-box"/>
+            <text x="408" y="238" text-anchor="middle" class="d-text d-text--muted" style="font-size:22px">–</text>
+            <rect x="478" y="200" width="128" height="60" rx="12" class="d-soft" style="--tc:var(--t-closing)"/>
+            <text x="542" y="239" text-anchor="middle" class="d-text" style="font-size:24px;font-weight:700;fill:var(--t-closing)">CD</text>
+            <text x="44" y="304" text-anchor="middle" class="d-text" style="font-size:22px;font-weight:700">D</text>
+            <rect x="76" y="266" width="128" height="60" rx="12" class="d-soft" style="--tc:var(--t-number)"/>
+            <text x="140" y="305" text-anchor="middle" class="d-text" style="font-size:24px;font-weight:700;fill:var(--t-number)">DA</text>
+            <rect x="210" y="266" width="128" height="60" rx="12" class="d-soft" style="--tc:var(--t-logic)"/>
+            <text x="274" y="305" text-anchor="middle" class="d-text" style="font-size:24px;font-weight:700;fill:var(--t-logic)">DB</text>
+            <rect x="344" y="266" width="128" height="60" rx="12" class="d-soft" style="--tc:var(--t-closing)"/>
+            <text x="408" y="305" text-anchor="middle" class="d-text" style="font-size:24px;font-weight:700;fill:var(--t-closing)">DC</text>
+            <rect x="478" y="266" width="128" height="60" rx="12" class="d-box"/>
+            <text x="542" y="304" text-anchor="middle" class="d-text d-text--muted" style="font-size:22px">–</text>
+          </svg>
+          <figcaption>Each square is a photo. The same colour marks the same team: AB and BA are two photos, but one team. Each colour appears twice.</figcaption>
+        </figure>
+        <p>Photos: 4 choices for the left, then 3 for the right: 4 × 3 = <span class="answer">12</span>. Teams: each team is in the table twice, so 12 ÷ 2 = <span class="answer">6</span>.</p>
+      </section>
+
+      <section data-section="idea">
+        <h2><span class="num">2</span> The idea</h2>
+        <div class="rule">If the order matters, multiply the slots. If it does not, divide by the number of orders of one group.</div>
+        <ul>
+          <li><strong>Everyone in a row.</strong> 4 people can stand in a row in 4 × 3 × 2 × 1 = 24 orders. We write this as 4! and say “4 <dfn>factorial</dfn>”.</li>
+          <li><strong>Ordered picks.</strong> Gold, silver and bronze for 5 runners: 5 × 4 × 3 = 60 ways. Places, roles and seats make the order matter.</li>
+          <li><strong>Groups.</strong> A team of 3 from 5 people. The 60 ordered picks count each team once for each order of its 3 people: 3! = 6 times. So there are 60 ÷ 6 = 10 teams.</li>
+        </ul>
+        <p><strong>Pascal's triangle</strong> lists these group counts. Each number is the sum of the two numbers above it.</p>
+        <figure class="figure">
+          <svg viewBox="0 0 640 326" role="img" aria-label="Pascal's triangle, rows 0 to 6. Row 4 is 1 4 6 4 1; the 6 is marked. Row 6 is 1 6 15 20 15 6 1; the 20 is marked, with lines from the two 10s above it.">
+            <text x="34" y="36" text-anchor="middle" class="d-text d-text--muted" style="font-size:18px">0</text>
+            <text x="336" y="36" text-anchor="middle" class="d-text" style="font-size:22px">1</text>
+            <text x="34" y="78" text-anchor="middle" class="d-text d-text--muted" style="font-size:18px">1</text>
+            <text x="301" y="78" text-anchor="middle" class="d-text" style="font-size:22px">1</text>
+            <text x="371" y="78" text-anchor="middle" class="d-text" style="font-size:22px">1</text>
+            <text x="34" y="120" text-anchor="middle" class="d-text d-text--muted" style="font-size:18px">2</text>
+            <text x="266" y="120" text-anchor="middle" class="d-text" style="font-size:22px">1</text>
+            <text x="336" y="120" text-anchor="middle" class="d-text" style="font-size:22px">2</text>
+            <text x="406" y="120" text-anchor="middle" class="d-text" style="font-size:22px">1</text>
+            <text x="34" y="162" text-anchor="middle" class="d-text d-text--muted" style="font-size:18px">3</text>
+            <text x="231" y="162" text-anchor="middle" class="d-text" style="font-size:22px">1</text>
+            <text x="301" y="162" text-anchor="middle" class="d-text" style="font-size:22px">3</text>
+            <text x="371" y="162" text-anchor="middle" class="d-text" style="font-size:22px">3</text>
+            <text x="441" y="162" text-anchor="middle" class="d-text" style="font-size:22px">1</text>
+            <text x="34" y="204" text-anchor="middle" class="d-text d-text--muted" style="font-size:18px">4</text>
+            <text x="196" y="204" text-anchor="middle" class="d-text" style="font-size:22px">1</text>
+            <text x="266" y="204" text-anchor="middle" class="d-text" style="font-size:22px">4</text>
+            <circle cx="336" cy="197" r="21" class="d-soft" style="--tc:var(--t-counting)"/>
+            <text x="336" y="204" text-anchor="middle" class="d-text" style="font-size:22px;font-weight:700;fill:var(--t-counting)">6</text>
+            <text x="406" y="204" text-anchor="middle" class="d-text" style="font-size:22px">4</text>
+            <text x="476" y="204" text-anchor="middle" class="d-text" style="font-size:22px">1</text>
+            <text x="34" y="246" text-anchor="middle" class="d-text d-text--muted" style="font-size:18px">5</text>
+            <text x="161" y="246" text-anchor="middle" class="d-text" style="font-size:22px">1</text>
+            <text x="231" y="246" text-anchor="middle" class="d-text" style="font-size:22px">5</text>
+            <text x="301" y="246" text-anchor="middle" class="d-text" style="font-size:22px;font-weight:700;fill:var(--t-algebra)">10</text>
+            <text x="371" y="246" text-anchor="middle" class="d-text" style="font-size:22px;font-weight:700;fill:var(--t-algebra)">10</text>
+            <text x="441" y="246" text-anchor="middle" class="d-text" style="font-size:22px">5</text>
+            <text x="511" y="246" text-anchor="middle" class="d-text" style="font-size:22px">1</text>
+            <text x="34" y="288" text-anchor="middle" class="d-text d-text--muted" style="font-size:18px">6</text>
+            <text x="126" y="288" text-anchor="middle" class="d-text" style="font-size:22px">1</text>
+            <text x="196" y="288" text-anchor="middle" class="d-text" style="font-size:22px">6</text>
+            <text x="266" y="288" text-anchor="middle" class="d-text" style="font-size:22px">15</text>
+            <circle cx="336" cy="281" r="21" class="d-soft" style="--tc:var(--t-algebra)"/>
+            <text x="336" y="288" text-anchor="middle" class="d-text" style="font-size:22px;font-weight:700;fill:var(--t-algebra)">20</text>
+            <text x="406" y="288" text-anchor="middle" class="d-text" style="font-size:22px">15</text>
+            <text x="476" y="288" text-anchor="middle" class="d-text" style="font-size:22px">6</text>
+            <text x="546" y="288" text-anchor="middle" class="d-text" style="font-size:22px">1</text>
+            <line x1="301" y1="253" x2="336" y2="259" class="d-line" style="stroke:var(--t-algebra);stroke-width:1.5"/>
+            <line x1="371" y1="253" x2="336" y2="259" class="d-line" style="stroke:var(--t-algebra);stroke-width:1.5"/>
+            <text x="34" y="318" text-anchor="middle" class="d-text d-text--muted" style="font-size:15px">row</text>
+          </svg>
+          <figcaption>Row 4 is about 4 people. They can make 4 groups of 1, 6 teams of 2 and 4 groups of 3. The 1 at each end is the empty group and the group of all 4.</figcaption>
+        </figure>
+        <p>Why does adding work? Take the teams of 2 from Ann, Ben, Cat and Dan. Teams with Dan: 3, because Dan needs one partner. Teams without Dan: 3, two of the other three. 3 + 3 = 6: the two numbers above the 6.</p>
+      </section>
+
+      <section data-section="see">
+        <h2><span class="num">3</span> See it</h2>
+        <p>Pick k of n people. Each small card is one order, and each row is one team. Switch between Photo and Team, and watch which ones count. Then change n and k.</p>
+        <div data-widget="pick-orders" data-n="4" data-k="2"></div>
+      </section>
+
+      <section data-section="core">
+        <h2><span class="num">4</span> Core example: officers or a committee</h2>
+        <p>The same people, two questions. Press <em>Next step</em>.</p>
+        <div class="stepper" data-widget="stepper">
+          <div class="step">
+            <p><strong>Question.</strong> A club of 6 people needs a president, a secretary and a treasurer: three different people. In how many ways can it choose them? And in how many ways can it choose a committee of 3, without roles?</p>
+          </div>
+          <div class="step">
+            <p><strong>With roles, the order matters.</strong> Slots: 6 choices for president, then 5 for secretary, then 4 for treasurer. 6 × 5 × 4 = <span class="answer">120</span> ways.</p>
+          </div>
+          <div class="step">
+            <p><strong>Without roles, it does not.</strong> Each committee of 3 is in the 120 once for each order of its people: 3! = 3 × 2 × 1 = 6 times. So 120 ÷ 6 = <span class="answer">20</span> committees.</p>
+          </div>
+          <div class="step">
+            <p><strong>Check with Pascal's triangle.</strong> Row 6 is 1 6 15 20 15 6 1. The 20 counts the groups of 3 from 6 people. It matches.</p>
+          </div>
+          <div class="step">
+            <p><strong>The same idea, again.</strong> 8 people shake hands, each pair once. A handshake is a pair without order, so 8 × 7 ÷ 2 = 28 handshakes.</p>
+          </div>
+        </div>
+      </section>
+
+      <section data-section="check">
+        <h2><span class="num">5</span> Check yourself</h2>
+        <div class="quiz" data-widget="quiz">
+          <div class="q" data-answer="120">
+            <p>1. In how many orders can 5 different books stand on a shelf?</p>
+            <div class="explain"><p>5! = 5 × 4 × 3 × 2 × 1 = 120.</p></div>
+          </div>
+          <div class="q" data-answer="42">
+            <p>2. 7 runners race. In how many ways can the gold and silver medals go?</p>
+            <div class="explain"><p>Gold and silver are different, so the order matters: 7 × 6 = 42.</p></div>
+          </div>
+          <div class="q" data-answer="15">
+            <p>3. A pizza place has 6 toppings. You choose 2 different toppings. How many different pizzas can you make?</p>
+            <div class="explain"><p>Ham with cheese is the same pizza as cheese with ham. So 6 × 5 ÷ 2 = 15.</p></div>
+          </div>
+          <div class="q" data-answer="15">
+            <p>4. A row of Pascal's triangle is 1 5 10 10 5 1. The next row starts 1 6 ? 20. What is the missing number?</p>
+            <div class="explain"><p>Each number is the sum of the two above it: 5 + 10 = 15.</p></div>
+          </div>
+          <div class="q" data-choices="90|45" data-answer="45">
+            <p>5. 10 people shake hands, each pair once. Is the number of handshakes 10 × 9 = 90, or 45?</p>
+            <div class="explain"><p>45. The product 10 × 9 counts “Ann shakes Ben” and “Ben shakes Ann” as two. It is one handshake, so divide by 2.</p></div>
+          </div>
+        </div>
+      </section>
+
+      <section data-section="practice">
+        <h2><span class="num">6</span> Practice on real problems</h2>
+        <p>Real first-round problems about orders and groups. First ask: does the order matter? These are B-problems, so give each one at most 8 minutes.</p>
+        <div data-widget="practice-list" data-filter="topic=counting&amp;from=2009&amp;to=2016&amp;ids=R1-2014-B2,R1-2012-B1,R1-2016-B2"></div>
+      </section>
+
+      <section data-section="recap">
+        <h2><span class="num">7</span> Recap</h2>
+        <p class="toolbox">Order matters: multiply the slots. Order does not matter: divide by the orders of one group.</p>
+        <ul>
+          <li>n people in a row: n! = n × (n − 1) × … × 1 orders.</li>
+          <li>Pick k of n in order: n × (n − 1) × …, k numbers. As a group: divide that by k!.</li>
+          <li>Pascal's triangle lists the groups. Row 6 is 1 6 15 20 15 6 1, and each number is the sum of the two above.</li>
+        </ul>
+        <div class="callout callout--trap">
+          <p><strong>Traps.</strong> Roles, places and seats make the order matter. A team, a pizza or a handshake does not. Do not divide when the order matters, and do not forget to divide when it does not.</p>
+        </div>
+      </section>
+
+      <div data-slot="end"></div>
+    </div>
+  </main>
+  <footer class="site-footer" data-shell="footer"></footer>
+</body>
+</html>
