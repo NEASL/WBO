@@ -83,12 +83,12 @@ English solutions ready: none yet.
 
 ## Questions for the learner
 
-None open. Add new ones to `docs/BACKLOG.md`, section 6.
+- Cloud sessions cannot open www.wiskundeolympiade.nl: the session's network settings block it. So agents pick practice problems from the `desc` lines in `problems.json`, without reading the official PDF. Do you want to allow that site in the cloud environment's network settings? (asked 15 Dec 2026)
 
 ## Last sessions
 
 Newest last. The full log is `docs/SESSION_LOG.md`.
 
-- **14 Dec 2026, rules for a clean month.** At the learner's request: commit messages without links or trailers, push only to `main`, `docs/ISSUES.md` for technical problems, "Requests from the learner" in `docs/BACKLOG.md` (shown under "Do first" in STATUS), and AGENTS.md sections 8 and 9 (stay on track, keep the repo clean). `make check` now fails on stray files and bad issue headings. Next: A1 and A2 (Day 4).
 - **14 Dec 2026, Day 4 and the plan by day number.** Lessons A1 and A2 with new widgets `balance` and `rates`; every number checked by script. At the learner's request, the Plan page and Home show days by number only (no dates), with a numbered day picker and a Start button on each day (D20). Publishing now retries once (I-002). Next: L1 and S2 (Day 5).
 - **14 Dec 2026, design v2.** At the learner's request: dark by default (no automatic theme; a button switches to light), hairline dividers and calmer tints, a menu button under 900 px for phones and the iPad mini, a live countdown on Home, Plan and in the header, the Apple font or self-hosted Inter, and a design lock in `make check` (D21). Smoke test now at 1280, 768 and 390 px. Checked on iPhone and iPad mini in a browser; fixed a menu bug (I-007). Next: L1 and S2 (Day 5).
+- **15 Dec 2026, Day 2 run: L1, S2, C2, S5, C3.** Five lessons, each with a new reusable widget: `truth-toggle`, `option-tester`, `number-grid`, `flash-cards`, `pick-orders`. Every number checked by script (all 169 flash cards, every pick-orders case); every page seen wide and narrow, dark and light. The official paper site is blocked here, so practice picks use the `desc` lines (question in BACKLOG, section 6). Next: G3 and G4 (Day 9).

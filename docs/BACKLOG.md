@@ -69,7 +69,7 @@ Build each widget when its first lesson needs it. Prefer one general widget over
 
 Write questions here that only the learner can answer. Go on with other work meanwhile.
 
-- (none yet)
+- Cloud sessions cannot open www.wiskundeolympiade.nl: the session's network settings block it. So agents pick practice problems from the `desc` lines in `problems.json`, without reading the official PDF. Do you want to allow that site in the cloud environment's network settings? (asked 15 Dec 2026)
 
 ## 7. Ideas (not approved; ask the learner first)
 
