@@ -377,9 +377,9 @@
           "note": "choose a geometry topic"
         }
       ],
-      "status": "planned",
-      "file": null,
-      "toolbox": null
+      "status": "ready",
+      "file": "lessons/geometry-4-similar-triangles.html",
+      "toolbox": "Same angles, same shape: lengths × k, areas × k². A line parallel to a side cuts off a smaller copy (A-shape or X-shape)."
     },
     {
       "id": "G5",

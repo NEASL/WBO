@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>G4 Similar triangles · WOB prep</title>
+  <meta name="description" content="Triangles with the same angles are scaled copies: lengths are times k and areas times k × k. Parallel lines make such copies.">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <script src="../assets/js/theme.js"></script>
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <script type="module" src="../assets/js/pages/lesson.js"></script>
+</head>
+<body data-unit="G4">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header" data-shell="header"></header>
+  <main id="main" class="lesson" data-topic="geometry">
+    <div class="wrap narrow">
+
+      <section data-section="intro">
+        <p class="eyebrow"><a href="../topics.html#geometry">Geometry</a> · Lesson G4 · Level 2</p>
+        <h1>Similar triangles</h1>
+        <p class="lead">Goal: Use scaled copies to find lengths and areas.</p>
+        <div data-slot="meta"></div>
+      </section>
+
+      <section data-section="toy">
+        <h2><span class="num">1</span> Toy example</h2>
+        <p>On a sunny day, a stick of 1 m stands straight up. Its shadow is 2 m long. At the same moment, a tree nearby has a shadow of 10 m. How tall is the tree?</p>
+        <figure class="figure">
+          <svg viewBox="0 0 640 256" role="img" aria-label="A tree and a stick on flat ground. Parallel sun rays go over their tops to the ends of their shadows. The stick is 1 metre with a 2 metre shadow. The tree has a 10 metre shadow; its height is a question mark.">
+            <polygon points="90,40 90,220 450,220" class="d-soft" style="stroke:none"/>
+            <polygon points="500,184 500,220 572,220" class="d-soft" style="stroke:none"/>
+            <line x1="54" y1="22" x2="450" y2="220" class="d-line" style="stroke:var(--muted);stroke-width:1.5;stroke-dasharray:6 5"/>
+            <line x1="464.2" y1="166.1" x2="572" y2="220" class="d-line" style="stroke:var(--muted);stroke-width:1.5;stroke-dasharray:6 5"/>
+            <line x1="20" y1="220" x2="620" y2="220" class="d-line" style="stroke:var(--muted)"/>
+            <line x1="90" y1="220" x2="90" y2="168" class="d-line" style="stroke:var(--muted);stroke-width:6"/>
+            <polygon points="62,170 118,170 90,40" class="d-soft" style="stroke-width:1.5"/>
+            <line x1="90" y1="220" x2="450" y2="220" class="d-line" style="stroke:var(--t-algebra);stroke-width:5"/>
+            <line x1="500" y1="220" x2="572" y2="220" class="d-line" style="stroke:var(--t-algebra);stroke-width:5"/>
+            <line x1="500" y1="220" x2="500" y2="184" class="d-line" style="stroke:var(--t-counting);stroke-width:5"/>
+            <g class="d-line" style="stroke:var(--t-counting);stroke-width:2">
+              <line x1="46" y1="40" x2="46" y2="220"/><line x1="40" y1="40" x2="52" y2="40"/><line x1="40" y1="220" x2="52" y2="220"/>
+            </g>
+            <g class="d-text" style="font-size:20px;font-weight:700">
+              <text x="34" y="138" text-anchor="end" style="fill:var(--t-counting)">?</text>
+              <text x="490" y="210" text-anchor="end" style="fill:var(--t-counting)">1 m</text>
+              <text x="270" y="246" text-anchor="middle" style="fill:var(--t-algebra)">10 m</text>
+              <text x="536" y="246" text-anchor="middle" style="fill:var(--t-algebra)">2 m</text>
+            </g>
+            <text x="340" y="130" text-anchor="middle" class="d-text d-text--muted">sun ray</text>
+          </svg>
+          <figcaption>The sun rays are parallel. So the two shaded triangles have the same angles: the big one is a scaled copy of the small one.</figcaption>
+        </figure>
+        <p>The tree's shadow is <span class="math">10 / 2 = 5</span> times as long as the stick's shadow. The two triangles have the same shape, so the tree is 5 times as tall as the stick: <span class="answer">5 m</span>.</p>
+      </section>
+
+      <section data-section="idea">
+        <h2><span class="num">2</span> The idea</h2>
+        <div class="rule">Triangles with the same angles have the same shape: one is a scaled copy of the other. All lengths are times k, and the area is times <span class="math">k × k</span>.</div>
+        <p>Such triangles are <dfn>similar</dfn>: the same shape, maybe a different size. The number k is the <dfn>scale factor</dfn>: a length in the copy divided by the matching length in the first triangle.</p>
+        <p>Matching sides sit opposite equal angles. In the toy example, the stick matches the tree, and the short shadow matches the long one: k = 5.</p>
+        <p>Two equal angles are enough. The third angle is then equal too, because all three add up to 180° (lesson G1).</p>
+        <p><strong>Why the area is times k × k.</strong> Make each side 2 times as long: the big triangle holds 4 copies of the small one. Make each side 3 times as long: it holds 9 copies. The triangle grows in two directions, so the area grows by k twice.</p>
+        <figure class="figure">
+          <svg viewBox="0 0 640 236" role="img" aria-label="A right triangle with legs 4 and 3, then copies with every side 2 times and 3 times as long. Dashed lines cut them into 4 and 9 copies of the small triangle.">
+            <g class="d-soft" style="stroke-width:2">
+              <polygon points="40,176 104,176 40,128"/><polygon points="160,176 288,176 160,80"/><polygon points="344,176 536,176 344,32"/>
+            </g>
+            <g style="stroke:var(--t-geometry);stroke-width:1.5;stroke-dasharray:5 4">
+              <line x1="224" y1="176" x2="160" y2="128"/><line x1="160" y1="128" x2="224" y2="128"/><line x1="224" y1="176" x2="224" y2="128"/>
+              <line x1="408" y1="176" x2="344" y2="128"/><line x1="344" y1="128" x2="472" y2="128"/><line x1="408" y1="176" x2="408" y2="80"/>
+              <line x1="472" y1="176" x2="344" y2="80"/><line x1="344" y1="80" x2="408" y2="80"/><line x1="472" y1="176" x2="472" y2="128"/>
+            </g>
+            <g class="d-text" text-anchor="middle" style="font-size:17px">
+              <text x="72" y="204" style="font-weight:700">k = 1</text><text x="224" y="204" style="font-weight:700">k = 2</text><text x="440" y="204" style="font-weight:700">k = 3</text>
+              <text x="72" y="228" class="d-text--muted">1 copy</text><text x="224" y="228" class="d-text--muted">4 copies</text><text x="440" y="228" class="d-text--muted">9 copies</text>
+            </g>
+          </svg>
+          <figcaption>Lengths times 2 give <span class="math">2 × 2 = 4</span> copies. Lengths times 3 give <span class="math">3 × 3 = 9</span> copies. So the area is times <span class="math">k × k</span>, also written k².</figcaption>
+        </figure>
+        <p><strong>Parallel lines make copies.</strong> Two lines are <dfn>parallel</dfn> when they never meet, like the rails of a train track. A line crosses two parallel lines at the same angle. So parallel lines make similar triangles in two shapes.</p>
+        <figure class="figure">
+          <svg viewBox="0 0 640 262" role="img" aria-label="Left, the A-shape: a triangle with a line parallel to its base, which cuts off a small triangle at the top. Right, the X-shape: two parallel lines, a short one at the top and a long one at the bottom, joined by two lines that cross. Equal angles have the same colour.">
+            <polygon points="150,26 89.5,136 221.5,136" class="d-soft"/>
+            <polygon points="150,26 40,226 280,226" class="d-line"/>
+            <line x1="89.5" y1="136" x2="221.5" y2="136" class="d-line" style="stroke:var(--t-geometry);stroke-width:3"/>
+            <path d="M 89.5 136 L 109.5 136.0 A 20 20 0 0 0 99.1 118.5 Z" style="fill:var(--t-number)"/>
+            <path d="M 40 226 L 60.0 226.0 A 20 20 0 0 0 49.6 208.5 Z" style="fill:var(--t-number)"/>
+            <path d="M 221.5 136 L 210.6 119.2 A 20 20 0 0 0 201.5 136.0 Z" style="fill:var(--t-logic)"/>
+            <path d="M 280 226 L 269.1 209.2 A 20 20 0 0 0 260.0 226.0 Z" style="fill:var(--t-logic)"/>
+            <polygon points="430,40 510,40 470,86.5" class="d-soft"/>
+            <polygon points="350,226 590,226 470,86.5" class="d-soft"/>
+            <line x1="430" y1="40" x2="510" y2="40" class="d-line" style="stroke:var(--t-geometry);stroke-width:3"/>
+            <line x1="350" y1="226" x2="590" y2="226" class="d-line" style="stroke:var(--t-geometry);stroke-width:3"/>
+            <line x1="430" y1="40" x2="590" y2="226" class="d-line"/><line x1="510" y1="40" x2="350" y2="226" class="d-line"/>
+            <path d="M 430 40 L 443.0 55.2 A 20 20 0 0 0 450.0 40.0 Z" style="fill:var(--t-number)"/>
+            <path d="M 590 226 L 577.0 210.8 A 20 20 0 0 0 570.0 226.0 Z" style="fill:var(--t-number)"/>
+            <path d="M 510 40 L 490.0 40.0 A 20 20 0 0 0 497.0 55.2 Z" style="fill:var(--t-logic)"/>
+            <path d="M 350 226 L 370.0 226.0 A 20 20 0 0 0 363.0 210.8 Z" style="fill:var(--t-logic)"/>
+            <g class="d-text" text-anchor="middle" style="font-size:17px;font-weight:600">
+              <text x="160" y="254">A-shape</text><text x="470" y="254">X-shape</text>
+            </g>
+          </svg>
+          <figcaption>Thick green lines are parallel. Equal angles have the same colour. A-shape: the small triangle at the top is a copy of the big one. X-shape: the top triangle is a copy of the bottom one, turned upside down.</figcaption>
+        </figure>
+      </section>
+
+      <section data-section="see">
+        <h2><span class="num">3</span> See it</h2>
+        <p>Move the slider to scale the 3, 4, 5 triangle. Watch the side lengths and count the copies. Then try k = 1.5 and k = 2.5.</p>
+        <div data-widget="scale-figure" data-w="4" data-h="3" data-k="2" data-max="3"></div>
+      </section>
+
+      <section data-section="core">
+        <h2><span class="num">4</span> Core example: a strip of a triangle</h2>
+        <p>The exam likes a triangle cut by a parallel line. Press <em>Next step</em>.</p>
+        <div class="stepper" data-widget="stepper">
+          <div class="step">
+            <p><strong>Question.</strong> In triangle ABC, a line DE is parallel to BC. D is on AB and E is on AC. AD = 4, DB = 2 and DE = 6. Triangle ABC has area 45.</p>
+            <p>How long is BC? And what is the area of the strip DBCE under the line?</p>
+            <figure class="figure">
+              <svg viewBox="0 0 640 282" role="img" aria-label="Triangle ABC with A at the top. A line DE parallel to the base BC cuts the triangle. AD is 4, DB is 2, DE is 6, and BC is a question mark.">
+                <polygon points="230,27.5 140,250 500,250" class="d-line"/>
+                <line x1="170" y1="175.8" x2="410" y2="175.8" class="d-line" style="stroke:var(--t-geometry);stroke-width:3"/>
+                <line x1="140" y1="250" x2="500" y2="250" class="d-line" style="stroke:var(--t-geometry);stroke-width:3"/>
+                <g class="d-text" style="font-size:20px;font-weight:700">
+                  <text x="188" y="106" text-anchor="end">4</text><text x="146" y="218" text-anchor="end">2</text>
+                  <text x="290" y="166" text-anchor="middle">6</text><text x="320" y="274" text-anchor="middle">?</text>
+                </g>
+                <g class="d-text d-text--muted" style="font-size:17px">
+                  <text x="230" y="18" text-anchor="middle">A</text><text x="128" y="262" text-anchor="end">B</text><text x="512" y="262">C</text>
+                  <text x="160" y="180" text-anchor="end">D</text><text x="420" y="180">E</text>
+                </g>
+                <text x="548" y="110" class="d-text" style="font-size:17px" text-anchor="middle">area of ABC</text>
+                <text x="548" y="134" class="d-text" style="font-size:20px;font-weight:700" text-anchor="middle">45</text>
+              </svg>
+            </figure>
+          </div>
+          <div class="step">
+            <p><strong>Same angles.</strong> DE is parallel to BC. So DE crosses AB at the same angle as BC does (purple), and AC at the same angle (pink). The angle at A is shared.</p>
+            <figure class="figure">
+              <svg viewBox="0 0 640 262" role="img" aria-label="The same triangle with equal angles marked: the angles at D and B are equal, and the angles at E and C are equal. The angle at A belongs to both triangles.">
+                <polygon points="230,27.5 170,175.8 410,175.8" class="d-soft"/>
+                <polygon points="230,27.5 140,250 500,250" class="d-line"/>
+                <line x1="170" y1="175.8" x2="410" y2="175.8" class="d-line" style="stroke:var(--t-geometry);stroke-width:3"/>
+                <line x1="140" y1="250" x2="500" y2="250" class="d-line" style="stroke:var(--t-geometry);stroke-width:3"/>
+                <path d="M 170 175.8 L 192.0 175.8 A 22 22 0 0 0 178.2 155.4 Z" style="fill:var(--t-number)"/>
+                <path d="M 140 250 L 162.0 250.0 A 22 22 0 0 0 148.2 229.6 Z" style="fill:var(--t-number)"/>
+                <path d="M 410 175.8 L 393.0 161.8 A 22 22 0 0 0 388.0 175.8 Z" style="fill:var(--t-logic)"/>
+                <path d="M 500 250 L 483.0 236.0 A 22 22 0 0 0 478.0 250.0 Z" style="fill:var(--t-logic)"/>
+                <path d="M 230 27.5 L 220.2 51.6 A 26 26 0 0 0 250.1 44.0 Z" style="fill:var(--muted)"/>
+                <g class="d-text d-text--muted" style="font-size:17px">
+                  <text x="230" y="18" text-anchor="middle">A</text><text x="128" y="262" text-anchor="end">B</text><text x="512" y="262">C</text>
+                  <text x="160" y="180" text-anchor="end">D</text><text x="420" y="180">E</text>
+                </g>
+              </svg>
+            </figure>
+            <p>So triangle ADE has the same angles as triangle ABC. They are similar: ADE is a small copy of ABC.</p>
+          </div>
+          <div class="step">
+            <p><strong>The scale factor.</strong> AD matches the whole side AB, not DB. <span class="math">AB = 4 + 2 = 6</span>. So <span class="math">k = AB / AD = 6 / 4 = 1.5</span>.</p>
+            <p>BC matches DE, so <span class="math">BC = 1.5 × 6 = <span class="answer">9</span></span>.</p>
+          </div>
+          <div class="step">
+            <p><strong>The areas.</strong> The area of ABC is <span class="math">k × k = 1.5 × 1.5 = 2.25</span> times the area of ADE. So ADE has area <span class="math">45 / 2.25 = 20</span>.</p>
+            <p>The strip is the rest: <span class="math">45 − 20 = <span class="answer">25</span></span>.</p>
+          </div>
+          <div class="step">
+            <p><strong>Look again.</strong> The strip is bigger than the small triangle, though DB is only half of AD. Areas grow with k × k, not with k.</p>
+          </div>
+        </div>
+      </section>
+
+      <section data-section="check">
+        <h2><span class="num">5</span> Check yourself</h2>
+        <div class="quiz" data-widget="quiz">
+          <div class="q" data-answer="16">
+            <p>1. A pole of 2 m has a shadow of 3 m. At the same moment, a building has a shadow of 24 m. How tall is the building, in metres?</p>
+            <div class="explain"><p>The shadow is 24 / 3 = 8 times as long, so the building is 8 × 2 = 16 m.</p></div>
+          </div>
+          <div class="q" data-answer="14">
+            <p>2. A triangle has sides 3, 5 and 7. A similar triangle has 6 as its shortest side. How long is its longest side?</p>
+            <div class="explain"><p>k = 6 / 3 = 2, so the longest side is 2 × 7 = 14.</p></div>
+          </div>
+          <div class="q" data-choices="15|45" data-answer="45">
+            <p>3. A triangle has area 5. You make every side 3 times as long. Is the new area 15 or 45?</p>
+            <div class="explain"><p>45. The area is times 3 × 3 = 9, not times 3. So 5 × 9 = 45.</p></div>
+          </div>
+          <div class="q" data-answer="50">
+            <p>4. In triangle ABC, DE is parallel to BC, with D on AB and E on AC. AD = 2 and AB = 5. Triangle ADE has area 8. What is the area of ABC?</p>
+            <div class="explain"><p>k = 5 / 2 = 2.5, so the area is times 2.5 × 2.5 = 6.25. And 8 × 6.25 = 50.</p></div>
+          </div>
+          <div class="q" data-answer="15">
+            <p>5. Two similar triangles have areas 12 and 108. A side of the small one is 5. How long is the matching side of the big one?</p>
+            <div class="explain"><p>108 / 12 = 9 = k × k, so k = 3. The matching side is 3 × 5 = 15.</p></div>
+          </div>
+        </div>
+      </section>
+
+      <section data-section="practice">
+        <h2><span class="num">6</span> Practice on real problems</h2>
+        <p>Real first-round problems with scaled copies. Find two triangles with the same angles, or a shape made of smaller copies. Give each problem at most 5 minutes.</p>
+        <div data-widget="practice-list" data-filter="topic=geometry&amp;from=2009&amp;to=2016&amp;ids=R1-2013-A6,R1-2013-B2,R1-2009-B3"></div>
+      </section>
+
+      <section data-section="recap">
+        <h2><span class="num">7</span> Recap</h2>
+        <p class="toolbox">Same angles, same shape: lengths × k, areas × k². A line parallel to a side cuts off a smaller copy (A-shape or X-shape).</p>
+        <ul>
+          <li>Find k from one pair of matching sides: k = new length / old length.</li>
+          <li>Matching sides sit opposite equal angles. Two equal angles are enough.</li>
+          <li>Areas: times k × k. If you know the areas, k is the number whose square is their ratio.</li>
+        </ul>
+        <div class="callout callout--trap">
+          <p><strong>Traps.</strong> Do not multiply an area by k: use k × k. In the A-shape, compare AD with the whole side AB, not with DB. In the X-shape, the copy is turned around: match the sides by their angles.</p>
+        </div>
+      </section>
+
+      <div data-slot="end"></div>
+    </div>
+  </main>
+  <footer class="site-footer" data-shell="footer"></footer>
+</body>
+</html>
