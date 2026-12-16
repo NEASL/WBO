@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>L2 Logic grids and seating · WOB prep</title>
+  <meta name="description" content="Put the clues in a picture: a grid for who has what, a round table for seats, a line for an order. Sure facts first, then cross out.">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <script src="../assets/js/theme.js"></script>
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <script type="module" src="../assets/js/pages/lesson.js"></script>
+</head>
+<body data-unit="L2">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header" data-shell="header"></header>
+  <main id="main" class="lesson" data-topic="logic">
+    <div class="wrap narrow">
+
+      <section data-section="intro">
+        <p class="eyebrow"><a href="../topics.html#logic">Logic</a> · Lesson L2 · Level 2</p>
+        <h1>Logic grids and seating</h1>
+        <p class="lead">Goal: Organise clues in a table or a picture.</p>
+        <div data-slot="meta"></div>
+      </section>
+
+      <section data-section="toy">
+        <h2><span class="num">1</span> Toy example</h2>
+        <p>Ann, Ben and Eva each have one pet: a cat, a dog or a fish. No two of them have the same pet.</p>
+        <ol>
+          <li>Ben's pet lives in water.</li>
+          <li>Ann is allergic to cats.</li>
+        </ol>
+        <p>Who has which pet? Make a grid: one row per person, one column per pet. ✓ means yes, ✗ means no.</p>
+        <figure class="figure">
+          <svg viewBox="0 0 640 200" role="img" aria-label="Three grids with rows Ann, Ben, Eva and columns cat, dog, fish. After clue 1: Ben has the fish, so Ben has no cat or dog, and nobody else has the fish. After clue 2: Ann has no cat. Then Ann's only open box is the dog, and Eva gets the cat.">
+            <g class="d-text" text-anchor="end" style="font-size:15px;font-weight:600"><text x="74" y="76">Ann</text><text x="74" y="112">Ben</text><text x="74" y="148">Eva</text></g>
+            <g class="d-text d-text--muted" text-anchor="middle" style="font-size:13px"><text x="106" y="44">cat</text><text x="150" y="44">dog</text><text x="194" y="44">fish</text></g>
+            <g style="fill:color-mix(in srgb, var(--t-logic) 22%, transparent)"><rect x="174" y="54" width="40" height="32" rx="6"/><rect x="86" y="90" width="40" height="32" rx="6"/><rect x="130" y="90" width="40" height="32" rx="6"/><rect x="174" y="90" width="40" height="32" rx="6"/><rect x="174" y="126" width="40" height="32" rx="6"/></g>
+            <g style="stroke:var(--line-strong);stroke-width:1.5;fill:none"><rect x="84" y="52" width="132" height="108" rx="6"/><line x1="128" y1="52" x2="128" y2="160"/><line x1="172" y1="52" x2="172" y2="160"/><line x1="84" y1="88" x2="216" y2="88"/><line x1="84" y1="124" x2="216" y2="124"/></g>
+            <g class="d-text" text-anchor="middle" style="font-size:19px;font-weight:700;fill:var(--good)"><text x="194" y="113">✓</text></g>
+            <g class="d-text" text-anchor="middle" style="font-size:17px;fill:var(--muted)"><text x="194" y="77">✗</text><text x="106" y="113">✗</text><text x="150" y="113">✗</text><text x="194" y="149">✗</text></g>
+            <text x="150" y="186" text-anchor="middle" class="d-text" style="font-size:15px;font-weight:600">After clue 1</text>
+            <g class="d-text d-text--muted" text-anchor="middle" style="font-size:13px"><text x="290" y="44">cat</text><text x="334" y="44">dog</text><text x="378" y="44">fish</text></g>
+            <g style="fill:color-mix(in srgb, var(--t-logic) 22%, transparent)"><rect x="270" y="54" width="40" height="32" rx="6"/></g>
+            <g style="stroke:var(--line-strong);stroke-width:1.5;fill:none"><rect x="268" y="52" width="132" height="108" rx="6"/><line x1="312" y1="52" x2="312" y2="160"/><line x1="356" y1="52" x2="356" y2="160"/><line x1="268" y1="88" x2="400" y2="88"/><line x1="268" y1="124" x2="400" y2="124"/></g>
+            <g class="d-text" text-anchor="middle" style="font-size:19px;font-weight:700;fill:var(--good)"><text x="378" y="113">✓</text></g>
+            <g class="d-text" text-anchor="middle" style="font-size:17px;fill:var(--muted)"><text x="290" y="77">✗</text><text x="378" y="77">✗</text><text x="290" y="113">✗</text><text x="334" y="113">✗</text><text x="378" y="149">✗</text></g>
+            <text x="334" y="186" text-anchor="middle" class="d-text" style="font-size:15px;font-weight:600">After clue 2</text>
+            <g class="d-text d-text--muted" text-anchor="middle" style="font-size:13px"><text x="474" y="44">cat</text><text x="518" y="44">dog</text><text x="562" y="44">fish</text></g>
+            <g style="fill:color-mix(in srgb, var(--t-logic) 22%, transparent)"><rect x="498" y="54" width="40" height="32" rx="6"/><rect x="454" y="126" width="40" height="32" rx="6"/><rect x="498" y="126" width="40" height="32" rx="6"/></g>
+            <g style="stroke:var(--line-strong);stroke-width:1.5;fill:none"><rect x="452" y="52" width="132" height="108" rx="6"/><line x1="496" y1="52" x2="496" y2="160"/><line x1="540" y1="52" x2="540" y2="160"/><line x1="452" y1="88" x2="584" y2="88"/><line x1="452" y1="124" x2="584" y2="124"/></g>
+            <g class="d-text" text-anchor="middle" style="font-size:19px;font-weight:700;fill:var(--good)"><text x="518" y="77">✓</text><text x="562" y="113">✓</text><text x="474" y="149">✓</text></g>
+            <g class="d-text" text-anchor="middle" style="font-size:17px;fill:var(--muted)"><text x="474" y="77">✗</text><text x="562" y="77">✗</text><text x="474" y="113">✗</text><text x="518" y="113">✗</text><text x="518" y="149">✗</text><text x="562" y="149">✗</text></g>
+            <text x="518" y="186" text-anchor="middle" class="d-text" style="font-size:15px;font-weight:600">Fill in the rest</text>
+          </svg>
+          <figcaption>New marks are shaded. A ✓ crosses out the rest of its row and its column. A row with one open box left gets the ✓.</figcaption>
+        </figure>
+        <p>So <span class="answer">Ann has the dog, Ben the fish and Eva the cat</span>. Two clues were enough, because each ✓ also gave us crosses.</p>
+      </section>
+
+      <section data-section="idea">
+        <h2><span class="num">2</span> The idea</h2>
+        <div class="rule">Put the clues in a picture: a grid for who has what, a round table for seats, a line for an order. Fill in the sure facts first, then see what they rule out.</div>
+        <p><strong>Grids.</strong> When everyone has exactly one option, and every option belongs to exactly one person, each row and each column holds one ✓. A ✓ crosses out its row and column. The last open box of a row or a column gets the ✓.</p>
+        <p><strong>Round tables.</strong> Turning the whole table changes nothing. So put one person anywhere first: we put them at the bottom. Everyone faces the middle of the table.</p>
+        <figure class="figure">
+          <svg viewBox="0 0 640 268" role="img" aria-label="A round table with 6 seats seen from above. Ann sits at the bottom and faces the middle. Her left neighbour is the next seat clockwise, her right neighbour the next seat the other way. The seat at the top is opposite Ann.">
+            <circle cx="320" cy="132" r="62" class="d-box"/>
+            <circle cx="320" cy="236" r="27" class="d-strong"/>
+            <text x="320" y="242" text-anchor="middle" class="d-text" style="fill:var(--surface);font-size:16px;font-weight:700">Ann</text>
+            <circle cx="229.9" cy="184" r="27" class="d-soft" style="--tc:var(--t-counting)"/>
+            <circle cx="410.1" cy="184" r="27" class="d-soft" style="--tc:var(--t-algebra)"/>
+            <circle cx="320" cy="28" r="27" class="d-soft" style="--tc:var(--t-number)"/>
+            <g class="d-box" style="stroke-dasharray:4 4"><circle cx="229.9" cy="80" r="27"/><circle cx="410.1" cy="80" r="27"/></g>
+            <line x1="320" y1="204" x2="320" y2="168" class="d-line" style="stroke:var(--muted);stroke-width:2"/>
+            <path d="M 320 156 L 313 170 L 327 170 Z" style="fill:var(--muted)"/>
+            <text x="320" y="118" text-anchor="middle" class="d-text d-text--muted" style="font-size:13px">Ann faces</text>
+            <text x="320" y="134" text-anchor="middle" class="d-text d-text--muted" style="font-size:13px">the middle</text>
+            <g class="d-text" style="font-size:16px;font-weight:700">
+              <text x="190" y="190" text-anchor="end" style="fill:var(--t-counting)">Ann's left</text>
+              <text x="450" y="190" style="fill:var(--t-algebra)">Ann's right</text>
+              <text x="360" y="34" style="fill:var(--t-number)">opposite Ann</text>
+            </g>
+          </svg>
+          <figcaption>Seen from above, Ann's left neighbour is the next seat clockwise (the way clock hands turn). With 6 seats, the seat 3 places away is opposite her.</figcaption>
+        </figure>
+        <p><strong>Orders.</strong> For a race or a queue, draw a line of places: 1st, 2nd, 3rd, …. Example: Lou is 2nd, Kim is just before Max, and Nia is not last.</p>
+        <figure class="figure">
+          <svg viewBox="0 0 640 176" role="img" aria-label="Four places in a row. Lou is in 2nd place. Kim and Max form a block of two places side by side, which only fits in 3rd and 4th. So Nia is 1st.">
+            <g class="d-text d-text--muted" text-anchor="middle" style="font-size:15px">
+              <text x="120" y="40">1st</text><text x="240" y="40">2nd</text><text x="360" y="40">3rd</text><text x="480" y="40">4th</text>
+            </g>
+            <rect x="302" y="50" width="236" height="74" rx="16" class="d-soft" style="--tc:var(--t-algebra);stroke-dasharray:6 5"/>
+            <rect x="70" y="58" width="100" height="58" rx="12" class="d-box"/>
+            <rect x="190" y="58" width="100" height="58" rx="12" class="d-strong"/>
+            <rect x="310" y="58" width="100" height="58" rx="12" class="d-box"/>
+            <rect x="430" y="58" width="100" height="58" rx="12" class="d-box"/>
+            <g class="d-text" text-anchor="middle" style="font-size:18px;font-weight:700">
+              <text x="120" y="94">Nia</text><text x="240" y="94" style="fill:var(--surface)">Lou</text><text x="360" y="94">Kim</text><text x="480" y="94">Max</text>
+            </g>
+            <g class="d-text" text-anchor="middle" style="font-size:15px">
+              <text x="240" y="148" class="d-text--muted">sure fact: place it first</text>
+              <text x="420" y="148" style="fill:var(--t-algebra)">"just before": a block</text>
+              <text x="120" y="148" class="d-text--muted">what is left</text>
+            </g>
+          </svg>
+          <figcaption>Place Lou first. The block Kim–Max needs two free places side by side: only 3rd and 4th. So Nia is 1st, and she is not last, as the clue says.</figcaption>
+        </figure>
+      </section>
+
+      <section data-section="see">
+        <h2><span class="num">3</span> See it</h2>
+        <p>Four friends each play one sport. Tap a box once for ✗ and twice for ✓. Watch the grey marks: the grid fills in what follows.</p>
+        <div data-widget="logic-grid" data-rows="Ann,Ben,Cy,Dan" data-cols="chess,golf,judo,tennis" data-answer="golf,chess,tennis,judo">
+          <ol>
+            <li>Ann plays a sport with a ball: golf or tennis.</li>
+            <li>Ben never plays with a ball.</li>
+            <li>Cy does not play golf or judo.</li>
+            <li>Dan does not play tennis or chess.</li>
+            <li>Ben is not the judo player.</li>
+          </ol>
+        </div>
+      </section>
+
+      <section data-section="core">
+        <h2><span class="num">4</span> Core example: around a table</h2>
+        <p>Seating puzzles look hard in words and easy in a picture. Press <em>Next step</em>.</p>
+        <div class="stepper" data-widget="stepper">
+          <div class="step">
+            <p><strong>Question.</strong> Ann, Ben, Cy, Dan, Eva and Fay sit around a round table with 6 evenly spaced seats. They all face the middle.</p>
+            <ol>
+              <li>Ben sits opposite Ann.</li>
+              <li>Cy sits directly on Ann's left.</li>
+              <li>Dan sits next to Ben, but not next to Cy.</li>
+              <li>Fay does not sit next to Ann.</li>
+            </ol>
+            <p>Who sits opposite Fay?</p>
+            <figure class="figure">
+              <svg viewBox="0 0 640 268" role="img" aria-label="A round table with 6 seats. Ann sits at the bottom. The other seats are empty.">
+                <circle cx="320" cy="132" r="62" class="d-box"/>
+                <circle cx="320" cy="236" r="27" class="d-soft"/>
+                <text x="320" y="242" text-anchor="middle" class="d-text" style="font-size:16px;font-weight:700">Ann</text>
+                <circle cx="229.9" cy="184" r="27" class="d-box" style="stroke-dasharray:4 4"/>
+                <circle cx="229.9" cy="80" r="27" class="d-box" style="stroke-dasharray:4 4"/>
+                <circle cx="320" cy="28" r="27" class="d-box" style="stroke-dasharray:4 4"/>
+                <circle cx="410.1" cy="80" r="27" class="d-box" style="stroke-dasharray:4 4"/>
+                <circle cx="410.1" cy="184" r="27" class="d-box" style="stroke-dasharray:4 4"/>
+              </svg>
+            </figure>
+          </div>
+          <div class="step">
+            <p><strong>Sure facts first.</strong> Ann sits at the bottom. Ben sits opposite her, at the top (clue 1). Cy takes the next seat clockwise from Ann (clue 2).</p>
+            <figure class="figure">
+              <svg viewBox="0 0 640 268" role="img" aria-label="Ben sits at the top, opposite Ann. Cy sits in the next seat clockwise from Ann: on her left.">
+                <circle cx="320" cy="132" r="62" class="d-box"/>
+                <circle cx="320" cy="236" r="27" class="d-soft"/>
+                <text x="320" y="242" text-anchor="middle" class="d-text" style="font-size:16px;font-weight:700">Ann</text>
+                <circle cx="229.9" cy="184" r="27" class="d-strong"/>
+                <text x="229.9" y="190" text-anchor="middle" class="d-text" style="fill:var(--surface);font-size:16px;font-weight:700">Cy</text>
+                <circle cx="229.9" cy="80" r="27" class="d-box" style="stroke-dasharray:4 4"/>
+                <circle cx="320" cy="28" r="27" class="d-strong"/>
+                <text x="320" y="34" text-anchor="middle" class="d-text" style="fill:var(--surface);font-size:16px;font-weight:700">Ben</text>
+                <circle cx="410.1" cy="80" r="27" class="d-box" style="stroke-dasharray:4 4"/>
+                <circle cx="410.1" cy="184" r="27" class="d-box" style="stroke-dasharray:4 4"/>
+                <text x="190" y="214" text-anchor="end" class="d-text d-text--muted" style="font-size:15px">on Ann's left</text>
+                <text x="360" y="22" text-anchor="start" class="d-text d-text--muted" style="font-size:15px">opposite Ann</text>
+              </svg>
+            </figure>
+          </div>
+          <div class="step">
+            <p><strong>Dan.</strong> Two seats touch Ben. The one on the left of the picture also touches Cy, so Dan cannot sit there (clue 3). Dan takes the other one.</p>
+            <figure class="figure">
+              <svg viewBox="0 0 640 268" role="img" aria-label="Dan must sit next to Ben. The seat on Ben's one side is next to Cy, so it is crossed out. Dan sits on Ben's other side.">
+                <circle cx="320" cy="132" r="62" class="d-box"/>
+                <circle cx="320" cy="236" r="27" class="d-soft"/>
+                <text x="320" y="242" text-anchor="middle" class="d-text" style="font-size:16px;font-weight:700">Ann</text>
+                <circle cx="229.9" cy="184" r="27" class="d-soft"/>
+                <text x="229.9" y="190" text-anchor="middle" class="d-text" style="font-size:16px;font-weight:700">Cy</text>
+                <circle cx="229.9" cy="80" r="27" class="d-box" style="stroke-dasharray:4 4"/>
+                <text x="229.9" y="87" text-anchor="middle" class="d-text d-text--muted" style="font-size:20px">✗</text>
+                <circle cx="320" cy="28" r="27" class="d-soft"/>
+                <text x="320" y="34" text-anchor="middle" class="d-text" style="font-size:16px;font-weight:700">Ben</text>
+                <circle cx="410.1" cy="80" r="27" class="d-strong"/>
+                <text x="410.1" y="86" text-anchor="middle" class="d-text" style="fill:var(--surface);font-size:16px;font-weight:700">Dan</text>
+                <circle cx="410.1" cy="184" r="27" class="d-box" style="stroke-dasharray:4 4"/>
+                <text x="190" y="70" text-anchor="end" class="d-text d-text--muted" style="font-size:15px">next to Cy:</text>
+                <text x="190" y="90" text-anchor="end" class="d-text d-text--muted" style="font-size:15px">not for Dan</text>
+              </svg>
+            </figure>
+          </div>
+          <div class="step">
+            <p><strong>Fay and Eva.</strong> Two seats are left. One of them touches Ann, so Fay cannot sit there (clue 4). Fay takes the other one, and Eva sits next to Ann.</p>
+            <figure class="figure">
+              <svg viewBox="0 0 640 268" role="img" aria-label="All six seats are full. Going clockwise from Ann at the bottom: Ann, Cy, Fay, Ben, Dan, Eva. Fay sits opposite Eva.">
+                <circle cx="320" cy="132" r="62" class="d-box"/>
+                <circle cx="320" cy="236" r="27" class="d-soft"/>
+                <text x="320" y="242" text-anchor="middle" class="d-text" style="font-size:16px;font-weight:700">Ann</text>
+                <circle cx="229.9" cy="184" r="27" class="d-soft"/>
+                <text x="229.9" y="190" text-anchor="middle" class="d-text" style="font-size:16px;font-weight:700">Cy</text>
+                <circle cx="229.9" cy="80" r="27" class="d-strong"/>
+                <text x="229.9" y="86" text-anchor="middle" class="d-text" style="fill:var(--surface);font-size:16px;font-weight:700">Fay</text>
+                <circle cx="320" cy="28" r="27" class="d-soft"/>
+                <text x="320" y="34" text-anchor="middle" class="d-text" style="font-size:16px;font-weight:700">Ben</text>
+                <circle cx="410.1" cy="80" r="27" class="d-soft"/>
+                <text x="410.1" y="86" text-anchor="middle" class="d-text" style="font-size:16px;font-weight:700">Dan</text>
+                <circle cx="410.1" cy="184" r="27" class="d-strong"/>
+                <text x="410.1" y="190" text-anchor="middle" class="d-text" style="fill:var(--surface);font-size:16px;font-weight:700">Eva</text>
+                <text x="450" y="214" text-anchor="start" class="d-text d-text--muted" style="font-size:15px">next to Ann:</text>
+                <text x="450" y="234" text-anchor="start" class="d-text d-text--muted" style="font-size:15px">not for Fay</text>
+              </svg>
+            </figure>
+          </div>
+          <div class="step">
+            <p><strong>Answer.</strong> Count 3 seats on from Fay: the seat opposite her belongs to <span class="answer">Eva</span>. Every clue checks out, and no other seating works.</p>
+          </div>
+        </div>
+      </section>
+
+      <section data-section="check">
+        <h2><span class="num">5</span> Check yourself</h2>
+        <div class="quiz" data-widget="quiz">
+          <div class="q" data-choices="Kim|Lou|Max" data-answer="Max">
+            <p>1. Kim, Lou and Max each drink one thing: tea, coffee or juice, all different. Kim drinks no coffee and no juice. Lou drinks no juice. Who drinks the juice?</p>
+            <div class="explain"><p>Max. Kim and Lou both have a ✗ under juice, so the last open box in the juice column is Max's.</p></div>
+          </div>
+          <div class="q" data-choices="Ann|Cy|Eva" data-answer="Eva">
+            <p>2. Five runners finish a race. Ann beat Ben. Cy beat Ann. Dan was last. Eva beat Cy. Who won?</p>
+            <div class="explain"><p>Eva. The chain is Eva, Cy, Ann, Ben, and Dan is last.</p></div>
+          </div>
+          <div class="q" data-answer="1">
+            <p>3. Six people sit evenly around a round table. P sits opposite Q, and R sits next to P. How many people sit between R and Q, on the shorter way round?</p>
+            <div class="explain"><p>1. Q is 3 seats from P, and R is 1 seat from P. So R is 2 seats from Q: one person sits in between.</p></div>
+          </div>
+          <div class="q" data-choices="left|right" data-answer="right">
+            <p>4. Ann and Ben sit opposite each other at a round table with 4 seats. Everyone faces the middle. Cy sits on Ann's left. Is Cy on Ben's left or on Ben's right?</p>
+            <div class="explain"><p>Right. Ben faces Ann, so his left and right are the other way round. Draw it: Cy is the next seat clockwise from Ann, so the next seat the other way from Ben.</p></div>
+          </div>
+          <div class="q" data-answer="5">
+            <p>5. Five people stand in a queue. Ann is 2nd. Exactly 2 people stand between Ann and Ben. In which place is Ben?</p>
+            <div class="explain"><p>5th. Two people between means 3 places on: 2 + 3 = 5. Going the other way would be place −1, which does not exist.</p></div>
+          </div>
+        </div>
+      </section>
+
+      <section data-section="practice">
+        <h2><span class="num">6</span> Practice on real problems</h2>
+        <p>Real first-round logic problems. Draw a grid, a table or a line before you start. Give each problem at most 5 minutes.</p>
+        <div data-widget="practice-list" data-filter="topic=logic&amp;from=2009&amp;to=2016&amp;ids=R1-2014-A5,R1-2013-A5,R1-2016-B4"></div>
+      </section>
+
+      <section data-section="recap">
+        <h2><span class="num">7</span> Recap</h2>
+        <p class="toolbox">Draw the clues: a grid for who has what, a circle for seats, a line for an order. Sure facts first; a ✓ crosses out its row and column.</p>
+        <ul>
+          <li>In a grid, each row and each column has one ✓. The last open box of a row gets the ✓.</li>
+          <li>At a round table, fix one person first. Facing the middle, your left neighbour is the next seat clockwise.</li>
+          <li>In an order, place the sure facts first. "Just before" glues two people into a block.</li>
+        </ul>
+        <div class="callout callout--trap">
+          <p><strong>Traps.</strong> Left and right swap for the person across the table. "Between" counts the people in between, not the places: 2nd and 5th have 2 people between them.</p>
+        </div>
+      </section>
+
+      <div data-slot="end"></div>
+    </div>
+  </main>
+  <footer class="site-footer" data-shell="footer"></footer>
+</body>
+</html>

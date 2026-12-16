@@ -515,3 +515,19 @@ input:focus-visible, select:focus-visible, textarea:focus-visible { outline: non
 .po--order .po-card { color: var(--tc, var(--accent)); border-color: color-mix(in srgb, var(--tc, var(--accent)) 55%, transparent); background: color-mix(in srgb, var(--tc, var(--accent)) 10%, transparent); }
 .po--team .po-team { color: var(--tc, var(--accent)); background: color-mix(in srgb, var(--tc, var(--accent)) 16%, transparent); }
 .po--team .po-card { color: var(--muted); border-style: dashed; }
+
+/* ---------- logic-grid widget ---------- */
+.lg-wrap > ol { margin: 0 0 var(--s3); }
+.lg { border-collapse: separate; border-spacing: 5px; margin: var(--s2) 0; }
+.lg th { padding: 2px 8px; font-size: 0.9rem; font-weight: 650; text-align: center; color: var(--muted); }
+.lg th[scope="row"] { text-align: right; color: var(--ink); }
+.lg td { padding: 0; }
+.lg-cell { width: 58px; height: 48px; font: inherit; font-size: 1.35rem; font-weight: 700; line-height: 1; color: var(--ink); background: var(--surface); border: 1px solid var(--line-strong); border-radius: 10px; cursor: pointer; transition: background-color .15s, border-color .15s; }
+.lg-cell:hover { background: var(--surface-2); }
+.lg-cell.is-no { color: var(--muted); }
+.lg-cell.is-yes { color: var(--good); background: var(--good-soft); border-color: var(--good); }
+.lg-cell.is-auto { border-style: dashed; opacity: 0.6; }
+.lg-say { min-height: 1.65em; font-weight: 600; }
+.lg-say.is-ok { color: var(--good); }
+.lg-say.is-bad { color: var(--bad); }
+@media (max-width: 520px) { .lg { border-spacing: 3px; } .lg th { padding: 2px 4px; font-size: 0.82rem; } .lg-cell { width: 46px; height: 42px; } }

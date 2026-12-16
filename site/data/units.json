@@ -851,9 +851,9 @@
           "note": "logic and reasoning sets"
         }
       ],
-      "status": "planned",
-      "file": null,
-      "toolbox": null
+      "status": "ready",
+      "file": "lessons/logic-2-logic-grids.html",
+      "toolbox": "Draw the clues: a grid for who has what, a circle for seats, a line for an order. Sure facts first; a ✓ crosses out its row and column."
     },
     {
       "id": "L3",
