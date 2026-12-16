@@ -167,6 +167,7 @@ The "see it" section needs a widget where the learner **changes something and se
 | `pick-orders` | `<div data-widget="pick-orders" data-n="4" data-k="2"></div>` | Pick k of n people (n up to 5): every order is a card, the orders of one team share a row; Photo (order matters) counts cards, Team counts rows: cards ÷ k! (C3) |
 | `pythagoras` | `<div data-widget="pythagoras" data-a="3" data-b="4" data-max="8"></div>` | A right triangle on squared paper with a square on each side: drag the corners or use the sliders; the two leg squares always add up to the square on the hypotenuse; whole-number triangles are named (G3) |
 | `scale-figure` | `<div data-widget="scale-figure" data-w="4" data-h="3" data-k="2" data-max="3"></div>` | A right triangle and a scaled copy that share a corner: slide k (steps of 0.5); lengths times k, area times k × k; for a whole k the copy is cut into k² small copies; equal angles are marked (G4) |
+| `clock-mod` | `<div data-widget="clock-mod" data-n="7" data-steps="100" data-labels="Mon,Tue,Wed,Thu,Fri,Sat,Sun" data-unit="Days"></div>` or `<div data-widget="clock-mod" data-mode="powers" data-base="2" data-power="10"></div>` | A wheel with n positions. Steps: walk N steps, see the full turns and the remainder (labels optional; without them a slider sets n). Powers: the last digits of b, b², b³ … with arrows around their cycle (N3) |
 
 ### A new widget
 

@@ -546,9 +546,9 @@
           "note": "choose a number theory topic"
         }
       ],
-      "status": "planned",
-      "file": null,
-      "toolbox": null
+      "status": "ready",
+      "file": "lessons/number-3-remainders-cycles.html",
+      "toolbox": "Only the remainder matters: N = q × n + r. In sums and products, replace each number by its remainder. Last digits of powers repeat in short cycles."
     },
     {
       "id": "N4",
