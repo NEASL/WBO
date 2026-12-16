@@ -575,9 +575,9 @@
           "note": "choose a number theory topic"
         }
       ],
-      "status": "planned",
-      "file": null,
-      "toolbox": null
+      "status": "ready",
+      "file": "lessons/number-4-gcd-lcm.html",
+      "toolbox": "gcd: the primes both numbers share. lcm: every prime either number needs. gcd × lcm = a × b. Euclid: replace the bigger number by its remainder."
     },
     {
       "id": "N5",

@@ -168,6 +168,7 @@ The "see it" section needs a widget where the learner **changes something and se
 | `pythagoras` | `<div data-widget="pythagoras" data-a="3" data-b="4" data-max="8"></div>` | A right triangle on squared paper with a square on each side: drag the corners or use the sliders; the two leg squares always add up to the square on the hypotenuse; whole-number triangles are named (G3) |
 | `scale-figure` | `<div data-widget="scale-figure" data-w="4" data-h="3" data-k="2" data-max="3"></div>` | A right triangle and a scaled copy that share a corner: slide k (steps of 0.5); lengths times k, area times k × k; for a whole k the copy is cut into k² small copies; equal angles are marked (G4) |
 | `clock-mod` | `<div data-widget="clock-mod" data-n="7" data-steps="100" data-labels="Mon,Tue,Wed,Thu,Fri,Sat,Sun" data-unit="Days"></div>` or `<div data-widget="clock-mod" data-mode="powers" data-base="2" data-power="10"></div>` | A wheel with n positions. Steps: walk N steps, see the full turns and the remainder (labels optional; without them a slider sets n). Powers: the last digits of b, b², b³ … with arrows around their cycle (N3) |
+| `blink-lights` | `<div data-widget="blink-lights" data-lights="4,6"></div>` | Two or three lights blink every a, b (c) seconds from 0: a time line marks every blink and the times when all blink together (the lcm); sliders change the periods; the note shows gcd × lcm = a × b (N4) |
 
 ### A new widget
 

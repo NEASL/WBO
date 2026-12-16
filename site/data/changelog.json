@@ -80,6 +80,10 @@
         {
           "text": "Lesson N3: Remainders and cycles",
           "href": "lessons/number-3-remainders-cycles.html"
+        },
+        {
+          "text": "Lesson N4: GCD and LCM",
+          "href": "lessons/number-4-gcd-lcm.html"
         }
       ]
     }

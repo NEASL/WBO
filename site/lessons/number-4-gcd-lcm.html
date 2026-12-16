@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>N4 GCD and LCM · WOB prep</title>
+  <meta name="description" content="Lights that blink together, the biggest tile that fits: find the greatest common divisor and the least common multiple, with primes or with Euclid's steps.">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <script src="../assets/js/theme.js"></script>
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <script type="module" src="../assets/js/pages/lesson.js"></script>
+</head>
+<body data-unit="N4">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header" data-shell="header"></header>
+  <main id="main" class="lesson" data-topic="number">
+    <div class="wrap narrow">
+
+      <section data-section="intro">
+        <p class="eyebrow"><a href="../topics.html#number">Number theory</a> · Lesson N4 · Level 2</p>
+        <h1>GCD and LCM</h1>
+        <p class="lead">Goal: Find the greatest common divisor and least common multiple, and use them.</p>
+        <div data-slot="meta"></div>
+      </section>
+
+      <section data-section="toy">
+        <h2><span class="num">1</span> Toy example</h2>
+        <p>Two lights blink at the same moment. Then the orange light blinks every 4 seconds, and the blue light every 6 seconds. After how many seconds do they blink together again?</p>
+        <figure class="figure">
+          <svg viewBox="0 0 640 200" role="img" aria-label="A time line from 0 to 24 seconds. The orange light blinks at 0, 4, 8, 12, 16, 20 and 24. The blue light blinks at 0, 6, 12, 18 and 24. They blink together at 0, 12 and 24.">
+            <g style="fill:color-mix(in srgb, var(--t-number) 18%, transparent)">
+              <rect x="135" y="24" width="30" height="128" rx="9"/><rect x="351" y="24" width="30" height="128" rx="9"/><rect x="567" y="24" width="30" height="128" rx="9"/>
+            </g>
+            <g style="stroke:var(--line);stroke-width:2"><line x1="150" y1="50" x2="582" y2="50"/><line x1="150" y1="100" x2="582" y2="100"/></g>
+            <g style="fill:var(--t-algebra)">
+              <circle cx="150" cy="50" r="11"/><circle cx="222" cy="50" r="11"/><circle cx="294" cy="50" r="11"/><circle cx="366" cy="50" r="11"/>
+              <circle cx="438" cy="50" r="11"/><circle cx="510" cy="50" r="11"/><circle cx="582" cy="50" r="11"/>
+            </g>
+            <g style="fill:var(--t-counting)">
+              <circle cx="150" cy="100" r="11"/><circle cx="258" cy="100" r="11"/><circle cx="366" cy="100" r="11"/><circle cx="474" cy="100" r="11"/><circle cx="582" cy="100" r="11"/>
+            </g>
+            <g class="d-text" style="font-size:16px;font-weight:700">
+              <text x="20" y="56" style="fill:var(--t-algebra)">every 4 s</text>
+              <text x="20" y="106" style="fill:var(--t-counting)">every 6 s</text>
+            </g>
+            <line x1="140" y1="140" x2="592" y2="140" class="d-line" style="stroke:var(--muted)"/>
+            <g class="d-text" text-anchor="middle" style="font-size:15px">
+              <text x="150" y="162">0</text><text x="222" y="162">4</text><text x="258" y="162">6</text><text x="294" y="162">8</text>
+              <text x="366" y="162" style="font-weight:700">12</text><text x="438" y="162">16</text><text x="474" y="162">18</text><text x="510" y="162">20</text>
+              <text x="582" y="162" style="font-weight:700">24</text>
+            </g>
+            <g class="d-text" text-anchor="middle" style="font-size:15px;font-weight:700;fill:var(--t-number)">
+              <text x="150" y="188">start</text><text x="366" y="188">together</text><text x="582" y="188">together</text>
+            </g>
+          </svg>
+          <figcaption>The orange times are the multiples of 4, the blue times the multiples of 6. The marked times are in both lists.</figcaption>
+        </figure>
+        <p>Orange blinks at 4, 8, 12, … and blue at 6, 12, …. The first time in both lists is 12. So they blink together again after <span class="answer">12 seconds</span>, and then every 12 seconds.</p>
+      </section>
+
+      <section data-section="idea">
+        <h2><span class="num">2</span> The idea</h2>
+        <div class="rule">The least common multiple lcm(a, b) is the smallest number that a and b both divide. The greatest common divisor gcd(a, b) is the biggest number that divides both a and b.</div>
+        <p>A <dfn>multiple</dfn> of 4 is 4 times a whole number: 4, 8, 12, …. So lcm(4, 6) = 12, as in the toy. The <dfn>divisors</dfn> of 12 are 1, 2, 3, 4, 6 and 12 (lesson N2). The divisors of 18 are 1, 2, 3, 6, 9 and 18. The biggest one in both lists is 6, so gcd(12, 18) = 6.</p>
+        <p><strong>With primes.</strong> Lists are slow for big numbers. Split both numbers into primes instead. The gcd takes the primes they share. The lcm takes every prime that either number needs.</p>
+        <figure class="figure">
+          <svg viewBox="0 0 640 290" role="img" aria-label="Two overlapping circles. The left circle holds the primes of 12: 2, 2 and 3. The right circle holds the primes of 18: 2, 3 and 3. The shared part holds 2 and 3.">
+            <circle cx="255" cy="125" r="95" class="d-soft" style="--tc:var(--t-algebra)"/>
+            <circle cx="385" cy="125" r="95" class="d-soft" style="--tc:var(--t-counting)"/>
+            <g class="d-text" text-anchor="middle" style="font-size:18px;font-weight:600">
+              <text x="215" y="20" style="fill:var(--t-algebra)">12 = 2 × 2 × 3</text>
+              <text x="425" y="20" style="fill:var(--t-counting)">18 = 2 × 3 × 3</text>
+            </g>
+            <g class="d-text" text-anchor="middle" style="font-size:26px;font-weight:700">
+              <text x="205" y="134">2</text><text x="320" y="114">2</text><text x="320" y="160">3</text><text x="435" y="134">3</text>
+            </g>
+            <g class="d-text" text-anchor="middle" style="font-size:17px">
+              <text x="320" y="250">gcd: the shared part = 2 × 3 = <tspan style="font-weight:700;fill:var(--t-number)">6</tspan></text>
+              <text x="320" y="278">lcm: everything = 2 × 2 × 3 × 3 = <tspan style="font-weight:700;fill:var(--t-number)">36</tspan></text>
+            </g>
+          </svg>
+          <figcaption>Put the primes of each number in its circle. Shared primes go in the middle. The middle gives the gcd, all the primes together give the lcm.</figcaption>
+        </figure>
+        <p>A neat check: <span class="math">gcd × lcm = a × b</span>. Here <span class="math">6 × 36 = 216 = 12 × 18</span>.</p>
+        <p><strong>Euclid's steps.</strong> A number that divides both a and b also divides a − b. So the gcd does not change when you take the small number away from the big one. In one go: replace the big number by its remainder (lesson N3). Repeat until the remainder is 0.</p>
+        <figure class="figure">
+          <svg viewBox="0 0 640 250" role="img" aria-label="A 21 by 15 rectangle cut into squares: one square of 15, then two squares of 6, then two squares of 3. The last squares, of side 3, fit exactly.">
+            <rect x="40" y="24" width="210" height="210" class="d-soft" style="--tc:var(--t-counting)"/>
+            <rect x="250" y="24" width="84" height="84" class="d-soft" style="--tc:var(--t-algebra)"/>
+            <rect x="250" y="108" width="84" height="84" class="d-soft" style="--tc:var(--t-algebra)"/>
+            <rect x="250" y="192" width="42" height="42" class="d-soft" style="stroke-width:2.5"/>
+            <rect x="292" y="192" width="42" height="42" class="d-soft" style="stroke-width:2.5"/>
+            <g class="d-text" text-anchor="middle" style="font-weight:700">
+              <text x="145" y="142" style="font-size:26px;fill:var(--t-counting)">15</text>
+              <text x="292" y="79" style="font-size:22px;fill:var(--t-algebra)">6</text><text x="292" y="163" style="font-size:22px;fill:var(--t-algebra)">6</text>
+              <text x="271" y="219" style="font-size:16px;fill:var(--t-number)">3</text><text x="313" y="219" style="font-size:16px;fill:var(--t-number)">3</text>
+            </g>
+            <g class="d-text d-text--muted" style="font-size:15px"><text x="187" y="16" text-anchor="middle">21</text><text x="30" y="134" text-anchor="end">15</text></g>
+            <g class="d-text" style="font-size:19px">
+              <text x="370" y="70" style="fill:var(--t-counting)">21 = 1 × 15 + 6</text>
+              <text x="370" y="110" style="fill:var(--t-algebra)">15 = 2 × 6 + 3</text>
+              <text x="370" y="150" style="fill:var(--t-number)">6 = 2 × 3 + 0</text>
+              <text x="370" y="198" style="font-weight:700">gcd(21, 15) = 3</text>
+            </g>
+          </svg>
+          <figcaption>Cut the biggest square off the rectangle, again and again. The last square fits exactly: its side, 3, is the gcd. A 3 × 3 tile is the biggest square that fills the 21 × 15 rectangle.</figcaption>
+        </figure>
+      </section>
+
+      <section data-section="see">
+        <h2><span class="num">3</span> See it</h2>
+        <p>Change how often each light blinks. Find the marked times when both blink. Try 4 and 6, then 4 and 5, then 6 and 9. When is the lcm just a × b?</p>
+        <div data-widget="blink-lights" data-lights="4,6"></div>
+      </section>
+
+      <section data-section="core">
+        <h2><span class="num">4</span> Core example: the same remainder</h2>
+        <p>Remainders and the gcd often meet in B-problems. Press <em>Next step</em>.</p>
+        <div class="stepper" data-widget="stepper">
+          <div class="step">
+            <p><strong>Question.</strong> Divide 437, 667 and 1219 by the same whole number d. All three leave the same remainder. What is the biggest possible d?</p>
+          </div>
+          <div class="step">
+            <p><strong>Look at the differences.</strong> Say <span class="math">437 = q × d + r</span> and <span class="math">667 = p × d + r</span>, with the same remainder r. Subtract: the r's cancel, so <span class="math">667 − 437 = (p − q) × d</span>. So d divides the difference.</p>
+            <p>The differences are <span class="math">667 − 437 = 230</span> and <span class="math">1219 − 667 = 552</span>. So d divides both 230 and 552.</p>
+          </div>
+          <div class="step">
+            <p><strong>Euclid's steps.</strong> The biggest such d is gcd(552, 230).</p>
+            <ul>
+              <li><span class="math">552 = 2 × 230 + 92</span>, so we go on with 230 and 92.</li>
+              <li><span class="math">230 = 2 × 92 + 46</span>, so we go on with 92 and 46.</li>
+              <li><span class="math">92 = 2 × 46 + 0</span>. The remainder is 0, so the gcd is 46.</li>
+            </ul>
+          </div>
+          <div class="step">
+            <p><strong>Answer.</strong> d = <span class="answer">46</span>. Check: <span class="math">437 = 9 × 46 + 23</span>, <span class="math">667 = 14 × 46 + 23</span> and <span class="math">1219 = 26 × 46 + 23</span>. All three leave remainder 23.</p>
+          </div>
+          <div class="step">
+            <p><strong>Look again.</strong> Primes give the same: <span class="math">230 = 2 × 5 × 23</span> and <span class="math">552 = 2 × 2 × 2 × 3 × 23</span>. They share <span class="math">2 × 23 = 46</span>. Euclid is faster when the primes are hard to find.</p>
+          </div>
+        </div>
+      </section>
+
+      <section data-section="check">
+        <h2><span class="num">5</span> Check yourself</h2>
+        <div class="quiz" data-widget="quiz">
+          <div class="q" data-answer="12">
+            <p>1. What is gcd(24, 36)?</p>
+            <div class="explain"><p>24 = 2³ × 3 and 36 = 2² × 3². The shared part is 2² × 3 = 12.</p></div>
+          </div>
+          <div class="q" data-answer="24">
+            <p>2. What is lcm(8, 12)?</p>
+            <div class="explain"><p>Multiples of 12: 12, 24, … and 24 = 3 × 8. Or with primes: 2³ × 3 = 24.</p></div>
+          </div>
+          <div class="q" data-choices="8:30|9:00|10:00" data-answer="9:00">
+            <p>3. Three buses leave at 8:00. One leaves every 10 minutes, one every 12 minutes, one every 15 minutes. When do all three leave together again?</p>
+            <div class="explain"><p>lcm(10, 12, 15) = 2² × 3 × 5 = 60 minutes, so at 9:00.</p></div>
+          </div>
+          <div class="q" data-choices="54|18" data-answer="18">
+            <p>4. Is lcm(6, 9) equal to 6 × 9 = 54, or to 18?</p>
+            <div class="explain"><p>18. The product 6 × 9 counts the shared prime 3 twice. With primes: 6 = 2 × 3 and 9 = 3², so the lcm is 2 × 3² = 18.</p></div>
+          </div>
+          <div class="q" data-answer="30">
+            <p>5. gcd(a, b) = 6 and lcm(a, b) = 60. If a = 12, what is b?</p>
+            <div class="explain"><p>a × b = gcd × lcm = 6 × 60 = 360, so b = 360 / 12 = 30. Check: gcd(12, 30) = 6 and lcm(12, 30) = 60.</p></div>
+          </div>
+        </div>
+      </section>
+
+      <section data-section="practice">
+        <h2><span class="num">6</span> Practice on real problems</h2>
+        <p>Real first-round problems with repeating cycles and equal remainders. Look for a common multiple, or for differences. Give each problem at most 5 minutes.</p>
+        <div data-widget="practice-list" data-filter="from=2009&amp;to=2016&amp;ids=R1-2013-A1,R1-2010-B2,R1-2010-B4"></div>
+      </section>
+
+      <section data-section="recap">
+        <h2><span class="num">7</span> Recap</h2>
+        <p class="toolbox">gcd: the primes both numbers share. lcm: every prime either number needs. gcd × lcm = a × b. Euclid: replace the bigger number by its remainder.</p>
+        <ul>
+          <li>"Together again" or "every … at the same time": use the lcm. "The biggest equal pieces" or "the biggest tile": use the gcd.</li>
+          <li>A common divisor of a and b also divides a − b. The same remainder? Look at the differences.</li>
+          <li>Euclid's steps: divide, keep the remainder, repeat. The last remainder that is not 0 is the gcd.</li>
+        </ul>
+        <div class="callout callout--trap">
+          <p><strong>Traps.</strong> The lcm is a × b only when gcd(a, b) = 1: lcm(6, 9) = 18, not 54. The gcd is never bigger than the smaller number, and the lcm is never smaller than the bigger one.</p>
+        </div>
+      </section>
+
+      <div data-slot="end"></div>
+    </div>
+  </main>
+  <footer class="site-footer" data-shell="footer"></footer>
+</body>
+</html>
