@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>G3 Pythagoras everywhere · WOB prep</title>
+  <meta name="description" content="In a right triangle, the squares on the two short sides add up to the square on the long side. Use it to find hidden lengths and distances.">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <script src="../assets/js/theme.js"></script>
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <script type="module" src="../assets/js/pages/lesson.js"></script>
+</head>
+<body data-unit="G3">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header" data-shell="header"></header>
+  <main id="main" class="lesson" data-topic="geometry">
+    <div class="wrap narrow">
+
+      <section data-section="intro">
+        <p class="eyebrow"><a href="../topics.html#geometry">Geometry</a> · Lesson G3 · Level 2</p>
+        <h1>Pythagoras everywhere</h1>
+        <p class="lead">Goal: Use a² + b² = c² to find hidden lengths.</p>
+        <div data-slot="meta"></div>
+      </section>
+
+      <section data-section="toy">
+        <h2><span class="num">1</span> Toy example</h2>
+        <p>A triangle on squared paper has a right angle. One short side is 3 squares long, the other is 4 squares long. How long is the slanted side?</p>
+        <p>Draw a square on the slanted side. It fits in a <span class="math">7 × 7</span> box. The 4 corners of the box are copies of our triangle.</p>
+        <figure class="figure">
+          <svg viewBox="0 0 640 288" role="img" aria-label="A 7 by 7 box on squared paper. A tilted square sits inside it, with its corners on the sides of the box. The four corners of the box left over are right triangles with short sides 3 and 4. The bottom-left one is our triangle.">
+            <g style="stroke:var(--line);stroke-width:1">
+              <line x1="90" y1="16" x2="90" y2="254"/><line x1="124" y1="16" x2="124" y2="254"/><line x1="158" y1="16" x2="158" y2="254"/>
+              <line x1="192" y1="16" x2="192" y2="254"/><line x1="226" y1="16" x2="226" y2="254"/><line x1="260" y1="16" x2="260" y2="254"/>
+              <line x1="56" y1="50" x2="294" y2="50"/><line x1="56" y1="84" x2="294" y2="84"/><line x1="56" y1="118" x2="294" y2="118"/>
+              <line x1="56" y1="152" x2="294" y2="152"/><line x1="56" y1="186" x2="294" y2="186"/><line x1="56" y1="220" x2="294" y2="220"/>
+            </g>
+            <polygon points="158,254 294,152 192,16 56,118" class="d-soft"/>
+            <g class="d-soft" style="--tc:var(--t-exam);stroke-width:1.5">
+              <polygon points="158,254 294,254 294,152"/><polygon points="294,152 294,16 192,16"/><polygon points="192,16 56,16 56,118"/>
+            </g>
+            <polygon points="56,254 158,254 56,118" class="d-soft" style="--tc:var(--t-exam);stroke:none"/>
+            <rect x="56" y="16" width="238" height="238" class="d-line" style="stroke-width:2.5"/>
+            <line x1="56" y1="254" x2="158" y2="254" class="d-line" style="stroke:var(--t-counting);stroke-width:4"/>
+            <line x1="56" y1="254" x2="56" y2="118" class="d-line" style="stroke:var(--t-algebra);stroke-width:4"/>
+            <line x1="158" y1="254" x2="56" y2="118" class="d-line" style="stroke:var(--t-geometry);stroke-width:4"/>
+            <g class="d-text" style="font-size:20px;font-weight:700" text-anchor="middle">
+              <text x="107" y="278" style="fill:var(--t-counting)">3</text>
+              <text x="38" y="194" style="fill:var(--t-algebra)">4</text>
+              <text x="94" y="214" style="fill:var(--t-geometry)">?</text>
+            </g>
+            <g class="d-text" style="font-size:20px">
+              <text x="328" y="74">box: 7 × 7 = 49</text>
+              <text x="328" y="116">4 triangles: 4 × 6 = 24</text>
+              <text x="328" y="158">tilted square:</text>
+              <text x="328" y="186" style="fill:var(--t-geometry);font-weight:700">49 − 24 = 25</text>
+            </g>
+          </svg>
+          <figcaption>Our triangle is at the bottom left. Its slanted side (green) is one side of the tilted square. Take the 4 corner triangles away from the box: the tilted square is left.</figcaption>
+        </figure>
+        <p>Each corner triangle is half of a <span class="math">3 × 4</span> rectangle: <span class="math">3 × 4 / 2 = 6</span> squares. So the tilted square covers <span class="math">49 − 4 × 6 = 25</span> small squares. And <span class="math">5 × 5 = 25</span>, so the slanted side is <span class="answer">5 squares</span> long.</p>
+        <p>Now look at the squares on the two short sides: <span class="math">3 × 3 = 9</span> and <span class="math">4 × 4 = 16</span>. And <span class="math">9 + 16 = 25</span>.</p>
+      </section>
+
+      <section data-section="idea">
+        <h2><span class="num">2</span> The idea</h2>
+        <div class="rule">In a right triangle, the square on the longest side is as big as the two other squares together: <span class="math">a² + b² = c²</span>.</div>
+        <p>The two sides at the right angle are the <dfn>legs</dfn>: a and b. The longest side, opposite the right angle, is the <dfn>hypotenuse</dfn>: c. This rule is the <dfn>theorem of Pythagoras</dfn>.</p>
+        <p><strong>Why it always works.</strong> Make a box with sides a + b. Put 4 copies of the triangle in it in two ways.</p>
+        <figure class="figure">
+          <svg viewBox="0 0 640 304" role="img" aria-label="Two equal boxes with sides a plus b. Left: four right triangles in the corners, and a tilted square c squared in the middle. Right: the same four triangles in two rectangles, and two squares, a squared and b squared.">
+            <polygon points="136,244 264,148 168,20 40,116" class="d-soft"/>
+            <g class="d-soft" style="--tc:var(--t-exam);stroke-width:1.5">
+              <polygon points="40,244 136,244 40,116"/><polygon points="136,244 264,244 264,148"/>
+              <polygon points="264,148 264,20 168,20"/><polygon points="168,20 40,20 40,116"/>
+            </g>
+            <rect x="40" y="20" width="224" height="224" class="d-line" style="stroke-width:2.5"/>
+            <text x="152" y="140" text-anchor="middle" class="d-text d-text--big" style="fill:var(--t-geometry)">c²</text>
+            <rect x="360" y="148" width="96" height="96" class="d-soft" style="--tc:var(--t-counting)"/>
+            <rect x="456" y="20" width="128" height="128" class="d-soft" style="--tc:var(--t-algebra)"/>
+            <g class="d-soft" style="--tc:var(--t-exam);stroke-width:1.5">
+              <polygon points="456,244 584,244 584,148"/><polygon points="456,244 584,148 456,148"/>
+              <polygon points="360,148 456,148 456,20"/><polygon points="360,148 456,20 360,20"/>
+            </g>
+            <rect x="360" y="20" width="224" height="224" class="d-line" style="stroke-width:2.5"/>
+            <text x="408" y="203" text-anchor="middle" class="d-text d-text--big" style="fill:var(--t-counting)">a²</text>
+            <text x="520" y="91" text-anchor="middle" class="d-text d-text--big" style="fill:var(--t-algebra)">b²</text>
+            <g class="d-text d-text--muted" text-anchor="middle" style="font-size:17px">
+              <text x="88" y="264">a</text><text x="200" y="264">b</text>
+              <text x="408" y="264">a</text><text x="520" y="264">b</text>
+            </g>
+            <g class="d-text" text-anchor="middle" style="font-weight:600;font-size:18px">
+              <text x="152" y="294">4 triangles + c²</text>
+              <text x="472" y="294">4 triangles + a² + b²</text>
+            </g>
+            <text x="312" y="140" text-anchor="middle" class="d-text d-text--big">=</text>
+          </svg>
+          <figcaption>The two boxes are the same size. Both hold the same 4 triangles (grey). So what is left is the same too: <span class="math">c² = a² + b²</span>.</figcaption>
+        </figure>
+        <p><strong>Find a side.</strong> To find the hypotenuse, add the squares. Then take the <dfn>square root</dfn> (√): the number whose square it is. For example, <span class="math">√25 = 5</span>, because <span class="math">5 × 5 = 25</span>. To find a leg, subtract: <span class="math">b² = c² − a²</span>.</p>
+        <p><strong>Whole-number triangles.</strong> Most right triangles have a side that is not a whole number. Exam problems love the few that are. Learn these two:</p>
+        <ul>
+          <li><strong>3, 4, 5:</strong> <span class="math">9 + 16 = 25</span>.</li>
+          <li><strong>5, 12, 13:</strong> <span class="math">25 + 144 = 169</span>.</li>
+        </ul>
+        <p>Any multiple works too: 6, 8, 10 is 3, 4, 5 times 2. So are 9, 12, 15 and 10, 24, 26.</p>
+        <p><strong>Distance between two points.</strong> On squared paper, P is at (1, 2) and Q is at (9, 8). The first number counts squares to the right, the second counts squares up. Walk from P to the right, then up: that makes a right triangle.</p>
+        <figure class="figure">
+          <svg viewBox="0 0 640 244" role="img" aria-label="Squared paper with point P at 1, 2 and point Q at 9, 8. From P go 8 squares to the right and 6 squares up to reach Q. The straight line from P to Q is 10 long.">
+            <g style="stroke:var(--line);stroke-width:1">
+              <line x1="40" y1="14" x2="40" y2="230"/><line x1="64" y1="14" x2="64" y2="230"/><line x1="88" y1="14" x2="88" y2="230"/>
+              <line x1="112" y1="14" x2="112" y2="230"/><line x1="136" y1="14" x2="136" y2="230"/><line x1="160" y1="14" x2="160" y2="230"/>
+              <line x1="184" y1="14" x2="184" y2="230"/><line x1="208" y1="14" x2="208" y2="230"/><line x1="232" y1="14" x2="232" y2="230"/>
+              <line x1="256" y1="14" x2="256" y2="230"/><line x1="280" y1="14" x2="280" y2="230"/>
+              <line x1="40" y1="14" x2="280" y2="14"/><line x1="40" y1="38" x2="280" y2="38"/><line x1="40" y1="62" x2="280" y2="62"/>
+              <line x1="40" y1="86" x2="280" y2="86"/><line x1="40" y1="110" x2="280" y2="110"/><line x1="40" y1="134" x2="280" y2="134"/>
+              <line x1="40" y1="158" x2="280" y2="158"/><line x1="40" y1="182" x2="280" y2="182"/><line x1="40" y1="206" x2="280" y2="206"/>
+              <line x1="40" y1="230" x2="280" y2="230"/>
+            </g>
+            <polygon points="64,182 256,182 256,38" class="d-soft"/>
+            <line x1="64" y1="182" x2="256" y2="182" class="d-line" style="stroke:var(--t-counting);stroke-width:4"/>
+            <line x1="256" y1="182" x2="256" y2="38" class="d-line" style="stroke:var(--t-algebra);stroke-width:4"/>
+            <line x1="64" y1="182" x2="256" y2="38" class="d-line" style="stroke:var(--t-geometry);stroke-width:4"/>
+            <path d="M 244 182 V 170 H 256" class="d-line" style="stroke-width:1.5"/>
+            <circle cx="64" cy="182" r="6" style="fill:var(--ink)"/><circle cx="256" cy="38" r="6" style="fill:var(--ink)"/>
+            <g class="d-text" style="font-weight:700;font-size:18px">
+              <text x="50" y="208" text-anchor="middle">P</text><text x="268" y="34">Q</text>
+              <text x="160" y="206" text-anchor="middle" style="fill:var(--t-counting)">8 right</text>
+              <text x="264" y="118" style="fill:var(--t-algebra)">6 up</text>
+              <text x="148" y="104" text-anchor="end" style="fill:var(--t-geometry)">10</text>
+            </g>
+            <g class="d-text" style="font-size:20px">
+              <text x="328" y="66" style="fill:var(--t-counting)">right: 9 − 1 = 8</text>
+              <text x="328" y="98" style="fill:var(--t-algebra)">up: 8 − 2 = 6</text>
+              <text x="328" y="144">8² + 6² = 100</text>
+              <text x="328" y="176" style="fill:var(--t-geometry);font-weight:700">distance = 10</text>
+            </g>
+          </svg>
+          <figcaption>Subtract the first numbers, then the second numbers. These are the legs. The distance is the hypotenuse.</figcaption>
+        </figure>
+      </section>
+
+      <section data-section="see">
+        <h2><span class="num">3</span> See it</h2>
+        <p>Drag the two round corners, or use the sliders. Watch the three squares grow. Together, the blue and the orange square always have the same area as the green one. Which legs give a whole number for c?</p>
+        <div data-widget="pythagoras" data-a="3" data-b="4" data-max="8"></div>
+      </section>
+
+      <section data-section="core">
+        <h2><span class="num">4</span> Core example: a pencil in a box</h2>
+        <p>Pythagoras hides in many shapes. Look for a right angle, then draw the right triangle. Press <em>Next step</em>.</p>
+        <div class="stepper" data-widget="stepper">
+          <div class="step">
+            <p><strong>Question.</strong> A box is 12 cm long, 4 cm deep and 3 cm high. A pencil lies straight inside it. It goes from a bottom corner to the opposite top corner. How long is the pencil?</p>
+            <figure class="figure">
+              <svg viewBox="0 0 640 204" role="img" aria-label="A box 12 long, 4 deep and 3 high, drawn in 3D. A pencil goes from the front bottom right corner to the back top left corner. Its length is a question mark.">
+                <g class="d-muted" style="stroke-dasharray:5 5"><line x1="145.9" y1="134" x2="553.9" y2="134"/><line x1="145.9" y1="134" x2="145.9" y2="32"/><line x1="87" y1="168" x2="145.9" y2="134"/></g>
+                <polygon points="87,168 495,168 495,66 87,66" class="d-line"/>
+                <polygon points="87,66 495,66 553.9,32 145.9,32" class="d-line"/>
+                <polygon points="495,168 553.9,134 553.9,32 495,66" class="d-line"/>
+                <line x1="495" y1="168" x2="145.9" y2="32" class="d-line" style="stroke:var(--t-geometry);stroke-width:4"/>
+                <circle cx="495" cy="168" r="5" style="fill:var(--t-geometry)"/><circle cx="145.9" cy="32" r="5" style="fill:var(--t-geometry)"/>
+                <g class="d-text" style="font-weight:700;font-size:20px" text-anchor="middle">
+                  <text x="291" y="194">12</text><text x="70" y="124">3</text><text x="540" y="172">4</text>
+                  <text x="318" y="90" style="fill:var(--t-geometry);font-size:22px">?</text>
+                </g>
+              </svg>
+            </figure>
+          </div>
+          <div class="step">
+            <p><strong>The end of the box.</strong> The right end is a rectangle, 4 cm deep and 3 cm high. Its diagonal splits it into two right triangles with legs 4 and 3.</p>
+            <figure class="figure">
+              <svg viewBox="0 0 640 176" role="img" aria-label="Left: the small box with its right end shaded. Right: that end laid flat, a 4 by 3 rectangle with a diagonal of 5.">
+                <g class="d-muted" style="stroke-dasharray:5 5"><line x1="62.1" y1="128" x2="326.1" y2="128"/><line x1="62.1" y1="128" x2="62.1" y2="62"/><line x1="24" y1="150" x2="62.1" y2="128"/></g>
+                <polygon points="288,150 326.1,128 326.1,62 288,84" class="d-soft" style="--tc:var(--t-counting)"/>
+                <polygon points="24,150 288,150 288,84 24,84" class="d-line"/>
+                <polygon points="24,84 288,84 326.1,62 62.1,62" class="d-line"/>
+                <line x1="288" y1="150" x2="326.1" y2="62" class="d-line" style="stroke:var(--t-counting);stroke-width:3"/>
+                <line x1="362" y1="106" x2="398" y2="106" class="d-line" style="stroke:var(--muted)"/>
+                <path d="M 408 106 L 396 99 L 396 113 Z" style="fill:var(--muted)"/>
+                <rect x="440" y="50" width="120" height="90" class="d-soft" style="--tc:var(--t-counting)"/>
+                <line x1="440" y1="140" x2="560" y2="50" class="d-line" style="stroke:var(--t-counting);stroke-width:3"/>
+                <g class="d-text" style="font-weight:700;font-size:20px" text-anchor="middle">
+                  <text x="500" y="166">4</text><text x="424" y="102">3</text>
+                  <text x="486" y="84" style="fill:var(--t-counting)">5</text>
+                </g>
+              </svg>
+            </figure>
+            <p>So the diagonal d has <span class="math">d² = 4² + 3² = 16 + 9 = 25</span>. So d = 5 cm: the 3, 4, 5 triangle.</p>
+          </div>
+          <div class="step">
+            <p><strong>A triangle that stands in the box.</strong> The pencil, the diagonal of the end and the long top edge make a triangle. The long edge stands at a right angle to the end of the box. So it makes a right angle with the diagonal too: the legs are 5 and 12.</p>
+            <figure class="figure">
+              <svg viewBox="0 0 640 176" role="img" aria-label="Left: the small box with a triangle inside it, made by the pencil, the diagonal of the right end and the back top edge. Right: that triangle laid flat, with legs 12 and 5 and a right angle between them.">
+                <g class="d-muted" style="stroke-dasharray:5 5"><line x1="62.1" y1="128" x2="326.1" y2="128"/><line x1="62.1" y1="128" x2="62.1" y2="62"/><line x1="24" y1="150" x2="62.1" y2="128"/></g>
+                <polygon points="288,150 326.1,62 62.1,62" class="d-soft"/>
+                <polygon points="24,150 288,150 288,84 24,84" class="d-line"/>
+                <polygon points="24,84 288,84 326.1,62 62.1,62" class="d-line"/>
+                <polygon points="288,150 326.1,128 326.1,62 288,84" class="d-line"/>
+                <line x1="288" y1="150" x2="326.1" y2="62" class="d-line" style="stroke:var(--t-counting);stroke-width:3"/>
+                <line x1="288" y1="150" x2="62.1" y2="62" class="d-line" style="stroke:var(--t-geometry);stroke-width:3"/>
+                <path d="M 315.1 62 L 310.7 72.1 L 321.7 72.1" class="d-line" style="stroke-width:1.5"/>
+                <line x1="340" y1="106" x2="376" y2="106" class="d-line" style="stroke:var(--muted)"/>
+                <path d="M 386 106 L 374 99 L 374 113 Z" style="fill:var(--muted)"/>
+                <polygon points="364,40 604,40 604,140" class="d-soft"/>
+                <line x1="604" y1="40" x2="604" y2="140" class="d-line" style="stroke:var(--t-counting);stroke-width:3"/>
+                <line x1="364" y1="40" x2="604" y2="140" class="d-line" style="stroke:var(--t-geometry);stroke-width:3"/>
+                <path d="M 592 40 V 52 H 604" class="d-line" style="stroke-width:1.5"/>
+                <g class="d-text" style="font-weight:700;font-size:20px" text-anchor="middle">
+                  <text x="484" y="30">12</text><text x="620" y="98" style="fill:var(--t-counting)">5</text>
+                  <text x="466" y="114" style="fill:var(--t-geometry)">?</text>
+                </g>
+              </svg>
+            </figure>
+            <p>So the pencil p has <span class="math">p² = 12² + 5² = 144 + 25 = 169</span>.</p>
+          </div>
+          <div class="step">
+            <p><strong>Answer.</strong> <span class="math">13 × 13 = 169</span>, so the pencil is <span class="answer">13 cm</span> long: the 5, 12, 13 triangle.</p>
+          </div>
+          <div class="step">
+            <p><strong>Look again.</strong> We used Pythagoras twice: <span class="math">p² = 3² + 4² + 12²</span> <span class="math">= 9 + 16 + 144 = 169</span>. In any box, the longest diagonal works the same way: add the squares of all three sides.</p>
+          </div>
+        </div>
+      </section>
+
+      <section data-section="check">
+        <h2><span class="num">5</span> Check yourself</h2>
+        <div class="quiz" data-widget="quiz">
+          <div class="q" data-answer="10">
+            <p>1. A right triangle has legs 6 and 8. How long is the hypotenuse?</p>
+            <div class="explain"><p>36 + 64 = 100, and √100 = 10. It is the 3, 4, 5 triangle times 2.</p></div>
+          </div>
+          <div class="q" data-answer="12">
+            <p>2. A ladder 13 m long leans against a wall. Its foot is 5 m from the wall. How high up the wall does it reach?</p>
+            <div class="explain"><p>The wall and the ground make a right angle, and the ladder is the hypotenuse. 169 − 25 = 144, and √144 = 12 m.</p></div>
+          </div>
+          <div class="q" data-choices="21|15" data-answer="15">
+            <p>3. A right triangle has legs 9 and 12. Is the hypotenuse 21 or 15?</p>
+            <div class="explain"><p>15. Add the squares, not the sides: 81 + 144 = 225 = 15 × 15. It is 3, 4, 5 times 3.</p></div>
+          </div>
+          <div class="q" data-answer="13">
+            <p>4. On squared paper, A is at (2, 1) and B is at (14, 6). How far apart are A and B, in a straight line?</p>
+            <div class="explain"><p>Right: 14 − 2 = 12. Up: 6 − 1 = 5. 144 + 25 = 169, so the distance is 13.</p></div>
+          </div>
+          <div class="q" data-answer="50">
+            <p>5. A square has a diagonal of 10. What is the area of the square?</p>
+            <div class="explain"><p>The diagonal is the hypotenuse, and the two legs are sides s of the square. So s² + s² = 100, and the area is s² = 50.</p></div>
+          </div>
+        </div>
+      </section>
+
+      <section data-section="practice">
+        <h2><span class="num">6</span> Practice on real problems</h2>
+        <p>Real length problems from the first round. In each one, find a right angle and draw the right triangle. Give each problem at most 5 minutes.</p>
+        <div data-widget="practice-list" data-filter="topic=geometry&amp;from=2009&amp;to=2016&amp;ids=R1-2009-A5,R1-2009-A7,R1-2014-A7,R1-2010-B3"></div>
+      </section>
+
+      <section data-section="recap">
+        <h2><span class="num">7</span> Recap</h2>
+        <p class="toolbox">Right triangle: a² + b² = c², with c the longest side. Know 3, 4, 5 and 5, 12, 13. Distance² = right² + up².</p>
+        <ul>
+          <li>Look for a hidden right angle: the corner of a square or a box, or a height in a triangle. Then draw the right triangle.</li>
+          <li>For the hypotenuse, add the squares. For a leg, subtract: <span class="math">b² = c² − a²</span>.</li>
+          <li>Multiples of 3, 4, 5 and 5, 12, 13 are whole-number triangles too: 6, 8, 10 or 10, 24, 26.</li>
+        </ul>
+        <div class="callout callout--trap">
+          <p><strong>Traps.</strong> Add the squares, not the sides: legs 3 and 4 give 5, not 7. The rule needs a right angle. And c is always the longest side, opposite the right angle.</p>
+        </div>
+      </section>
+
+      <div data-slot="end"></div>
+    </div>
+  </main>
+  <footer class="site-footer" data-shell="footer"></footer>
+</body>
+</html>

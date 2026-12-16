@@ -165,6 +165,7 @@ The "see it" section needs a widget where the learner **changes something and se
 | `number-grid` | `<div data-widget="number-grid" data-n="20" data-a="mult:2" data-b="mult:3"></div>` | The numbers 1 to N (20, 30, 50, 100): rule A fills, rule B rings. Shows the opposite (N minus the filled) and A + B − both. Rules: `mult:k`, `digit:d`, `prime`, `square`, `none` (C2) |
 | `flash-cards` | `<div data-widget="flash-cards" data-decks="x25,x99,square,frac"></div>` | Mental-maths cards: type the answer, then see the trick and your time (no ticking clock). Decks: `x25`, `x99`, `square` (11² to 25²), `frac` (fractions as decimals), plus Mixed (S5) |
 | `pick-orders` | `<div data-widget="pick-orders" data-n="4" data-k="2"></div>` | Pick k of n people (n up to 5): every order is a card, the orders of one team share a row; Photo (order matters) counts cards, Team counts rows: cards ÷ k! (C3) |
+| `pythagoras` | `<div data-widget="pythagoras" data-a="3" data-b="4" data-max="8"></div>` | A right triangle on squared paper with a square on each side: drag the corners or use the sliders; the two leg squares always add up to the square on the hypotenuse; whole-number triangles are named (G3) |
 
 ### A new widget
 

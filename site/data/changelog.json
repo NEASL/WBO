@@ -65,6 +65,15 @@
           "href": "lessons/counting-3-orders-choices.html"
         }
       ]
+    },
+    {
+      "date": "2026-12-16",
+      "items": [
+        {
+          "text": "Lesson G3: Pythagoras everywhere",
+          "href": "lessons/geometry-3-pythagoras-everywhere.html"
+        }
+      ]
     }
   ]
 }

@@ -349,9 +349,9 @@
           "note": "choose a geometry topic"
         }
       ],
-      "status": "planned",
-      "file": null,
-      "toolbox": null
+      "status": "ready",
+      "file": "lessons/geometry-3-pythagoras-everywhere.html",
+      "toolbox": "Right triangle: a² + b² = c², with c the longest side. Know 3, 4, 5 and 5, 12, 13. Distance² = right² + up²."
     },
     {
       "id": "G4",
