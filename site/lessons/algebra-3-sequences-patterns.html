@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>A3 Sequences and patterns · WOB prep</title>
+  <meta name="description" content="Find the rule of a sequence: add the same step, count the steps, pair the terms to add them up, and use cycles for repeating patterns.">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <script src="../assets/js/theme.js"></script>
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <script type="module" src="../assets/js/pages/lesson.js"></script>
+</head>
+<body data-unit="A3">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header" data-shell="header"></header>
+  <main id="main" class="lesson" data-topic="algebra">
+    <div class="wrap narrow">
+
+      <section data-section="intro">
+        <p class="eyebrow"><a href="../topics.html#algebra">Algebra</a> · Lesson A3 · Level 2</p>
+        <h1>Sequences and patterns</h1>
+        <p class="lead">Goal: Find and use the rule in a sequence.</p>
+        <div data-slot="meta"></div>
+      </section>
+
+      <section data-section="toy">
+        <h2><span class="num">1</span> Toy example</h2>
+        <p>You lay matches in a row of squares. 1 square takes 4 matches, 2 squares take 7, and 3 squares take 10. How many matches do you need for 100 squares?</p>
+        <figure class="figure">
+          <svg viewBox="0 0 640 150" role="img" aria-label="Rows of squares made of matches: 1 square with 4 matches, 2 squares with 7 matches, 3 squares with 10 matches. Each new square adds 3 matches, shown in orange.">
+            <g class="d-line" style="stroke-width:5"><line x1="43" y1="60" x2="81" y2="60" style="stroke:var(--ink)"/><line x1="43" y1="104" x2="81" y2="104" style="stroke:var(--ink)"/><line x1="40" y1="63" x2="40" y2="101" style="stroke:var(--ink)"/><line x1="84" y1="63" x2="84" y2="101" style="stroke:var(--ink)"/></g>
+            <g class="d-line" style="stroke-width:5"><line x1="153" y1="60" x2="191" y2="60" style="stroke:var(--ink)"/><line x1="153" y1="104" x2="191" y2="104" style="stroke:var(--ink)"/><line x1="150" y1="63" x2="150" y2="101" style="stroke:var(--ink)"/><line x1="194" y1="63" x2="194" y2="101" style="stroke:var(--ink)"/><line x1="197" y1="60" x2="235" y2="60" style="stroke:var(--t-algebra)"/><line x1="197" y1="104" x2="235" y2="104" style="stroke:var(--t-algebra)"/><line x1="238" y1="63" x2="238" y2="101" style="stroke:var(--t-algebra)"/></g>
+            <g class="d-line" style="stroke-width:5"><line x1="307" y1="60" x2="345" y2="60" style="stroke:var(--ink)"/><line x1="307" y1="104" x2="345" y2="104" style="stroke:var(--ink)"/><line x1="304" y1="63" x2="304" y2="101" style="stroke:var(--ink)"/><line x1="348" y1="63" x2="348" y2="101" style="stroke:var(--ink)"/><line x1="351" y1="60" x2="389" y2="60" style="stroke:var(--t-algebra)"/><line x1="351" y1="104" x2="389" y2="104" style="stroke:var(--t-algebra)"/><line x1="392" y1="63" x2="392" y2="101" style="stroke:var(--t-algebra)"/><line x1="395" y1="60" x2="433" y2="60" style="stroke:var(--t-algebra)"/><line x1="395" y1="104" x2="433" y2="104" style="stroke:var(--t-algebra)"/><line x1="436" y1="63" x2="436" y2="101" style="stroke:var(--t-algebra)"/></g>
+            <g class="d-text" text-anchor="middle" style="font-size:16px">
+              <text x="62" y="136">4 matches</text><text x="194" y="136">4 + 3 = 7</text><text x="370" y="136">7 + 3 = 10</text>
+            </g>
+            <text x="476" y="90" class="d-text d-text--muted" style="font-size:22px">…</text>
+            <text x="510" y="78" class="d-text" style="font-size:17px;font-weight:600">100 squares:</text>
+            <text x="510" y="102" class="d-text" style="font-size:17px;font-weight:700;fill:var(--t-algebra)">? matches</text>
+          </svg>
+          <figcaption>The first square takes 4 matches. Every new square adds 3 more (orange): a top, a bottom and a right side.</figcaption>
+        </figure>
+        <p>The first square takes 4 matches. The other 99 squares add 3 matches each. So 100 squares take <span class="math">4 + 99 × 3 = 301</span>: <span class="answer">301 matches</span>.</p>
+      </section>
+
+      <section data-section="idea">
+        <h2><span class="num">2</span> The idea</h2>
+        <div class="rule">When you add the same step each time, term n = first + (n − 1) × step. The sum of the terms = the number of terms × (first + last) / 2.</div>
+        <p>A list like 4, 7, 10, 13, … is a <dfn>sequence</dfn>, and each number in it is a <dfn>term</dfn>. When you add the same number each time, it is an <dfn>arithmetic sequence</dfn>, and that number is the <dfn>step</dfn>.</p>
+        <p><strong>Why n − 1?</strong> To go from term 1 to term 4, you take 3 steps, not 4.</p>
+        <figure class="figure">
+          <svg viewBox="0 0 640 150" role="img" aria-label="The terms 4, 7, 10 and 13 as dots on a line, with a jump of plus 3 between each pair. Term 1 to term 4 takes 3 jumps.">
+            <line x1="60" y1="100" x2="580" y2="100" class="d-line" style="stroke:var(--muted);stroke-width:1.5"/>
+            <g class="d-line" style="stroke:var(--t-algebra);stroke-width:2.5">
+              <path d="M 104 92 Q 170 34 236 92"/><path d="M 244 92 Q 310 34 376 92"/><path d="M 384 92 Q 450 34 516 92"/>
+            </g>
+            <g style="fill:var(--t-algebra)">
+              <path d="M 236 92 L 225 87 L 232 80 Z"/><path d="M 376 92 L 365 87 L 372 80 Z"/><path d="M 516 92 L 505 87 L 512 80 Z"/>
+            </g>
+            <g class="d-text" text-anchor="middle" style="font-size:16px;font-weight:700;fill:var(--t-algebra)">
+              <text x="170" y="46">+3</text><text x="310" y="46">+3</text><text x="450" y="46">+3</text>
+            </g>
+            <g style="fill:var(--ink)"><circle cx="100" cy="100" r="7"/><circle cx="240" cy="100" r="7"/><circle cx="380" cy="100" r="7"/><circle cx="520" cy="100" r="7"/></g>
+            <g class="d-text" text-anchor="middle" style="font-size:18px;font-weight:700">
+              <text x="100" y="128">4</text><text x="240" y="128">7</text><text x="380" y="128">10</text><text x="520" y="128">13</text>
+            </g>
+            <g class="d-text d-text--muted" text-anchor="middle" style="font-size:13px">
+              <text x="100" y="146">term 1</text><text x="240" y="146">term 2</text><text x="380" y="146">term 3</text><text x="520" y="146">term 4</text>
+            </g>
+          </svg>
+          <figcaption>4 terms, but only 3 jumps between them. So term 4 = 4 + 3 × 3 = 13.</figcaption>
+        </figure>
+        <p><strong>Add them up by pairing.</strong> Write the sum twice: once forwards and once backwards. Each pair adds up to first + last. Here is 1 + 2 + 3 + 4 + 5.</p>
+        <figure class="figure">
+          <svg viewBox="0 0 640 260" role="img" aria-label="A staircase of 1, 2, 3, 4 and 5 orange blocks. The same staircase upside down, in blue, fills it up to a rectangle of 5 by 6 blocks.">
+            <g class="d-soft" style="--tc:var(--t-algebra);stroke-width:1.5"><rect x="60" y="204" width="32" height="32"/><rect x="92" y="204" width="32" height="32"/><rect x="92" y="172" width="32" height="32"/><rect x="124" y="204" width="32" height="32"/><rect x="124" y="172" width="32" height="32"/><rect x="124" y="140" width="32" height="32"/><rect x="156" y="204" width="32" height="32"/><rect x="156" y="172" width="32" height="32"/><rect x="156" y="140" width="32" height="32"/><rect x="156" y="108" width="32" height="32"/><rect x="188" y="204" width="32" height="32"/><rect x="188" y="172" width="32" height="32"/><rect x="188" y="140" width="32" height="32"/><rect x="188" y="108" width="32" height="32"/><rect x="188" y="76" width="32" height="32"/></g>
+            <g class="d-soft" style="--tc:var(--t-counting);stroke-width:1.5"><rect x="60" y="172" width="32" height="32"/><rect x="60" y="140" width="32" height="32"/><rect x="60" y="108" width="32" height="32"/><rect x="60" y="76" width="32" height="32"/><rect x="60" y="44" width="32" height="32"/><rect x="92" y="140" width="32" height="32"/><rect x="92" y="108" width="32" height="32"/><rect x="92" y="76" width="32" height="32"/><rect x="92" y="44" width="32" height="32"/><rect x="124" y="108" width="32" height="32"/><rect x="124" y="76" width="32" height="32"/><rect x="124" y="44" width="32" height="32"/><rect x="156" y="76" width="32" height="32"/><rect x="156" y="44" width="32" height="32"/><rect x="188" y="44" width="32" height="32"/></g>
+            <g class="d-text d-text--muted" text-anchor="middle" style="font-size:14px"><text x="140" y="256">5 columns</text><text x="44" y="144" text-anchor="end">6</text></g>
+            <g class="d-text" style="font-size:18px">
+              <text x="270" y="76" style="fill:var(--t-algebra);font-weight:700">1 + 2 + 3 + 4 + 5</text>
+              <text x="270" y="104" style="fill:var(--t-counting)">the same, upside down</text>
+              <text x="270" y="148">together: 5 × 6 = 30 blocks</text>
+              <text x="270" y="186" style="font-weight:700">so 1 + 2 + 3 + 4 + 5 = 30 / 2 = 15</text>
+            </g>
+          </svg>
+          <figcaption>Two copies of the staircase make a rectangle. Every column holds first + last = 1 + 5 = 6 blocks. So 1 + 2 + … + n = n × (n + 1) / 2.</figcaption>
+        </figure>
+        <p><strong>Other rules.</strong> Some sequences give each term from the one before, for example "double it and add 1": 1, 3, 7, 15, 31, …. Write out a few terms, then look for the pattern.</p>
+        <p><strong>Repeating patterns.</strong> In A, B, C, A, B, C, … the cycle has length 3. Place 3, 6, 9, … is always C. So divide the place number by 3: the remainder tells you where you are in the cycle.</p>
+      </section>
+
+      <section data-section="see">
+        <h2><span class="num">3</span> See it</h2>
+        <p>Set the first term, the step and the number of terms. Then press <em>Pair them up</em>: a second copy, upside down, makes every column the same height.</p>
+        <div data-widget="sequence" data-a="4" data-d="3" data-n="6"></div>
+      </section>
+
+      <section data-section="core">
+        <h2><span class="num">4</span> Core example: seats in a theatre</h2>
+        <p>Many B-problems hide an arithmetic sequence in a story. Press <em>Next step</em>.</p>
+        <div class="stepper" data-widget="stepper">
+          <div class="step">
+            <p><strong>Question.</strong> A theatre has 25 rows. The front row has 12 seats. Each row has 2 seats more than the row in front of it. How many seats does the theatre have?</p>
+          </div>
+          <div class="step">
+            <p><strong>Find the rule.</strong> The rows hold 12, 14, 16, …: an arithmetic sequence with first term 12 and step 2.</p>
+          </div>
+          <div class="step">
+            <p><strong>The last row.</strong> From row 1 to row 25 you take 24 steps. So the back row has <span class="math">12 + 24 × 2 = 60</span> seats.</p>
+          </div>
+          <div class="step">
+            <p><strong>Pair them up.</strong> Front row + back row = 12 + 60 = 72. The second row and the second-to-last row also make 14 + 58 = 72. So the sum is <span class="math">25 × 72 / 2 = 900</span>.</p>
+            <p>The theatre has <span class="answer">900 seats</span>.</p>
+          </div>
+          <div class="step">
+            <p><strong>Check with a small case.</strong> With only 3 rows: 12 + 14 + 16 = 42, and the rule gives <span class="math">3 × (12 + 16) / 2 = 42</span>. The rule works.</p>
+          </div>
+        </div>
+      </section>
+
+      <section data-section="check">
+        <h2><span class="num">5</span> Check yourself</h2>
+        <div class="quiz" data-widget="quiz">
+          <div class="q" data-answer="199">
+            <p>1. What is the 50th term of 3, 7, 11, 15, …?</p>
+            <div class="explain"><p>The step is 4, and from term 1 to term 50 you take 49 steps: 3 + 49 × 4 = 199.</p></div>
+          </div>
+          <div class="q" data-answer="820">
+            <p>2. What is 1 + 2 + 3 + … + 40?</p>
+            <div class="explain"><p>40 × 41 / 2 = 820. Each pair (1 + 40, 2 + 39, …) makes 41.</p></div>
+          </div>
+          <div class="q" data-answer="30">
+            <p>3. How many numbers are in the list 12, 15, 18, …, 99?</p>
+            <div class="explain"><p>From 12 to 99 is 87 = 29 steps of 3. 29 steps join 30 numbers: (99 − 12) / 3 + 1 = 30. Not 29.</p></div>
+          </div>
+          <div class="q" data-answer="33">
+            <p>4. Each term is 2 times the term before, minus 1. The first term is 3. What is the 5th term?</p>
+            <div class="explain"><p>3, 5, 9, 17, 33. For example, 2 × 17 − 1 = 33.</p></div>
+          </div>
+          <div class="q" data-choices="A|B|C|D" data-answer="C">
+            <p>5. The letters A, B, C, D repeat: A, B, C, D, A, B, C, D, …. Which letter is in place 2027?</p>
+            <div class="explain"><p>C. The cycle has length 4, and 2027 = 506 × 4 + 3. So place 2027 is like place 3: C.</p></div>
+          </div>
+        </div>
+      </section>
+
+      <section data-section="practice">
+        <h2><span class="num">6</span> Practice on real problems</h2>
+        <p>Real first-round problems with a sequence or a pattern inside. Write out the first few terms before you look for the rule. Give each problem at most 5 minutes.</p>
+        <div data-widget="practice-list" data-filter="from=2009&amp;to=2016&amp;ids=R1-2009-B1,R1-2015-A6,R1-2012-A8,R1-2015-B1"></div>
+      </section>
+
+      <section data-section="recap">
+        <h2><span class="num">7</span> Recap</h2>
+        <p class="toolbox">Term n = first + (n − 1) × step. Sum = number of terms × (first + last) / 2. For any other rule, write out a few terms and find the pattern.</p>
+        <ul>
+          <li>Count the terms: (last − first) / step + 1.</li>
+          <li>1 + 2 + … + n = n × (n + 1) / 2. For n = 100, that is 5050.</li>
+          <li>A repeating pattern: divide the place number by the length of the cycle. The remainder gives the place in the cycle.</li>
+        </ul>
+        <div class="callout callout--trap">
+          <p><strong>Traps.</strong> From term 1 to term n there are n − 1 steps, not n. And a remainder of 0 means the last item of the cycle, not the first.</p>
+        </div>
+      </section>
+
+      <div data-slot="end"></div>
+    </div>
+  </main>
+  <footer class="site-footer" data-shell="footer"></footer>
+</body>
+</html>

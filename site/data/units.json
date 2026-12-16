@@ -715,9 +715,9 @@
           "note": "Algebra videos"
         }
       ],
-      "status": "planned",
-      "file": null,
-      "toolbox": null
+      "status": "ready",
+      "file": "lessons/algebra-3-sequences-patterns.html",
+      "toolbox": "Term n = first + (n − 1) × step. Sum = number of terms × (first + last) / 2. For any other rule, write out a few terms and find the pattern."
     },
     {
       "id": "A4",
