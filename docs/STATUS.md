@@ -74,6 +74,7 @@ English solutions ready: none yet.
 ## Questions for the learner
 
 - Cloud sessions cannot open www.wiskundeolympiade.nl: the session's network settings block it. So agents pick practice problems from the `desc` lines in `problems.json`, without reading the official PDF. Do you want to allow that site in the cloud environment's network settings? (asked 15 Dec 2026)
+- **This now blocks the English solutions.** Each one needs the official English problem PDF, from the same site; the web archive is blocked too (checked 17 Dec 2026). The first, CP-2015, must be ready by Thu 31 Dec for Day 20. Please allow www.wiskundeolympiade.nl in the cloud environment's network settings. Until then, sessions write lessons only. (asked 17 Dec 2026)
 
 ## Last sessions
 
