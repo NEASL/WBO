@@ -101,6 +101,10 @@
         {
           "text": "Lesson C4: Counting with rules",
           "href": "lessons/counting-4-counting-rules.html"
+        },
+        {
+          "text": "Lesson C5: Pigeonhole and extremes",
+          "href": "lessons/counting-5-pigeonhole-extremes.html"
         }
       ]
     }

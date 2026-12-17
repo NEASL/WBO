@@ -184,9 +184,9 @@
           "note": "Counting & Probability videos"
         }
       ],
-      "status": "planned",
-      "file": null,
-      "toolbox": null
+      "status": "ready",
+      "file": "lessons/counting-5-pigeonhole-extremes.html",
+      "toolbox": "Worst case: fill every box to just below the goal; one more forces it. A best value needs a limit and an example."
     },
     {
       "id": "C6",

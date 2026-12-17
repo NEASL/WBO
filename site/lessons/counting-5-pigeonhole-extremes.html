@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>C5 Pigeonhole and extremes · WOB prep</title>
+  <meta name="description" content="Show that something must happen with the pigeonhole principle, find the worst case, and prove a best value with a limit and an example.">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <script src="../assets/js/theme.js"></script>
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <script type="module" src="../assets/js/pages/lesson.js"></script>
+</head>
+<body data-unit="C5">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header" data-shell="header"></header>
+  <main id="main" class="lesson" data-topic="counting">
+    <div class="wrap narrow">
+
+      <section data-section="intro">
+        <p class="eyebrow"><a href="../topics.html#counting">Counting</a> · Lesson C5 · Level 2</p>
+        <h1>Pigeonhole and extremes</h1>
+        <p class="lead">Goal: Show that something must happen, and find best and worst cases.</p>
+        <div data-slot="meta"></div>
+      </section>
+
+      <section data-section="toy">
+        <h2><span class="num">1</span> Toy example</h2>
+        <p>How many people must be in a room to be sure that two of them have their birthday in the same month?</p>
+        <figure class="figure">
+          <svg viewBox="0 0 640 228" role="img" aria-label="Twelve boxes, one for each month. Each box holds one person. A thirteenth person, in orange, has joined May, so May has two people.">
+            <rect x="26" y="12" width="88" height="92" rx="12" class="d-box"/>
+            <circle cx="70" cy="50" r="14" style="fill:var(--t-counting)"/>
+            <text x="70" y="92" text-anchor="middle" class="d-text d-text--muted" style="font-size:17px">Jan</text>
+            <rect x="126" y="12" width="88" height="92" rx="12" class="d-box"/>
+            <circle cx="170" cy="50" r="14" style="fill:var(--t-counting)"/>
+            <text x="170" y="92" text-anchor="middle" class="d-text d-text--muted" style="font-size:17px">Feb</text>
+            <rect x="226" y="12" width="88" height="92" rx="12" class="d-box"/>
+            <circle cx="270" cy="50" r="14" style="fill:var(--t-counting)"/>
+            <text x="270" y="92" text-anchor="middle" class="d-text d-text--muted" style="font-size:17px">Mar</text>
+            <rect x="326" y="12" width="88" height="92" rx="12" class="d-box"/>
+            <circle cx="370" cy="50" r="14" style="fill:var(--t-counting)"/>
+            <text x="370" y="92" text-anchor="middle" class="d-text d-text--muted" style="font-size:17px">Apr</text>
+            <rect x="426" y="12" width="88" height="92" rx="12" class="d-soft" style="--tc:var(--t-algebra)"/>
+            <circle cx="453" cy="50" r="14" style="fill:var(--t-counting)"/>
+            <circle cx="487" cy="50" r="14" style="fill:var(--t-algebra)"/>
+            <text x="470" y="92" text-anchor="middle" class="d-text" style="font-size:17px;font-weight:700;fill:var(--t-algebra)">May</text>
+            <rect x="526" y="12" width="88" height="92" rx="12" class="d-box"/>
+            <circle cx="570" cy="50" r="14" style="fill:var(--t-counting)"/>
+            <text x="570" y="92" text-anchor="middle" class="d-text d-text--muted" style="font-size:17px">Jun</text>
+            <rect x="26" y="124" width="88" height="92" rx="12" class="d-box"/>
+            <circle cx="70" cy="162" r="14" style="fill:var(--t-counting)"/>
+            <text x="70" y="204" text-anchor="middle" class="d-text d-text--muted" style="font-size:17px">Jul</text>
+            <rect x="126" y="124" width="88" height="92" rx="12" class="d-box"/>
+            <circle cx="170" cy="162" r="14" style="fill:var(--t-counting)"/>
+            <text x="170" y="204" text-anchor="middle" class="d-text d-text--muted" style="font-size:17px">Aug</text>
+            <rect x="226" y="124" width="88" height="92" rx="12" class="d-box"/>
+            <circle cx="270" cy="162" r="14" style="fill:var(--t-counting)"/>
+            <text x="270" y="204" text-anchor="middle" class="d-text d-text--muted" style="font-size:17px">Sep</text>
+            <rect x="326" y="124" width="88" height="92" rx="12" class="d-box"/>
+            <circle cx="370" cy="162" r="14" style="fill:var(--t-counting)"/>
+            <text x="370" y="204" text-anchor="middle" class="d-text d-text--muted" style="font-size:17px">Oct</text>
+            <rect x="426" y="124" width="88" height="92" rx="12" class="d-box"/>
+            <circle cx="470" cy="162" r="14" style="fill:var(--t-counting)"/>
+            <text x="470" y="204" text-anchor="middle" class="d-text d-text--muted" style="font-size:17px">Nov</text>
+            <rect x="526" y="124" width="88" height="92" rx="12" class="d-box"/>
+            <circle cx="570" cy="162" r="14" style="fill:var(--t-counting)"/>
+            <text x="570" y="204" text-anchor="middle" class="d-text d-text--muted" style="font-size:17px">Dec</text>
+          </svg>
+          <figcaption>12 people can all have different months: one in each box. The 13th person (orange) must join a month that is already taken. Here it is May.</figcaption>
+        </figure>
+        <p>With 12 people, it can still fail: one person in each month. With 13, it cannot. So you need <span class="answer">13</span> people. The months are 12 boxes, and 13 people do not fit one per box.</p>
+      </section>
+
+      <section data-section="idea">
+        <h2><span class="num">2</span> The idea</h2>
+        <div class="rule">More things than boxes: some box gets at least 2. To find how many you need, build the worst case, then add one.</div>
+        <p>Why does it work? If every box had at most 1 thing, there would be at most as many things as boxes. But there are more. This is the <dfn>pigeonhole principle</dfn>: more pigeons than holes, so two pigeons share a hole.</p>
+        <h3>The worst case</h3>
+        <p>A bag has red, blue and green marbles, many of each. You take marbles without looking. How many must you take to be sure of 2 of the same colour?</p>
+        <p>The colours are the boxes. The unluckiest start is 1 red, 1 blue and 1 green: 3 marbles and no pair. The next marble must match one of them. So the answer is 4.</p>
+        <p>For 3 of the same colour, the worst case is 2 of each colour: 6 marbles. So you need 7. In general, k boxes with <span class="math">m − 1</span> things each hold <span class="math">k × (m − 1)</span> things. One more thing makes a box with m.</p>
+        <h3>Best and worst values</h3>
+        <p>A question with “most” or “fewest” needs two parts. First, show that you cannot do better. Second, build an example that reaches it.</p>
+        <p>Example: you choose numbers from 1 to 10, and no two of them may differ by 1. How many numbers can you choose at most?</p>
+        <figure class="figure">
+          <svg viewBox="0 0 640 136" role="img" aria-label="The numbers 1 to 10 in five boxes: 1 and 2, 3 and 4, 5 and 6, 7 and 8, 9 and 10. The odd numbers 1, 3, 5, 7 and 9 are marked.">
+            <rect x="22" y="22" width="112" height="72" rx="14" class="d-box"/>
+            <circle cx="50" cy="58" r="23" class="d-soft" style="--tc:var(--t-counting)"/>
+            <text x="50" y="66" text-anchor="middle" class="d-text" style="font-size:22px;font-weight:700;fill:var(--t-counting)">1</text>
+            <text x="106" y="66" text-anchor="middle" class="d-text d-text--muted" style="font-size:22px">2</text>
+            <text x="78" y="122" text-anchor="middle" class="d-text d-text--muted" style="font-size:16px">box 1</text>
+            <rect x="143" y="22" width="112" height="72" rx="14" class="d-box"/>
+            <circle cx="171" cy="58" r="23" class="d-soft" style="--tc:var(--t-counting)"/>
+            <text x="171" y="66" text-anchor="middle" class="d-text" style="font-size:22px;font-weight:700;fill:var(--t-counting)">3</text>
+            <text x="227" y="66" text-anchor="middle" class="d-text d-text--muted" style="font-size:22px">4</text>
+            <text x="199" y="122" text-anchor="middle" class="d-text d-text--muted" style="font-size:16px">box 2</text>
+            <rect x="264" y="22" width="112" height="72" rx="14" class="d-box"/>
+            <circle cx="292" cy="58" r="23" class="d-soft" style="--tc:var(--t-counting)"/>
+            <text x="292" y="66" text-anchor="middle" class="d-text" style="font-size:22px;font-weight:700;fill:var(--t-counting)">5</text>
+            <text x="348" y="66" text-anchor="middle" class="d-text d-text--muted" style="font-size:22px">6</text>
+            <text x="320" y="122" text-anchor="middle" class="d-text d-text--muted" style="font-size:16px">box 3</text>
+            <rect x="385" y="22" width="112" height="72" rx="14" class="d-box"/>
+            <circle cx="413" cy="58" r="23" class="d-soft" style="--tc:var(--t-counting)"/>
+            <text x="413" y="66" text-anchor="middle" class="d-text" style="font-size:22px;font-weight:700;fill:var(--t-counting)">7</text>
+            <text x="469" y="66" text-anchor="middle" class="d-text d-text--muted" style="font-size:22px">8</text>
+            <text x="441" y="122" text-anchor="middle" class="d-text d-text--muted" style="font-size:16px">box 4</text>
+            <rect x="506" y="22" width="112" height="72" rx="14" class="d-box"/>
+            <circle cx="534" cy="58" r="23" class="d-soft" style="--tc:var(--t-counting)"/>
+            <text x="534" y="66" text-anchor="middle" class="d-text" style="font-size:22px;font-weight:700;fill:var(--t-counting)">9</text>
+            <text x="590" y="66" text-anchor="middle" class="d-text d-text--muted" style="font-size:22px">10</text>
+            <text x="562" y="122" text-anchor="middle" class="d-text d-text--muted" style="font-size:16px">box 5</text>
+          </svg>
+          <figcaption>Two numbers in one box differ by 1, so each box gives at most 1 chosen number. 5 boxes: at most 5 numbers. The odd numbers reach 5.</figcaption>
+        </figure>
+        <p>The limit and the example meet, so the answer is 5. An example alone does not prove a maximum: maybe a better choice exists. The boxes show that it does not.</p>
+      </section>
+
+      <section data-section="see">
+        <h2><span class="num">3</span> See it</h2>
+        <p>Tap a box to drop a ball in it. Keep every box below the goal for as long as you can. Then press <em>Show the worst case</em> and drop one more ball. Change the boxes and the goal.</p>
+        <div data-widget="boxes" data-mode="pigeon" data-boxes="4" data-goal="2"></div>
+      </section>
+
+      <section data-section="core">
+        <h2><span class="num">4</span> Core example: marbles that run out</h2>
+        <p>One problem, step by step. Press <em>Next step</em>.</p>
+        <div class="stepper" data-widget="stepper">
+          <div class="step">
+            <p><strong>Question.</strong> A bag has 6 red, 5 blue and 2 green marbles. You take marbles without looking. How many must you take to be sure of 4 marbles of one colour?</p>
+          </div>
+          <div class="step">
+            <p><strong>Boxes.</strong> The 3 colours are the boxes. We want 4 marbles in one box. So find the most marbles you can hold with at most 3 of each colour.</p>
+          </div>
+          <div class="step">
+            <p><strong>The worst case.</strong> You can hold 3 red and 3 blue. But there are only 2 green marbles. So the worst case is 3 + 3 + 2 = 8 marbles, still without 4 of one colour.</p>
+          </div>
+          <div class="step">
+            <p><strong>One more.</strong> The green marbles are gone, so the 9th marble is red or blue. That colour now has 4. The answer is <span class="answer">9</span>.</p>
+          </div>
+          <div class="step">
+            <p><strong>Check both sides.</strong> With 8 it can fail: the worst case above. With 9 it always works. The formula 3 × 3 + 1 = 10 is wrong here, because the green box can never hold 3.</p>
+          </div>
+        </div>
+      </section>
+
+      <section data-section="check">
+        <h2><span class="num">5</span> Check yourself</h2>
+        <div class="quiz" data-widget="quiz">
+          <div class="q" data-answer="3">
+            <p>1. A box has red pens and blue pens, many of each. You take pens without looking. How many must you take to be sure of 2 pens of the same colour?</p>
+            <div class="explain"><p>2 colours are 2 boxes. The worst case is 1 red and 1 blue. The 3rd pen makes a pair: 3.</p></div>
+          </div>
+          <div class="q" data-answer="25">
+            <p>2. How many people must be in a room to be sure that 3 of them have their birthday in the same month?</p>
+            <div class="explain"><p>The worst case is 2 people in each of the 12 months: 24 people. One more makes 3 in a month: 12 × 2 + 1 = 25.</p></div>
+          </div>
+          <div class="q" data-answer="8">
+            <p>3. You choose numbers from 1 to 15, and no two of them may differ by 1. How many numbers can you choose at most?</p>
+            <div class="explain"><p>Boxes: 1 and 2, 3 and 4, …, 13 and 14, and 15 alone. That is 8 boxes, so at most 8. The odd numbers 1, 3, …, 15 reach 8.</p></div>
+          </div>
+          <div class="q" data-answer="21">
+            <p>4. A bag has 10 red, 10 blue and 1 green marble. You take marbles without looking. How many must you take to be sure you have the green one?</p>
+            <div class="explain"><p>The worst case: all 20 red and blue marbles come first. Then the green one is the only marble left: 21.</p></div>
+          </div>
+          <div class="q" data-choices="366|367" data-answer="367">
+            <p>5. How many people make sure that two of them share a birthday (the same day and month)? Is it 366 or 367?</p>
+            <div class="explain"><p>367. There are 366 birthdays, because 29 February counts too. 366 people can all differ, so you need one more.</p></div>
+          </div>
+        </div>
+      </section>
+
+      <section data-section="practice">
+        <h2><span class="num">6</span> Practice on real problems</h2>
+        <p>Real first-round problems about must-happen, “most” and “fewest”. For a best value, do both parts: the limit and an example. Give each problem at most 6 minutes.</p>
+        <div data-widget="practice-list" data-filter="topic=counting&amp;from=2009&amp;to=2016&amp;ids=R1-2013-A4,R1-2012-A5,R1-2011-A5,R1-2016-A7"></div>
+      </section>
+
+      <section data-section="recap">
+        <h2><span class="num">7</span> Recap</h2>
+        <p class="toolbox">Worst case: fill every box to just below the goal; one more forces it. A best value needs a limit and an example.</p>
+        <ul>
+          <li>More things than boxes: a box gets 2. k boxes with <span class="math">m − 1</span> each hold <span class="math">k × (m − 1)</span> things; one more gives a box with m.</li>
+          <li>Find the worst case: the most you can hold without the event. Then add 1. Watch for boxes that run out.</li>
+          <li>“Most” or “fewest”: show the limit (often with boxes), then build an example that reaches it.</li>
+        </ul>
+        <div class="callout callout--trap">
+          <p><strong>Traps.</strong> Count every box, also rare ones: there are 366 birthdays. A box with few things can run out, and then <span class="math">k × (m − 1) + 1</span> is too big. An example alone never proves a maximum.</p>
+        </div>
+      </section>
+
+      <div data-slot="end"></div>
+    </div>
+  </main>
+  <footer class="site-footer" data-shell="footer"></footer>
+</body>
+</html>
