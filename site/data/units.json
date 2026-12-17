@@ -963,9 +963,9 @@
           "note": "time yourself; skip without fear"
         }
       ],
-      "status": "planned",
-      "file": null,
-      "toolbox": null
+      "status": "ready",
+      "file": "lessons/exam-4-5-minute.html",
+      "toolbox": "Two passes: skip after about 3 minutes without a plan, come back later, and guess every empty A-answer at the end."
     },
     {
       "id": "S4",
