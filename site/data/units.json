@@ -1046,9 +1046,9 @@
           "note": "answer-only problems at a similar level"
         }
       ],
-      "status": "planned",
-      "file": null,
-      "toolbox": null
+      "status": "ready",
+      "file": "lessons/closing-1-how-closing.html",
+      "toolbox": "Part 2: one problem, 20 minutes, 10 points, answer only. Read the scoring lines, do the parts in order, and let the small parts show the way."
     },
     {
       "id": "P2",

@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>P1 How the closing problem works · WOB prep</title>
+  <meta name="description" content="Part 2 of the WOB: one problem in 20 minutes for 10 points, answer only. Read the scoring lines, do the parts in order, and let the small parts show the way.">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <script src="../assets/js/theme.js"></script>
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <script type="module" src="../assets/js/pages/lesson.js"></script>
+</head>
+<body data-unit="P1">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header" data-shell="header"></header>
+  <main id="main" class="lesson" data-topic="closing">
+    <div class="wrap narrow">
+
+      <section data-section="intro">
+        <p class="eyebrow"><a href="../topics.html#closing">Closing problem</a> · Lesson P1 · Level 1</p>
+        <h1>How the closing problem works</h1>
+        <p class="lead">Goal: Know what part 2 asks and how it is scored.</p>
+        <div data-slot="meta"></div>
+      </section>
+
+      <section data-section="toy">
+        <h2><span class="num">1</span> Toy example</h2>
+        <p>A closing problem often comes in parts. Here is one of our own. (a) How many squares of any size are on a 2 by 2 board? (b) On a 3 by 3 board? (c) On an 8 by 8 board?</p>
+        <figure class="figure">
+          <svg viewBox="0 0 640 230" role="img" aria-label="Two copies of a 2 by 2 board. Left: the 4 small squares, numbered 1 to 4. Right: the 1 big square that is the whole board, numbered 5.">
+            <rect x="95" y="29" width="70" height="70" rx="8" class="d-soft" style="--tc:var(--t-counting)"/>
+            <text x="130" y="73" text-anchor="middle" class="d-text" style="font-size:24px;font-weight:700;fill:var(--t-counting)">1</text>
+            <rect x="175" y="29" width="70" height="70" rx="8" class="d-soft" style="--tc:var(--t-counting)"/>
+            <text x="210" y="73" text-anchor="middle" class="d-text" style="font-size:24px;font-weight:700;fill:var(--t-counting)">2</text>
+            <rect x="95" y="109" width="70" height="70" rx="8" class="d-soft" style="--tc:var(--t-counting)"/>
+            <text x="130" y="153" text-anchor="middle" class="d-text" style="font-size:24px;font-weight:700;fill:var(--t-counting)">3</text>
+            <rect x="175" y="109" width="70" height="70" rx="8" class="d-soft" style="--tc:var(--t-counting)"/>
+            <text x="210" y="153" text-anchor="middle" class="d-text" style="font-size:24px;font-weight:700;fill:var(--t-counting)">4</text>
+            <line x1="90" y1="24" x2="90" y2="184" class="d-line" style="stroke-width:1.5"/>
+            <line x1="90" y1="24" x2="250" y2="24" class="d-line" style="stroke-width:1.5"/>
+            <line x1="170" y1="24" x2="170" y2="184" class="d-line" style="stroke-width:1.5"/>
+            <line x1="90" y1="104" x2="250" y2="104" class="d-line" style="stroke-width:1.5"/>
+            <line x1="250" y1="24" x2="250" y2="184" class="d-line" style="stroke-width:1.5"/>
+            <line x1="90" y1="184" x2="250" y2="184" class="d-line" style="stroke-width:1.5"/>
+            <text x="170" y="218" text-anchor="middle" class="d-text" style="font-size:19px;font-weight:700;fill:var(--t-counting)">4 small squares</text>
+            <line x1="390" y1="24" x2="390" y2="184" class="d-line" style="stroke-width:1.5"/>
+            <line x1="390" y1="24" x2="550" y2="24" class="d-line" style="stroke-width:1.5"/>
+            <line x1="470" y1="24" x2="470" y2="184" class="d-line" style="stroke-width:1.5"/>
+            <line x1="390" y1="104" x2="550" y2="104" class="d-line" style="stroke-width:1.5"/>
+            <line x1="550" y1="24" x2="550" y2="184" class="d-line" style="stroke-width:1.5"/>
+            <line x1="390" y1="184" x2="550" y2="184" class="d-line" style="stroke-width:1.5"/>
+            <rect x="396" y="30" width="148" height="148" rx="10" class="d-soft" style="--tc:var(--t-algebra);stroke-width:3"/>
+            <text x="470" y="114" text-anchor="middle" class="d-text" style="font-size:28px;font-weight:700;fill:var(--t-algebra)">5</text>
+            <text x="470" y="218" text-anchor="middle" class="d-text" style="font-size:19px;font-weight:700;fill:var(--t-algebra)">1 big square</text>
+            <text x="320" y="114" text-anchor="middle" class="d-text d-text--muted" style="font-size:26px">+</text>
+          </svg>
+          <figcaption>Count by size: 4 small squares, plus the whole board as 1 big square.</figcaption>
+        </figure>
+        <p>Part (a): 4 + 1 = <span class="answer">5</span>. Counting by size also solves part (b): 9 + 4 + 1 = 14. Part (c) is the same count, only longer: 64 + 49 + … + 1 = 204. The small parts showed the way to the big one.</p>
+      </section>
+
+      <section data-section="idea">
+        <h2><span class="num">2</span> The idea</h2>
+        <div class="rule">Part 2 is one problem in 20 minutes for 10 points, and only the answer counts. Do the parts in order: the small parts show the way to the last one.</div>
+        <ul>
+          <li><strong>One problem, 20 minutes.</strong> It is set at the level of the national final, and it is often split into parts a, b and c. In 2015 and 2016 it took 25 minutes.</li>
+          <li><strong>10 of the 46 points.</strong> That is about 22%. At the top, part 2 often decides: in 2024, places 2 and 3 both scored 36 + 5.</li>
+          <li><strong>Answer only.</strong> No working and no proof. So a pattern from small cases is fine, if you test it.</li>
+          <li><strong>The scoring rules change.</strong> From 2017 to 2023 the paper allowed partial credit. In 2024 only a correct and complete answer counted. In 2025 a list question gave points for part of the list, but wrong numbers cost points.</li>
+          <li><strong>Any topic.</strong> From 2015 to 2026 there were 3 geometry, 3 number, 3 counting and 2 algebra problems.</li>
+        </ul>
+        <p>So the first minute of part 2 is for reading: the rules at the top of the paper, and all the parts. Then start with part (a).</p>
+      </section>
+
+      <section data-section="see">
+        <h2><span class="num">3</span> See it</h2>
+        <p>Choose a board and the size of the square. Each dot is one place for the square. Press <em>Move it</em> to slide the square over the dots. Then try the 8 by 8 board for part (c).</p>
+        <div data-widget="grid-squares" data-n="3"></div>
+      </section>
+
+      <section data-section="core">
+        <h2><span class="num">4</span> Core example: three parts that build up</h2>
+        <p>Another closing problem of our own, step by step. Press <em>Next step</em>.</p>
+        <div class="stepper" data-widget="stepper">
+          <div class="step">
+            <p><strong>Question.</strong> (a) What is 1 + 3 + 5? (b) What is the sum of all odd numbers from 1 to 19? (c) The sum of the first n odd numbers is 2025. What is n?</p>
+          </div>
+          <div class="step">
+            <p><strong>Part (a), with small cases.</strong> 1 = 1, 1 + 3 = 4 and 1 + 3 + 5 = 9. So (a) is 9. The sums 1, 4 and 9 are squares. The picture shows why: each odd number adds an L-shaped layer to a square.</p>
+            <figure class="figure">
+              <svg viewBox="0 0 640 214" role="img" aria-label="A 4 by 4 square built from L-shaped layers: 1 square, then 3, then 5, then 7. Together they make 16, which is 4 times 4.">
+              <rect x="72" y="22" width="42" height="42" rx="6" class="d-soft" style="--tc:var(--t-counting)"/>
+              <rect x="118" y="22" width="42" height="42" rx="6" class="d-soft" style="--tc:var(--t-algebra)"/>
+              <rect x="72" y="68" width="42" height="42" rx="6" class="d-soft" style="--tc:var(--t-algebra)"/>
+              <rect x="118" y="68" width="42" height="42" rx="6" class="d-soft" style="--tc:var(--t-algebra)"/>
+              <rect x="164" y="22" width="42" height="42" rx="6" class="d-soft" style="--tc:var(--t-geometry)"/>
+              <rect x="164" y="68" width="42" height="42" rx="6" class="d-soft" style="--tc:var(--t-geometry)"/>
+              <rect x="72" y="114" width="42" height="42" rx="6" class="d-soft" style="--tc:var(--t-geometry)"/>
+              <rect x="118" y="114" width="42" height="42" rx="6" class="d-soft" style="--tc:var(--t-geometry)"/>
+              <rect x="164" y="114" width="42" height="42" rx="6" class="d-soft" style="--tc:var(--t-geometry)"/>
+              <rect x="210" y="22" width="42" height="42" rx="6" class="d-soft" style="--tc:var(--t-number)"/>
+              <rect x="210" y="68" width="42" height="42" rx="6" class="d-soft" style="--tc:var(--t-number)"/>
+              <rect x="210" y="114" width="42" height="42" rx="6" class="d-soft" style="--tc:var(--t-number)"/>
+              <rect x="72" y="160" width="42" height="42" rx="6" class="d-soft" style="--tc:var(--t-number)"/>
+              <rect x="118" y="160" width="42" height="42" rx="6" class="d-soft" style="--tc:var(--t-number)"/>
+              <rect x="164" y="160" width="42" height="42" rx="6" class="d-soft" style="--tc:var(--t-number)"/>
+              <rect x="210" y="160" width="42" height="42" rx="6" class="d-soft" style="--tc:var(--t-number)"/>
+              <text x="294" y="51" class="d-text" style="font-size:22px;font-weight:700;fill:var(--t-counting)">1</text>
+              <text x="294" y="97" class="d-text" style="font-size:22px;font-weight:700;fill:var(--t-algebra)">+ 3</text>
+              <text x="294" y="143" class="d-text" style="font-size:22px;font-weight:700;fill:var(--t-geometry)">+ 5</text>
+              <text x="294" y="189" class="d-text" style="font-size:22px;font-weight:700;fill:var(--t-number)">+ 7</text>
+              <text x="384" y="120" class="d-text" style="font-size:22px;font-weight:700">= 16 = 4 × 4</text>
+              </svg>
+              <figcaption>Each new odd number wraps an L around the square: 1 + 3 + 5 + 7 = 4 × 4.</figcaption>
+            </figure>
+          </div>
+          <div class="step">
+            <p><strong>Part (b).</strong> From 1 to 19 there are 10 odd numbers. 10 layers make a 10 by 10 square, so the sum is 100. Test the pattern on part (a) first: 3 layers, 3 × 3 = 9. It fits.</p>
+          </div>
+          <div class="step">
+            <p><strong>Part (c).</strong> n odd numbers make n × n. So n × n = 2025. And 45 × 45 = 40 × 50 + 25 = 2025 (lesson S5). So n = <span class="answer">45</span>.</p>
+          </div>
+          <div class="step">
+            <p><strong>Time.</strong> Part (a) takes about 2 minutes, (b) 5 and (c) 8. That leaves a few minutes to check the form of each answer.</p>
+          </div>
+        </div>
+      </section>
+
+      <section data-section="check">
+        <h2><span class="num">5</span> Check yourself</h2>
+        <div class="quiz" data-widget="quiz">
+          <div class="q" data-answer="20">
+            <p>1. How many minutes do you get for part 2?</p>
+            <div class="explain"><p>20 minutes, for one problem.</p></div>
+          </div>
+          <div class="q" data-answer="10">
+            <p>2. How many of the 46 points can part 2 give?</p>
+            <div class="explain"><p>10 points, about 22% of the total. Part 1 gives the other 36.</p></div>
+          </div>
+          <div class="q" data-choices="yes|no" data-answer="no">
+            <p>3. Do you write your working on the answer sheet in part 2?</p>
+            <div class="explain"><p>No. Only the answer counts: no working and no proof. Work on scrap paper, and check.</p></div>
+          </div>
+          <div class="q" data-answer="400">
+            <p>4. What is 1 + 3 + 5 + … + 39, the sum of all odd numbers from 1 to 39?</p>
+            <div class="explain"><p>From 1 to 39 there are 20 odd numbers. 20 layers make a 20 by 20 square: 400.</p></div>
+          </div>
+          <div class="q" data-choices="add it|leave it out" data-answer="leave it out">
+            <p>5. The rules say that wrong numbers in your list cost points. You are sure of 3 numbers. A 4th might also work, but you have not checked it. Do you add it?</p>
+            <div class="explain"><p>Leave it out, or check it first. When wrong numbers cost points, a guess can lose points. Always read the scoring lines first.</p></div>
+          </div>
+        </div>
+      </section>
+
+      <section data-section="practice">
+        <h2><span class="num">6</span> Practice on real problems</h2>
+        <p>Hard B-problems are answer only too, so they train the part-2 habit: small cases first, then the pattern. Give each one 10 minutes. They are the hardest of their papers, so part of an answer is a good start.</p>
+        <div data-widget="practice-list" data-filter="type=B&amp;from=2009&amp;to=2016&amp;ids=R1-2015-B4,R1-2013-B4,R1-2012-B4"></div>
+      </section>
+
+      <section data-section="recap">
+        <h2><span class="num">7</span> Recap</h2>
+        <p class="toolbox">Part 2: one problem, 20 minutes, 10 points, answer only. Read the scoring lines, do the parts in order, and let the small parts show the way.</p>
+        <ul>
+          <li>Parts a and b are often small cases. Answer them first: they give points and show the way to part c.</li>
+          <li>Answer only: a pattern from small cases is fine, if you test it on those cases.</li>
+          <li>The scoring rules change by year. Read the first lines. When wrong answers cost points, write only what you checked.</li>
+        </ul>
+        <div class="callout callout--trap">
+          <p><strong>Traps.</strong> Do not start with part c. Give exact answers, in the form the question asks (lesson S1). In a list, one wrong number can cost points.</p>
+        </div>
+      </section>
+
+      <div data-slot="end"></div>
+    </div>
+  </main>
+  <footer class="site-footer" data-shell="footer"></footer>
+</body>
+</html>
