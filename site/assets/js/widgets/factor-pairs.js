@@ -40,7 +40,7 @@ export default function mount(el, { h, svg }) {
     pic.replaceChildren(...parts);
     pic.setAttribute('aria-label', `All rectangles with area ${n}, drawn from one corner: ${pairs.map(([a, b]) => `${a} by ${b}`).join(', ')}.`);
     const shapes = pairs.filter(([a, b]) => a <= b);
-    formula.textContent = `${n} = ${shapes.map(([a, b]) => `${a} × ${b}`).join(' = ')}`;
+    formula.textContent = `${n} = ${shapes.map(([a, b]) => `${a}\u00a0×\u00a0${b}`).join(' = ')}`; // a pair never splits over two lines
     chips.replaceChildren(...pairs.map(([a, b]) => h('span', { class: `tag ${a === b ? 'tag--accent' : 'tag--plain'}` }, `${a} × ${b}`)));
     const sq = shapes.some(([a, b]) => a === b);
     note.textContent = `${pairs.length} pair${pairs.length === 1 ? '' : 's'} in order, so ${n} has ${pairs.length} divisor${pairs.length === 1 ? '' : 's'}. As shapes: ${shapes.length}. `
