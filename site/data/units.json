@@ -743,9 +743,9 @@
           "note": "Algebra videos"
         }
       ],
-      "status": "planned",
-      "file": null,
-      "toolbox": null
+      "status": "ready",
+      "file": "lessons/algebra-4-clever-algebra.html",
+      "toolbox": "(a + b)² = a² + 2ab + b². a² − b² = (a − b)(a + b). Take out a common factor. Name the middle number."
     },
     {
       "id": "A5",

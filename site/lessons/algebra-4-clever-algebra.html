@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>A4 Clever algebra · WOB prep</title>
+  <meta name="description" content="Calculate fast with three identities: the square of a sum, the difference of two squares, and a common factor. Each one is a picture of areas.">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <script src="../assets/js/theme.js"></script>
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <script type="module" src="../assets/js/pages/lesson.js"></script>
+</head>
+<body data-unit="A4">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header" data-shell="header"></header>
+  <main id="main" class="lesson" data-topic="algebra">
+    <div class="wrap narrow">
+
+      <section data-section="intro">
+        <p class="eyebrow"><a href="../topics.html#algebra">Algebra</a> · Lesson A4 · Level 2</p>
+        <h1>Clever algebra</h1>
+        <p class="lead">Goal: Use identities to calculate fast.</p>
+        <div data-slot="meta"></div>
+      </section>
+
+      <section data-section="toy">
+        <h2><span class="num">1</span> Toy example</h2>
+        <p>What is 99 × 101? Start with smaller numbers: 9 × 11. Take a 10 by 10 square of 100 small squares. Move its top row to the right side.</p>
+        <figure class="figure">
+          <svg viewBox="0 0 640 288" role="img" aria-label="Left: a 10 by 10 square with its top row marked. Right: the top row moved to the right side makes a 9 by 11 rectangle. The row has 10 squares, but the side needs only 9, so 1 square is left over.">
+            <line x1="58" y1="82" x2="58" y2="244" style="stroke:var(--t-counting);stroke-opacity:0.35;stroke-width:1"/>
+            <line x1="76" y1="82" x2="76" y2="244" style="stroke:var(--t-counting);stroke-opacity:0.35;stroke-width:1"/>
+            <line x1="94" y1="82" x2="94" y2="244" style="stroke:var(--t-counting);stroke-opacity:0.35;stroke-width:1"/>
+            <line x1="112" y1="82" x2="112" y2="244" style="stroke:var(--t-counting);stroke-opacity:0.35;stroke-width:1"/>
+            <line x1="130" y1="82" x2="130" y2="244" style="stroke:var(--t-counting);stroke-opacity:0.35;stroke-width:1"/>
+            <line x1="148" y1="82" x2="148" y2="244" style="stroke:var(--t-counting);stroke-opacity:0.35;stroke-width:1"/>
+            <line x1="166" y1="82" x2="166" y2="244" style="stroke:var(--t-counting);stroke-opacity:0.35;stroke-width:1"/>
+            <line x1="184" y1="82" x2="184" y2="244" style="stroke:var(--t-counting);stroke-opacity:0.35;stroke-width:1"/>
+            <line x1="202" y1="82" x2="202" y2="244" style="stroke:var(--t-counting);stroke-opacity:0.35;stroke-width:1"/>
+            <line x1="40" y1="100" x2="220" y2="100" style="stroke:var(--t-counting);stroke-opacity:0.35;stroke-width:1"/>
+            <line x1="40" y1="118" x2="220" y2="118" style="stroke:var(--t-counting);stroke-opacity:0.35;stroke-width:1"/>
+            <line x1="40" y1="136" x2="220" y2="136" style="stroke:var(--t-counting);stroke-opacity:0.35;stroke-width:1"/>
+            <line x1="40" y1="154" x2="220" y2="154" style="stroke:var(--t-counting);stroke-opacity:0.35;stroke-width:1"/>
+            <line x1="40" y1="172" x2="220" y2="172" style="stroke:var(--t-counting);stroke-opacity:0.35;stroke-width:1"/>
+            <line x1="40" y1="190" x2="220" y2="190" style="stroke:var(--t-counting);stroke-opacity:0.35;stroke-width:1"/>
+            <line x1="40" y1="208" x2="220" y2="208" style="stroke:var(--t-counting);stroke-opacity:0.35;stroke-width:1"/>
+            <line x1="40" y1="226" x2="220" y2="226" style="stroke:var(--t-counting);stroke-opacity:0.35;stroke-width:1"/>
+            <rect x="40" y="82" width="180" height="162" class="d-soft" style="--tc:var(--t-counting)"/>
+            <line x1="58" y1="64" x2="58" y2="82" style="stroke:var(--t-algebra);stroke-opacity:0.35;stroke-width:1"/>
+            <line x1="76" y1="64" x2="76" y2="82" style="stroke:var(--t-algebra);stroke-opacity:0.35;stroke-width:1"/>
+            <line x1="94" y1="64" x2="94" y2="82" style="stroke:var(--t-algebra);stroke-opacity:0.35;stroke-width:1"/>
+            <line x1="112" y1="64" x2="112" y2="82" style="stroke:var(--t-algebra);stroke-opacity:0.35;stroke-width:1"/>
+            <line x1="130" y1="64" x2="130" y2="82" style="stroke:var(--t-algebra);stroke-opacity:0.35;stroke-width:1"/>
+            <line x1="148" y1="64" x2="148" y2="82" style="stroke:var(--t-algebra);stroke-opacity:0.35;stroke-width:1"/>
+            <line x1="166" y1="64" x2="166" y2="82" style="stroke:var(--t-algebra);stroke-opacity:0.35;stroke-width:1"/>
+            <line x1="184" y1="64" x2="184" y2="82" style="stroke:var(--t-algebra);stroke-opacity:0.35;stroke-width:1"/>
+            <line x1="202" y1="64" x2="202" y2="82" style="stroke:var(--t-algebra);stroke-opacity:0.35;stroke-width:1"/>
+            <rect x="40" y="64" width="180" height="18" class="d-soft" style="--tc:var(--t-algebra)"/>
+            <text x="130" y="50" text-anchor="middle" class="d-text" style="font-size:19px;font-weight:700">10 × 10 = 100</text>
+            <line x1="252" y1="154" x2="304" y2="154" class="d-line" style="stroke:var(--muted)"/>
+            <path d="M 314 154 L 302 147 L 302 161 Z" style="fill:var(--muted)"/>
+            <text x="280" y="138" text-anchor="middle" class="d-text d-text--muted" style="font-size:15px">move the row</text>
+            <line x1="358" y1="82" x2="358" y2="244" style="stroke:var(--t-counting);stroke-opacity:0.35;stroke-width:1"/>
+            <line x1="376" y1="82" x2="376" y2="244" style="stroke:var(--t-counting);stroke-opacity:0.35;stroke-width:1"/>
+            <line x1="394" y1="82" x2="394" y2="244" style="stroke:var(--t-counting);stroke-opacity:0.35;stroke-width:1"/>
+            <line x1="412" y1="82" x2="412" y2="244" style="stroke:var(--t-counting);stroke-opacity:0.35;stroke-width:1"/>
+            <line x1="430" y1="82" x2="430" y2="244" style="stroke:var(--t-counting);stroke-opacity:0.35;stroke-width:1"/>
+            <line x1="448" y1="82" x2="448" y2="244" style="stroke:var(--t-counting);stroke-opacity:0.35;stroke-width:1"/>
+            <line x1="466" y1="82" x2="466" y2="244" style="stroke:var(--t-counting);stroke-opacity:0.35;stroke-width:1"/>
+            <line x1="484" y1="82" x2="484" y2="244" style="stroke:var(--t-counting);stroke-opacity:0.35;stroke-width:1"/>
+            <line x1="502" y1="82" x2="502" y2="244" style="stroke:var(--t-counting);stroke-opacity:0.35;stroke-width:1"/>
+            <line x1="340" y1="100" x2="520" y2="100" style="stroke:var(--t-counting);stroke-opacity:0.35;stroke-width:1"/>
+            <line x1="340" y1="118" x2="520" y2="118" style="stroke:var(--t-counting);stroke-opacity:0.35;stroke-width:1"/>
+            <line x1="340" y1="136" x2="520" y2="136" style="stroke:var(--t-counting);stroke-opacity:0.35;stroke-width:1"/>
+            <line x1="340" y1="154" x2="520" y2="154" style="stroke:var(--t-counting);stroke-opacity:0.35;stroke-width:1"/>
+            <line x1="340" y1="172" x2="520" y2="172" style="stroke:var(--t-counting);stroke-opacity:0.35;stroke-width:1"/>
+            <line x1="340" y1="190" x2="520" y2="190" style="stroke:var(--t-counting);stroke-opacity:0.35;stroke-width:1"/>
+            <line x1="340" y1="208" x2="520" y2="208" style="stroke:var(--t-counting);stroke-opacity:0.35;stroke-width:1"/>
+            <line x1="340" y1="226" x2="520" y2="226" style="stroke:var(--t-counting);stroke-opacity:0.35;stroke-width:1"/>
+            <rect x="340" y="82" width="180" height="162" class="d-soft" style="--tc:var(--t-counting)"/>
+            <line x1="520" y1="100" x2="538" y2="100" style="stroke:var(--t-algebra);stroke-opacity:0.35;stroke-width:1"/>
+            <line x1="520" y1="118" x2="538" y2="118" style="stroke:var(--t-algebra);stroke-opacity:0.35;stroke-width:1"/>
+            <line x1="520" y1="136" x2="538" y2="136" style="stroke:var(--t-algebra);stroke-opacity:0.35;stroke-width:1"/>
+            <line x1="520" y1="154" x2="538" y2="154" style="stroke:var(--t-algebra);stroke-opacity:0.35;stroke-width:1"/>
+            <line x1="520" y1="172" x2="538" y2="172" style="stroke:var(--t-algebra);stroke-opacity:0.35;stroke-width:1"/>
+            <line x1="520" y1="190" x2="538" y2="190" style="stroke:var(--t-algebra);stroke-opacity:0.35;stroke-width:1"/>
+            <line x1="520" y1="208" x2="538" y2="208" style="stroke:var(--t-algebra);stroke-opacity:0.35;stroke-width:1"/>
+            <line x1="520" y1="226" x2="538" y2="226" style="stroke:var(--t-algebra);stroke-opacity:0.35;stroke-width:1"/>
+            <rect x="520" y="82" width="18" height="162" class="d-soft" style="--tc:var(--t-algebra)"/>
+            <rect x="520" y="52" width="18" height="18" class="d-soft" style="--tc:var(--t-algebra);stroke-dasharray:5 4"/>
+            <text x="510" y="66" text-anchor="end" class="d-text" style="font-size:16px;font-weight:700;fill:var(--t-algebra)">1 left over</text>
+            <text x="439.0" y="274" text-anchor="middle" class="d-text" style="font-size:19px;font-weight:700">9 × 11 = 99</text>
+            <text x="130" y="274" text-anchor="middle" class="d-text d-text--muted" style="font-size:15px">the top row has 10 squares</text>
+          </svg>
+          <figcaption>The row has 10 squares, but the new side needs only 9. So the 9 by 11 rectangle is the 10 by 10 square minus 1.</figcaption>
+        </figure>
+        <p>So 9 × 11 = 10 × 10 − 1 = 99. The same move works for big numbers: 99 × 101 = 100 × 100 − 1 = <span class="answer">9999</span>. One step, no long multiplication.</p>
+      </section>
+
+      <section data-section="idea">
+        <h2><span class="num">2</span> The idea</h2>
+        <div class="rule">Before you multiply, look for a pattern. Three shortcuts, called <dfn>identities</dfn>, are true for every a and b:
+          <ul>
+            <li>(a + b)² = a² + 2ab + b²</li>
+            <li>(a − b)(a + b) = a² − b²</li>
+            <li>a × b + a × c = a × (b + c)</li>
+          </ul>
+        </div>
+        <p>Here ab means a × b. Each identity is a picture of areas, so you never need to learn it by heart.</p>
+        <h3>The square of a sum</h3>
+        <p>A square with side a + b splits into four pieces: a square a², a square b², and two rectangles of a × b.</p>
+        <figure class="figure">
+          <svg viewBox="0 0 640 296" role="img" aria-label="A square with side a plus b, cut into four pieces: a square a squared, a square b squared, and two rectangles a times b.">
+            <line x1="234" y1="44" x2="234" y2="214" style="stroke:var(--t-counting);stroke-opacity:0.35;stroke-width:1"/>
+            <line x1="268" y1="44" x2="268" y2="214" style="stroke:var(--t-counting);stroke-opacity:0.35;stroke-width:1"/>
+            <line x1="302" y1="44" x2="302" y2="214" style="stroke:var(--t-counting);stroke-opacity:0.35;stroke-width:1"/>
+            <line x1="336" y1="44" x2="336" y2="214" style="stroke:var(--t-counting);stroke-opacity:0.35;stroke-width:1"/>
+            <line x1="200" y1="78" x2="370" y2="78" style="stroke:var(--t-counting);stroke-opacity:0.35;stroke-width:1"/>
+            <line x1="200" y1="112" x2="370" y2="112" style="stroke:var(--t-counting);stroke-opacity:0.35;stroke-width:1"/>
+            <line x1="200" y1="146" x2="370" y2="146" style="stroke:var(--t-counting);stroke-opacity:0.35;stroke-width:1"/>
+            <line x1="200" y1="180" x2="370" y2="180" style="stroke:var(--t-counting);stroke-opacity:0.35;stroke-width:1"/>
+            <rect x="200" y="44" width="170" height="170" class="d-soft" style="--tc:var(--t-counting)"/>
+            <line x1="404" y1="44" x2="404" y2="214" style="stroke:var(--t-algebra);stroke-opacity:0.35;stroke-width:1"/>
+            <line x1="370" y1="78" x2="438" y2="78" style="stroke:var(--t-algebra);stroke-opacity:0.35;stroke-width:1"/>
+            <line x1="370" y1="112" x2="438" y2="112" style="stroke:var(--t-algebra);stroke-opacity:0.35;stroke-width:1"/>
+            <line x1="370" y1="146" x2="438" y2="146" style="stroke:var(--t-algebra);stroke-opacity:0.35;stroke-width:1"/>
+            <line x1="370" y1="180" x2="438" y2="180" style="stroke:var(--t-algebra);stroke-opacity:0.35;stroke-width:1"/>
+            <rect x="370" y="44" width="68" height="170" class="d-soft" style="--tc:var(--t-algebra)"/>
+            <line x1="234" y1="214" x2="234" y2="282" style="stroke:var(--t-algebra);stroke-opacity:0.35;stroke-width:1"/>
+            <line x1="268" y1="214" x2="268" y2="282" style="stroke:var(--t-algebra);stroke-opacity:0.35;stroke-width:1"/>
+            <line x1="302" y1="214" x2="302" y2="282" style="stroke:var(--t-algebra);stroke-opacity:0.35;stroke-width:1"/>
+            <line x1="336" y1="214" x2="336" y2="282" style="stroke:var(--t-algebra);stroke-opacity:0.35;stroke-width:1"/>
+            <line x1="200" y1="248" x2="370" y2="248" style="stroke:var(--t-algebra);stroke-opacity:0.35;stroke-width:1"/>
+            <rect x="200" y="214" width="170" height="68" class="d-soft" style="--tc:var(--t-algebra)"/>
+            <line x1="404" y1="214" x2="404" y2="282" style="stroke:var(--t-geometry);stroke-opacity:0.35;stroke-width:1"/>
+            <line x1="370" y1="248" x2="438" y2="248" style="stroke:var(--t-geometry);stroke-opacity:0.35;stroke-width:1"/>
+            <rect x="370" y="214" width="68" height="68" class="d-soft" style="--tc:var(--t-geometry)"/>
+            <text x="285.0" y="137.0" text-anchor="middle" class="d-text" style="font-size:26px;font-weight:700;fill:var(--t-counting)">a²</text>
+            <text x="404.0" y="137.0" text-anchor="middle" class="d-text" style="font-size:22px;font-weight:700;fill:var(--t-algebra)">ab</text>
+            <text x="285.0" y="256.0" text-anchor="middle" class="d-text" style="font-size:22px;font-weight:700;fill:var(--t-algebra)">ab</text>
+            <text x="404.0" y="256.0" text-anchor="middle" class="d-text" style="font-size:22px;font-weight:700;fill:var(--t-geometry)">b²</text>
+            <text x="285.0" y="32" text-anchor="middle" class="d-text" style="font-size:20px;font-weight:700;fill:var(--t-counting)">a</text>
+            <text x="404.0" y="32" text-anchor="middle" class="d-text" style="font-size:20px;font-weight:700;fill:var(--t-geometry)">b</text>
+            <text x="188" y="136.0" text-anchor="end" class="d-text" style="font-size:20px;font-weight:700;fill:var(--t-counting)">a</text>
+            <text x="188" y="255.0" text-anchor="end" class="d-text" style="font-size:20px;font-weight:700;fill:var(--t-geometry)">b</text>
+          </svg>
+          <figcaption>Four pieces: a², b² and two rectangles ab. So (a + b)² = a² + 2ab + b². The two rectangles are easy to forget.</figcaption>
+        </figure>
+        <p>Example: 21² = (20 + 1)² = 400 + 2 × 20 × 1 + 1 = 441.</p>
+        <h3>The difference of two squares</h3>
+        <p>Two numbers the same distance from a round number? Multiply them as the round number squared, minus the distance squared. 52 × 48 = 50² − 2² = 2500 − 4 = 2496. It also works backwards: 51² − 49² = (51 − 49) × (51 + 49) = 2 × 100 = 200.</p>
+        <h3>A common factor</h3>
+        <p>When every part has the same factor, take it out once. 17 × 23 + 17 × 77 = 17 × (23 + 77) = 17 × 100 = 1700.</p>
+      </section>
+
+      <section data-section="see">
+        <h2><span class="num">3</span> See it</h2>
+        <p>Change a and b, and watch the four pieces. Then choose <em>Difference of squares</em> and press <em>Move the strip</em>: the L-shape turns into a rectangle.</p>
+        <div data-widget="area-model" data-a="7" data-b="3"></div>
+      </section>
+
+      <section data-section="core">
+        <h2><span class="num">4</span> Core example: name the middle</h2>
+        <p>One problem, step by step. Press <em>Next step</em>.</p>
+        <div class="stepper" data-widget="stepper">
+          <div class="step">
+            <p><strong>Question.</strong> Calculate 2025 × 2027 − 2024 × 2028, without a calculator.</p>
+          </div>
+          <div class="step">
+            <p><strong>Name the middle.</strong> All four numbers are close to 2026. Call it n. Then 2025 = n − 1, 2027 = n + 1, 2024 = n − 2 and 2028 = n + 2.</p>
+          </div>
+          <div class="step">
+            <p><strong>Use the difference of squares.</strong> (n − 1)(n + 1) = n² − 1, and (n − 2)(n + 2) = n² − 4.</p>
+          </div>
+          <div class="step">
+            <p><strong>Subtract.</strong> (n² − 1) − (n² − 4) = −1 + 4 = 3. The huge n² is gone. The answer is <span class="answer">3</span>.</p>
+          </div>
+          <div class="step">
+            <p><strong>Check with small numbers.</strong> Take 5 as the middle: 4 × 6 − 3 × 7 = 24 − 21 = 3. The same answer, as the identity says.</p>
+          </div>
+        </div>
+      </section>
+
+      <section data-section="check">
+        <h2><span class="num">5</span> Check yourself</h2>
+        <div class="quiz" data-widget="quiz">
+          <div class="q" data-answer="1681">
+            <p>1. What is 41²? Use 41 = 40 + 1.</p>
+            <div class="explain"><p>(40 + 1)² = 1600 + 2 × 40 × 1 + 1 = 1600 + 80 + 1 = 1681.</p></div>
+          </div>
+          <div class="q" data-answer="3700">
+            <p>2. What is 37 × 64 + 37 × 36?</p>
+            <div class="explain"><p>Take out the common factor 37: 37 × (64 + 36) = 37 × 100 = 3700.</p></div>
+          </div>
+          <div class="q" data-answer="2496">
+            <p>3. What is 52 × 48?</p>
+            <div class="explain"><p>Both are 2 away from 50: 50² − 2² = 2500 − 4 = 2496.</p></div>
+          </div>
+          <div class="q" data-answer="5000">
+            <p>4. What is 75² − 25²?</p>
+            <div class="explain"><p>(75 − 25) × (75 + 25) = 50 × 100 = 5000.</p></div>
+          </div>
+          <div class="q" data-choices="104|144" data-answer="144">
+            <p>5. Is (10 + 2)² equal to 104 or to 144?</p>
+            <div class="explain"><p>144. 10² + 2² = 104 forgets the two rectangles: 2 × 10 × 2 = 40. So 100 + 40 + 4 = 144, and 12 × 12 = 144 agrees.</p></div>
+          </div>
+        </div>
+      </section>
+
+      <section data-section="practice">
+        <h2><span class="num">6</span> Practice on real problems</h2>
+        <p>Real first-round problems where an identity saves the work. Look for a pattern before you calculate. Give the A-problem 4 minutes and each B-problem 8.</p>
+        <div data-widget="practice-list" data-filter="topic=algebra&amp;from=2009&amp;to=2016&amp;ids=R1-2015-A4,R1-2010-A6,R1-2009-B4"></div>
+      </section>
+
+      <section data-section="recap">
+        <h2><span class="num">7</span> Recap</h2>
+        <p class="toolbox">(a + b)² = a² + 2ab + b². a² − b² = (a − b)(a + b). Take out a common factor. Name the middle number.</p>
+        <ul>
+          <li>Near a round number: 99 × 101 = 100² − 1 and 52 × 48 = 50² − 2².</li>
+          <li>Squares: 41² = 40² + 2 × 40 + 1 = 1681. Draw the square if you forget the middle part.</li>
+          <li>A big number in many places: give it a letter, like n = 2026, and simplify first.</li>
+        </ul>
+        <div class="callout callout--trap">
+          <p><strong>Traps.</strong> (a + b)² is not a² + b²: the two rectangles 2ab are missing. Test an identity with small numbers: (2 + 1)² = 9, not 2² + 1² = 5.</p>
+        </div>
+      </section>
+
+      <div data-slot="end"></div>
+    </div>
+  </main>
+  <footer class="site-footer" data-shell="footer"></footer>
+</body>
+</html>
