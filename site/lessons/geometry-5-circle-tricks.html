@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>G5 Circle tricks · WOB prep</title>
+  <meta name="description" content="Circle tricks: draw the radius to get isosceles triangles; a tangent meets the radius at 90°; an angle on a diameter is 90°; an angle at the circle is half the angle at the centre.">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <script src="../assets/js/theme.js"></script>
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <script type="module" src="../assets/js/pages/lesson.js"></script>
+</head>
+<body data-unit="G5">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header" data-shell="header"></header>
+  <main id="main" class="lesson" data-topic="geometry">
+    <div class="wrap narrow">
+
+      <section data-section="intro">
+        <p class="eyebrow"><a href="../topics.html#geometry">Geometry</a> · Lesson G5 · Level 2</p>
+        <h1>Circle tricks</h1>
+        <p class="lead">Goal: Use radii, tangents and angles in circles.</p>
+        <div data-slot="meta"></div>
+      </section>
+
+      <section data-section="toy">
+        <h2><span class="num">1</span> Toy example</h2>
+        <p>A and B are on a circle with centre O. The angle AOB is 80°. What are the angles of triangle OAB at A and at B?</p>
+        <figure class="figure">
+          <svg viewBox="0 0 640 286" role="img" aria-label="A circle with centre O. A and B are on the circle. Triangle OAB has an angle of 80 degrees at O. The sides OA and OB have the same mark. The angles at A and B are unknown.">
+            <circle cx="320" cy="140" r="125" class="d-line"/>
+            <polygon points="320,140 239.7,235.8 400.3,235.8" class="d-soft" style="--tc:var(--t-geometry)"/>
+            <path d="M 320 140 L 300.7 163 A 30 30 0 0 0 339.3 163 Z" style="fill:color-mix(in srgb, var(--t-algebra) 30%, transparent)"/>
+            <path d="M 239.7 235.8 L 269.7 235.8 A 30 30 0 0 0 258.9 212.8 Z" style="fill:color-mix(in srgb, var(--t-geometry) 30%, transparent)"/>
+            <path d="M 400.3 235.8 L 381.1 212.8 A 30 30 0 0 0 370.3 235.8 Z" style="fill:color-mix(in srgb, var(--t-geometry) 30%, transparent)"/>
+            <line x1="286.7" y1="193.7" x2="272.9" y2="182.1" class="d-line"/>
+            <line x1="367.1" y1="182.1" x2="353.3" y2="193.7" class="d-line"/>
+            <circle cx="320" cy="140" r="4.5" style="fill:var(--ink)"/>
+            <text x="320" y="126" text-anchor="middle" class="d-text" style="font-size:18px;font-weight:700">O</text>
+            <text x="224.2" y="254.1" text-anchor="middle" class="d-text" style="font-size:18px;font-weight:700">A</text>
+            <text x="415.8" y="254.1" text-anchor="middle" class="d-text" style="font-size:18px;font-weight:700">B</text>
+            <text x="320" y="196" text-anchor="middle" class="d-text" style="font-size:18px;font-weight:700;fill:var(--t-algebra)">80°</text>
+            <text x="285" y="220.6" text-anchor="middle" class="d-text" style="font-size:20px;font-weight:700;fill:var(--t-geometry)">?</text>
+            <text x="355" y="220.6" text-anchor="middle" class="d-text" style="font-size:20px;font-weight:700;fill:var(--t-geometry)">?</text>
+          </svg>
+          <figcaption>OA and OB are both radii, so they have the same length (the marks). Triangle OAB has two equal sides.</figcaption>
+        </figure>
+        <p>Two equal sides give two equal base angles (lesson G1). So each one is (180 − 80) / 2 = <span class="answer">50°</span>. The trick was to see that OA and OB are radii.</p>
+      </section>
+
+      <section data-section="idea">
+        <h2><span class="num">2</span> The idea</h2>
+        <div class="rule">Draw the radius. All radii are equal, so they make isosceles triangles, and three facts follow.
+          <ul>
+            <li>A <dfn>tangent</dfn>, a line that touches the circle at one point, meets the radius there at 90°.</li>
+            <li>An angle at the circle on a <dfn>diameter</dfn>, a chord through the centre, is 90°.</li>
+            <li>An angle at the circle is half the angle at the centre, on the same two points.</li>
+          </ul>
+        </div>
+        <h3>The tangent</h3>
+        <p>A tangent touches the circle at one point, T. Draw the radius OT. It meets the tangent at a right angle.</p>
+        <figure class="figure">
+          <svg viewBox="0 0 640 250" role="img" aria-label="A circle with centre O and a tangent line that touches it at T. The radius OT meets the tangent at 90 degrees. A dashed line goes from O to another point Q of the tangent, outside the circle.">
+            <circle cx="250" cy="128" r="96" class="d-line"/>
+            <line x1="277.3" y1="11.1" x2="407.1" y2="165.9" class="d-line" style="stroke:var(--t-counting);stroke-width:2.5"/>
+            <line x1="250" y1="128" x2="323.5" y2="66.3" class="d-line" style="stroke:var(--t-geometry);stroke-width:2.5"/>
+            <line x1="250" y1="128" x2="384.6" y2="139.1" class="d-line" style="stroke:var(--muted);stroke-dasharray:6 5"/>
+            <path d="M 311.3 76.6 L 321.6 88.8 L 333.8 78.5" class="d-line" style="stroke:var(--t-geometry);stroke-width:1.5"/>
+            <circle cx="250" cy="128" r="4.5" style="fill:var(--ink)"/>
+            <circle cx="323.5" cy="66.3" r="5" style="fill:var(--ink)"/>
+            <circle cx="384.6" cy="139.1" r="5" style="fill:var(--muted)"/>
+            <text x="234" y="134" text-anchor="middle" class="d-text" style="font-size:18px;font-weight:700">O</text>
+            <text x="321.5" y="50.3" text-anchor="middle" class="d-text" style="font-size:18px;font-weight:700">T</text>
+            <text x="402.6" y="145.1" text-anchor="middle" class="d-text" style="font-size:18px;font-weight:700;fill:var(--muted)">Q</text>
+            <text x="264.8" y="93.1" text-anchor="middle" class="d-text" style="font-size:15px;font-weight:600;fill:var(--t-geometry)">radius</text>
+            <text x="447.1" y="163.9" text-anchor="middle" class="d-text" style="font-size:15px;font-weight:600;fill:var(--t-counting)">tangent</text>
+            <text x="363.5" y="70.3" text-anchor="middle" class="d-text" style="font-size:17px;font-weight:700;fill:var(--t-geometry)">90°</text>
+          </svg>
+          <figcaption>Every other point of the tangent, like Q, lies outside the circle. So T is the point of the line closest to O, and the shortest way to a line meets it at 90°.</figcaption>
+        </figure>
+        <h3>The angle on a diameter</h3>
+        <p>AB is a diameter, and C is on the circle. Why is the angle at C always 90°? Draw the radius OC. Now OA, OB and OC are equal.</p>
+        <figure class="figure">
+          <svg viewBox="0 0 640 262" role="img" aria-label="A half circle on the diameter AB with centre O. C is on the circle. The dashed radius OC splits triangle ABC into two isosceles triangles. The angles at A and at C in the left triangle are both x. The angles at B and at C in the right triangle are both y.">
+            <path d="M 148 232 A 172 172 0 0 1 492 232" class="d-line"/>
+            <path d="M 148 232 L 182 232 A 34 34 0 0 0 165.5 202.9 Z" style="fill:color-mix(in srgb, var(--t-geometry) 30%, transparent)"/>
+            <path d="M 239.3 80.1 L 221.7 109.3 A 34 34 0 0 0 255.2 110.2 Z" style="fill:color-mix(in srgb, var(--t-geometry) 30%, transparent)"/>
+            <path d="M 239.3 80.1 L 255.2 110.2 A 34 34 0 0 0 268.4 97.6 Z" style="fill:color-mix(in srgb, var(--t-algebra) 30%, transparent)"/>
+            <path d="M 492 232 L 462.9 214.5 A 34 34 0 0 0 458 232 Z" style="fill:color-mix(in srgb, var(--t-algebra) 30%, transparent)"/>
+            <polygon points="148,232 492,232 239.3,80.1" class="d-line"/>
+            <line x1="320" y1="232" x2="239.3" y2="80.1" class="d-line" style="stroke:var(--muted);stroke-dasharray:7 5"/>
+            <line x1="234" y1="241" x2="234" y2="223" class="d-line"/>
+            <line x1="406" y1="223" x2="406" y2="241" class="d-line"/>
+            <line x1="271.7" y1="160.3" x2="287.6" y2="151.8" class="d-line"/>
+            <circle cx="320" cy="232" r="4.5" style="fill:var(--ink)"/>
+            <text x="130" y="238" text-anchor="middle" class="d-text" style="font-size:18px;font-weight:700">A</text>
+            <text x="510" y="238" text-anchor="middle" class="d-text" style="font-size:18px;font-weight:700">B</text>
+            <text x="229.3" y="66.1" text-anchor="middle" class="d-text" style="font-size:18px;font-weight:700">C</text>
+            <text x="320" y="256" text-anchor="middle" class="d-text" style="font-size:18px;font-weight:700">O</text>
+            <text x="195" y="211.4" text-anchor="middle" class="d-text" style="font-size:20px;font-weight:700;fill:var(--t-geometry)">x</text>
+            <text x="237.8" y="140.1" text-anchor="middle" class="d-text" style="font-size:20px;font-weight:700;fill:var(--t-geometry)">x</text>
+            <text x="276.4" y="125.3" text-anchor="middle" class="d-text" style="font-size:20px;font-weight:700;fill:var(--t-algebra)">y</text>
+            <text x="440" y="223.6" text-anchor="middle" class="d-text" style="font-size:20px;font-weight:700;fill:var(--t-algebra)">y</text>
+          </svg>
+          <figcaption>Triangle OAC has two equal sides, so its angles at A and C are equal: x and x. Triangle OBC too: y and y.</figcaption>
+        </figure>
+        <p>The angles of triangle ABC add up to 180°: x + y + (x + y) = 180°. So x + y = 90°, and x + y is the angle at C.</p>
+        <h3>Half the angle at the centre</h3>
+        <p>The same trick works when AB is not a diameter. Take a point C on the big arc from A to B. Then the angle ACB is half the angle AOB. A diameter is the special case: half of 180° is 90°.</p>
+        <p><strong>Two school facts.</strong> A circle with radius r has a <dfn>circumference</dfn> (the length around it) of 2 × π × r, and an area of π × r². Here π is about 3.14. Keep π in an exact answer: write 25π, not 78.5.</p>
+      </section>
+
+      <section data-section="see">
+        <h2><span class="num">3</span> See it</h2>
+        <p>Drag C along the big arc, or use the slider. AB is a diameter, so watch the square corner at C. Then make the angle at O smaller. Press <em>Draw the radius OC</em> to see the equal radii.</p>
+        <div data-widget="circle-angle" data-centre="180"></div>
+      </section>
+
+      <section data-section="core">
+        <h2><span class="num">4</span> Core example: two tangents</h2>
+        <p>One problem, step by step. Press <em>Next step</em>.</p>
+        <div class="stepper" data-widget="stepper">
+          <div class="step">
+            <p><strong>Question.</strong> From a point P, two tangents touch a circle with centre O at A and B. The angle APB is 50°. C is a point on the big arc from A to B. How big is the angle ACB?</p>
+            <figure class="figure">
+              <svg viewBox="0 0 640 300" role="img" aria-label="A circle with centre O. Two tangents from the point P touch it at A and B, with an angle of 50 degrees at P. The dashed radii OA and OB meet the tangents at right angles. C is on the far side of the circle; the angle ACB is asked.">
+              <circle cx="220" cy="150" r="100" class="d-line"/>
+              <path d="M 456.6 150 L 420.4 133.1 A 40 40 0 0 0 420.4 166.9 Z" style="fill:color-mix(in srgb, var(--t-counting) 30%, transparent)"/>
+              <path d="M 126 184.2 L 155.6 196.4 A 32 32 0 0 0 149.6 162.6 Z" style="fill:color-mix(in srgb, var(--t-geometry) 30%, transparent)"/>
+              <polyline points="262.3,59.4 456.6,150 262.3,240.6" class="d-line" style="stroke:var(--t-counting);stroke-width:2.5"/>
+              <polygon points="262.3,59.4 262.3,240.6 126,184.2" class="d-line" style="stroke:var(--t-geometry)"/>
+              <polyline points="262.3,59.4 220,150 262.3,240.6" class="d-line" style="stroke:var(--t-algebra);stroke-dasharray:7 5"/>
+              <path d="M 255.9 73 L 269.5 79.3 L 275.9 65.7" class="d-line" style="stroke:var(--t-algebra);stroke-width:1.5"/>
+              <path d="M 255.9 227 L 269.5 220.7 L 275.9 234.3" class="d-line" style="stroke:var(--t-algebra);stroke-width:1.5"/>
+              <circle cx="220" cy="150" r="4.5" style="fill:var(--ink)"/>
+              <text x="202" y="156" text-anchor="middle" class="d-text" style="font-size:18px;font-weight:700">O</text>
+              <text x="264.3" y="45.4" text-anchor="middle" class="d-text" style="font-size:18px;font-weight:700">A</text>
+              <text x="264.3" y="268.6" text-anchor="middle" class="d-text" style="font-size:18px;font-weight:700">B</text>
+              <text x="476.6" y="156" text-anchor="middle" class="d-text" style="font-size:18px;font-weight:700">P</text>
+              <text x="106" y="192.2" text-anchor="middle" class="d-text" style="font-size:18px;font-weight:700">C</text>
+              <text x="392.6" y="156" text-anchor="middle" class="d-text" style="font-size:17px;font-weight:700;fill:var(--t-counting)">50°</text>
+              <text x="179.2" y="180.8" text-anchor="middle" class="d-text" style="font-size:20px;font-weight:700;fill:var(--t-geometry)">?</text>
+              </svg>
+              <figcaption>The dashed radii OA and OB are our own extra lines.</figcaption>
+            </figure>
+          </div>
+          <div class="step">
+            <p><strong>Draw the radii.</strong> Draw OA and OB. A tangent meets the radius at 90°, so OAPB has right angles at A and at B.</p>
+          </div>
+          <div class="step">
+            <p><strong>The angle at O.</strong> OAPB has 4 sides, so its angles add up to (4 − 2) × 180° = 360° (lesson G1). The angle at O is 360 − 90 − 90 − 50 = 130°.</p>
+          </div>
+          <div class="step">
+            <p><strong>Half of it.</strong> C is on the big arc, so the angle at C is half the angle at the centre: 130 / 2 = <span class="answer">65°</span>.</p>
+          </div>
+          <div class="step">
+            <p><strong>Check.</strong> The two right angles take 180° of the 360°. So the angles at P and O always add up to 180°: 50 + 130 = 180. It fits.</p>
+          </div>
+        </div>
+      </section>
+
+      <section data-section="check">
+        <h2><span class="num">5</span> Check yourself</h2>
+        <div class="quiz" data-widget="quiz">
+          <div class="q" data-answer="70|70°">
+            <p>1. A and B are on a circle with centre O, and the angle AOB is 40°. How big is the angle OAB, in degrees?</p>
+            <div class="explain"><p>OA and OB are radii, so triangle OAB is isosceles: (180 − 40) / 2 = 70°.</p></div>
+          </div>
+          <div class="q" data-answer="55|55°">
+            <p>2. AB is a diameter of a circle, and C is on the circle. The angle CAB is 35°. How big is the angle CBA, in degrees?</p>
+            <div class="explain"><p>The angle at C is 90°, because AB is a diameter. So the angle at B is 180 − 90 − 35 = 55°.</p></div>
+          </div>
+          <div class="q" data-answer="13">
+            <p>3. A circle has radius 5. A tangent touches it at T, and the point P on the tangent has PT = 12. How far is P from the centre O?</p>
+            <div class="explain"><p>OT meets the tangent at 90°, so OTP is a right triangle. Pythagoras: OP² = 5² + 12² = 169, so OP = 13.</p></div>
+          </div>
+          <div class="q" data-answer="75|75°">
+            <p>4. A, B and C are on a circle with centre O. The angle AOB is 150°, and C is on the big arc from A to B. How big is the angle ACB, in degrees?</p>
+            <div class="explain"><p>The angle at the circle is half the angle at the centre: 150 / 2 = 75°.</p></div>
+          </div>
+          <div class="q" data-choices="160°|40°" data-answer="40°">
+            <p>5. The angle at the centre is 80°. Is the angle at the circle, on the big arc, 160° or 40°?</p>
+            <div class="explain"><p>40°. The angle at the circle is half the angle at the centre, not double. The angle at the centre is the big one.</p></div>
+          </div>
+        </div>
+      </section>
+
+      <section data-section="practice">
+        <h2><span class="num">6</span> Practice on real problems</h2>
+        <p>Real first-round problems with circles. First draw every radius you can, and look for right angles. These are B-problems, so give each one at most 8 minutes.</p>
+        <div data-widget="practice-list" data-filter="topic=geometry&amp;from=2009&amp;to=2016&amp;ids=R1-2015-B2,R1-2012-B2,R1-2011-B4"></div>
+      </section>
+
+      <section data-section="recap">
+        <h2><span class="num">7</span> Recap</h2>
+        <p class="toolbox">Draw the radius. Tangent and radius meet at 90°. On a diameter: 90°. At the circle: half the angle at the centre.</p>
+        <ul>
+          <li>All radii are equal: two radii and a chord make an isosceles triangle.</li>
+          <li>A tangent meets the radius at 90°, and an angle on a diameter is 90°. Right angles let you use Pythagoras (lesson G3).</li>
+          <li>For C on the big arc, the angle ACB is half the angle AOB at the centre.</li>
+        </ul>
+        <div class="callout callout--trap">
+          <p><strong>Traps.</strong> The angle at the circle is half the angle at the centre, not double. On the small arc, the angle is 180° minus that half. Pictures often leave out the radii: draw them yourself.</p>
+        </div>
+      </section>
+
+      <div data-slot="end"></div>
+    </div>
+  </main>
+  <footer class="site-footer" data-shell="footer"></footer>
+</body>
+</html>

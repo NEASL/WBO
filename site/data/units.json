@@ -407,9 +407,9 @@
           "note": "choose a geometry topic"
         }
       ],
-      "status": "planned",
-      "file": null,
-      "toolbox": null
+      "status": "ready",
+      "file": "lessons/geometry-5-circle-tricks.html",
+      "toolbox": "Draw the radius. Tangent and radius meet at 90°. On a diameter: 90°. At the circle: half the angle at the centre."
     },
     {
       "id": "G6",
