@@ -604,9 +604,9 @@
           "note": "choose a number theory topic"
         }
       ],
-      "status": "planned",
-      "file": null,
-      "toolbox": null
+      "status": "ready",
+      "file": "lessons/number-5-whole-number.html",
+      "toolbox": "Whole-number answers: write a product equal to a number, then list the factor pairs. Add 1: xy + x + y + 1 = (x + 1)(y + 1)."
     },
     {
       "id": "N6",

@@ -21,7 +21,7 @@ export default function mount(el, { h, svg }) {
   const pic = svg('svg', { viewBox: '0 0 640 196', role: 'img' });
   const list = h('div', { class: 'chips', 'aria-label': 'What happened to each problem' });
   const formula = h('p', { class: 'tree-counter__formula', 'aria-live': 'polite' });
-  const note = h('p', { class: 'small muted', 'aria-live': 'polite' });
+  const note = h('p', { class: 'small muted', style: 'margin-top:var(--s2)', 'aria-live': 'polite' });
   el.append(h('div', { class: 'chips', role: 'group', 'aria-label': 'When do you skip?' }, ...chips.map((c) => c.b)),
     h('div', { class: 'figure' }, pic), formula, list, note);
 
