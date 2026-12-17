@@ -541,3 +541,14 @@ input:focus-visible, select:focus-visible, textarea:focus-visible { outline: non
 .bx-name { font-size: 0.8rem; font-weight: 650; }
 .bx-box.is-full { background: color-mix(in srgb, var(--tc, var(--accent)) 8%, var(--surface)); border-color: color-mix(in srgb, var(--tc, var(--accent)) 40%, var(--line)); }
 .bx-box.is-hit { color: var(--ink); background: color-mix(in srgb, var(--tc, var(--accent)) 16%, var(--surface)); border: 2px solid var(--tc, var(--accent)); }
+
+/* ---------- answer-check widget ---------- */
+.ac-q { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: var(--s4); margin-bottom: var(--s3); }
+.ac-q > p:first-child { font-weight: 600; }
+.ac-q .q__answer { display: flex; flex-wrap: wrap; gap: var(--s2); align-items: center; margin-top: var(--s2); }
+.ac-q input[type="text"] { width: 9em; }
+.ac-say { margin: var(--s2) 0 0; font-weight: 600; }
+.ac-say:empty { display: none; }
+.ac-say.is-ok { color: var(--good); }
+.ac-say.is-warn { color: var(--warn); }
+.ac-say.is-bad { color: var(--bad); }

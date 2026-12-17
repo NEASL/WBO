@@ -991,9 +991,9 @@
           "note": "reading and checking habits"
         }
       ],
-      "status": "planned",
-      "file": null,
-      "toolbox": null
+      "status": "ready",
+      "file": "lessons/exam-5-no-silly.html",
+      "toolbox": "Read the question twice, give the exact answer in its simplest form, and check it a second way."
     },
     {
       "id": "S5",

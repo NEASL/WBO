@@ -176,6 +176,7 @@ The "see it" section needs a widget where the learner **changes something and se
 | `area-model` | `<div data-widget="area-model" data-a="7" data-b="3"></div>` | Identities as areas on squared paper. Square of a sum: a side a + b cut into a², two a × b and b². Difference of squares: an a × a square without its b × b corner; “Move the strip” makes an (a − b) × (a + b) rectangle. a: 2 to 12, b: 1 to 6; `data-mode="diff"` starts with the difference (A4) |
 | `time-plan` | `<div data-widget="time-plan" data-paper="A1:2,A2:3,…,B4:9" data-minutes="60" data-skips="0,3,5,8"></div>` | A sample paper on a time line: the minutes each problem would take you (made up). Chips choose when to skip (0 = never). Pass 1 in order, pass 2 the skipped ones with the least time left (+1 minute to read again), the last minute for guesses; shows the points and what happened to each problem (S3) |
 | `grid-squares` | `<div data-widget="grid-squares" data-n="3"></div>` | Squares of every size on an n × n board (1 to 8): pick a size k; a dot marks each place for the top-left corner, (n − k + 1)² places; “Move it” slides the square over the dots; the note adds up all sizes (P1) |
+| `answer-check` | `<div data-widget="answer-check"><div class="ac-q" data-answer="1/3" data-why="A hint"><p>Question</p></div>…</div>` | Type an answer, see if it is exact and simplest. Works with exact fractions: a rounded decimal is “close, but not equal”, 6/8 is “simplify it”, an exact decimal is fine; a wrong value shows the hint (S4) |
 
 ### A new widget
 
