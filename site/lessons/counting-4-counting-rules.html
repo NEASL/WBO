@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>C4 Counting with rules · WOB prep</title>
+  <meta name="description" content="Count with rules: keep people apart with the gaps method, share identical things with balls and walls, and count numbers by their digit sum.">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <script src="../assets/js/theme.js"></script>
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <script type="module" src="../assets/js/pages/lesson.js"></script>
+</head>
+<body data-unit="C4">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header" data-shell="header"></header>
+  <main id="main" class="lesson" data-topic="counting">
+    <div class="wrap narrow">
+
+      <section data-section="intro">
+        <p class="eyebrow"><a href="../topics.html#counting">Counting</a> · Lesson C4 · Level 2</p>
+        <h1>Counting with rules</h1>
+        <p class="lead">Goal: Count when there are rules like 'not next to each other' or 'digits add up to 6'.</p>
+        <div data-slot="meta"></div>
+      </section>
+
+      <section data-section="toy">
+        <h2><span class="num">1</span> Toy example</h2>
+        <p>Ann and Ben sit on 4 chairs in a row. They do not want to sit side by side. In how many ways can they sit?</p>
+        <figure class="figure">
+          <svg viewBox="0 0 640 262" role="img" aria-label="Six rows of 4 chairs. Ann is A, Ben is B. Left: Ann on the left of Ben, on chairs 1 and 3, 1 and 4, or 2 and 4. Right: the same chairs with Ben on the left. Each row has an empty chair between them.">
+            <text x="176" y="22" text-anchor="middle" class="d-text d-text--muted" style="font-size:18px">Ann sits left of Ben</text>
+            <text x="80" y="48" text-anchor="middle" class="d-text d-text--muted" style="font-size:15px">1</text>
+            <text x="144" y="48" text-anchor="middle" class="d-text d-text--muted" style="font-size:15px">2</text>
+            <text x="208" y="48" text-anchor="middle" class="d-text d-text--muted" style="font-size:15px">3</text>
+            <text x="272" y="48" text-anchor="middle" class="d-text d-text--muted" style="font-size:15px">4</text>
+            <rect x="52" y="60" width="56" height="54" rx="10" class="d-soft" style="--tc:var(--t-counting)"/>
+            <text x="80" y="95" text-anchor="middle" class="d-text" style="font-size:22px;font-weight:700;fill:var(--t-counting)">A</text>
+            <rect x="116" y="60" width="56" height="54" rx="10" class="d-box"/>
+            <rect x="180" y="60" width="56" height="54" rx="10" class="d-soft" style="--tc:var(--t-algebra)"/>
+            <text x="208" y="95" text-anchor="middle" class="d-text" style="font-size:22px;font-weight:700;fill:var(--t-algebra)">B</text>
+            <rect x="244" y="60" width="56" height="54" rx="10" class="d-box"/>
+            <rect x="52" y="128" width="56" height="54" rx="10" class="d-soft" style="--tc:var(--t-counting)"/>
+            <text x="80" y="163" text-anchor="middle" class="d-text" style="font-size:22px;font-weight:700;fill:var(--t-counting)">A</text>
+            <rect x="116" y="128" width="56" height="54" rx="10" class="d-box"/>
+            <rect x="180" y="128" width="56" height="54" rx="10" class="d-box"/>
+            <rect x="244" y="128" width="56" height="54" rx="10" class="d-soft" style="--tc:var(--t-algebra)"/>
+            <text x="272" y="163" text-anchor="middle" class="d-text" style="font-size:22px;font-weight:700;fill:var(--t-algebra)">B</text>
+            <rect x="52" y="196" width="56" height="54" rx="10" class="d-box"/>
+            <rect x="116" y="196" width="56" height="54" rx="10" class="d-soft" style="--tc:var(--t-counting)"/>
+            <text x="144" y="231" text-anchor="middle" class="d-text" style="font-size:22px;font-weight:700;fill:var(--t-counting)">A</text>
+            <rect x="180" y="196" width="56" height="54" rx="10" class="d-box"/>
+            <rect x="244" y="196" width="56" height="54" rx="10" class="d-soft" style="--tc:var(--t-algebra)"/>
+            <text x="272" y="231" text-anchor="middle" class="d-text" style="font-size:22px;font-weight:700;fill:var(--t-algebra)">B</text>
+            <text x="464" y="22" text-anchor="middle" class="d-text d-text--muted" style="font-size:18px">Ben sits left of Ann</text>
+            <text x="368" y="48" text-anchor="middle" class="d-text d-text--muted" style="font-size:15px">1</text>
+            <text x="432" y="48" text-anchor="middle" class="d-text d-text--muted" style="font-size:15px">2</text>
+            <text x="496" y="48" text-anchor="middle" class="d-text d-text--muted" style="font-size:15px">3</text>
+            <text x="560" y="48" text-anchor="middle" class="d-text d-text--muted" style="font-size:15px">4</text>
+            <rect x="340" y="60" width="56" height="54" rx="10" class="d-soft" style="--tc:var(--t-algebra)"/>
+            <text x="368" y="95" text-anchor="middle" class="d-text" style="font-size:22px;font-weight:700;fill:var(--t-algebra)">B</text>
+            <rect x="404" y="60" width="56" height="54" rx="10" class="d-box"/>
+            <rect x="468" y="60" width="56" height="54" rx="10" class="d-soft" style="--tc:var(--t-counting)"/>
+            <text x="496" y="95" text-anchor="middle" class="d-text" style="font-size:22px;font-weight:700;fill:var(--t-counting)">A</text>
+            <rect x="532" y="60" width="56" height="54" rx="10" class="d-box"/>
+            <rect x="340" y="128" width="56" height="54" rx="10" class="d-soft" style="--tc:var(--t-algebra)"/>
+            <text x="368" y="163" text-anchor="middle" class="d-text" style="font-size:22px;font-weight:700;fill:var(--t-algebra)">B</text>
+            <rect x="404" y="128" width="56" height="54" rx="10" class="d-box"/>
+            <rect x="468" y="128" width="56" height="54" rx="10" class="d-box"/>
+            <rect x="532" y="128" width="56" height="54" rx="10" class="d-soft" style="--tc:var(--t-counting)"/>
+            <text x="560" y="163" text-anchor="middle" class="d-text" style="font-size:22px;font-weight:700;fill:var(--t-counting)">A</text>
+            <rect x="340" y="196" width="56" height="54" rx="10" class="d-box"/>
+            <rect x="404" y="196" width="56" height="54" rx="10" class="d-soft" style="--tc:var(--t-algebra)"/>
+            <text x="432" y="231" text-anchor="middle" class="d-text" style="font-size:22px;font-weight:700;fill:var(--t-algebra)">B</text>
+            <rect x="468" y="196" width="56" height="54" rx="10" class="d-box"/>
+            <rect x="532" y="196" width="56" height="54" rx="10" class="d-soft" style="--tc:var(--t-counting)"/>
+            <text x="560" y="231" text-anchor="middle" class="d-text" style="font-size:22px;font-weight:700;fill:var(--t-counting)">A</text>
+          </svg>
+          <figcaption>Each row is one way. There is always an empty chair between Ann and Ben. 3 rows on the left and 3 on the right.</figcaption>
+        </figure>
+        <p>Count the rows: <span class="answer">6</span> ways. Here is a faster way to see it. Put the 2 empty chairs down first. They make 3 gaps: before, between and after. Ann takes one gap and Ben another one: 3 × 2 = 6.</p>
+      </section>
+
+      <section data-section="idea">
+        <h2><span class="num">2</span> The idea</h2>
+        <div class="rule">Turn the rule into a picture you can count.
+          <ul>
+            <li><strong>Not side by side:</strong> place the others first. Then put each person in a different gap.</li>
+            <li><strong>Share identical things:</strong> put them in a row. Then choose the places of the walls.</li>
+          </ul>
+        </div>
+        <h3>The gaps method</h3>
+        <p>Ann, Ben and Cat sit on 7 chairs in a row, and no two of them sit side by side. Put the 4 empty chairs down first. They make 5 <dfn>gaps</dfn>: the places before, between and after them.</p>
+        <figure class="figure">
+          <svg viewBox="0 0 640 150" role="img" aria-label="Four empty chairs in a row. Five numbered gaps: one before the first chair, three between the chairs, one after the last chair.">
+            <rect x="90" y="40" width="70" height="56" rx="10" class="d-box"/>
+            <text x="125" y="74" text-anchor="middle" class="d-text d-text--muted" style="font-size:16px">empty</text>
+            <rect x="220" y="40" width="70" height="56" rx="10" class="d-box"/>
+            <text x="255" y="74" text-anchor="middle" class="d-text d-text--muted" style="font-size:16px">empty</text>
+            <rect x="350" y="40" width="70" height="56" rx="10" class="d-box"/>
+            <text x="385" y="74" text-anchor="middle" class="d-text d-text--muted" style="font-size:16px">empty</text>
+            <rect x="480" y="40" width="70" height="56" rx="10" class="d-box"/>
+            <text x="515" y="74" text-anchor="middle" class="d-text d-text--muted" style="font-size:16px">empty</text>
+            <circle cx="60" cy="68" r="19" class="d-soft" style="--tc:var(--t-counting)"/>
+            <text x="60" y="74" text-anchor="middle" class="d-text" style="font-size:17px;font-weight:700;fill:var(--t-counting)">1</text>
+            <circle cx="190" cy="68" r="19" class="d-soft" style="--tc:var(--t-counting)"/>
+            <text x="190" y="74" text-anchor="middle" class="d-text" style="font-size:17px;font-weight:700;fill:var(--t-counting)">2</text>
+            <circle cx="320" cy="68" r="19" class="d-soft" style="--tc:var(--t-counting)"/>
+            <text x="320" y="74" text-anchor="middle" class="d-text" style="font-size:17px;font-weight:700;fill:var(--t-counting)">3</text>
+            <circle cx="450" cy="68" r="19" class="d-soft" style="--tc:var(--t-counting)"/>
+            <text x="450" y="74" text-anchor="middle" class="d-text" style="font-size:17px;font-weight:700;fill:var(--t-counting)">4</text>
+            <circle cx="580" cy="68" r="19" class="d-soft" style="--tc:var(--t-counting)"/>
+            <text x="580" y="74" text-anchor="middle" class="d-text" style="font-size:17px;font-weight:700;fill:var(--t-counting)">5</text>
+            <text x="320" y="132" text-anchor="middle" class="d-text d-text--muted" style="font-size:17px">gaps 1 to 5: before, between and after the empty chairs</text>
+          </svg>
+          <figcaption>Two people in different gaps always have an empty chair between them. So the rule is kept.</figcaption>
+        </figure>
+        <p>Ann has 5 gaps to choose from, then Ben 4, then Cat 3: 5 × 4 × 3 = 60 ways.</p>
+        <h3>Balls and walls</h3>
+        <p>Share 5 identical sweets among Ann, Ben and Cat. A child may get none. Put the 5 sweets in a row, and put 2 walls in the row. Ann gets the sweets before the first wall, Ben the sweets between the walls, and Cat the rest.</p>
+        <figure class="figure">
+          <svg viewBox="0 0 640 232" role="img" aria-label="Two rows of 5 sweets and 2 walls. Top row: 2 sweets, wall, 1 sweet, wall, 2 sweets, so Ann 2, Ben 1, Cat 2. Bottom row: wall, 4 sweets, wall, 1 sweet, so Ann 0, Ben 4, Cat 1.">
+            <rect x="99" y="25" width="122" height="54" rx="14" style="fill:color-mix(in srgb, var(--t-counting) 14%, transparent)"/>
+            <circle cx="128" cy="52" r="17" style="fill:var(--t-counting)"/>
+            <circle cx="192" cy="52" r="17" style="fill:var(--t-counting)"/>
+            <text x="160" y="102" text-anchor="middle" class="d-text" style="font-size:20px;font-weight:700;fill:var(--t-counting)">Ann 2</text>
+            <rect x="252" y="18" width="8" height="68" rx="4" style="fill:var(--ink)"/>
+            <rect x="291" y="25" width="58" height="54" rx="14" style="fill:color-mix(in srgb, var(--t-algebra) 14%, transparent)"/>
+            <circle cx="320" cy="52" r="17" style="fill:var(--t-algebra)"/>
+            <text x="320" y="102" text-anchor="middle" class="d-text" style="font-size:20px;font-weight:700;fill:var(--t-algebra)">Ben 1</text>
+            <rect x="380" y="18" width="8" height="68" rx="4" style="fill:var(--ink)"/>
+            <rect x="419" y="25" width="122" height="54" rx="14" style="fill:color-mix(in srgb, var(--t-geometry) 14%, transparent)"/>
+            <circle cx="448" cy="52" r="17" style="fill:var(--t-geometry)"/>
+            <circle cx="512" cy="52" r="17" style="fill:var(--t-geometry)"/>
+            <text x="480" y="102" text-anchor="middle" class="d-text" style="font-size:20px;font-weight:700;fill:var(--t-geometry)">Cat 2</text>
+            <text x="96" y="220" text-anchor="middle" class="d-text" style="font-size:20px;font-weight:700;fill:var(--t-counting)">Ann 0</text>
+            <rect x="124" y="136" width="8" height="68" rx="4" style="fill:var(--ink)"/>
+            <rect x="163" y="143" width="250" height="54" rx="14" style="fill:color-mix(in srgb, var(--t-algebra) 14%, transparent)"/>
+            <circle cx="192" cy="170" r="17" style="fill:var(--t-algebra)"/>
+            <circle cx="256" cy="170" r="17" style="fill:var(--t-algebra)"/>
+            <circle cx="320" cy="170" r="17" style="fill:var(--t-algebra)"/>
+            <circle cx="384" cy="170" r="17" style="fill:var(--t-algebra)"/>
+            <text x="288" y="220" text-anchor="middle" class="d-text" style="font-size:20px;font-weight:700;fill:var(--t-algebra)">Ben 4</text>
+            <rect x="444" y="136" width="8" height="68" rx="4" style="fill:var(--ink)"/>
+            <rect x="483" y="143" width="58" height="54" rx="14" style="fill:color-mix(in srgb, var(--t-geometry) 14%, transparent)"/>
+            <circle cx="512" cy="170" r="17" style="fill:var(--t-geometry)"/>
+            <text x="512" y="220" text-anchor="middle" class="d-text" style="font-size:20px;font-weight:700;fill:var(--t-geometry)">Cat 1</text>
+          </svg>
+          <figcaption>Each way to share is one row of 5 sweets and 2 walls. In the bottom row a wall stands first, so Ann gets 0.</figcaption>
+        </figure>
+        <p>So we count rows. A row has 7 places: 5 sweets and 2 walls. Choose the 2 places for the walls, as a group (lesson C3): 7 × 6 ÷ 2 = 21 ways.</p>
+        <p><strong>At least 1 each?</strong> Give every child 1 sweet first. Then share the rest with balls and walls. 7 sweets, at least 1 each: share the other 4, so 6 places and 6 × 5 ÷ 2 = 15 ways.</p>
+        <p><strong>Digit sums</strong> work the same way: the digits are the boxes, and the digit sum is the number of balls. The core example shows how.</p>
+      </section>
+
+      <section data-section="see">
+        <h2><span class="num">3</span> See it</h2>
+        <p>Share the balls among the boxes. Drag a wall, or press <em>Next way</em>, and watch the boxes change. Then press <em>At least 1 in each box</em>.</p>
+        <div data-widget="boxes" data-balls="5" data-boxes="3"></div>
+      </section>
+
+      <section data-section="core">
+        <h2><span class="num">4</span> Core example: a digit sum</h2>
+        <p>One problem, step by step. Press <em>Next step</em>.</p>
+        <div class="stepper" data-widget="stepper">
+          <div class="step">
+            <p><strong>Question.</strong> How many numbers from 100 to 999 have a digit sum of 7? For example, 241 has the digit sum 2 + 4 + 1 = 7.</p>
+          </div>
+          <div class="step">
+            <p><strong>Digits are boxes.</strong> A 3-digit number has 3 boxes: hundreds, tens and units. The digit sum 7 is 7 balls. The number of balls in a box is that digit, so 241 is the row ●● | ●●●● | ●.</p>
+          </div>
+          <div class="step">
+            <p><strong>The rule.</strong> The first digit cannot be 0. So put 1 ball in the hundreds box first. 6 balls are left, and a box may get none of them.</p>
+          </div>
+          <div class="step">
+            <p><strong>Count the rows.</strong> 6 balls and 2 walls make 8 places. Choose 2 for the walls: 8 × 7 ÷ 2 = 28. A digit is at most 9, but 7 balls never put 10 in one box. So all the rows are real numbers: <span class="answer">28</span>.</p>
+          </div>
+          <div class="step">
+            <p><strong>Check with a small case.</strong> Digit sum 2: give 1 to the hundreds, then share 1 ball: 3 places, so 3 × 2 ÷ 2 = 3. The numbers are 101, 110 and 200. It matches.</p>
+          </div>
+        </div>
+      </section>
+
+      <section data-section="check">
+        <h2><span class="num">5</span> Check yourself</h2>
+        <div class="quiz" data-widget="quiz">
+          <div class="q" data-answer="6">
+            <p>1. Ann, Ben and Cat sit on 5 chairs in a row. No two of them sit side by side. In how many ways can they sit?</p>
+            <div class="explain"><p>The 2 empty chairs make 3 gaps. Each person takes a different gap: 3 × 2 × 1 = 6. They always sit on chairs 1, 3 and 5.</p></div>
+          </div>
+          <div class="q" data-answer="15">
+            <p>2. You share 4 identical sweets among 3 children. A child may get none. How many ways are there?</p>
+            <div class="explain"><p>4 balls and 2 walls make 6 places. Choose 2 for the walls: 6 × 5 ÷ 2 = 15.</p></div>
+          </div>
+          <div class="q" data-answer="12">
+            <p>3. Ann, Ben, Cat and Dan stand in a row. Ann and Ben do not stand side by side. In how many ways can the four stand?</p>
+            <div class="explain"><p>Cat and Dan stand first: 2 orders. They make 3 gaps. Ann takes one gap and Ben another: 2 × 3 × 2 = 12.</p></div>
+          </div>
+          <div class="q" data-answer="6">
+            <p>4. How many two-digit numbers have a digit sum of 6?</p>
+            <div class="explain"><p>Give the tens digit 1 first. Share the other 5 balls with 1 wall: 6 places, so 6 ways. They are 15, 24, 33, 42, 51 and 60.</p></div>
+          </div>
+          <div class="q" data-choices="12|7" data-answer="7">
+            <p>5. How many two-digit numbers have a digit sum of 12? Is it 12 or 7?</p>
+            <div class="explain"><p>7. Balls and walls give 12 rows: 11 balls and 1 wall after the tens digit gets its 1. But a digit is at most 9, and 5 rows put 10 or more in a box. The numbers are 39, 48, 57, 66, 75, 84 and 93.</p></div>
+          </div>
+        </div>
+      </section>
+
+      <section data-section="practice">
+        <h2><span class="num">6</span> Practice on real problems</h2>
+        <p>Real first-round problems with a rule. Write the rule down first, then draw it and count. Give each problem at most 6 minutes.</p>
+        <div data-widget="practice-list" data-filter="topic=counting&amp;from=2009&amp;to=2016&amp;ids=R1-2012-A2,R1-2011-A1,R1-2014-A6,R1-2015-A7"></div>
+      </section>
+
+      <section data-section="recap">
+        <h2><span class="num">7</span> Recap</h2>
+        <p class="toolbox">Keep apart: place the others, then one per gap. Share identical things: a row of balls and walls; choose the wall places.</p>
+        <ul>
+          <li>Not side by side: m others make <span class="math">m + 1</span> gaps. Each person who must stay apart takes a different gap.</li>
+          <li>n identical balls in k boxes: a row of <span class="math">n + k − 1</span> places, and you choose <span class="math">k − 1</span> of them for the walls. 5 balls in 3 boxes: <span class="math">7 × 6 ÷ 2 = 21</span>.</li>
+          <li>“At least 1” or “the first digit is not 0”: hand out those balls first, then share the rest.</li>
+        </ul>
+        <div class="callout callout--trap">
+          <p><strong>Traps.</strong> A digit is at most 9. With a digit sum of 10 or more, take away the rows that put 10 or more balls in one box. Balls and walls are for identical things: people are not identical, so count their orders too.</p>
+        </div>
+      </section>
+
+      <div data-slot="end"></div>
+    </div>
+  </main>
+  <footer class="site-footer" data-shell="footer"></footer>
+</body>
+</html>

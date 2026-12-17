@@ -156,9 +156,9 @@
           "note": "Counting & Probability videos"
         }
       ],
-      "status": "planned",
-      "file": null,
-      "toolbox": null
+      "status": "ready",
+      "file": "lessons/counting-4-counting-rules.html",
+      "toolbox": "Keep apart: place the others, then one per gap. Share identical things: a row of balls and walls; choose the wall places."
     },
     {
       "id": "C5",

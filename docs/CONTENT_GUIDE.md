@@ -171,6 +171,7 @@ The "see it" section needs a widget where the learner **changes something and se
 | `blink-lights` | `<div data-widget="blink-lights" data-lights="4,6"></div>` | Two or three lights blink every a, b (c) seconds from 0: a time line marks every blink and the times when all blink together (the lcm); sliders change the periods; the note shows gcd × lcm = a × b (N4) |
 | `logic-grid` | `<div data-widget="logic-grid" data-rows="Ann,Ben,Eva" data-cols="cat,dog,fish" data-answer="dog,fish,cat"><ol><li>Clue</li></ol></div>` | A tap-to-mark logic grid (2 to 6 rows, as many columns): empty → ✗ → ✓; it fills in what follows (grey, dashed), names clashes, and says when the grid matches the answer. The clues stay on top (L2) |
 | `sequence` | `<div data-widget="sequence" data-a="4" data-d="3" data-n="6"></div>` | An arithmetic sequence as bars: set the first term, the step and the number of terms; "Pair them up" lays a reversed copy on top, so every column is first + last and the sum is n × (first + last) / 2 (A3) |
+| `boxes` | `<div data-widget="boxes" data-balls="5" data-boxes="3"></div>` or `<div data-widget="boxes" data-mode="pigeon" data-boxes="4" data-goal="2"></div>` | Share: identical balls in a row, cut into 2 to 4 boxes by walls; drag a wall or press Next way; the count is “choose the wall places”; a chip gives every box 1 first (stars and bars, C4). Pigeon: tap a box to drop the next ball; keep every box below the goal; “Show the worst case” fills each box to goal − 1; `data-labels="Jan,Feb,…"` names the boxes (pigeonhole, C5) |
 
 ### A new widget
 
