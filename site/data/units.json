@@ -240,9 +240,9 @@
           "note": "Counting & Probability videos"
         }
       ],
-      "status": "planned",
-      "file": null,
-      "toolbox": null
+      "status": "ready",
+      "file": "lessons/counting-7-symmetry-turn.html",
+      "toolbox": "Turns and flips: count the groups, not the patterns. Divide by the number of turns (and flips) only if no pattern looks the same after one."
     },
     {
       "id": "C8",
