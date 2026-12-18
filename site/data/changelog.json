@@ -131,6 +131,15 @@
           "href": "lessons/number-5-whole-number.html"
         }
       ]
+    },
+    {
+      "date": "2026-12-18",
+      "items": [
+        {
+          "text": "Lesson C6: Grids, paths and colourings",
+          "href": "lessons/counting-6-grids-paths.html"
+        }
+      ]
     }
   ]
 }

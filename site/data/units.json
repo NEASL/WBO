@@ -212,9 +212,9 @@
           "note": "Counting & Probability videos"
         }
       ],
-      "status": "planned",
-      "file": null,
-      "toolbox": null
+      "status": "ready",
+      "file": "lessons/counting-6-grids-paths.html",
+      "toolbox": "Grid paths: each crossing gets the sum of the crossings you can come from. Impossible? Colour it like a chessboard and count the colours."
     },
     {
       "id": "C7",
