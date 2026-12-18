@@ -1104,9 +1104,9 @@
           "note": "answer-only problems at a similar level"
         }
       ],
-      "status": "planned",
-      "file": null,
-      "toolbox": null
+      "status": "ready",
+      "file": "lessons/closing-3-final-level.html",
+      "toolbox": "Final-level counting: pairs by serving the first free person (5 × 3 × 1); match one-to-one with something easier; split by the first choice."
     },
     {
       "id": "P4",
