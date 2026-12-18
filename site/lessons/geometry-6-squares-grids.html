@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>G6 Squares, grids and coordinates · WOB prep</title>
+  <meta name="description" content="Work on squared paper with steps: turn a step a quarter turn to find the corners of a tilted square, and find areas as an upright box minus its corner triangles.">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <script src="../assets/js/theme.js"></script>
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <script type="module" src="../assets/js/pages/lesson.js"></script>
+</head>
+<body data-unit="G6">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header" data-shell="header"></header>
+  <main id="main" class="lesson" data-topic="geometry">
+    <div class="wrap narrow">
+
+      <section data-section="intro">
+        <p class="eyebrow"><a href="../topics.html#geometry">Geometry</a> · Lesson G6 · Level 3</p>
+        <h1>Squares, grids and coordinates</h1>
+        <p class="lead">Goal: Put shapes on a grid and compute with coordinates.</p>
+        <div data-slot="meta"></div>
+      </section>
+
+      <section data-section="toy">
+        <h2><span class="num">1</span> Toy example</h2>
+        <p>A tilted square is drawn on squared paper, with its corners on grid points. From one corner to the next, you go 2 squares right and 1 square up. How many small squares does it cover?</p>
+        <figure class="figure">
+          <svg viewBox="0 0 640 320" role="img" aria-label="Squared paper with a tilted square in a 3 by 3 box. The four corners of the box that the square leaves free are grey right triangles. The one at the bottom right has a side of 2 along the bottom and a side of 1 going up.">
+            <line x1="180" y1="302" x2="180" y2="22" style="stroke:var(--line-strong);stroke-width:1"/>
+            <line x1="236" y1="302" x2="236" y2="22" style="stroke:var(--line-strong);stroke-width:1"/>
+            <line x1="292" y1="302" x2="292" y2="22" style="stroke:var(--line-strong);stroke-width:1"/>
+            <line x1="348" y1="302" x2="348" y2="22" style="stroke:var(--line-strong);stroke-width:1"/>
+            <line x1="404" y1="302" x2="404" y2="22" style="stroke:var(--line-strong);stroke-width:1"/>
+            <line x1="460" y1="302" x2="460" y2="22" style="stroke:var(--line-strong);stroke-width:1"/>
+            <line x1="180" y1="302" x2="460" y2="302" style="stroke:var(--line-strong);stroke-width:1"/>
+            <line x1="180" y1="246" x2="460" y2="246" style="stroke:var(--line-strong);stroke-width:1"/>
+            <line x1="180" y1="190" x2="460" y2="190" style="stroke:var(--line-strong);stroke-width:1"/>
+            <line x1="180" y1="134" x2="460" y2="134" style="stroke:var(--line-strong);stroke-width:1"/>
+            <line x1="180" y1="78" x2="460" y2="78" style="stroke:var(--line-strong);stroke-width:1"/>
+            <line x1="180" y1="22" x2="460" y2="22" style="stroke:var(--line-strong);stroke-width:1"/>
+            <polygon points="236,246 404,246 404,78 236,78" class="d-muted" style="stroke-dasharray:6 5"/>
+            <polygon points="236,246 292,246 236,134" style="fill:color-mix(in srgb, var(--muted) 22%, transparent);stroke:var(--muted);stroke-width:1.5"/>
+            <polygon points="292,246 404,246 404,190" style="fill:color-mix(in srgb, var(--muted) 22%, transparent);stroke:var(--muted);stroke-width:1.5"/>
+            <polygon points="404,190 404,78 348,78" style="fill:color-mix(in srgb, var(--muted) 22%, transparent);stroke:var(--muted);stroke-width:1.5"/>
+            <polygon points="348,78 236,78 236,134" style="fill:color-mix(in srgb, var(--muted) 22%, transparent);stroke:var(--muted);stroke-width:1.5"/>
+            <polygon points="292,246 404,190 348,78 236,134" class="d-soft" style="stroke-width:3"/>
+            <text x="348" y="272" text-anchor="middle" class="d-text" style="font-size:18px;font-weight:700;fill:var(--t-counting)">2</text>
+            <text x="420" y="225" text-anchor="start" class="d-text" style="font-size:18px;font-weight:700;fill:var(--t-algebra)">1</text>
+            <text x="320" y="66" text-anchor="middle" class="d-text d-text--muted" style="font-size:16px">3 × 3 box</text>
+          </svg>
+          <figcaption>The tilted square fills its 3 × 3 box, except for 4 grey triangles. Each one is half of a 2 × 1 rectangle.</figcaption>
+        </figure>
+        <p>The box has 3 × 3 = 9 squares. Each grey triangle is 2 × 1 / 2 = 1 square. So the tilted square covers 9 − 4 = <span class="answer">5 squares</span>.</p>
+        <p>Check by counting inside: 1 whole square in the middle, plus 4 triangles of 1 square each. And lesson G3 agrees: <span class="math">2² + 1² = 5</span>.</p>
+      </section>
+
+      <section data-section="idea">
+        <h2><span class="num">2</span> The idea</h2>
+        <div class="rule">On a grid, describe each side by its step: so many right, so many up. The area of a tilted shape is its upright box minus the right triangles around it.</div>
+        <h3>Steps and a quarter turn</h3>
+        <p>A point (x, y) is x squares to the right and y squares up, as in lesson G3. The <dfn>step</dfn> from one point to the next is what you add to get there. From A (1, 1) to B (4, 2), the step is (3, 1).</p>
+        <figure class="figure">
+          <svg viewBox="0 0 640 336" role="img" aria-label="A tilted square with corners A at 1, 1, B at 4, 2, C at 3, 5 and D at 0, 4. From A to B: 3 right and 1 up. From B to C: 3 up and 1 left.">
+            <line x1="30" y1="312" x2="30" y2="22" style="stroke:var(--line-strong);stroke-width:1"/>
+            <line x1="88" y1="312" x2="88" y2="22" style="stroke:var(--line-strong);stroke-width:1"/>
+            <line x1="146" y1="312" x2="146" y2="22" style="stroke:var(--line-strong);stroke-width:1"/>
+            <line x1="204" y1="312" x2="204" y2="22" style="stroke:var(--line-strong);stroke-width:1"/>
+            <line x1="262" y1="312" x2="262" y2="22" style="stroke:var(--line-strong);stroke-width:1"/>
+            <line x1="320" y1="312" x2="320" y2="22" style="stroke:var(--line-strong);stroke-width:1"/>
+            <line x1="30" y1="312" x2="320" y2="312" style="stroke:var(--line-strong);stroke-width:1"/>
+            <line x1="30" y1="254" x2="320" y2="254" style="stroke:var(--line-strong);stroke-width:1"/>
+            <line x1="30" y1="196" x2="320" y2="196" style="stroke:var(--line-strong);stroke-width:1"/>
+            <line x1="30" y1="138" x2="320" y2="138" style="stroke:var(--line-strong);stroke-width:1"/>
+            <line x1="30" y1="80" x2="320" y2="80" style="stroke:var(--line-strong);stroke-width:1"/>
+            <line x1="30" y1="22" x2="320" y2="22" style="stroke:var(--line-strong);stroke-width:1"/>
+            <polygon points="88,254 262,196 204,22 30,80" class="d-soft" style="stroke-width:3"/>
+            <line x1="88" y1="254" x2="262" y2="254" class="d-line" style="stroke:var(--t-counting);stroke-width:4;stroke-dasharray:8 6"/>
+            <line x1="262" y1="254" x2="262" y2="196" class="d-line" style="stroke:var(--t-algebra);stroke-width:4;stroke-dasharray:8 6"/>
+            <line x1="262" y1="196" x2="262" y2="22" class="d-line" style="stroke:var(--t-counting);stroke-width:4;stroke-dasharray:8 6"/>
+            <line x1="262" y1="22" x2="204" y2="22" class="d-line" style="stroke:var(--t-algebra);stroke-width:4;stroke-dasharray:8 6"/>
+            <text x="175" y="278" text-anchor="middle" class="d-text" style="font-size:18px;font-weight:700;fill:var(--t-counting)">3</text>
+            <text x="276" y="232" text-anchor="start" class="d-text" style="font-size:18px;font-weight:700;fill:var(--t-algebra)">1</text>
+            <text x="276" y="116" text-anchor="start" class="d-text" style="font-size:18px;font-weight:700;fill:var(--t-counting)">3</text>
+            <text x="233" y="12" text-anchor="middle" class="d-text" style="font-size:18px;font-weight:700;fill:var(--t-algebra)">1</text>
+            <circle cx="88" cy="254" r="5" style="fill:var(--ink)"/>
+            <text x="78" y="276" text-anchor="end" class="d-text" style="font-size:20px;font-weight:700">A</text>
+            <circle cx="262" cy="196" r="5" style="fill:var(--ink)"/>
+            <text x="276" y="190" text-anchor="start" class="d-text" style="font-size:20px;font-weight:700">B</text>
+            <circle cx="204" cy="22" r="5" style="fill:var(--ink)"/>
+            <text x="192" y="14" text-anchor="end" class="d-text" style="font-size:20px;font-weight:700">C</text>
+            <circle cx="30" cy="80" r="5" style="fill:var(--ink)"/>
+            <text x="20" y="86" text-anchor="end" class="d-text" style="font-size:20px;font-weight:700">D</text>
+            <text x="356" y="100" class="d-text" style="font-size:21px">A (1, 1) to B (4, 2):</text>
+            <text x="356" y="130" class="d-text" style="font-size:22px;font-weight:700"><tspan style="fill:var(--t-counting)">3 right</tspan>, <tspan style="fill:var(--t-algebra)">1 up</tspan></text>
+            <text x="356" y="188" class="d-text" style="font-size:21px">B (4, 2) to C (3, 5):</text>
+            <text x="356" y="218" class="d-text" style="font-size:22px;font-weight:700"><tspan style="fill:var(--t-algebra)">1 left</tspan>, <tspan style="fill:var(--t-counting)">3 up</tspan></text>
+            <text x="356" y="276" class="d-text d-text--muted" style="font-size:20px">D is (0, 4).</text>
+          </svg>
+          <figcaption>From A to B: 3 right and 1 up. Turn that step a quarter turn: 3 up and 1 left. It takes you from B to C.</figcaption>
+        </figure>
+        <p>A quarter turn to the left swaps the two numbers and puts a minus sign on the first one. So (3, 1) becomes (−1, 3), and in general (a, b) becomes (−b, a).</p>
+        <p>With it, you find the missing corners of a square: C = B + (−1, 3) = (3, 5), and D = A + (−1, 3) = (0, 4).</p>
+        <p>The area: the box around this square has side 3 + 1 = 4. Take away 4 triangles of 3 × 1 / 2 = 1.5 each: 16 − 6 = 10. In general, a square with side step (a, b) has area <span class="math">a² + b²</span>: Pythagoras on the grid.</p>
+        <h3>Any shape: the box method</h3>
+        <p>The same trick works for any shape with its corners on grid points. Draw the smallest upright box around it. Then subtract the right triangles outside the shape. Each one is half of a rectangle.</p>
+        <figure class="figure">
+          <svg viewBox="0 0 640 300" role="img" aria-label="A triangle with corners at 0, 1, at 5, 0 and at 3, 4, inside a 5 by 4 box. The three grey right triangles around it have areas 2.5, 4 and 4.5. The triangle itself has area 9.">
+            <line x1="170" y1="262" x2="170" y2="22" style="stroke:var(--line-strong);stroke-width:1"/>
+            <line x1="230" y1="262" x2="230" y2="22" style="stroke:var(--line-strong);stroke-width:1"/>
+            <line x1="290" y1="262" x2="290" y2="22" style="stroke:var(--line-strong);stroke-width:1"/>
+            <line x1="350" y1="262" x2="350" y2="22" style="stroke:var(--line-strong);stroke-width:1"/>
+            <line x1="410" y1="262" x2="410" y2="22" style="stroke:var(--line-strong);stroke-width:1"/>
+            <line x1="470" y1="262" x2="470" y2="22" style="stroke:var(--line-strong);stroke-width:1"/>
+            <line x1="170" y1="262" x2="470" y2="262" style="stroke:var(--line-strong);stroke-width:1"/>
+            <line x1="170" y1="202" x2="470" y2="202" style="stroke:var(--line-strong);stroke-width:1"/>
+            <line x1="170" y1="142" x2="470" y2="142" style="stroke:var(--line-strong);stroke-width:1"/>
+            <line x1="170" y1="82" x2="470" y2="82" style="stroke:var(--line-strong);stroke-width:1"/>
+            <line x1="170" y1="22" x2="470" y2="22" style="stroke:var(--line-strong);stroke-width:1"/>
+            <polygon points="170,262 470,262 470,22 170,22" class="d-muted" style="stroke-dasharray:6 5"/>
+            <polygon points="170,262 470,262 170,202" style="fill:color-mix(in srgb, var(--muted) 22%, transparent);stroke:var(--muted);stroke-width:1.5"/>
+            <text x="263" y="247.4" text-anchor="middle" class="d-text" style="font-size:19px;font-weight:700">2.5</text>
+            <polygon points="470,262 470,22 350,22" style="fill:color-mix(in srgb, var(--muted) 22%, transparent);stroke:var(--muted);stroke-width:1.5"/>
+            <text x="434" y="107" text-anchor="middle" class="d-text" style="font-size:19px;font-weight:700">4</text>
+            <polygon points="350,22 170,22 170,202" style="fill:color-mix(in srgb, var(--muted) 22%, transparent);stroke:var(--muted);stroke-width:1.5"/>
+            <text x="230" y="89" text-anchor="middle" class="d-text" style="font-size:19px;font-weight:700">4.5</text>
+            <polygon points="170,202 470,262 350,22" class="d-soft" style="stroke-width:3"/>
+            <text x="335" y="150" text-anchor="middle" class="d-text" style="font-size:24px;font-weight:700;fill:var(--tc)">9</text>
+            <text x="320" y="290" text-anchor="middle" class="d-text d-text--muted" style="font-size:19px">5</text>
+            <text x="484" y="149" text-anchor="start" class="d-text d-text--muted" style="font-size:19px">4</text>
+          </svg>
+          <figcaption>The box is 5 × 4 = 20. The grey triangles are 2.5, 4 and 4.5: together 11. So the triangle is 20 − 11 = 9.</figcaption>
+        </figure>
+      </section>
+
+      <section data-section="see">
+        <h2><span class="num">3</span> See it</h2>
+        <p>Drag corner B, or use the sliders. The box and the grey triangles change, and the area follows. Try a = 3 and b = 4: you get the 3, 4, 5 triangle from lesson G3.</p>
+        <div data-widget="tilted-square" data-a="2" data-b="1" data-max="8"></div>
+      </section>
+
+      <section data-section="core">
+        <h2><span class="num">4</span> Core example: all the squares on a grid of dots</h2>
+        <p>One problem, step by step. Press <em>Next step</em>.</p>
+        <div class="stepper" data-widget="stepper">
+          <div class="step">
+            <p><strong>Question.</strong> A grid has 4 × 4 = 16 dots. How many squares have all 4 corners on these dots? Count the tilted squares too.</p>
+            <figure class="figure">
+              <svg viewBox="0 0 640 228" role="img" aria-label="A 4 by 4 grid of dots. One small upright square and one tilted square are drawn on it.">
+                <polygon points="230,204 290,204 290,144 230,144" class="d-soft" style="--tc:var(--t-counting);stroke-width:3"/>
+                <polygon points="290,204 410,144 350,24 230,84" class="d-soft" style="stroke-width:3;fill:none"/>
+                <circle cx="230" cy="204" r="6" style="fill:var(--muted)"/>
+                <circle cx="230" cy="144" r="6" style="fill:var(--muted)"/>
+                <circle cx="230" cy="84" r="6" style="fill:var(--muted)"/>
+                <circle cx="230" cy="24" r="6" style="fill:var(--muted)"/>
+                <circle cx="290" cy="204" r="6" style="fill:var(--muted)"/>
+                <circle cx="290" cy="144" r="6" style="fill:var(--muted)"/>
+                <circle cx="290" cy="84" r="6" style="fill:var(--muted)"/>
+                <circle cx="290" cy="24" r="6" style="fill:var(--muted)"/>
+                <circle cx="350" cy="204" r="6" style="fill:var(--muted)"/>
+                <circle cx="350" cy="144" r="6" style="fill:var(--muted)"/>
+                <circle cx="350" cy="84" r="6" style="fill:var(--muted)"/>
+                <circle cx="350" cy="24" r="6" style="fill:var(--muted)"/>
+                <circle cx="410" cy="204" r="6" style="fill:var(--muted)"/>
+                <circle cx="410" cy="144" r="6" style="fill:var(--muted)"/>
+                <circle cx="410" cy="84" r="6" style="fill:var(--muted)"/>
+                <circle cx="410" cy="24" r="6" style="fill:var(--muted)"/>
+              </svg>
+              <figcaption>Two of the squares: a small upright one, and a tilted one.</figcaption>
+            </figure>
+          </div>
+          <div class="step">
+            <p><strong>Each square in a box.</strong> Draw the smallest upright box around a square. The 4 corners of the square touch the 4 sides of the box. If the side step is (a, b), the box has side a + b.</p>
+          </div>
+          <div class="step">
+            <p><strong>What one box holds.</strong> A box of side 3 holds 3 squares: the steps (3, 0), (2, 1) and (1, 2). The step (0, 3) gives the upright square again. In the same way, a box of side s holds s squares.</p>
+            <figure class="figure">
+              <svg viewBox="0 0 640 200" role="img" aria-label="Three copies of a 3 by 3 box of dots. The first holds the upright square, the box itself. The second holds a tilted square with step 2, 1. The third holds a tilted square with step 1, 2.">
+                <polygon points="44,150 170,150 170,24 44,24" class="d-muted" style="stroke-dasharray:6 5"/>
+                <polygon points="44,150 170,150 170,24 44,24" class="d-soft" style="stroke-width:3"/>
+                <circle cx="44" cy="150" r="5" style="fill:var(--muted)"/>
+                <circle cx="44" cy="108" r="5" style="fill:var(--muted)"/>
+                <circle cx="44" cy="66" r="5" style="fill:var(--muted)"/>
+                <circle cx="44" cy="24" r="5" style="fill:var(--muted)"/>
+                <circle cx="86" cy="150" r="5" style="fill:var(--muted)"/>
+                <circle cx="86" cy="108" r="5" style="fill:var(--muted)"/>
+                <circle cx="86" cy="66" r="5" style="fill:var(--muted)"/>
+                <circle cx="86" cy="24" r="5" style="fill:var(--muted)"/>
+                <circle cx="128" cy="150" r="5" style="fill:var(--muted)"/>
+                <circle cx="128" cy="108" r="5" style="fill:var(--muted)"/>
+                <circle cx="128" cy="66" r="5" style="fill:var(--muted)"/>
+                <circle cx="128" cy="24" r="5" style="fill:var(--muted)"/>
+                <circle cx="170" cy="150" r="5" style="fill:var(--muted)"/>
+                <circle cx="170" cy="108" r="5" style="fill:var(--muted)"/>
+                <circle cx="170" cy="66" r="5" style="fill:var(--muted)"/>
+                <circle cx="170" cy="24" r="5" style="fill:var(--muted)"/>
+                <text x="107" y="184" text-anchor="middle" class="d-text" style="font-size:18px">step (3, 0)</text>
+                <polygon points="257,150 383,150 383,24 257,24" class="d-muted" style="stroke-dasharray:6 5"/>
+                <polygon points="299,150 383,108 341,24 257,66" class="d-soft" style="stroke-width:3"/>
+                <circle cx="257" cy="150" r="5" style="fill:var(--muted)"/>
+                <circle cx="257" cy="108" r="5" style="fill:var(--muted)"/>
+                <circle cx="257" cy="66" r="5" style="fill:var(--muted)"/>
+                <circle cx="257" cy="24" r="5" style="fill:var(--muted)"/>
+                <circle cx="299" cy="150" r="5" style="fill:var(--muted)"/>
+                <circle cx="299" cy="108" r="5" style="fill:var(--muted)"/>
+                <circle cx="299" cy="66" r="5" style="fill:var(--muted)"/>
+                <circle cx="299" cy="24" r="5" style="fill:var(--muted)"/>
+                <circle cx="341" cy="150" r="5" style="fill:var(--muted)"/>
+                <circle cx="341" cy="108" r="5" style="fill:var(--muted)"/>
+                <circle cx="341" cy="66" r="5" style="fill:var(--muted)"/>
+                <circle cx="341" cy="24" r="5" style="fill:var(--muted)"/>
+                <circle cx="383" cy="150" r="5" style="fill:var(--muted)"/>
+                <circle cx="383" cy="108" r="5" style="fill:var(--muted)"/>
+                <circle cx="383" cy="66" r="5" style="fill:var(--muted)"/>
+                <circle cx="383" cy="24" r="5" style="fill:var(--muted)"/>
+                <text x="320" y="184" text-anchor="middle" class="d-text" style="font-size:18px">step (2, 1)</text>
+                <polygon points="470,150 596,150 596,24 470,24" class="d-muted" style="stroke-dasharray:6 5"/>
+                <polygon points="554,150 596,66 512,24 470,108" class="d-soft" style="stroke-width:3"/>
+                <circle cx="470" cy="150" r="5" style="fill:var(--muted)"/>
+                <circle cx="470" cy="108" r="5" style="fill:var(--muted)"/>
+                <circle cx="470" cy="66" r="5" style="fill:var(--muted)"/>
+                <circle cx="470" cy="24" r="5" style="fill:var(--muted)"/>
+                <circle cx="512" cy="150" r="5" style="fill:var(--muted)"/>
+                <circle cx="512" cy="108" r="5" style="fill:var(--muted)"/>
+                <circle cx="512" cy="66" r="5" style="fill:var(--muted)"/>
+                <circle cx="512" cy="24" r="5" style="fill:var(--muted)"/>
+                <circle cx="554" cy="150" r="5" style="fill:var(--muted)"/>
+                <circle cx="554" cy="108" r="5" style="fill:var(--muted)"/>
+                <circle cx="554" cy="66" r="5" style="fill:var(--muted)"/>
+                <circle cx="554" cy="24" r="5" style="fill:var(--muted)"/>
+                <circle cx="596" cy="150" r="5" style="fill:var(--muted)"/>
+                <circle cx="596" cy="108" r="5" style="fill:var(--muted)"/>
+                <circle cx="596" cy="66" r="5" style="fill:var(--muted)"/>
+                <circle cx="596" cy="24" r="5" style="fill:var(--muted)"/>
+                <text x="533" y="184" text-anchor="middle" class="d-text" style="font-size:18px">step (1, 2)</text>
+              </svg>
+            </figure>
+          </div>
+          <div class="step">
+            <p><strong>Count the boxes.</strong> On 4 × 4 dots, a box of side 1 fits in 3 × 3 = 9 places. A box of side 2 fits in 2 × 2 = 4 places, and a box of side 3 in 1 place. So there are <span class="math">9 × 1 + 4 × 2 + 1 × 3 = 20</span> squares: <span class="answer">20</span>.</p>
+          </div>
+          <div class="step">
+            <p><strong>Check.</strong> Upright squares: 9 + 4 + 1 = 14. Tilted squares: 4 with step (1, 1), and 2 with steps (2, 1) and (1, 2). And 14 + 6 = 20.</p>
+          </div>
+        </div>
+      </section>
+
+      <section data-section="check">
+        <h2><span class="num">5</span> Check yourself</h2>
+        <div class="quiz" data-widget="quiz">
+          <div class="q" data-answer="13">
+            <p>1. A square on squared paper has side step 3 right and 2 up. What is its area?</p>
+            <div class="explain"><p>The box has side 3 + 2 = 5. Take away 4 triangles of 3 × 2 / 2 = 3: <span class="math">25 − 12 = 13</span>. Or <span class="math">3² + 2² = 9 + 4 = 13</span>.</p></div>
+          </div>
+          <div class="q" data-choices="(3, 5)|(5, 5)|(4, 5)" data-answer="(3, 5)">
+            <p>2. A square has corners A (0, 0) and B (4, 1) next to each other. The square lies above AB. Which point is the corner next to B?</p>
+            <div class="explain"><p>The step from A to B is (4, 1). A quarter turn makes it (−1, 4): 1 left and 4 up. From B (4, 1), that gives (3, 5).</p></div>
+          </div>
+          <div class="q" data-answer="5.5|11/2">
+            <p>3. A triangle has corners (0, 0), (4, 1) and (1, 3). What is its area?</p>
+            <div class="explain"><p>The box is 4 × 3 = 12. The grey triangles are 4 × 1 / 2 = 2, 3 × 2 / 2 = 3 and 1 × 3 / 2 = 1.5: together 6.5. So the area is 12 − 6.5 = 5.5.</p></div>
+          </div>
+          <div class="q" data-choices="5|6" data-answer="6">
+            <p>4. A grid has 3 × 3 = 9 dots. Is the number of squares with all 4 corners on these dots 5 or 6?</p>
+            <div class="explain"><p>6. There are 4 small upright squares and 1 big one. The box of side 2 also holds a tilted square, with step (1, 1).</p></div>
+          </div>
+          <div class="q" data-answer="8">
+            <p>5. A square has corners (0, 2), (2, 0), (4, 2) and (2, 4). What is its area?</p>
+            <div class="explain"><p>The box is 4 × 4 = 16, but the square is smaller. The side step is (2, 2), so take away 4 triangles of 2 × 2 / 2 = 2: <span class="math">16 − 8 = 8</span>. Or <span class="math">2² + 2² = 8</span>.</p></div>
+          </div>
+        </div>
+      </section>
+
+      <section data-section="practice">
+        <h2><span class="num">6</span> Practice on real problems</h2>
+        <p>Real first-round problems with squares, rectangles and lengths. Draw the shape on squared paper, and give each unknown length a name. Give each problem at most 5 minutes.</p>
+        <div data-widget="practice-list" data-filter="topic=geometry&amp;from=2009&amp;to=2016&amp;ids=R1-2015-A1,R1-2013-A2,R1-2014-A4,R1-2014-B1"></div>
+      </section>
+
+      <section data-section="recap">
+        <h2><span class="num">7</span> Recap</h2>
+        <p class="toolbox">Grid: think in steps (right, up). A quarter turn makes (a, b) into (−b, a). Area of a tilted shape = its upright box minus the corner triangles.</p>
+        <ul>
+          <li>A point (x, y) is x squares right and y squares up. For the step from P to Q, subtract one number at a time.</li>
+          <li>A square with side step (a, b) sits in a box of side a + b. Its area is <span class="math">a² + b²</span>.</li>
+          <li>Any shape with corners on grid points: draw the upright box around it, then subtract the right triangles. Each one is half of a rectangle.</li>
+        </ul>
+        <div class="callout callout--trap">
+          <p><strong>Traps.</strong> The box is not the shape: the square with step (2, 2) has area 8, not 16. A step to the left or down is negative. And when a problem asks for all the squares, count the tilted ones too.</p>
+        </div>
+      </section>
+
+      <div data-slot="end"></div>
+    </div>
+  </main>
+  <footer class="site-footer" data-shell="footer"></footer>
+</body>
+</html>

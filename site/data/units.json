@@ -435,9 +435,9 @@
           "note": "choose a geometry topic"
         }
       ],
-      "status": "planned",
-      "file": null,
-      "toolbox": null
+      "status": "ready",
+      "file": "lessons/geometry-6-squares-grids.html",
+      "toolbox": "Grid: think in steps (right, up). A quarter turn makes (a, b) into (−b, a). Area of a tilted shape = its upright box minus the corner triangles."
     },
     {
       "id": "G7",
