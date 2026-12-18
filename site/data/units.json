@@ -1075,9 +1075,9 @@
           "note": "answer-only problems at a similar level"
         }
       ],
-      "status": "planned",
-      "file": null,
-      "toolbox": null
+      "status": "ready",
+      "file": "lessons/closing-2-final-level.html",
+      "toolbox": "Final-level number theory: test one full cycle of remainders; count the 5s in n! (n ÷ 5, n ÷ 25, …); factor first: p² − 1 = (p − 1)(p + 1)."
     },
     {
       "id": "P3",
