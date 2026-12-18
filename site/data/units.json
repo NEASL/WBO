@@ -632,9 +632,9 @@
           "note": "choose a number theory topic"
         }
       ],
-      "status": "planned",
-      "file": null,
-      "toolbox": null
+      "status": "ready",
+      "file": "lessons/number-6-squares-parity.html",
+      "toolbox": "Rule out cases with a check: even or odd, the last digit, or the remainder after dividing by 3 or 4. A square ends in 0, 1, 4, 5, 6 or 9, and leaves 0 or 1."
     },
     {
       "id": "A1",

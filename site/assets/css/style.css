@@ -581,3 +581,7 @@ input:focus-visible, select:focus-visible, textarea:focus-visible { outline: non
 .br-mini svg { width: 56px; height: 56px; }
 .br-mini[aria-pressed="true"] { color: var(--ink); border-color: var(--tc, var(--accent)); box-shadow: inset 0 0 0 1px var(--tc, var(--accent)); background: color-mix(in srgb, var(--tc, var(--accent)) 10%, var(--surface)); }
 
+/* ---------- remainder-map widget ---------- */
+.rm-label { margin: 0; text-align: center; }
+.rm-never { fill: var(--surface); stroke: var(--bad); stroke-width: 2; stroke-dasharray: 5 4; }
+
