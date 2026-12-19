@@ -880,9 +880,9 @@
           "note": "logic and reasoning sets"
         }
       ],
-      "status": "planned",
-      "file": null,
-      "toolbox": null
+      "status": "ready",
+      "file": "lessons/logic-3-games-strategies.html",
+      "toolbox": "Games: work backwards from the end and mark each position W or L. Always leave an L. Look for something that never changes."
     },
     {
       "id": "S1",

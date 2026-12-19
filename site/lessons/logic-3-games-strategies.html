@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>L3 Games and strategies · WOB prep</title>
+  <meta name="description" content="Win games by working backwards: mark every position as a win or a loss, always leave a loss, and look for things that never change.">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <script src="../assets/js/theme.js"></script>
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <script type="module" src="../assets/js/pages/lesson.js"></script>
+</head>
+<body data-unit="L3">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header" data-shell="header"></header>
+  <main id="main" class="lesson" data-topic="logic">
+    <div class="wrap narrow">
+
+      <section data-section="intro">
+        <p class="eyebrow"><a href="../topics.html#logic">Logic</a> · Lesson L3 · Level 3</p>
+        <h1>Games and strategies</h1>
+        <p class="lead">Goal: Find winning strategies and things that never change in games.</p>
+        <div data-slot="meta"></div>
+      </section>
+
+      <section data-section="toy">
+        <h2><span class="num">1</span> Toy example</h2>
+        <p>10 coins lie on a table. You and a friend take turns. In each turn you take 1 or 2 coins. Whoever takes the last coin wins. You go first. How many coins should you take?</p>
+        <figure class="figure">
+          <svg viewBox="0 0 640 192" role="img" aria-label="The positions 0 to 10, the number of coins left on your turn. 0, 3, 6 and 9 are marked L, the others W. An arrow goes from 10 to 9: take 1.">
+            <rect x="25" y="70" width="50" height="40" rx="7" style="fill:color-mix(in srgb, var(--tc) 30%, var(--surface));stroke:var(--tc);stroke-width:2"/>
+            <text x="50" y="97" text-anchor="middle" class="d-text" style="font-size:20px;font-weight:400">0</text>
+            <text x="50" y="138" text-anchor="middle" class="d-text" style="font-size:19px;font-weight:700;fill:var(--tc)">L</text>
+            <rect x="79" y="70" width="50" height="40" rx="7" style="fill:var(--surface);stroke:var(--line-strong);stroke-width:1.5"/>
+            <text x="104" y="97" text-anchor="middle" class="d-text" style="font-size:20px;font-weight:400">1</text>
+            <text x="104" y="138" text-anchor="middle" class="d-text" style="font-size:19px;font-weight:700;fill:var(--muted)">W</text>
+            <rect x="133" y="70" width="50" height="40" rx="7" style="fill:var(--surface);stroke:var(--line-strong);stroke-width:1.5"/>
+            <text x="158" y="97" text-anchor="middle" class="d-text" style="font-size:20px;font-weight:400">2</text>
+            <text x="158" y="138" text-anchor="middle" class="d-text" style="font-size:19px;font-weight:700;fill:var(--muted)">W</text>
+            <rect x="187" y="70" width="50" height="40" rx="7" style="fill:color-mix(in srgb, var(--tc) 30%, var(--surface));stroke:var(--tc);stroke-width:2"/>
+            <text x="212" y="97" text-anchor="middle" class="d-text" style="font-size:20px;font-weight:400">3</text>
+            <text x="212" y="138" text-anchor="middle" class="d-text" style="font-size:19px;font-weight:700;fill:var(--tc)">L</text>
+            <rect x="241" y="70" width="50" height="40" rx="7" style="fill:var(--surface);stroke:var(--line-strong);stroke-width:1.5"/>
+            <text x="266" y="97" text-anchor="middle" class="d-text" style="font-size:20px;font-weight:400">4</text>
+            <text x="266" y="138" text-anchor="middle" class="d-text" style="font-size:19px;font-weight:700;fill:var(--muted)">W</text>
+            <rect x="295" y="70" width="50" height="40" rx="7" style="fill:var(--surface);stroke:var(--line-strong);stroke-width:1.5"/>
+            <text x="320" y="97" text-anchor="middle" class="d-text" style="font-size:20px;font-weight:400">5</text>
+            <text x="320" y="138" text-anchor="middle" class="d-text" style="font-size:19px;font-weight:700;fill:var(--muted)">W</text>
+            <rect x="349" y="70" width="50" height="40" rx="7" style="fill:color-mix(in srgb, var(--tc) 30%, var(--surface));stroke:var(--tc);stroke-width:2"/>
+            <text x="374" y="97" text-anchor="middle" class="d-text" style="font-size:20px;font-weight:400">6</text>
+            <text x="374" y="138" text-anchor="middle" class="d-text" style="font-size:19px;font-weight:700;fill:var(--tc)">L</text>
+            <rect x="403" y="70" width="50" height="40" rx="7" style="fill:var(--surface);stroke:var(--line-strong);stroke-width:1.5"/>
+            <text x="428" y="97" text-anchor="middle" class="d-text" style="font-size:20px;font-weight:400">7</text>
+            <text x="428" y="138" text-anchor="middle" class="d-text" style="font-size:19px;font-weight:700;fill:var(--muted)">W</text>
+            <rect x="457" y="70" width="50" height="40" rx="7" style="fill:var(--surface);stroke:var(--line-strong);stroke-width:1.5"/>
+            <text x="482" y="97" text-anchor="middle" class="d-text" style="font-size:20px;font-weight:400">8</text>
+            <text x="482" y="138" text-anchor="middle" class="d-text" style="font-size:19px;font-weight:700;fill:var(--muted)">W</text>
+            <rect x="511" y="70" width="50" height="40" rx="7" style="fill:color-mix(in srgb, var(--tc) 30%, var(--surface));stroke:var(--tc);stroke-width:2"/>
+            <text x="536" y="97" text-anchor="middle" class="d-text" style="font-size:20px;font-weight:400">9</text>
+            <text x="536" y="138" text-anchor="middle" class="d-text" style="font-size:19px;font-weight:700;fill:var(--tc)">L</text>
+            <rect x="565" y="70" width="50" height="40" rx="7" style="fill:var(--surface);stroke:var(--accent);stroke-width:3"/>
+            <text x="590" y="97" text-anchor="middle" class="d-text" style="font-size:20px;font-weight:700">10</text>
+            <text x="590" y="138" text-anchor="middle" class="d-text" style="font-size:19px;font-weight:700;fill:var(--muted)">W</text>
+            <path d="M 590 64 Q 563 22 542 62" class="d-line" style="stroke:var(--accent);stroke-width:2.5"/>
+            <path d="M 542 62 l -2 -12 l 9 6 z" style="fill:var(--accent)"/>
+            <text x="533" y="28" text-anchor="end" class="d-text" style="font-size:20px;font-weight:700;fill:var(--accent)">take 1</text>
+            <text x="23" y="178" class="d-text" style="font-size:19px">Coins left on your turn. <tspan style="font-weight:700;fill:var(--tc)">L</tspan>: you lose. W: you can win.</text>
+          </svg>
+          <figcaption>Work backwards from 0. The L positions are 0, 3, 6 and 9: leave one of them for your friend.</figcaption>
+        </figure>
+        <p><span class="answer">Take 1 coin</span> and leave 9. Then answer 1 with 2, and 2 with 1: each round takes 3 coins. You leave 6, then 3, then 0, so you take the last coin.</p>
+      </section>
+
+      <section data-section="idea">
+        <h2><span class="num">2</span> The idea</h2>
+        <div class="rule">Work backwards from the end of the game. A position is a win (W) if some move leaves an L. It is a loss (L) if every move leaves a W.</div>
+        <p>A <dfn>position</dfn> is how the game stands when it is your turn: here, the number of coins left. Start at the end. With 0 coins left, the other player has just taken the last coin, so 0 is L.</p>
+        <figure class="figure">
+          <svg viewBox="0 0 640 228" role="img" aria-label="The positions 0 to 6. From 3, the moves go to 2 and 1, which are both W, so 3 is L. From 4, taking 1 goes to 3, an L, so 4 is W.">
+            <rect x="98" y="96" width="60" height="40" rx="7" style="fill:color-mix(in srgb, var(--tc) 30%, var(--surface));stroke:var(--tc);stroke-width:2"/>
+            <text x="128" y="123" text-anchor="middle" class="d-text" style="font-size:20px">0</text>
+            <text x="128" y="162" text-anchor="middle" class="d-text" style="font-size:19px;font-weight:700;fill:var(--tc)">L</text>
+            <rect x="162" y="96" width="60" height="40" rx="7" style="fill:var(--surface);stroke:var(--line-strong);stroke-width:1.5"/>
+            <text x="192" y="123" text-anchor="middle" class="d-text" style="font-size:20px">1</text>
+            <text x="192" y="162" text-anchor="middle" class="d-text" style="font-size:19px;font-weight:700;fill:var(--muted)">W</text>
+            <rect x="226" y="96" width="60" height="40" rx="7" style="fill:var(--surface);stroke:var(--line-strong);stroke-width:1.5"/>
+            <text x="256" y="123" text-anchor="middle" class="d-text" style="font-size:20px">2</text>
+            <text x="256" y="162" text-anchor="middle" class="d-text" style="font-size:19px;font-weight:700;fill:var(--muted)">W</text>
+            <rect x="290" y="96" width="60" height="40" rx="7" style="fill:color-mix(in srgb, var(--tc) 30%, var(--surface));stroke:var(--tc);stroke-width:2"/>
+            <text x="320" y="123" text-anchor="middle" class="d-text" style="font-size:20px">3</text>
+            <text x="320" y="162" text-anchor="middle" class="d-text" style="font-size:19px;font-weight:700;fill:var(--tc)">L</text>
+            <rect x="354" y="96" width="60" height="40" rx="7" style="fill:var(--surface);stroke:var(--line-strong);stroke-width:1.5"/>
+            <text x="384" y="123" text-anchor="middle" class="d-text" style="font-size:20px">4</text>
+            <text x="384" y="162" text-anchor="middle" class="d-text" style="font-size:19px;font-weight:700;fill:var(--muted)">W</text>
+            <rect x="418" y="96" width="60" height="40" rx="7" style="fill:var(--surface);stroke:var(--line-strong);stroke-width:1.5"/>
+            <text x="448" y="123" text-anchor="middle" class="d-text" style="font-size:20px">5</text>
+            <text x="448" y="162" text-anchor="middle" class="d-text" style="font-size:19px;font-weight:700;fill:var(--muted)">W</text>
+            <rect x="482" y="96" width="60" height="40" rx="7" style="fill:color-mix(in srgb, var(--tc) 30%, var(--surface));stroke:var(--tc);stroke-width:2"/>
+            <text x="512" y="123" text-anchor="middle" class="d-text" style="font-size:20px">6</text>
+            <text x="512" y="162" text-anchor="middle" class="d-text" style="font-size:19px;font-weight:700;fill:var(--tc)">L</text>
+            <path d="M 320 90 Q 288 22 260 90" class="d-line" style="stroke:var(--muted);stroke-width:2"/>
+            <path d="M 260 90 l -1 -11 l 8 6 z" style="fill:var(--muted)"/>
+            <path d="M 320 90 Q 256 -22 196 90" class="d-line" style="stroke:var(--muted);stroke-width:2"/>
+            <path d="M 196 90 l -1 -11 l 8 6 z" style="fill:var(--muted)"/>
+            <text x="360" y="40" class="d-text" style="font-size:18px">from 3: every move</text>
+            <text x="360" y="62" class="d-text" style="font-size:18px">gives the other a W</text>
+            <path d="M 384 178 Q 352 214 324 178" class="d-line" style="stroke:var(--tc);stroke-width:2.5"/>
+            <path d="M 324 178 l -1 11 l 8 -6 z" style="fill:var(--tc)"/>
+            <text x="408" y="214" class="d-text" style="font-size:18px">from 4: take 1, leave an <tspan style="font-weight:700;fill:var(--tc)">L</tspan></text>
+          </svg>
+          <figcaption>3 is L: taking 1 or 2 leaves 2 or 1, and both are W for the other player. 4 is W: taking 1 leaves 3, an L.</figcaption>
+        </figure>
+        <p>Go on like this, and the marks repeat: an L every 3 coins. With moves of 1 to k coins, the L positions are the multiples of k + 1. To win, always leave an L: if the other player takes t coins, you take k + 1 − t.</p>
+
+        <h3>Invariants: what never changes</h3>
+        <p>An <dfn>invariant</dfn> is something that stays the same after every move. It can decide a game before it starts. Take a chocolate bar of 4 by 6 squares. A move breaks one piece along a line into two pieces.</p>
+        <figure class="figure">
+          <svg viewBox="0 0 640 230" role="img" aria-label="A chocolate bar of 4 by 6 squares is 1 piece. One break makes 2 pieces. Each break makes one more piece, so 24 pieces need 23 breaks.">
+            <rect x="40" y="24" width="180" height="120" rx="4" style="fill:color-mix(in srgb, var(--t-algebra) 30%, var(--surface));stroke:var(--t-algebra);stroke-width:2"/>
+            <line x1="70" y1="24" x2="70" y2="144" style="stroke:var(--t-algebra);stroke-width:1;opacity:0.5"/>
+            <line x1="100" y1="24" x2="100" y2="144" style="stroke:var(--t-algebra);stroke-width:1;opacity:0.5"/>
+            <line x1="130" y1="24" x2="130" y2="144" style="stroke:var(--t-algebra);stroke-width:1;opacity:0.5"/>
+            <line x1="160" y1="24" x2="160" y2="144" style="stroke:var(--t-algebra);stroke-width:1;opacity:0.5"/>
+            <line x1="190" y1="24" x2="190" y2="144" style="stroke:var(--t-algebra);stroke-width:1;opacity:0.5"/>
+            <line x1="40" y1="54" x2="220" y2="54" style="stroke:var(--t-algebra);stroke-width:1;opacity:0.5"/>
+            <line x1="40" y1="84" x2="220" y2="84" style="stroke:var(--t-algebra);stroke-width:1;opacity:0.5"/>
+            <line x1="40" y1="114" x2="220" y2="114" style="stroke:var(--t-algebra);stroke-width:1;opacity:0.5"/>
+            <text x="130" y="174" text-anchor="middle" class="d-text" style="font-size:19px">1 piece</text>
+            <rect x="300" y="24" width="60" height="120" rx="4" style="fill:color-mix(in srgb, var(--t-algebra) 30%, var(--surface));stroke:var(--t-algebra);stroke-width:2"/>
+            <rect x="374" y="24" width="120" height="120" rx="4" style="fill:color-mix(in srgb, var(--t-algebra) 30%, var(--surface));stroke:var(--t-algebra);stroke-width:2"/>
+            <line x1="330" y1="24" x2="330" y2="144" style="stroke:var(--t-algebra);stroke-width:1;opacity:0.5"/>
+            <line x1="404" y1="24" x2="404" y2="144" style="stroke:var(--t-algebra);stroke-width:1;opacity:0.5"/>
+            <line x1="434" y1="24" x2="434" y2="144" style="stroke:var(--t-algebra);stroke-width:1;opacity:0.5"/>
+            <line x1="464" y1="24" x2="464" y2="144" style="stroke:var(--t-algebra);stroke-width:1;opacity:0.5"/>
+            <line x1="300" y1="54" x2="360" y2="54" style="stroke:var(--t-algebra);stroke-width:1;opacity:0.5"/>
+            <line x1="374" y1="54" x2="494" y2="54" style="stroke:var(--t-algebra);stroke-width:1;opacity:0.5"/>
+            <line x1="300" y1="84" x2="360" y2="84" style="stroke:var(--t-algebra);stroke-width:1;opacity:0.5"/>
+            <line x1="374" y1="84" x2="494" y2="84" style="stroke:var(--t-algebra);stroke-width:1;opacity:0.5"/>
+            <line x1="300" y1="114" x2="360" y2="114" style="stroke:var(--t-algebra);stroke-width:1;opacity:0.5"/>
+            <line x1="374" y1="114" x2="494" y2="114" style="stroke:var(--t-algebra);stroke-width:1;opacity:0.5"/>
+            <text x="397" y="174" text-anchor="middle" class="d-text" style="font-size:19px">1 break: 2 pieces</text>
+            <path d="M 238 84 L 282 84" class="d-line" style="stroke:var(--muted);stroke-width:2"/>
+            <path d="M 286 84 l -11 -6 l 0 12 z" style="fill:var(--muted)"/>
+            <text x="320" y="218" text-anchor="middle" class="d-text" style="font-size:21px">Each break adds 1 piece: 24 pieces need <tspan style="font-weight:700">23</tspan> breaks.</text>
+          </svg>
+          <figcaption>Whatever you break, the number of pieces goes up by exactly 1.</figcaption>
+        </figure>
+        <p>So the bar always needs 23 breaks, however you play. If two players take turns, the first player makes breaks 1, 3, 5, …, 23. So the first player always makes the last break.</p>
+      </section>
+
+      <section data-section="see">
+        <h2><span class="num">3</span> See it</h2>
+        <p>Play against the computer, and try to leave an L every time. Press <em>Show W and L</em> if you are stuck. Then change the game: take 1 to 3, or make the last coin lose.</p>
+        <div data-widget="coin-game" data-n="10" data-k="2" data-last="wins" data-max="25"></div>
+      </section>
+
+      <section data-section="core">
+        <h2><span class="num">4</span> Core example: the last match loses</h2>
+        <div class="stepper" data-widget="stepper">
+          <div class="step">
+            <p><strong>Question.</strong> 21 matches lie on a table. Two players take turns, and each turn takes 1, 2 or 3 matches. Whoever takes the last match loses. Do you want to go first or second?</p>
+          </div>
+          <div class="step">
+            <p><strong>Work backwards.</strong> With 1 match left on your turn, you must take it, so you lose: 1 is L. With 0 left, the other player took the last match and lost, so 0 is W for you.</p>
+          </div>
+          <div class="step">
+            <p><strong>The next marks.</strong> With 2, 3 or 4 matches, take enough to leave 1: these are W. With 5, every move leaves 2, 3 or 4, a W for the other player. So 5 is L.</p>
+          </div>
+          <div class="step">
+            <p><strong>The pattern.</strong> The marks repeat every 4: L at 1, 5, 9, 13, 17 and 21. So 21 is L for the player who starts. Answer: <span class="answer">go second</span>.</p>
+          </div>
+          <div class="step">
+            <p><strong>The strategy.</strong> When the other player takes t matches, you take 4 − t. Each round removes 4 matches, so you leave 17, 13, 9, 5 and finally 1.</p>
+          </div>
+        </div>
+      </section>
+
+      <section data-section="check">
+        <h2><span class="num">5</span> Check yourself</h2>
+        <div class="quiz" data-widget="quiz">
+          <div class="q" data-answer="2">
+            <p>1. Take 1 or 2 coins; the last coin wins. There are 14 coins. How many should the first player take?</p>
+            <div class="explain"><p>The L positions are the multiples of 3. Take 2 and leave 12.</p></div>
+          </div>
+          <div class="q" data-choices="12|13" data-answer="12">
+            <p>2. Take 1, 2 or 3 coins; the last coin wins. Which position is an L for the player to move: 12 or 13?</p>
+            <div class="explain"><p>12. With moves of 1 to 3, the L positions are the multiples of 4. From 13, take 1 and leave 12.</p></div>
+          </div>
+          <div class="q" data-answer="14">
+            <p>3. A chocolate bar has 3 by 5 squares. Each move breaks one piece into two. How many moves until all pieces are single squares?</p>
+            <div class="explain"><p>Each break adds one piece. From 1 piece to 15 pieces takes 14 breaks, in any order.</p></div>
+          </div>
+          <div class="q" data-choices="Ann|Ben" data-answer="Ben">
+            <p>4. The numbers 1 to 10 are on a board. Ann and Ben take turns: erase two numbers and write their sum. At the end, one number is left. Ann wins if it is even, Ben if it is odd. Who wins?</p>
+            <div class="explain"><p>Ben, whatever anyone does. The sum of all the numbers never changes: it stays 1 + 2 + … + 10 = 55, and 55 is odd.</p></div>
+          </div>
+          <div class="q" data-answer="3">
+            <p>5. Take 1 to 4 coins; the last coin wins. There are 23 coins. How many should the first player take?</p>
+            <div class="explain"><p>The L positions are the multiples of 5. Take 3 and leave 20.</p></div>
+          </div>
+        </div>
+      </section>
+
+      <section data-section="practice">
+        <h2><span class="num">6</span> Practice on real problems</h2>
+        <p>Four problems about moves, rules and things that never change. Work backwards, or look for an invariant. Give each one at most 5 minutes, and the B-problem 8.</p>
+        <div data-widget="practice-list" data-filter="from=2009&amp;to=2016&amp;ids=R1-2010-A4,R1-2013-A1,R1-2013-A5,R1-2016-B4"></div>
+      </section>
+
+      <section data-section="recap">
+        <h2><span class="num">7</span> Recap</h2>
+        <p class="toolbox">Games: work backwards from the end and mark each position W or L. Always leave an L. Look for something that never changes.</p>
+        <ul>
+          <li>W: some move leaves an L. L: every move leaves a W. The end of the game gives the first mark.</li>
+          <li>Take 1 to k coins, and the last coin wins: the L positions are the multiples of k + 1. Answer t with k + 1 − t.</li>
+          <li>An invariant never changes, like the sum on a board or the number of breaks of a bar. It can decide a game before it starts.</li>
+        </ul>
+        <div class="callout callout--trap">
+          <p><strong>Traps.</strong> Read the end rule: if the last coin loses, every mark changes. And check the start: if it is an L, let the other player go first.</p>
+        </div>
+      </section>
+
+      <div data-slot="end"></div>
+    </div>
+  </main>
+  <footer class="site-footer" data-shell="footer"></footer>
+</body>
+</html>
