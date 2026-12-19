@@ -769,9 +769,9 @@
           "note": "Algebra videos"
         }
       ],
-      "status": "planned",
-      "file": null,
-      "toolbox": null
+      "status": "ready",
+      "file": "lessons/algebra-5-compare-calculator.html",
+      "toolbox": "Compare fast: make the numbers alike (the same exponent, the same base or the same bottom), or put a friendly number between them. Remember 2¹⁰ ≈ 10³."
     },
     {
       "id": "A6",
