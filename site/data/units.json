@@ -789,7 +789,8 @@
       ],
       "widgetIdea": "Sum-product finder: slide the sum and the product, see the two numbers.",
       "prereq": [
-        "A4"
+        "A4",
+        "G3"
       ],
       "sources": [
         {
@@ -797,9 +798,9 @@
           "note": "Algebra videos"
         }
       ],
-      "status": "planned",
-      "file": null,
-      "toolbox": null
+      "status": "ready",
+      "file": "lessons/algebra-6-systems-symmetry.html",
+      "toolbox": "Systems: add or subtract equations that look alike. Two numbers with sum s are s/2 ± d, with product (s/2)² − d². And x² + y² = (x + y)² − 2xy."
     },
     {
       "id": "L1",
