@@ -1133,9 +1133,9 @@
           "note": "answer-only problems at a similar level"
         }
       ],
-      "status": "planned",
-      "file": null,
-      "toolbox": null
+      "status": "ready",
+      "file": "lessons/closing-4-final-level.html",
+      "toolbox": "Final-level geometry: join the centres of touching circles (r₁ + r₂, or R − r inside), then find a right triangle or use coordinates. On a line: gap = 2√(r₁ × r₂)."
     },
     {
       "id": "P5",

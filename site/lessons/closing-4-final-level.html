@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>P4 Final-level geometry · WOB prep</title>
+  <meta name="description" content="Geometry at the level of the final: join the centres of touching circles, find a right triangle, put the picture on axes, and scale.">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <script src="../assets/js/theme.js"></script>
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <script type="module" src="../assets/js/pages/lesson.js"></script>
+</head>
+<body data-unit="P4">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header" data-shell="header"></header>
+  <main id="main" class="lesson" data-topic="closing">
+    <div class="wrap narrow">
+
+      <section data-section="intro">
+        <p class="eyebrow"><a href="../topics.html#closing">Closing problem</a> · Lesson P4 · Level 3</p>
+        <h1>Final-level geometry</h1>
+        <p class="lead">Goal: Handle geometry at the level of the final.</p>
+        <div data-slot="meta"></div>
+      </section>
+
+      <section data-section="toy">
+        <h2><span class="num">1</span> Toy example</h2>
+        <p>Three coins lie flat on a table. Each coin touches the other two. Coin A has a radius of 1 cm, coin B 2 cm and coin C 3 cm. How far apart are their centres?</p>
+        <figure class="figure">
+          <svg viewBox="0 0 640 304" role="img" aria-label="Three touching coins seen from above: A with radius 1, B with radius 2 and C with radius 3. The lines between their centres are 3, 4 and 5 long, and they make a right triangle with the square corner at A.">
+            <circle cx="150" cy="116" r="90" class="d-soft"/>
+            <circle cx="240" cy="236" r="60" class="d-soft"/>
+            <circle cx="150" cy="236" r="30" class="d-soft"/>
+            <line x1="150" y1="236" x2="240" y2="236" class="d-line" style="stroke:var(--t-counting);stroke-width:3"/>
+            <line x1="150" y1="236" x2="150" y2="116" class="d-line" style="stroke:var(--t-algebra);stroke-width:3"/>
+            <line x1="240" y1="236" x2="150" y2="116" class="d-line" style="stroke:var(--t-geometry);stroke-width:3"/>
+            <path d="M 162 236 L 162 224 L 150 224" class="d-line" style="stroke-width:1.5;stroke:var(--muted)"/>
+            <circle cx="150" cy="236" r="4.5" style="fill:var(--ink)"/>
+            <circle cx="240" cy="236" r="4.5" style="fill:var(--ink)"/>
+            <circle cx="150" cy="116" r="4.5" style="fill:var(--ink)"/>
+            <text x="138" y="258" text-anchor="end" class="d-text" style="font-size:21px;font-weight:700;fill:var(--ink);paint-order:stroke;stroke:var(--surface);stroke-width:5px;stroke-linejoin:round">A</text>
+            <text x="252" y="258" text-anchor="start" class="d-text" style="font-size:21px;font-weight:700;fill:var(--ink);paint-order:stroke;stroke:var(--surface);stroke-width:5px;stroke-linejoin:round">B</text>
+            <text x="136" y="108" text-anchor="end" class="d-text" style="font-size:21px;font-weight:700;fill:var(--ink);paint-order:stroke;stroke:var(--surface);stroke-width:5px;stroke-linejoin:round">C</text>
+            <text x="195" y="262" text-anchor="middle" class="d-text" style="font-size:23px;font-weight:700;fill:var(--t-counting);paint-order:stroke;stroke:var(--surface);stroke-width:5px;stroke-linejoin:round">3</text>
+            <text x="136" y="183" text-anchor="end" class="d-text" style="font-size:23px;font-weight:700;fill:var(--t-algebra);paint-order:stroke;stroke:var(--surface);stroke-width:5px;stroke-linejoin:round">4</text>
+            <text x="212.6" y="169.8" text-anchor="middle" class="d-text" style="font-size:23px;font-weight:700;fill:var(--t-geometry);paint-order:stroke;stroke:var(--surface);stroke-width:5px;stroke-linejoin:round">5</text>
+            <text x="370" y="96" class="d-text" style="font-size:23px">A and B: <tspan style="font-weight:700;fill:var(--t-counting)">1 + 2 = 3</tspan></text>
+            <text x="370" y="132" class="d-text" style="font-size:23px">A and C: <tspan style="font-weight:700;fill:var(--t-algebra)">1 + 3 = 4</tspan></text>
+            <text x="370" y="168" class="d-text" style="font-size:23px">B and C: <tspan style="font-weight:700;fill:var(--t-geometry)">2 + 3 = 5</tspan></text>
+            <text x="370" y="222" class="d-text d-text--muted" style="font-size:22px">3² + 4² = 5²</text>
+          </svg>
+          <figcaption>The line between two centres goes through the point where the coins touch. So its length is one radius plus the other.</figcaption>
+        </figure>
+        <p>The centres are <span class="answer">3 cm, 4 cm and 5 cm</span> apart. And 3² + 4² = 5², so the centres make a right triangle, with the square corner at A (lesson G3). Touching coins: radius plus radius.</p>
+      </section>
+
+      <section data-section="idea">
+        <h2><span class="num">2</span> The idea</h2>
+        <div class="rule">When two circles touch, the line between their centres goes through the touching point. So the centres are r₁ + r₂ apart, or R − r if one circle is inside the other.</div>
+        <p>Why? Both circles have the same tangent at the touching point. Each radius meets that tangent at 90° (lesson G5). So the two radii lie on one straight line.</p>
+        <figure class="figure">
+          <svg viewBox="0 0 640 236" role="img" aria-label="Left: circles with radii 5 and 3 touch outside; their centres are 5 plus 3, so 8 apart. Right: a circle with radius 3 touches a circle with radius 5 inside; their centres are 5 minus 3, so 2 apart. A dashed tangent passes through each touching point.">
+            <circle cx="96" cy="120" r="80" class="d-soft"/>
+            <circle cx="224" cy="120" r="48" class="d-soft"/>
+            <line x1="176" y1="58" x2="176" y2="182" class="d-line" style="stroke:var(--muted);stroke-width:2;stroke-dasharray:6 5"/>
+            <line x1="96" y1="120" x2="224" y2="120" class="d-line" style="stroke:var(--t-counting);stroke-width:3.5"/>
+            <circle cx="96" cy="120" r="4.5" style="fill:var(--ink)"/>
+            <circle cx="224" cy="120" r="4.5" style="fill:var(--ink)"/>
+            <circle cx="176" cy="120" r="5.5" style="fill:var(--t-algebra)"/>
+            <text x="136" y="108" text-anchor="middle" class="d-text" style="font-size:21px;font-weight:700;fill:var(--ink);paint-order:stroke;stroke:var(--surface);stroke-width:5px;stroke-linejoin:round">5</text>
+            <text x="200" y="108" text-anchor="middle" class="d-text" style="font-size:21px;font-weight:700;fill:var(--ink);paint-order:stroke;stroke:var(--surface);stroke-width:5px;stroke-linejoin:round">3</text>
+            <text x="160" y="224" text-anchor="middle" class="d-text" style="font-size:22px;font-weight:700;fill:var(--t-counting)">outside: 5 + 3 = 8</text>
+            <circle cx="470" cy="120" r="80" class="d-soft"/>
+            <circle cx="502" cy="120" r="48" class="d-soft"/>
+            <line x1="550" y1="58" x2="550" y2="182" class="d-line" style="stroke:var(--muted);stroke-width:2;stroke-dasharray:6 5"/>
+            <line x1="470" y1="120" x2="550" y2="120" class="d-line" style="stroke:var(--ink);stroke-width:1.5"/>
+            <line x1="470" y1="120" x2="502" y2="120" class="d-line" style="stroke:var(--t-counting);stroke-width:3.5"/>
+            <circle cx="470" cy="120" r="4.5" style="fill:var(--ink)"/>
+            <circle cx="502" cy="120" r="4.5" style="fill:var(--ink)"/>
+            <circle cx="550" cy="120" r="5.5" style="fill:var(--t-algebra)"/>
+            <text x="526" y="108" text-anchor="middle" class="d-text" style="font-size:21px;font-weight:700;fill:var(--ink);paint-order:stroke;stroke:var(--surface);stroke-width:5px;stroke-linejoin:round">3</text>
+            <text x="510" y="146" text-anchor="middle" class="d-text" style="font-size:21px;font-weight:700;fill:var(--ink);paint-order:stroke;stroke:var(--surface);stroke-width:5px;stroke-linejoin:round">5</text>
+            <text x="470" y="224" text-anchor="middle" class="d-text" style="font-size:22px;font-weight:700;fill:var(--t-counting)">inside: 5 − 3 = 2</text>
+          </svg>
+          <figcaption>The dashed line is the tangent that both circles share. Outside, the two radii add up. Inside, they overlap, so you subtract.</figcaption>
+        </figure>
+        <p>At the final, this is only step 1. Join the centres, draw the radii to the touching points, and look for a right triangle. Two more tools help: coordinates and scaling.</p>
+
+        <h3>Circles on a line</h3>
+        <p>A circle that touches a line has its centre straight above the touching point, one radius high. Two circles with radii 4 and 1 stand on a line and touch each other. How far apart are the points where they touch the line? Call this distance the <dfn>gap</dfn>.</p>
+        <figure class="figure">
+          <svg viewBox="0 0 640 318" role="img" aria-label="Circles with radii 4 and 1 stand on a line and touch. Their centres are 5 apart and 3 different in height. The right triangle between them has a third side of 4: the gap between the touching points on the line.">
+            <line x1="20" y1="256" x2="620" y2="256" class="d-line" style="stroke:var(--ink);stroke-width:2"/>
+            <circle cx="150" cy="136" r="120" class="d-soft"/>
+            <circle cx="270" cy="226" r="30" class="d-soft"/>
+            <line x1="150" y1="136" x2="150" y2="256" class="d-line" style="stroke:var(--muted);stroke-width:2;stroke-dasharray:6 5"/>
+            <line x1="270" y1="226" x2="270" y2="256" class="d-line" style="stroke:var(--muted);stroke-width:2;stroke-dasharray:6 5"/>
+            <line x1="150" y1="226" x2="270" y2="226" class="d-line" style="stroke:var(--t-geometry);stroke-width:2.5;stroke-dasharray:7 5"/>
+            <line x1="150" y1="136" x2="150" y2="226" class="d-line" style="stroke:var(--t-algebra);stroke-width:3.5"/>
+            <path d="M 163 226 L 163 213 L 150 213" class="d-line" style="stroke-width:1.5;stroke:var(--muted)"/>
+            <line x1="150" y1="136" x2="270" y2="226" class="d-line" style="stroke:var(--t-counting);stroke-width:3.5"/>
+            <circle cx="150" cy="136" r="4.5" style="fill:var(--ink)"/>
+            <circle cx="270" cy="226" r="4.5" style="fill:var(--ink)"/>
+            <circle cx="150" cy="256" r="4.5" style="fill:var(--ink)"/>
+            <circle cx="270" cy="256" r="4.5" style="fill:var(--ink)"/>
+            <text x="224.4" y="168.8" text-anchor="middle" class="d-text" style="font-size:23px;font-weight:700;fill:var(--t-counting);paint-order:stroke;stroke:var(--surface);stroke-width:5px;stroke-linejoin:round">5</text>
+            <text x="138" y="188" text-anchor="end" class="d-text" style="font-size:23px;font-weight:700;fill:var(--t-algebra);paint-order:stroke;stroke:var(--surface);stroke-width:5px;stroke-linejoin:round">3</text>
+            <line x1="150" y1="278" x2="270" y2="278" class="d-line" style="stroke:var(--t-geometry);stroke-width:2.5"/>
+            <line x1="150" y1="270" x2="150" y2="286" class="d-line" style="stroke:var(--t-geometry);stroke-width:2"/>
+            <line x1="270" y1="270" x2="270" y2="286" class="d-line" style="stroke:var(--t-geometry);stroke-width:2"/>
+            <text x="210" y="306" text-anchor="middle" class="d-text" style="font-size:23px;font-weight:700;fill:var(--t-geometry)">4</text>
+            <text x="380" y="70" class="d-text" style="font-size:23px">centres: <tspan style="font-weight:700;fill:var(--t-counting)">4 + 1 = 5</tspan></text>
+            <text x="380" y="106" class="d-text" style="font-size:23px">heights: <tspan style="font-weight:700;fill:var(--t-algebra)">4 − 1 = 3</tspan></text>
+            <text x="380" y="142" class="d-text" style="font-size:23px">gap² = 5² − 3² = 16</text>
+            <text x="380" y="178" class="d-text" style="font-size:23px">gap = <tspan style="font-weight:700;fill:var(--t-geometry)">4</tspan></text>
+          </svg>
+          <figcaption>The centres are 4 + 1 = 5 apart, and their heights differ by 4 − 1 = 3. The gap is the third side of the right triangle.</figcaption>
+        </figure>
+        <p>So gap² = 5² − 3² = 16, and the gap is 4. This works for any two radii: the gap is always <span class="math">2 × √(r₁ × r₂)</span>. Here <span class="math">2 × √(4 × 1) = 4</span>. Why? Multiply out (lesson A4): <span class="math">(r₁ + r₂)² − (r₁ − r₂)² = 4 × r₁ × r₂</span>.</p>
+
+        <h3>Coordinates</h3>
+        <p>Put the picture on axes. Then each point is a pair (x, y), and Pythagoras gives every distance. A circle that touches becomes an equation.</p>
+        <p>Example: a semicircle has centre O and radius 5. A small circle inside it touches the diameter 3 from O, and it also touches the arc. What is its radius r?</p>
+        <figure class="figure">
+          <svg viewBox="0 0 640 292" role="img" aria-label="A semicircle with centre O at (0, 0) and radius 5. A small circle with centre C at (3, r) touches the diameter and the arc. The right triangle O, (3, 0), C has sides 3, r and 5 minus r.">
+            <path d="M 120 250 A 200 200 0 0 1 520 250 Z" class="d-soft" style="opacity:0.7"/>
+            <line x1="106" y1="250" x2="534" y2="250" class="d-line" style="stroke:var(--ink);stroke-width:2"/>
+            <line x1="320" y1="250" x2="178.6" y2="108.6" class="d-line" style="stroke:var(--muted);stroke-width:2;stroke-dasharray:6 5"/>
+            <circle cx="440" cy="186" r="64" style="fill:color-mix(in srgb, var(--t-number) 30%, transparent);stroke:var(--t-number);stroke-width:2"/>
+            <line x1="320" y1="250" x2="440" y2="250" class="d-line" style="stroke:var(--t-geometry);stroke-width:3.5"/>
+            <line x1="440" y1="250" x2="440" y2="186" class="d-line" style="stroke:var(--t-algebra);stroke-width:3.5"/>
+            <line x1="320" y1="250" x2="440" y2="186" class="d-line" style="stroke:var(--t-counting);stroke-width:3.5"/>
+            <line x1="440" y1="186" x2="496.5" y2="155.9" class="d-line" style="stroke:var(--muted);stroke-width:2;stroke-dasharray:6 5"/>
+            <path d="M 427 250 L 427 237 L 440 237" class="d-line" style="stroke-width:1.5;stroke:var(--muted)"/>
+            <circle cx="320" cy="250" r="4.5" style="fill:var(--ink)"/>
+            <circle cx="440" cy="186" r="4.5" style="fill:var(--ink)"/>
+            <circle cx="440" cy="250" r="4.5" style="fill:var(--ink)"/>
+            <circle cx="496.5" cy="155.9" r="5.5" style="fill:var(--t-number)"/>
+            <text x="263" y="165" text-anchor="middle" class="d-text" style="font-size:23px;font-weight:700;fill:var(--muted);paint-order:stroke;stroke:var(--surface);stroke-width:5px;stroke-linejoin:round">5</text>
+            <text x="320" y="278" text-anchor="middle" class="d-text" style="font-size:21px;font-weight:700;fill:var(--ink)">O (0, 0)</text>
+            <text x="386" y="278" text-anchor="middle" class="d-text" style="font-size:23px;font-weight:700;fill:var(--t-geometry)">3</text>
+            <text x="452" y="225" text-anchor="start" class="d-text" style="font-size:23px;font-weight:700;fill:var(--t-algebra);paint-order:stroke;stroke:var(--surface);stroke-width:5px;stroke-linejoin:round">r</text>
+            <text x="366" y="206" text-anchor="end" class="d-text" style="font-size:23px;font-weight:700;fill:var(--t-counting);paint-order:stroke;stroke:var(--surface);stroke-width:5px;stroke-linejoin:round">5 − r</text>
+            <text x="428" y="178" text-anchor="end" class="d-text" style="font-size:21px;font-weight:700;fill:var(--ink);paint-order:stroke;stroke:var(--surface);stroke-width:5px;stroke-linejoin:round">C (3, r)</text>
+          </svg>
+          <figcaption>The centre C is r above the diameter, so C = (3, r). The small circle touches the arc inside, so OC = 5 − r.</figcaption>
+        </figure>
+        <p>Pythagoras in the right triangle: <span class="math">3² + r² = (5 − r)²</span>. Multiply out: <span class="math">9 + r² = 25 − 10r + r²</span>. The r² on both sides cancels, so 10r = 16 and <span class="math">r = 1.6</span>.</p>
+        <div class="callout callout--tip"><p><strong>Scale.</strong> If every length is k times as big, every answer length is k times as big too (lesson G4). So solve with easy numbers, then scale. Circles with radii 8 and 2 are twice 4 and 1, so their gap is 2 × 4 = 8.</p></div>
+      </section>
+
+      <section data-section="see">
+        <h2><span class="num">3</span> See it</h2>
+        <p>Change the two radii. The centre line is always r₁ + r₂ long, and the heights of the centres differ by r₁ − r₂. Find radii with a whole-number gap, like 9 and 4. Then add the small circle that fits between them and the line.</p>
+        <div data-widget="touch-circles" data-a="8" data-b="2" data-max="12"></div>
+      </section>
+
+      <section data-section="core">
+        <h2><span class="num">4</span> Core example: three pipes on a floor</h2>
+        <p>A closing problem of our own, in three parts. Press <em>Next step</em>.</p>
+        <div class="stepper" data-widget="stepper">
+          <div class="step">
+            <p><strong>Question.</strong> Two round pipes lie on a flat floor and touch each other. Their radii are 9 cm and 4 cm. (a) How far apart are the lines where they touch the floor? (b) A thin pipe lies in the space below them. It touches the floor and both pipes. What is its radius? (c) An even thinner pipe touches the floor, the 9 cm pipe and the thin pipe. What is its radius?</p>
+          </div>
+          <div class="step">
+            <p><strong>Part (a).</strong> Look at the pipes from the end: two circles on a line. The centres are 9 cm and 4 cm high, and 9 + 4 = 13 cm apart. Their heights differ by 5 cm. So <span class="math">gap² = 13² − 5² = 169 − 25 = 144</span>, and the gap is <span class="answer">12 cm</span>. The shortcut agrees: <span class="math">2 × √(9 × 4) = 2 × 6 = 12</span>.</p>
+          </div>
+          <div class="step">
+            <p><strong>Part (b): set it up.</strong> Call the radius of the thin pipe r. It splits the gap of 12 cm into two gaps. Next to the 9 cm pipe, the gap is <span class="math">2 × √(9 × r) = 6√r</span>. Next to the 4 cm pipe, it is <span class="math">2 × √(4 × r) = 4√r</span>.</p>
+          </div>
+          <div class="step">
+            <p><strong>Part (b): solve it.</strong> The two gaps fill the 12 cm: <span class="math">6√r + 4√r = 12</span>. So 10√r = 12, √r = 1.2 and r = 1.44. Answer: <span class="answer">36/25 cm</span>, or 1.44 cm.</p>
+            <figure class="figure">
+              <svg viewBox="0 0 640 330" role="img" aria-label="Pipes with radii 9 and 4 on a floor, 12 apart at the floor. A thin pipe with radius 1.44 lies between them. It splits the 12 into 7.2 and 4.8.">
+                <line x1="20" y1="268" x2="620" y2="268" class="d-line" style="stroke:var(--ink);stroke-width:2"/>
+                <circle cx="150" cy="142" r="126" class="d-soft"/>
+                <circle cx="318" cy="212" r="56" class="d-soft"/>
+                <circle cx="250.8" cy="247.8" r="20.2" style="fill:color-mix(in srgb, var(--t-number) 30%, transparent);stroke:var(--t-number);stroke-width:2"/>
+                <circle cx="150" cy="142" r="4.5" style="fill:var(--ink)"/>
+                <circle cx="318" cy="212" r="4.5" style="fill:var(--ink)"/>
+                <circle cx="150" cy="268" r="4.5" style="fill:var(--ink)"/>
+                <circle cx="318" cy="268" r="4.5" style="fill:var(--ink)"/>
+                <circle cx="250.8" cy="268" r="5" style="fill:var(--t-number)"/>
+                <line x1="150" y1="290" x2="250.8" y2="290" class="d-line" style="stroke:var(--t-geometry);stroke-width:2.5"/>
+                <line x1="250.8" y1="290" x2="318" y2="290" class="d-line" style="stroke:var(--t-geometry);stroke-width:2.5"/>
+                <line x1="150" y1="282" x2="150" y2="298" class="d-line" style="stroke:var(--t-geometry);stroke-width:2"/>
+                <line x1="250.8" y1="282" x2="250.8" y2="298" class="d-line" style="stroke:var(--t-geometry);stroke-width:2"/>
+                <line x1="318" y1="282" x2="318" y2="298" class="d-line" style="stroke:var(--t-geometry);stroke-width:2"/>
+                <text x="200.4" y="318" text-anchor="middle" class="d-text" style="font-size:22px;font-weight:700;fill:var(--t-geometry)">7.2</text>
+                <text x="284.4" y="318" text-anchor="middle" class="d-text" style="font-size:22px;font-weight:700;fill:var(--t-geometry)">4.8</text>
+                <text x="150" y="130" text-anchor="middle" class="d-text" style="font-size:22px;font-weight:700;fill:var(--ink);paint-order:stroke;stroke:var(--surface);stroke-width:5px;stroke-linejoin:round">9</text>
+                <text x="318" y="200" text-anchor="middle" class="d-text" style="font-size:22px;font-weight:700;fill:var(--ink);paint-order:stroke;stroke:var(--surface);stroke-width:5px;stroke-linejoin:round">4</text>
+                <text x="384" y="120" class="d-text" style="font-size:23px">thin pipe: r = <tspan style="font-weight:700;fill:var(--t-number)">1.44</tspan></text>
+                <text x="384" y="156" class="d-text" style="font-size:23px">6√r = 6 × 1.2 = <tspan style="font-weight:700;fill:var(--t-geometry)">7.2</tspan></text>
+                <text x="384" y="192" class="d-text" style="font-size:23px">4√r = 4 × 1.2 = <tspan style="font-weight:700;fill:var(--t-geometry)">4.8</tspan></text>
+              </svg>
+              <figcaption>Check: 7.2 + 4.8 = 12, the gap of part (a).</figcaption>
+            </figure>
+          </div>
+          <div class="step">
+            <p><strong>Part (c).</strong> Use the same method between the 9 cm pipe and the thin pipe. Their gap is 7.2 cm (step 4). Call the new radius s. Then <span class="math">2 × √(9 × s) + 2 × √(1.44 × s) = 7.2</span>, so <span class="math">6√s + 2.4√s = 7.2</span>. That gives 8.4√s = 7.2, √s = 6/7 and s = <span class="answer">36/49 cm</span>.</p>
+            <p><strong>The pattern.</strong> Work out 6 ÷ √r for each pipe: 2 and 3 for the big ones, 5 for the thin one, 7 for the thinnest. Each new pipe adds the numbers of its two neighbours: 2 + 3 = 5, and 2 + 5 = 7. In general, 1 ÷ √r of the new circle is <span class="math">1 ÷ √r₁ + 1 ÷ √r₂</span>. Let the small parts show the way (lesson P1).</p>
+          </div>
+        </div>
+      </section>
+
+      <section data-section="check">
+        <h2><span class="num">5</span> Check yourself</h2>
+        <div class="quiz" data-widget="quiz">
+          <div class="q" data-answer="10">
+            <p>1. Two circles with radii 7 cm and 3 cm touch each other outside. How far apart are their centres, in cm?</p>
+            <div class="explain"><p>Outside, add the radii: 7 + 3 = 10.</p></div>
+          </div>
+          <div class="q" data-choices="11|7" data-answer="7">
+            <p>2. A coin with radius 2 cm rolls around inside a ring with radius 9 cm. It always touches the ring. Is its centre 11 cm or 7 cm from the centre of the ring?</p>
+            <div class="explain"><p>7 cm. The coin touches the ring inside, so subtract: 9 − 2 = 7. Adding is the trap.</p></div>
+          </div>
+          <div class="q" data-answer="6">
+            <p>3. Two pipes with radii 9 cm and 1 cm lie on a floor and touch. How far apart are the lines where they touch the floor, in cm?</p>
+            <div class="explain"><p>The centres are 10 apart, and their heights differ by 8. So <span class="math">gap² = 10² − 8² = 36</span>, and the gap is 6. The shortcut agrees: <span class="math">2 × √(9 × 1) = 6</span>.</p></div>
+          </div>
+          <div class="q" data-answer="11">
+            <p>4. A circle has centre (0, 0) and radius 4. A second circle has centre (9, 12) and touches the first one outside. What is its radius?</p>
+            <div class="explain"><p>The distance between the centres: 9² + 12² = 81 + 144 = 225 = 15². Outside, the radii add up to 15, so the radius is 15 − 4 = 11.</p></div>
+          </div>
+          <div class="q" data-answer="72/25">
+            <p>5. In the core example, the pipes have radii 9 cm and 4 cm, and the thin pipe 36/25 cm. Now the pipes have radii 18 cm and 8 cm. What is the radius of the thin pipe, in cm?</p>
+            <div class="explain"><p>Every length is twice as big, so the thin pipe is too: 2 × 36/25 = 72/25 = 2.88 cm.</p></div>
+          </div>
+        </div>
+      </section>
+
+      <section data-section="practice">
+        <h2><span class="num">6</span> Practice on real problems</h2>
+        <p>Four geometry B-problems from the first round, answer only like part 2. Join centres, look for right triangles and similar shapes, or put the picture on axes. Give each one at most 10 minutes. You met them before: solve them again, without looking back.</p>
+        <div data-widget="practice-list" data-filter="topic=geometry&amp;type=B&amp;from=2009&amp;to=2016&amp;ids=R1-2013-B2,R1-2011-B4,R1-2010-B3,R1-2009-B3"></div>
+      </section>
+
+      <section data-section="recap">
+        <h2><span class="num">7</span> Recap</h2>
+        <p class="toolbox">Final-level geometry: join the centres of touching circles (r₁ + r₂, or R − r inside), then find a right triangle or use coordinates. On a line: gap = 2√(r₁ × r₂).</p>
+        <ul>
+          <li>Touching circles: the centres and the touching point lie on one line. Outside, the centres are r₁ + r₂ apart. Inside, R − r.</li>
+          <li>A circle on a line has its centre one radius above it. Two touching circles on a line have gap = 2√(r₁ × r₂). A circle between them and the line: 1 ÷ √r = 1 ÷ √r₁ + 1 ÷ √r₂.</li>
+          <li>Coordinates: put a centre or a corner at (0, 0), and turn "touches" into an equation; the squares often cancel. Scale: solve with easy numbers, then multiply every length by k.</li>
+        </ul>
+        <div class="callout callout--trap">
+          <p><strong>Traps.</strong> Inside touching: subtract the radii, do not add them. And in the right triangle on a line, the short side is the height difference r₁ − r₂, not a radius.</p>
+        </div>
+      </section>
+
+      <div data-slot="end"></div>
+    </div>
+  </main>
+  <footer class="site-footer" data-shell="footer"></footer>
+</body>
+</html>
