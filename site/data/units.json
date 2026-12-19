@@ -268,9 +268,9 @@
           "note": "Counting & Probability videos"
         }
       ],
-      "status": "planned",
-      "file": null,
-      "toolbox": null
+      "status": "ready",
+      "file": "lessons/counting-8-small-cases.html",
+      "toolbox": "Big count: do small cases by hand. Split by the last step to find the rule, like ways(n) = ways(n − 1) + ways(n − 2)."
     },
     {
       "id": "G1",
