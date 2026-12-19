@@ -1154,7 +1154,8 @@
       "widgetIdea": "Sequence stepper with a cycle detector.",
       "prereq": [
         "A3",
-        "A6"
+        "A4",
+        "N3"
       ],
       "sources": [
         {
@@ -1162,9 +1163,9 @@
           "note": "answer-only problems at a similar level"
         }
       ],
-      "status": "planned",
-      "file": null,
-      "toolbox": null
+      "status": "ready",
+      "file": "lessons/closing-5-final-level.html",
+      "toolbox": "Final-level algebra: write out terms until the start comes back, then use the remainder. Add equations that look alike. Plug in x = 1 for the sum of the coefficients."
     }
   ]
 }

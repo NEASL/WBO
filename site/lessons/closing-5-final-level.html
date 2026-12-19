@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>P5 Final-level algebra · WOB prep</title>
+  <meta name="description" content="Algebra at the level of the final: write out a sequence until it repeats and jump with the remainder, add equations that look alike, and plug in a smart number.">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <script src="../assets/js/theme.js"></script>
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <script type="module" src="../assets/js/pages/lesson.js"></script>
+</head>
+<body data-unit="P5">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header" data-shell="header"></header>
+  <main id="main" class="lesson" data-topic="closing">
+    <div class="wrap narrow">
+
+      <section data-section="intro">
+        <p class="eyebrow"><a href="../topics.html#closing">Closing problem</a> · Lesson P5 · Level 3</p>
+        <h1>Final-level algebra</h1>
+        <p class="lead">Goal: Handle algebra at the level of the final.</p>
+        <div data-slot="meta"></div>
+      </section>
+
+      <section data-section="toy">
+        <h2><span class="num">1</span> Toy example</h2>
+        <p>Write the numbers 1 and 3. Each next number is the last number minus the one before it. So the third number is 3 − 1 = 2, and the fourth is 2 − 3 = −1. What is the 20th number?</p>
+        <figure class="figure">
+          <svg viewBox="0 0 640 232" role="img" aria-label="The first 8 terms: 1, 3, 2, minus 1, minus 3, minus 2, then 1 and 3 again. The first 6 terms form one cycle. 20 is 3 times 6 plus 2, so term 20 equals term 2, which is 3.">
+            <rect x="22" y="50" width="64" height="60" rx="10" style="fill:color-mix(in srgb, var(--tc) 16%, var(--surface));stroke:var(--tc);stroke-width:2"/>
+            <text x="54" y="38" text-anchor="middle" class="d-text d-text--muted" style="font-size:20px">a₁</text>
+            <text x="54" y="89" text-anchor="middle" class="d-text" style="font-size:25px;font-weight:700">1</text>
+            <rect x="98" y="50" width="64" height="60" rx="10" style="fill:color-mix(in srgb, var(--tc) 16%, var(--surface));stroke:var(--tc);stroke-width:2"/>
+            <text x="130" y="38" text-anchor="middle" class="d-text d-text--muted" style="font-size:20px">a₂</text>
+            <text x="130" y="89" text-anchor="middle" class="d-text" style="font-size:25px;font-weight:700">3</text>
+            <rect x="174" y="50" width="64" height="60" rx="10" style="fill:color-mix(in srgb, var(--tc) 16%, var(--surface));stroke:var(--tc);stroke-width:2"/>
+            <text x="206" y="38" text-anchor="middle" class="d-text d-text--muted" style="font-size:20px">a₃</text>
+            <text x="206" y="89" text-anchor="middle" class="d-text" style="font-size:25px;font-weight:700">2</text>
+            <rect x="250" y="50" width="64" height="60" rx="10" style="fill:color-mix(in srgb, var(--tc) 16%, var(--surface));stroke:var(--tc);stroke-width:2"/>
+            <text x="282" y="38" text-anchor="middle" class="d-text d-text--muted" style="font-size:20px">a₄</text>
+            <text x="282" y="89" text-anchor="middle" class="d-text" style="font-size:25px;font-weight:700">−1</text>
+            <rect x="326" y="50" width="64" height="60" rx="10" style="fill:color-mix(in srgb, var(--tc) 16%, var(--surface));stroke:var(--tc);stroke-width:2"/>
+            <text x="358" y="38" text-anchor="middle" class="d-text d-text--muted" style="font-size:20px">a₅</text>
+            <text x="358" y="89" text-anchor="middle" class="d-text" style="font-size:25px;font-weight:700">−3</text>
+            <rect x="402" y="50" width="64" height="60" rx="10" style="fill:color-mix(in srgb, var(--tc) 16%, var(--surface));stroke:var(--tc);stroke-width:2"/>
+            <text x="434" y="38" text-anchor="middle" class="d-text d-text--muted" style="font-size:20px">a₆</text>
+            <text x="434" y="89" text-anchor="middle" class="d-text" style="font-size:25px;font-weight:700">−2</text>
+            <rect x="478" y="50" width="64" height="60" rx="10" style="fill:var(--surface);stroke:var(--line-strong);stroke-width:1.5;stroke-dasharray:6 4"/>
+            <text x="510" y="38" text-anchor="middle" class="d-text d-text--muted" style="font-size:20px">a₇</text>
+            <text x="510" y="89" text-anchor="middle" class="d-text" style="font-size:25px;font-weight:700;fill:var(--muted)">1</text>
+            <rect x="554" y="50" width="64" height="60" rx="10" style="fill:var(--surface);stroke:var(--line-strong);stroke-width:1.5;stroke-dasharray:6 4"/>
+            <text x="586" y="38" text-anchor="middle" class="d-text d-text--muted" style="font-size:20px">a₈</text>
+            <text x="586" y="89" text-anchor="middle" class="d-text" style="font-size:25px;font-weight:700;fill:var(--muted)">3</text>
+            <path d="M 22 124 L 22 134 L 466 134 L 466 124" class="d-line" style="stroke:var(--tc);stroke-width:2"/>
+            <text x="244" y="164" text-anchor="middle" class="d-text" style="font-size:24px;font-weight:700;fill:var(--tc)">one cycle: 6 terms</text>
+            <text x="548" y="164" text-anchor="middle" class="d-text d-text--muted" style="font-size:22px">start again</text>
+            <text x="320" y="216" text-anchor="middle" class="d-text" style="font-size:26px">20 = 3 × 6 + <tspan style="font-weight:700;fill:var(--t-algebra)">2</tspan>, so a₂₀ = a<tspan style="font-weight:700;fill:var(--t-algebra)">₂</tspan> = <tspan style="font-weight:700;fill:var(--good)">3</tspan></text>
+          </svg>
+          <figcaption>Terms 7 and 8 are 1 and 3 again: the start. Each term only needs the two before it, so from here everything repeats.</figcaption>
+        </figure>
+        <p>Name the terms a₁, a₂, a₃, …: a₁ is the first term, a₂ the second, and so on. The sequence repeats every 6 terms, and 20 = 3 × 6 + 2. So a₂₀ = a₂: the 20th number is <span class="answer">3</span>. When the start comes back, a remainder finds any term.</p>
+      </section>
+
+      <section data-section="idea">
+        <h2><span class="num">2</span> The idea</h2>
+        <div class="rule">When each term follows from the terms before it, write out terms until the start comes back. From then on the sequence repeats, and a remainder jumps far ahead.</div>
+        <p>Why? The rule only looks at the last two terms. So when the pair 1, 3 comes back, the same terms follow again, in the same order. Think of a ring of 6 terms that you walk around (lesson N3).</p>
+        <figure class="figure">
+          <svg viewBox="0 0 640 360" role="img" aria-label="The 6 terms 1, 3, 2, minus 1, minus 3, minus 2 on a ring, with arrows from each term to the next. Counting 20 terms makes 3 full turns of 6 and then 2 more, so term 20 lands on term 2, which is 3.">
+            <circle cx="178" cy="182" r="108" class="d-muted" style="stroke-dasharray:5 6"/>
+            <path d="M 214 80.2 A 108 108 0 0 1 248.2 99.9" class="d-line" style="stroke:var(--muted);stroke-width:2"/>
+            <path d="M 248.2 99.9 L 243.8 89.6 L 237.3 97.2 Z" style="fill:var(--muted)"/>
+            <path d="M 284.2 162.3 A 108 108 0 0 1 284.2 201.7" class="d-line" style="stroke:var(--muted);stroke-width:2"/>
+            <path d="M 284.2 201.7 L 290.9 192.8 L 281.1 191 Z" style="fill:var(--muted)"/>
+            <path d="M 248.2 264.1 A 108 108 0 0 1 214 283.8" class="d-line" style="stroke:var(--muted);stroke-width:2"/>
+            <path d="M 214 283.8 L 225.1 285.2 L 221.8 275.8 Z" style="fill:var(--muted)"/>
+            <path d="M 142 283.8 A 108 108 0 0 1 107.8 264.1" class="d-line" style="stroke:var(--muted);stroke-width:2"/>
+            <path d="M 107.8 264.1 L 112.2 274.4 L 118.7 266.8 Z" style="fill:var(--muted)"/>
+            <path d="M 71.8 201.7 A 108 108 0 0 1 71.8 162.3" class="d-line" style="stroke:var(--muted);stroke-width:2"/>
+            <path d="M 71.8 162.3 L 65.1 171.2 L 74.9 173 Z" style="fill:var(--muted)"/>
+            <path d="M 107.8 99.9 A 108 108 0 0 1 142 80.2" class="d-line" style="stroke:var(--muted);stroke-width:2"/>
+            <path d="M 142 80.2 L 130.9 78.8 L 134.2 88.2 Z" style="fill:var(--muted)"/>
+            <circle cx="178" cy="74" r="29" style="fill:var(--surface);stroke:var(--tc);stroke-width:2"/>
+            <text x="178" y="83" text-anchor="middle" class="d-text" style="font-size:25px;font-weight:700">1</text>
+            <text x="178" y="32" text-anchor="middle" class="d-text d-text--muted" style="font-size:22px">a₁</text>
+            <circle cx="271.5" cy="128" r="29" style="fill:color-mix(in srgb, var(--t-algebra) 22%, var(--surface));stroke:var(--t-algebra);stroke-width:3"/>
+            <text x="271.5" y="137" text-anchor="middle" class="d-text" style="font-size:25px;font-weight:700">3</text>
+            <text x="314.8" y="111" text-anchor="middle" class="d-text d-text--muted" style="font-size:22px">a₂</text>
+            <circle cx="271.5" cy="236" r="29" style="fill:var(--surface);stroke:var(--tc);stroke-width:2"/>
+            <text x="271.5" y="245" text-anchor="middle" class="d-text" style="font-size:25px;font-weight:700">2</text>
+            <text x="314.8" y="269" text-anchor="middle" class="d-text d-text--muted" style="font-size:22px">a₃</text>
+            <circle cx="178" cy="290" r="29" style="fill:var(--surface);stroke:var(--tc);stroke-width:2"/>
+            <text x="178" y="299" text-anchor="middle" class="d-text" style="font-size:25px;font-weight:700">−1</text>
+            <text x="178" y="348" text-anchor="middle" class="d-text d-text--muted" style="font-size:22px">a₄</text>
+            <circle cx="84.5" cy="236" r="29" style="fill:var(--surface);stroke:var(--tc);stroke-width:2"/>
+            <text x="84.5" y="245" text-anchor="middle" class="d-text" style="font-size:25px;font-weight:700">−3</text>
+            <text x="41.2" y="269" text-anchor="middle" class="d-text d-text--muted" style="font-size:22px">a₅</text>
+            <circle cx="84.5" cy="128" r="29" style="fill:var(--surface);stroke:var(--tc);stroke-width:2"/>
+            <text x="84.5" y="137" text-anchor="middle" class="d-text" style="font-size:25px;font-weight:700">−2</text>
+            <text x="41.2" y="111" text-anchor="middle" class="d-text d-text--muted" style="font-size:22px">a₆</text>
+            <text x="360" y="132" class="d-text" style="font-size:26px">Count 20 terms:</text>
+            <text x="360" y="172" class="d-text" style="font-size:26px">3 full turns = 18,</text>
+            <text x="360" y="212" class="d-text" style="font-size:26px">then <tspan style="font-weight:700;fill:var(--t-algebra)">2</tspan> more.</text>
+            <text x="360" y="266" class="d-text" style="font-size:26px">a₂₀ = a₂ = <tspan style="font-weight:700;fill:var(--good)">3</tspan></text>
+          </svg>
+          <figcaption>One cycle has 6 terms. Only the remainder after dividing by 6 matters.</figcaption>
+        </figure>
+        <p>A full cycle also helps with sums. Here <span class="math">1 + 3 + 2 − 1 − 3 − 2 = 0</span>, so every 6 terms add up to 0. The first 20 terms add up to the last 2 of them: a₁₉ + a₂₀ = 1 + 3 = 4.</p>
+
+        <h3>Systems: add equations that look alike</h3>
+        <p>Three equations: <span class="math">a + b = 9</span>, <span class="math">b + c = 12</span> and <span class="math">a + c = 11</span>. They look alike, so add them all.</p>
+        <figure class="figure">
+          <svg viewBox="0 0 640 300" role="img" aria-label="Three rows of blocks: a and b make 9, b and c make 12, a and c make 11. Together the rows hold every letter twice, so 2a plus 2b plus 2c is 32.">
+            <rect x="40" y="24" width="88" height="42" rx="8" style="fill:color-mix(in srgb, var(--t-counting) 22%, var(--surface));stroke:var(--t-counting);stroke-width:2"/>
+            <text x="84" y="53" text-anchor="middle" class="d-text" style="font-size:25px;font-weight:700;fill:var(--t-counting)">a</text>
+            <rect x="132" y="24" width="110" height="42" rx="8" style="fill:color-mix(in srgb, var(--t-algebra) 22%, var(--surface));stroke:var(--t-algebra);stroke-width:2"/>
+            <text x="187" y="53" text-anchor="middle" class="d-text" style="font-size:25px;font-weight:700;fill:var(--t-algebra)">b</text>
+            <text x="258" y="53" class="d-text" style="font-size:26px">= 9</text>
+            <rect x="40" y="82" width="110" height="42" rx="8" style="fill:color-mix(in srgb, var(--t-algebra) 22%, var(--surface));stroke:var(--t-algebra);stroke-width:2"/>
+            <text x="95" y="111" text-anchor="middle" class="d-text" style="font-size:25px;font-weight:700;fill:var(--t-algebra)">b</text>
+            <rect x="154" y="82" width="154" height="42" rx="8" style="fill:color-mix(in srgb, var(--t-geometry) 22%, var(--surface));stroke:var(--t-geometry);stroke-width:2"/>
+            <text x="231" y="111" text-anchor="middle" class="d-text" style="font-size:25px;font-weight:700;fill:var(--t-geometry)">c</text>
+            <text x="324" y="111" class="d-text" style="font-size:26px">= 12</text>
+            <rect x="40" y="140" width="88" height="42" rx="8" style="fill:color-mix(in srgb, var(--t-counting) 22%, var(--surface));stroke:var(--t-counting);stroke-width:2"/>
+            <text x="84" y="169" text-anchor="middle" class="d-text" style="font-size:25px;font-weight:700;fill:var(--t-counting)">a</text>
+            <rect x="132" y="140" width="154" height="42" rx="8" style="fill:color-mix(in srgb, var(--t-geometry) 22%, var(--surface));stroke:var(--t-geometry);stroke-width:2"/>
+            <text x="209" y="169" text-anchor="middle" class="d-text" style="font-size:25px;font-weight:700;fill:var(--t-geometry)">c</text>
+            <text x="302" y="169" class="d-text" style="font-size:26px">= 11</text>
+            <line x1="40" y1="206" x2="600" y2="206" class="d-muted"/>
+            <text x="40" y="244" class="d-text" style="font-size:25px">All three rows: every letter twice.</text>
+            <text x="40" y="282" class="d-text" style="font-size:25px;font-weight:700">2a + 2b + 2c = 9 + 12 + 11 = 32</text>
+          </svg>
+          <figcaption>Each letter is in exactly two of the rows. So the three rows together hold every letter twice.</figcaption>
+        </figure>
+        <p>So <span class="math">2a + 2b + 2c = 32</span>, and <span class="math">a + b + c = 16</span>. Now take away each equation: <span class="math">c = 16 − 9 = 7</span>, <span class="math">a = 16 − 12 = 4</span> and <span class="math">b = 16 − 11 = 5</span>. Lesson A6 has more tricks for systems like this.</p>
+
+        <h3>Polynomials: plug in a smart number</h3>
+        <p>A <dfn>polynomial</dfn> is a sum of powers of x, each with a number in front, like 2x³ − 5x + 4. The numbers in front are the <dfn>coefficients</dfn>. Two numbers save you from multiplying out:</p>
+        <ul>
+          <li><strong>x = 1</strong> turns every power of x into 1. So p(1) is the sum of the coefficients. Example: <span class="math">(x + 1)⁵</span> multiplied out has coefficients 1, 5, 10, 10, 5 and 1. They add up to <span class="math">(1 + 1)⁵ = 32</span>.</li>
+          <li><strong>x = 0</strong> turns every power of x into 0. So p(0) is the number without an x.</li>
+        </ul>
+      </section>
+
+      <section data-section="see">
+        <h2><span class="num">3</span> See it</h2>
+        <p>Press <em>Next term</em> until the start comes back. Then the terms of one cycle light up, and any term number works, even 2027. Try other start numbers: does the length of the cycle change? Then try the other rules.</p>
+        <div data-widget="seq-cycle" data-rule="minus" data-start="1,3" data-n="2027"></div>
+      </section>
+
+      <section data-section="core">
+        <h2><span class="num">4</span> Core example: the 2027 sequence</h2>
+        <p>A closing problem of our own, in three parts. Press <em>Next step</em>.</p>
+        <div class="stepper" data-widget="stepper">
+          <div class="step">
+            <p><strong>Question.</strong> A sequence starts with a₁ = 2. Each next term is 1 divided by (1 minus the term before), so a₂ = 1 ÷ (1 − a₁), and so on. (a) Find a₂, a₃ and a₄. (b) Find a₂₀₂₇. (c) Find the sum a₁ + a₂ + … + a₂₀₂₇.</p>
+          </div>
+          <div class="step">
+            <p><strong>Part (a).</strong> <span class="math">a₂ = 1 ÷ (1 − 2) = 1 ÷ (−1) = −1</span>. Then <span class="math">a₃ = 1 ÷ (1 − (−1)) = 1 ÷ 2 = 1/2</span>, and <span class="math">a₄ = 1 ÷ (1 − 1/2) = 1 ÷ 1/2 = 2</span>. Answers: <span class="answer">−1, 1/2 and 2</span>.</p>
+          </div>
+          <div class="step">
+            <p><strong>Part (b).</strong> a₄ = 2 = a₁, and each term only needs the one before it. So the sequence repeats every 3 terms: 2, −1, 1/2, 2, −1, 1/2, … Divide: <span class="math">2027 = 675 × 3 + 2</span>. So a₂₀₂₇ = a₂ = <span class="answer">−1</span>.</p>
+            <p>Final problems like to use the year. Find the cycle first; then only the remainder matters.</p>
+          </div>
+          <div class="step">
+            <p><strong>Part (c).</strong> One cycle adds up to <span class="math">2 − 1 + 1/2 = 3/2</span>. The first 2025 terms are 675 full cycles: <span class="math">675 × 3/2 = 2025/2</span>. The last two terms, a₂₀₂₆ = 2 and a₂₀₂₇ = −1, add 1 more. Sum: <span class="math">2025/2 + 1 = 2027/2</span>, so <span class="answer">2027/2 = 1013.5</span>.</p>
+          </div>
+          <div class="step">
+            <p><strong>Check on a small case.</strong> The first 5 terms: 2 − 1 + 1/2 + 2 − 1 = 5/2. The method gives one cycle, 3/2, plus a₄ + a₅ = 2 − 1 = 1. And 3/2 + 1 = 5/2: the same (lesson S4).</p>
+          </div>
+        </div>
+      </section>
+
+      <section data-section="check">
+        <h2><span class="num">5</span> Check yourself</h2>
+        <div class="quiz" data-widget="quiz">
+          <div class="q" data-answer="-4">
+            <p>1. A sequence starts with 4 and 1. Each next term is the last term minus the one before it. What is a₁₀₀?</p>
+            <div class="explain"><p>4, 1, −3, −4, −1, 3, and then 4, 1 again: a cycle of 6. And 100 = 16 × 6 + 4, so a₁₀₀ = a₄ = −4.</p></div>
+          </div>
+          <div class="q" data-choices="5|9" data-answer="9">
+            <p>2. A sequence repeats every 3 terms: 5, 7, 9, 5, 7, 9, … Is a₃₀ equal to 5 or 9?</p>
+            <div class="explain"><p>9. 30 = 10 × 3 + 0. A remainder of 0 means the last term of the cycle, a₃ = 9. The trap is to read 0 as the start.</p></div>
+          </div>
+          <div class="q" data-answer="8">
+            <p>3. x + y = 10, y + z = 14 and x + z = 12. What is z?</p>
+            <div class="explain"><p>Add all three: 2x + 2y + 2z = 36, so x + y + z = 18. Then z = 18 − (x + y) = 18 − 10 = 8.</p></div>
+          </div>
+          <div class="q" data-answer="1">
+            <p>4. You multiply out (2x − 1)⁴. What do its coefficients add up to?</p>
+            <div class="explain"><p>Plug in x = 1: (2 × 1 − 1)⁴ = 1⁴ = 1. Multiplying out gives 16x⁴ − 32x³ + 24x² − 8x + 1, and indeed 16 − 32 + 24 − 8 + 1 = 1.</p></div>
+          </div>
+          <div class="q" data-answer="-1/2">
+            <p>5. A sequence starts with a₁ = 3. Each next term is 1 ÷ (1 − the term before). What is a₂₀₂₇?</p>
+            <div class="explain"><p>3, then 1 ÷ (1 − 3) = −1/2, then 1 ÷ (3/2) = 2/3, then 1 ÷ (1/3) = 3 again. A cycle of 3, and 2027 = 675 × 3 + 2, so a₂₀₂₇ = a₂ = −1/2.</p></div>
+          </div>
+        </div>
+      </section>
+
+      <section data-section="practice">
+        <h2><span class="num">6</span> Practice on real problems</h2>
+        <p>Four algebra problems from the first round, answer only like part 2. Write out terms until you see the pattern, and add equations that look alike. Give each one at most 10 minutes. You met them before: solve them again, without looking back.</p>
+        <div data-widget="practice-list" data-filter="topic=algebra&amp;from=2009&amp;to=2016&amp;ids=R1-2012-A8,R1-2015-B1,R1-2009-B4,R1-2012-B4"></div>
+      </section>
+
+      <section data-section="recap">
+        <h2><span class="num">7</span> Recap</h2>
+        <p class="toolbox">Final-level algebra: write out terms until the start comes back, then use the remainder. Add equations that look alike. Plug in x = 1 for the sum of the coefficients.</p>
+        <ul>
+          <li>Each term follows from the ones before: when the first terms come back, the sequence repeats. A remainder finds any term, and full cycles give the sum.</li>
+          <li>Equations that look alike: add them all. Every letter then appears the same number of times.</li>
+          <li>Polynomials: x = 1 gives the sum of the coefficients, and x = 0 gives the number without an x.</li>
+        </ul>
+        <div class="callout callout--trap">
+          <p><strong>Traps.</strong> A remainder of 0 means the last term of the cycle, not the first. And check that the whole start comes back: if the rule uses two terms, two terms in a row must repeat.</p>
+        </div>
+      </section>
+
+      <div data-slot="end"></div>
+    </div>
+  </main>
+  <footer class="site-footer" data-shell="footer"></footer>
+</body>
+</html>

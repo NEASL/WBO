@@ -585,3 +585,11 @@ input:focus-visible, select:focus-visible, textarea:focus-visible { outline: non
 .rm-label { margin: 0; text-align: center; }
 .rm-never { fill: var(--surface); stroke: var(--bad); stroke-width: 2; stroke-dasharray: 5 4; }
 
+
+/* ---------- seq-cycle widget ---------- */
+.sc-terms { display: flex; flex-wrap: wrap; gap: 6px; margin: var(--s3) 0; padding: 0; list-style: none; }
+.sc-term { display: grid; justify-items: center; gap: 2px; min-width: 54px; margin: 0; padding: 6px 8px; border: 1px solid var(--line-strong); border-radius: 10px; background: var(--surface); font-variant-numeric: tabular-nums; }
+.sc-term small { color: var(--muted); font-size: 0.75rem; }
+.sc-term b { font-size: 1.05rem; }
+.sc-term.is-cycle { border-color: var(--tc, var(--accent)); background: color-mix(in srgb, var(--tc, var(--accent)) 14%, var(--surface)); }
+.sc-term.is-repeat { border-style: dashed; color: var(--muted); }
