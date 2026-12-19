@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>G7 Circles and triangles together · WOB prep</title>
+  <meta name="description" content="A circle inside a triangle: its centre is r from every side, the area is r times half the perimeter, and equal tangents give r = (a + b − c) ÷ 2 in a right triangle. Plus circles in corners and touching circles.">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <script src="../assets/js/theme.js"></script>
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <script type="module" src="../assets/js/pages/lesson.js"></script>
+</head>
+<body data-unit="G7">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header" data-shell="header"></header>
+  <main id="main" class="lesson" data-topic="geometry">
+    <div class="wrap narrow">
+
+      <section data-section="intro">
+        <p class="eyebrow"><a href="../topics.html#geometry">Geometry</a> · Lesson G7 · Level 3</p>
+        <h1>Circles and triangles together</h1>
+        <p class="lead">Goal: Handle touching circles and circles inside triangles and squares.</p>
+        <div data-slot="meta"></div>
+      </section>
+
+      <section data-section="toy">
+        <h2><span class="num">1</span> Toy example</h2>
+        <p>A coin lies flat inside a right triangle with sides 3 cm, 4 cm and 5 cm. It touches all three sides. Each square of the paper is 1 cm. What is the radius of the coin?</p>
+        <figure class="figure">
+          <svg viewBox="0 0 640 316" role="img" aria-label="A right triangle with sides 3, 4 and 5 on squared paper. A circle with its centre one square from both short sides touches all three sides. Dashed radii go to the three touching points.">
+            <line x1="70" y1="280" x2="70" y2="40" style="stroke:var(--line-strong);stroke-width:1"/>
+            <line x1="130" y1="280" x2="130" y2="40" style="stroke:var(--line-strong);stroke-width:1"/>
+            <line x1="190" y1="280" x2="190" y2="40" style="stroke:var(--line-strong);stroke-width:1"/>
+            <line x1="250" y1="280" x2="250" y2="40" style="stroke:var(--line-strong);stroke-width:1"/>
+            <line x1="70" y1="280" x2="250" y2="280" style="stroke:var(--line-strong);stroke-width:1"/>
+            <line x1="70" y1="220" x2="250" y2="220" style="stroke:var(--line-strong);stroke-width:1"/>
+            <line x1="70" y1="160" x2="250" y2="160" style="stroke:var(--line-strong);stroke-width:1"/>
+            <line x1="70" y1="100" x2="250" y2="100" style="stroke:var(--line-strong);stroke-width:1"/>
+            <line x1="70" y1="40" x2="250" y2="40" style="stroke:var(--line-strong);stroke-width:1"/>
+            <polygon points="70,280 250,280 70,40" style="fill:color-mix(in srgb, var(--tc) 12%, transparent);stroke:none"/>
+            <line x1="70" y1="280" x2="250" y2="280" class="d-line" style="stroke:var(--t-counting);stroke-width:3"/>
+            <line x1="250" y1="280" x2="70" y2="40" class="d-line" style="stroke:var(--t-geometry);stroke-width:3"/>
+            <line x1="70" y1="40" x2="70" y2="280" class="d-line" style="stroke:var(--t-algebra);stroke-width:3"/>
+            <circle cx="130" cy="220" r="60" style="fill:none;stroke:var(--t-number);stroke-width:3"/>
+            <line x1="130" y1="220" x2="130" y2="280" class="d-line" style="stroke:var(--t-number);stroke-width:2;stroke-dasharray:5 4"/>
+            <circle cx="130" cy="280" r="4.5" style="fill:var(--t-number)"/>
+            <line x1="130" y1="220" x2="70" y2="220" class="d-line" style="stroke:var(--t-number);stroke-width:2;stroke-dasharray:5 4"/>
+            <circle cx="70" cy="220" r="4.5" style="fill:var(--t-number)"/>
+            <line x1="130" y1="220" x2="178" y2="184" class="d-line" style="stroke:var(--t-number);stroke-width:2;stroke-dasharray:5 4"/>
+            <circle cx="178" cy="184" r="4.5" style="fill:var(--t-number)"/>
+            <circle cx="130" cy="220" r="4.5" style="fill:var(--ink)"/>
+            <path d="M 83 280 L 83 267 L 70 267" class="d-line" style="stroke:var(--muted);stroke-width:1.5"/>
+            <text x="160" y="308" text-anchor="middle" class="d-text" style="font-size:20px;font-weight:700;fill:var(--t-counting)">3</text>
+            <text x="58" y="167" text-anchor="end" class="d-text" style="font-size:20px;font-weight:700;fill:var(--t-algebra)">4</text>
+            <text x="174" y="150" text-anchor="start" class="d-text" style="font-size:20px;font-weight:700;fill:var(--t-geometry)">5</text>
+            <text x="140" y="206" class="d-text" style="font-size:19px;font-weight:700;fill:var(--t-number);paint-order:stroke;stroke:var(--surface);stroke-width:5px;stroke-linejoin:round">r</text>
+            <text x="330" y="110" class="d-text" style="font-size:21px">The centre is 1 square</text>
+            <text x="330" y="140" class="d-text" style="font-size:21px">from both short sides.</text>
+            <text x="330" y="190" class="d-text" style="font-size:21px">The coin also touches</text>
+            <text x="330" y="220" class="d-text" style="font-size:21px">the long side.</text>
+          </svg>
+          <figcaption>Each dashed radius meets its side at a right angle. All three are equally long.</figcaption>
+        </figure>
+        <p>The radius is <span class="answer">1 cm</span>. The centre of a circle inside a triangle is the same distance r from all three sides.</p>
+      </section>
+
+      <section data-section="idea">
+        <h2><span class="num">2</span> The idea</h2>
+        <div class="rule">A circle inside a triangle touches each side at a right angle, so its centre is r from every side. Cut the triangle from the centre into three parts: area = r × half the perimeter.</div>
+        <p>Why? Draw the radius to each touching point. It meets the side at 90° (lesson G5), so it is the height of a small triangle on that side. The three small triangles have heights r and bases a, b and c.</p>
+        <figure class="figure">
+          <svg viewBox="0 0 640 296" role="img" aria-label="Left: the 3, 4, 5 triangle cut from the centre into three triangles with areas 1.5, 2 and 2.5, which add up to 6. Right: the same triangle with the equal pieces from each corner marked: 1 and 1, 2 and 2, 3 and 3.">
+            <polygon points="60,250 204,250 60,58" style="fill:color-mix(in srgb, var(--tc) 12%, transparent);stroke:none"/>
+            <polygon points="108,202 60,250 204,250" style="fill:color-mix(in srgb, var(--t-counting) 28%, transparent);stroke:var(--t-counting);stroke-width:1.5"/>
+            <polygon points="108,202 204,250 60,58" style="fill:color-mix(in srgb, var(--t-geometry) 28%, transparent);stroke:var(--t-geometry);stroke-width:1.5"/>
+            <polygon points="108,202 60,58 60,250" style="fill:color-mix(in srgb, var(--t-algebra) 28%, transparent);stroke:var(--t-algebra);stroke-width:1.5"/>
+            <line x1="60" y1="250" x2="204" y2="250" class="d-line" style="stroke:var(--t-counting);stroke-width:3"/>
+            <line x1="204" y1="250" x2="60" y2="58" class="d-line" style="stroke:var(--t-geometry);stroke-width:3"/>
+            <line x1="60" y1="58" x2="60" y2="250" class="d-line" style="stroke:var(--t-algebra);stroke-width:3"/>
+            <circle cx="108" cy="202" r="48" style="fill:none;stroke:var(--t-number);stroke-width:3"/>
+            <line x1="108" y1="202" x2="108" y2="250" class="d-line" style="stroke:var(--t-number);stroke-width:2;stroke-dasharray:5 4"/>
+            <circle cx="108" cy="250" r="4.5" style="fill:var(--t-number)"/>
+            <line x1="108" y1="202" x2="60" y2="202" class="d-line" style="stroke:var(--t-number);stroke-width:2;stroke-dasharray:5 4"/>
+            <circle cx="60" cy="202" r="4.5" style="fill:var(--t-number)"/>
+            <line x1="108" y1="202" x2="146.4" y2="173.2" class="d-line" style="stroke:var(--t-number);stroke-width:2;stroke-dasharray:5 4"/>
+            <circle cx="146.4" cy="173.2" r="4.5" style="fill:var(--t-number)"/>
+            <circle cx="108" cy="202" r="4.5" style="fill:var(--ink)"/>
+            <path d="M 73 250 L 73 237 L 60 237" class="d-line" style="stroke:var(--muted);stroke-width:1.5"/>
+            <text x="132" y="278" text-anchor="middle" class="d-text" style="font-size:19px;font-weight:700;fill:var(--t-counting)">3</text>
+            <text x="48" y="161" text-anchor="end" class="d-text" style="font-size:19px;font-weight:700;fill:var(--t-algebra)">4</text>
+            <text x="146" y="144" text-anchor="start" class="d-text" style="font-size:19px;font-weight:700;fill:var(--t-geometry)">5</text>
+            <polygon points="380,250 524,250 380,58" style="fill:color-mix(in srgb, var(--tc) 12%, transparent);stroke:none"/>
+            <line x1="380" y1="250" x2="524" y2="250" class="d-line" style="stroke:var(--t-counting);stroke-width:3"/>
+            <line x1="524" y1="250" x2="380" y2="58" class="d-line" style="stroke:var(--t-geometry);stroke-width:3"/>
+            <line x1="380" y1="58" x2="380" y2="250" class="d-line" style="stroke:var(--t-algebra);stroke-width:3"/>
+            <line x1="380" y1="250" x2="428" y2="250" class="d-line" style="stroke:var(--muted);stroke-width:8;opacity:0.5;stroke-linecap:butt"/>
+            <line x1="380" y1="250" x2="380" y2="202" class="d-line" style="stroke:var(--muted);stroke-width:8;opacity:0.5;stroke-linecap:butt"/>
+            <line x1="428" y1="250" x2="524" y2="250" class="d-line" style="stroke:var(--t-counting);stroke-width:8;opacity:0.5;stroke-linecap:butt"/>
+            <line x1="466.4" y1="173.2" x2="524" y2="250" class="d-line" style="stroke:var(--t-counting);stroke-width:8;opacity:0.5;stroke-linecap:butt"/>
+            <line x1="380" y1="202" x2="380" y2="58" class="d-line" style="stroke:var(--t-algebra);stroke-width:8;opacity:0.5;stroke-linecap:butt"/>
+            <line x1="466.4" y1="173.2" x2="380" y2="58" class="d-line" style="stroke:var(--t-algebra);stroke-width:8;opacity:0.5;stroke-linecap:butt"/>
+            <circle cx="428" cy="202" r="48" style="fill:none;stroke:var(--t-number);stroke-width:3"/>
+            <line x1="428" y1="202" x2="428" y2="250" class="d-line" style="stroke:var(--t-number);stroke-width:2;stroke-dasharray:5 4"/>
+            <circle cx="428" cy="250" r="4.5" style="fill:var(--t-number)"/>
+            <line x1="428" y1="202" x2="380" y2="202" class="d-line" style="stroke:var(--t-number);stroke-width:2;stroke-dasharray:5 4"/>
+            <circle cx="380" cy="202" r="4.5" style="fill:var(--t-number)"/>
+            <line x1="428" y1="202" x2="466.4" y2="173.2" class="d-line" style="stroke:var(--t-number);stroke-width:2;stroke-dasharray:5 4"/>
+            <circle cx="466.4" cy="173.2" r="4.5" style="fill:var(--t-number)"/>
+            <circle cx="428" cy="202" r="4.5" style="fill:var(--ink)"/>
+            <path d="M 393 250 L 393 237 L 380 237" class="d-line" style="stroke:var(--muted);stroke-width:1.5"/>
+            <text x="452" y="278" text-anchor="middle" class="d-text" style="font-size:19px;font-weight:700;fill:var(--t-counting)">3</text>
+            <text x="368" y="161" text-anchor="end" class="d-text" style="font-size:19px;font-weight:700;fill:var(--t-algebra)">4</text>
+            <text x="466" y="144" text-anchor="start" class="d-text" style="font-size:19px;font-weight:700;fill:var(--t-geometry)">5</text>
+            <text x="124" y="241" text-anchor="middle" class="d-text" style="font-size:17px;font-weight:700;fill:var(--t-counting);paint-order:stroke;stroke:var(--surface);stroke-width:5px;stroke-linejoin:round">1.5</text>
+            <text x="124" y="177" text-anchor="middle" class="d-text" style="font-size:17px;font-weight:700;fill:var(--t-geometry);paint-order:stroke;stroke:var(--surface);stroke-width:5px;stroke-linejoin:round">2.5</text>
+            <text x="76" y="177" text-anchor="middle" class="d-text" style="font-size:17px;font-weight:700;fill:var(--t-algebra);paint-order:stroke;stroke:var(--surface);stroke-width:5px;stroke-linejoin:round">2</text>
+            <text x="60" y="26" class="d-text" style="font-size:19px">1.5 + 2 + 2.5 = 6</text>
+            <text x="476" y="238" text-anchor="middle" class="d-text" style="font-size:17px;font-weight:700;fill:var(--t-counting);paint-order:stroke;stroke:var(--surface);stroke-width:5px;stroke-linejoin:round">2</text>
+            <text x="392" y="136" class="d-text" style="font-size:17px;font-weight:700;fill:var(--t-algebra);paint-order:stroke;stroke:var(--surface);stroke-width:5px;stroke-linejoin:round">3</text>
+            <text x="511" y="206" text-anchor="start" class="d-text" style="font-size:17px;font-weight:700;fill:var(--t-counting);paint-order:stroke;stroke:var(--surface);stroke-width:5px;stroke-linejoin:round">2</text>
+            <text x="439" y="110" text-anchor="start" class="d-text" style="font-size:17px;font-weight:700;fill:var(--t-algebra);paint-order:stroke;stroke:var(--surface);stroke-width:5px;stroke-linejoin:round">3</text>
+            <text x="380" y="26" class="d-text" style="font-size:19px">pieces: 1 + 2, 1 + 3, 2 + 3</text>
+          </svg>
+          <figcaption>Left: the three parts. Right: from each corner, the two pieces to the touching points are equally long.</figcaption>
+        </figure>
+        <p>So area = r × a ÷ 2 + r × b ÷ 2 + r × c ÷ 2 = <span class="math">r × (a + b + c) ÷ 2</span>. For the 3, 4, 5 triangle: 6 = r × 6, so r = 1.</p>
+
+        <h3>Equal tangents: the right-triangle shortcut</h3>
+        <p>From one corner, the two touching points are equally far away. Why? Both pieces are legs of right triangles with the same long side (from the corner to the centre) and the same short side r. So Pythagoras makes them equal.</p>
+        <p>In a right triangle, the square corner has pieces of length r. So a = r + x, b = r + y and c = x + y. Take c away from a + b: <span class="math">r = (a + b − c) ÷ 2</span>. For 3, 4, 5: (3 + 4 − 5) ÷ 2 = 1.</p>
+
+        <h3>Corners and touching circles</h3>
+        <p>A circle in the corner of a square touches two sides, so its centre is at (r, r), and r√2 from the corner. Two touching circles have their centres r₁ + r₂ apart (lesson P4). Put these together with Pythagoras.</p>
+        <figure class="figure">
+          <svg viewBox="0 0 640 236" role="img" aria-label="A square box of 4 by 4 with a coin of radius 1 in each corner. A small coin in the middle touches all four. The centres (1, 1) and (2, 2) are the square root of 2 apart, so the small radius is the square root of 2 minus 1.">
+            <rect x="40" y="24" width="184" height="184" class="d-box" style="stroke-width:2.5;stroke:var(--ink)"/>
+            <circle cx="86" cy="70" r="46" class="d-soft"/>
+            <circle cx="178" cy="70" r="46" class="d-soft"/>
+            <circle cx="86" cy="162" r="46" class="d-soft"/>
+            <circle cx="178" cy="162" r="46" class="d-soft"/>
+            <circle cx="132" cy="116" r="19.1" style="fill:color-mix(in srgb, var(--t-number) 35%, transparent);stroke:var(--t-number);stroke-width:2.5"/>
+            <line x1="86" y1="162" x2="132" y2="162" class="d-line" style="stroke:var(--muted);stroke-width:2;stroke-dasharray:5 4"/>
+            <line x1="132" y1="162" x2="132" y2="116" class="d-line" style="stroke:var(--muted);stroke-width:2;stroke-dasharray:5 4"/>
+            <line x1="86" y1="162" x2="132" y2="116" class="d-line" style="stroke:var(--t-geometry);stroke-width:3"/>
+            <circle cx="86" cy="162" r="4.5" style="fill:var(--ink)"/>
+            <circle cx="132" cy="116" r="4.5" style="fill:var(--ink)"/>
+            <text x="280" y="52" class="d-text" style="font-size:20px">Box 4 × 4, corner coins r = 1.</text>
+            <text x="280" y="88" class="d-text" style="font-size:20px">Centres (1, 1) and (2, 2):</text>
+            <text x="280" y="118" class="d-text" style="font-size:20px"><tspan style="font-weight:700;fill:var(--t-geometry)">√(1² + 1²) = √2</tspan> apart.</text>
+            <text x="280" y="160" class="d-text" style="font-size:20px">Touching: 1 + r = √2,</text>
+            <text x="280" y="192" class="d-text" style="font-size:20px">so <tspan style="font-weight:700;fill:var(--t-number)">r = √2 − 1 ≈ 0.41</tspan>.</text>
+          </svg>
+          <figcaption>Join the centres: the right triangle has legs 1 and 1, so the centres are √2 apart.</figcaption>
+        </figure>
+      </section>
+
+      <section data-section="see">
+        <h2><span class="num">3</span> See it</h2>
+        <p>Change the two legs. The circle always touches all three sides, and its centre stays at (r, r). Press <em>Cut into 3 triangles</em> and <em>Equal tangents</em>. Look for legs that give a whole-number radius, like 5 and 12.</p>
+        <div data-widget="in-circle" data-a="3" data-b="4" data-max="15"></div>
+      </section>
+
+      <section data-section="core">
+        <h2><span class="num">4</span> Core example: the 13, 14, 15 triangle</h2>
+        <div class="stepper" data-widget="stepper">
+          <div class="step">
+            <p><strong>Question.</strong> A triangle has sides 13, 14 and 15. A circle inside it touches all three sides. What is its radius?</p>
+          </div>
+          <div class="step">
+            <p><strong>You need the area.</strong> Draw the height h onto the side 14. It cuts 14 into two parts, x and 14 − x. Pythagoras on both sides: <span class="math">h² = 13² − x²</span> and <span class="math">h² = 15² − (14 − x)²</span>.</p>
+          </div>
+          <div class="step">
+            <p><strong>Find the height.</strong> So <span class="math">169 − x² = 225 − (196 − 28x + x²)</span>. The x² cancels: <span class="math">169 = 29 + 28x</span>, so x = 5. Then <span class="math">h² = 169 − 25 = 144</span> and h = 12.</p>
+            <figure class="figure">
+              <svg viewBox="0 0 640 336" role="img" aria-label="The triangle with sides 13, 14 and 15. The height 12 cuts the side 14 into 5 and 9: a 5, 12, 13 triangle and a 9, 12, 15 triangle.">
+                <polygon points="60,300 368,300 170,36" class="d-soft"/>
+                <line x1="170" y1="36" x2="170" y2="300" class="d-line" style="stroke:var(--t-algebra);stroke-width:2.5;stroke-dasharray:6 4"/>
+                <path d="M 182 300 L 182 288 L 170 288" class="d-line" style="stroke:var(--muted);stroke-width:1.5"/>
+                <text x="103" y="168" text-anchor="end" class="d-text" style="font-size:21px;font-weight:700">13</text>
+                <text x="281" y="168" class="d-text" style="font-size:21px;font-weight:700">15</text>
+                <text x="180" y="188" class="d-text" style="font-size:21px;font-weight:700;fill:var(--t-algebra)">h = 12</text>
+                <text x="115" y="328" text-anchor="middle" class="d-text" style="font-size:21px;font-weight:700;fill:var(--t-counting)">5</text>
+                <text x="269" y="328" text-anchor="middle" class="d-text" style="font-size:21px;font-weight:700;fill:var(--t-counting)">9</text>
+                <text x="392" y="200" class="d-text" style="font-size:20px">5, 12, 13 and</text>
+                <text x="392" y="230" class="d-text" style="font-size:20px">9, 12, 15:</text>
+                <text x="392" y="260" class="d-text" style="font-size:20px">two right triangles</text>
+              </svg>
+            </figure>
+          </div>
+          <div class="step">
+            <p><strong>Area and half the perimeter.</strong> Area = 14 × 12 ÷ 2 = 84. Half the perimeter: <span class="math">s = (13 + 14 + 15) ÷ 2 = 21</span>.</p>
+          </div>
+          <div class="step">
+            <p><strong>The radius.</strong> r = area ÷ s = 84 ÷ 21 = <span class="answer">4</span>. Check with the three parts: 4 × 13 ÷ 2 + 4 × 14 ÷ 2 + 4 × 15 ÷ 2 = <span class="math">26 + 28 + 30 = 84</span>.</p>
+          </div>
+        </div>
+      </section>
+
+      <section data-section="check">
+        <h2><span class="num">5</span> Check yourself</h2>
+        <div class="quiz" data-widget="quiz">
+          <div class="q" data-answer="2">
+            <p>1. A right triangle has sides 5, 12 and 13. What is the radius of the circle inside it?</p>
+            <div class="explain"><p>r = (5 + 12 − 13) ÷ 2 = 2. Check: area 30, half the perimeter 15, and 30 ÷ 15 = 2.</p></div>
+          </div>
+          <div class="q" data-answer="3">
+            <p>2. A triangle has area 60, and its sides add up to 40. What is the radius of the circle inside it?</p>
+            <div class="explain"><p>Half the perimeter is 20, so r = 60 ÷ 20 = 3. (The 8, 15, 17 triangle is one example.)</p></div>
+          </div>
+          <div class="q" data-choices="3|3√2|6" data-answer="3√2">
+            <p>3. A circle with radius 3 sits in the corner of a square and touches two sides. How far is its centre from the corner?</p>
+            <div class="explain"><p>The centre is at (3, 3). Pythagoras: √(3² + 3²) = √18 = 3√2, about 4.24.</p></div>
+          </div>
+          <div class="q" data-choices="1|2" data-answer="2">
+            <p>4. A triangle has sides 6, 8 and 10, and area 24. Is the radius of the circle inside it 24 ÷ 24 = 1, or 24 ÷ 12 = 2?</p>
+            <div class="explain"><p>2. Divide by half the perimeter, not the whole perimeter: 24 ÷ 12 = 2. Check: (6 + 8 − 10) ÷ 2 = 2.</p></div>
+          </div>
+          <div class="q" data-choices="3√2 − 3|1.5|3" data-answer="3√2 − 3">
+            <p>5. Four coins with radius 3 lie in a square box with side 12, one in each corner. A fifth coin in the middle touches all four. What is its radius?</p>
+            <div class="explain"><p>This is the box of the lesson, 3 times as big. So r = 3 × (√2 − 1) = 3√2 − 3, about 1.24.</p></div>
+          </div>
+        </div>
+      </section>
+
+      <section data-section="practice">
+        <h2><span class="num">6</span> Practice on real problems</h2>
+        <p>Four problems with circles in triangles, squares and arches. Draw the radii to the touching points first, then look for a right triangle. Give each one at most 6 minutes.</p>
+        <div data-widget="practice-list" data-filter="from=2009&amp;to=2016&amp;ids=R1-2016-A4,R1-2012-B2,R1-2010-B3,R1-2011-B4"></div>
+      </section>
+
+      <section data-section="recap">
+        <h2><span class="num">7</span> Recap</h2>
+        <p class="toolbox">Circle in a triangle: area = r × half the perimeter, and in a right triangle r = (a + b − c) ÷ 2. Corner circle: centre (r, r). Touching circles: r₁ + r₂.</p>
+        <ul>
+          <li>Draw the radius to every touching point: it meets the side at 90°. Then cut the triangle into three triangles of height r.</li>
+          <li>From one corner, the two touching points are equally far away. In a right triangle this gives r = (a + b − c) ÷ 2.</li>
+          <li>A circle in a corner of a square has its centre at (r, r), r√2 from the corner. Touching circles: join the centres, r₁ + r₂ apart, then use Pythagoras.</li>
+        </ul>
+        <div class="callout callout--trap">
+          <p><strong>Traps.</strong> Divide the area by half the perimeter, not by the whole perimeter. And a corner circle has its centre r√2 from the corner, not r.</p>
+        </div>
+      </section>
+
+      <div data-slot="end"></div>
+    </div>
+  </main>
+  <footer class="site-footer" data-shell="footer"></footer>
+</body>
+</html>

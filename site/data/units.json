@@ -464,9 +464,9 @@
           "note": "choose a geometry topic"
         }
       ],
-      "status": "planned",
-      "file": null,
-      "toolbox": null
+      "status": "ready",
+      "file": "lessons/geometry-7-circles-triangles.html",
+      "toolbox": "Circle in a triangle: area = r × half the perimeter, and in a right triangle r = (a + b − c) ÷ 2. Corner circle: centre (r, r). Touching circles: r₁ + r₂."
     },
     {
       "id": "N1",
