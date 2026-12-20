@@ -1,15 +1,17 @@
 // Time plan: a sample paper on a time line. Choose when to skip: never, or after a few stuck minutes.
-// First pass in order: a problem that needs more than the limit is left after that many minutes. Second pass: the
+// First pass in order: a problem that needs more than the limit is left after that many minutes. If some minutes end
+// in ? (A5:12?), those problems are the stuck ones (no plan): only they are skipped, however long the others are. Second pass: the
 // skipped problems, least time left first; coming back costs 1 minute of reading again. The last minute is kept
 // for guesses: each empty A-answer is worth 2 × 1/5 = 0.4 points on average. The minutes are made up, to show the idea.
 // Markup: <div data-widget="time-plan" data-paper="A1:2,A2:3,B1:6" data-minutes="60" data-skips="0,3,5,8"></div>
-//   (the minutes each problem would take you; A = 2 points, B = 5 points; 0 in data-skips means "never skip")
+//   (the minutes each problem would take you, ? = no plan; A = 2 points, B = 5 points; 0 in data-skips means "never skip")
 const COL = { A: 'var(--t-counting)', B: 'var(--t-algebra)' };
 
 export default function mount(el, { h, svg }) {
   const paper = (el.dataset.paper || 'A1:2,A2:3,A3:2,A4:4,A5:12,A6:3,A7:5,A8:20,B1:6,B2:7,B3:25,B4:9').split(',').map((x) => {
-    const [name, m] = x.split(':'); return { name: name.trim(), need: Math.max(1, Number(m) || 1), pts: name.trim()[0] === 'B' ? 5 : 2 };
+    const [name, m = ''] = x.split(':'); return { name: name.trim(), need: Math.max(1, parseInt(m, 10) || 1), pts: name.trim()[0] === 'B' ? 5 : 2, stuck: m.trim().endsWith('?') };
   });
+  const stuck = paper.filter((p) => p.stuck).map((p) => p.name); // when some are marked, only those are skipped
   const total = Math.min(120, Math.max(10, Number(el.dataset.minutes) || 60));
   const skips = (el.dataset.skips || '0,2,3,5,8').split(',').map(Number).filter((v) => Number.isFinite(v) && v >= 0);
   let skip = skips[0] || 0;
@@ -29,7 +31,7 @@ export default function mount(el, { h, svg }) {
     const end = total - 1; let t = 0; const slices = []; const left = []; const solved = new Map();
     paper.forEach((p) => {
       if (t >= end) return;
-      const use = Math.min(skip && p.need > skip ? skip : p.need, end - t);
+      const use = Math.min(skip && p.need > skip && (!stuck.length || p.stuck) ? skip : p.need, end - t);
       slices.push({ p, t, use, pass: 1, done: use === p.need }); t += use;
       if (use === p.need) solved.set(p.name, 1); else if (skip) left.push({ p, rest: p.need - use + 1 });
     });
@@ -70,7 +72,7 @@ export default function mount(el, { h, svg }) {
     }));
     const missed = paper.filter((p) => !solved.has(p.name)).map((p) => p.name);
     note.textContent = skip
-      ? `Pass 1 gives every problem a first look and ends at minute ${firstEnd}. Pass 2 takes the skipped ones with the least time left first (+1 minute to read again). Not solved: ${missed.join(', ') || 'none'}.`
+      ? `${stuck.length ? `You skip only the problems without a plan (${stuck.join(', ')}). ` : ''}Pass 1 gives every problem a first look and ends at minute ${firstEnd}. Pass 2 takes the skipped ones with the least time left first (+1 minute to read again). Not solved: ${missed.join(', ') || 'none'}.`
       : `In order, without skipping, the slow problems eat the clock. Not solved: ${missed.join(', ')}. Now press "Skip after 3 min".`;
     pic.setAttribute('aria-label', `A time line of ${total} minutes. ${solved.size} problems solved, ${pts} points.`);
   }
