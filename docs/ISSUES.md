@@ -15,6 +15,11 @@ None.
 
 ## Fixed
 
+### I-008 · fixed 20 Dec 2026 · The quiz marked "67,600" wrong
+Problem: the quiz read every comma as a decimal comma. So 67,600 became 67.6, and a right answer showed "Not yet" (C1, N2, S5, A4 have answers of 4 or more digits).
+Fix: `quiz.js` also reads a comma before groups of 3 digits as a thousands separator (67,600 = 67600); 0,5 still means 0.5.
+Remember: test typed answers in every form a learner may use: 67,600, 67 600, 0,5 and 1/2.
+
 ### I-007 · fixed 14 Dec 2026 · The phone menu closed as soon as it opened
 Problem: tapping the menu icon opened the menu, and the "tap outside closes it" rule closed it again: the icon was redrawn during the tap, so the tap looked like it came from outside.
 Fix: the outside check uses `e.composedPath()` (fixed when the tap starts), and icons inside buttons ignore taps (`pointer-events: none`).

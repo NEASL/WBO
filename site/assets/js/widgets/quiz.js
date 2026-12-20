@@ -5,6 +5,7 @@
 //     <div class="q" data-choices="12|6" data-answer="6"> ... </div>
 //   </div>
 // data-answer may list several accepted answers: "1/3|0.333". Numbers and fractions are compared by value.
+// A typed comma counts as a decimal comma (0,5), and in 67,600 also as a thousands separator.
 
 function norm(s) {
   return String(s).trim().toLowerCase()
@@ -17,14 +18,18 @@ function value(s) {
   if (m && Number(m[2]) !== 0) return Number(m[1]) / Number(m[2]);
   return null;
 }
+function readings(s) { // 67,600 is 67600 or 67.6: try both
+  const t = String(s).trim().replace(/−/g, '-').replace(/\s+/g, '');
+  return /^-?[1-9]\d{0,2}(,\d{3})+$/.test(t) ? [norm(t), t.replace(/,/g, '')] : [norm(t)];
+}
 export function isRight(given, accepted) {
-  const g = norm(given);
-  if (!g) return false;
-  return accepted.split('|').some((a) => {
+  const gs = readings(given);
+  if (!gs[0]) return false;
+  return accepted.split('|').some((a) => gs.some((g) => {
     if (norm(a) === g) return true;
     const va = value(a); const vg = value(g);
     return va !== null && vg !== null && Math.abs(va - vg) < 1e-9;
-  });
+  }));
 }
 
 export default function mount(el, { h }) {
