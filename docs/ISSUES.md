@@ -15,6 +15,11 @@ None.
 
 ## Fixed
 
+### I-009 · fixed 20 Dec 2026 · Typed answers: units, simplest forms, and a phone keyboard without − or /
+Problem: the quiz said "Not yet" to 12 m, 5th and .625, but "Right!" to 6/8 where S4 asks for the simplest form. On a phone, the number pad has no − or /, so −4 (P5) or 1/8 (S4) could not be typed. The flash cards read 1,287 as 1.287.
+Fix: `quiz.js` ignores a unit or ending, has `data-strict`, and shows the number pad only for plain answers; `answer-check.js` always shows the full keyboard; `flash-cards.js` reads 1,287 as 1287.
+Remember: `inputmode="decimal"` gives digits and one separator only. Use it only when the answer is a plain number.
+
 ### I-008 · fixed 20 Dec 2026 · The quiz marked "67,600" wrong
 Problem: the quiz read every comma as a decimal comma. So 67,600 became 67.6, and a right answer showed "Not yet" (C1, N2, S5, A4 have answers of 4 or more digits).
 Fix: `quiz.js` also reads a comma before groups of 3 digits as a thousands separator (67,600 = 67600); 0,5 still means 0.5.

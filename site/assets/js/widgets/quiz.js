@@ -5,7 +5,8 @@
 //     <div class="q" data-choices="12|6" data-answer="6"> ... </div>
 //   </div>
 // data-answer may list several accepted answers: "1/3|0.333". Numbers and fractions are compared by value.
-// A typed comma counts as a decimal comma (0,5), and in 67,600 also as a thousands separator.
+// A typed answer may have a unit or an ending (12 m, 5th, €50, .625), and 67,600 may use a thousands comma.
+// data-strict: only the listed forms count, not other forms of the same value (for "write it in its simplest form").
 
 function norm(s) {
   return String(s).trim().toLowerCase()
@@ -13,20 +14,24 @@ function norm(s) {
 }
 function value(s) {
   const t = norm(s);
-  if (/^-?\d+(\.\d+)?$/.test(t)) return Number(t);
+  if (/^-?(\d+(\.\d+)?|\.\d+)$/.test(t)) return Number(t);
   const m = /^(-?\d+)\/(\d+)$/.exec(t);
   if (m && Number(m[2]) !== 0) return Number(m[1]) / Number(m[2]);
   return null;
 }
-function readings(s) { // 67,600 is 67600 or 67.6: try both
-  const t = String(s).trim().replace(/−/g, '-').replace(/\s+/g, '');
-  return /^-?[1-9]\d{0,2}(,\d{3})+$/.test(t) ? [norm(t), t.replace(/,/g, '')] : [norm(t)];
+function readings(s) { // the answer as typed, its number without a unit, and 67,600 as 67600
+  const t = String(s).trim().toLowerCase().replace(/−/g, '-').replace(/\s+/g, '');
+  const num = (/^€?(-?[\d.,/]*\d)(?:[a-z°²³'’]{1,8}\.?)?$/.exec(t) || [])[1] || t;
+  const out = [norm(t), norm(num)];
+  if (/^-?[1-9]\d{0,2}(,\d{3})+$/.test(num)) out.push(num.replace(/,/g, ''));
+  return out;
 }
-export function isRight(given, accepted) {
-  const gs = readings(given);
+export function isRight(given, accepted, strict = false) {
+  const gs = strict ? [norm(given)] : readings(given);
   if (!gs[0]) return false;
   return accepted.split('|').some((a) => gs.some((g) => {
     if (norm(a) === g) return true;
+    if (strict) return false;
     const va = value(a); const vg = value(g);
     return va !== null && vg !== null && Math.abs(va - vg) < 1e-9;
   }));
@@ -43,6 +48,7 @@ export default function mount(el, { h }) {
 
   qs.forEach((q, i) => {
     const accepted = q.dataset.answer || '';
+    const strict = q.hasAttribute('data-strict');
     const explain = q.querySelector('.explain');
     if (explain) explain.hidden = true;
     const feedback = h('p', { class: 'q__feedback', 'aria-live': 'polite' });
@@ -61,15 +67,17 @@ export default function mount(el, { h }) {
         const b = h('button', { type: 'button', class: 'btn btn--small', 'aria-pressed': 'false' }, c);
         b.addEventListener('click', () => {
           buttons.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
-          finish(isRight(c, accepted), c);
+          finish(isRight(c, accepted, strict), c);
         });
         return b;
       });
       answerBox.append(...buttons, reveal);
     } else {
-      const input = h('input', { type: 'text', inputmode: 'decimal', autocomplete: 'off', 'aria-label': `Answer to question ${i + 1}`, placeholder: 'Your answer' });
+      // A phone's number pad has no minus sign and no slash: show it only for plain answers like 12 or 0.5.
+      const pad = /^\d+(\.\d+)?$/.test(norm(accepted.split('|')[0])) ? 'decimal' : 'text';
+      const input = h('input', { type: 'text', inputmode: pad, autocomplete: 'off', 'aria-label': `Answer to question ${i + 1}`, placeholder: 'Your answer' });
       const check = h('button', { type: 'button', class: 'btn btn--small' }, 'Check');
-      const run = () => finish(isRight(input.value, accepted), input.value.trim());
+      const run = () => finish(isRight(input.value, accepted, strict), input.value.trim());
       check.addEventListener('click', run);
       input.addEventListener('keydown', (e) => { if (e.key === 'Enter') run(); });
       answerBox.append(input, check, reveal);

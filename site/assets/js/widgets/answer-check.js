@@ -18,7 +18,7 @@ const show = ({ n, d }) => { const g = gcd(n, d); return d / g === 1 ? `${n / g}
 export default function mount(el, { h }) {
   [...el.querySelectorAll(':scope > .ac-q')].forEach((q, i) => {
     const truth = parse(q.dataset.answer || '0') || { n: 0, d: 1 };
-    const input = h('input', { type: 'text', inputmode: 'decimal', autocomplete: 'off', placeholder: 'Your answer', 'aria-label': `Answer to question ${i + 1}` });
+    const input = h('input', { type: 'text', autocomplete: 'off', placeholder: 'Your answer', 'aria-label': `Answer to question ${i + 1}` }); // a full keyboard: a phone's number pad has no slash
     const check = h('button', { type: 'button', class: 'btn btn--small' }, 'Check');
     const reveal = h('button', { type: 'button', class: 'btn btn--small btn--ghost' }, 'Show answer');
     const say = h('p', { class: 'ac-say', 'aria-live': 'polite' });
@@ -31,7 +31,7 @@ export default function mount(el, { h }) {
         say.className = 'ac-say is-warn'; say.textContent = `Right value, but simplify it: ${g.n}/${g.d} = ${show(g)}. Then nobody can doubt your answer.`;
       } else if (same) {
         say.className = 'ac-say is-ok'; say.textContent = g.kind === 'decimal' ? `Right, and exact: ${input.value.trim()} = ${show(g)}. Full points.` : 'Right: exact and in its simplest form. Full points.';
-      } else if (gap / size < 0.02) {
+      } else if (g.kind === 'decimal' && gap / size < 0.02) { // a rounded decimal, like 0.33 for 1/3
         say.className = 'ac-say is-bad'; say.textContent = `Close, but not equal: ${input.value.trim()} is ${show(g)}, not ${show(truth)}. A rounded answer scores 0. Write the exact number.`;
       } else {
         say.className = 'ac-say is-bad'; say.textContent = `Not right yet. ${q.dataset.why || 'Read the question again: what exactly does it ask?'}`;

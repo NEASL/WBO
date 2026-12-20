@@ -73,8 +73,9 @@ export default function mount(el, { h }) {
   }
   function test() {
     if (done) return;
-    const v = Number(input.value.trim().replace(/\s+/g, '').replace(',', '.'));
-    if (input.value.trim() !== '' && Math.abs(v - card.a) < 1e-9) finish(true);
+    const t = input.value.trim().replace(/\s+/g, '');
+    const v = [Number(t.replace(',', '.')), /^[1-9]\d{0,2}(,\d{3})+$/.test(t) ? Number(t.replace(/,/g, '')) : NaN]; // 0,5 or 1,287
+    if (t !== '' && v.some((x) => Math.abs(x - card.a) < 1e-9)) finish(true);
     else { say.className = 'fc-say is-bad'; say.textContent = input.value.trim() ? `Not yet (you said ${input.value.trim()}). Try again, or show the answer.` : 'Type a number first.'; }
   }
   function drawStats() {
