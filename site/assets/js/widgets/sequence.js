@@ -42,7 +42,7 @@ export default function mount(el, { h, svg }) {
     formula.replaceChildren(`Term ${n} = ${a} + ${n - 1} × ${d} = `, h('span', { style: 'color:var(--t-algebra)' }, String(last)));
     note.textContent = st.pair
       ? `Every column is now first + last = ${a} + ${last} = ${a + last}. ${n} columns make ${n} × ${a + last} = ${n * (a + last)}: two copies. So the sum is ${n * (a + last)} / 2 = ${sum}.`
-      : `From term 1 to term ${n} you take ${n - 1} steps of ${d}. The sum of all ${n} terms is ${sum}. Press "Pair them up" to see why.`;
+      : `From term 1 to term ${n} you take ${n - 1} step${n === 2 ? '' : 's'} of ${d}. The sum of all ${n} terms is ${sum}. Press "Pair them up" to see why.`;
   }
   draw();
 }

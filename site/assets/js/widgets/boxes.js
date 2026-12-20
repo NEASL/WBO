@@ -101,8 +101,9 @@ function share(el, { h, svg }) {
     const all = ways(n, k, min); const idx = all.findIndex((x) => x.join() === c.join());
     pic.setAttribute('aria-label', `A row of ${n} balls and ${k - 1} wall${k > 2 ? 's' : ''}. ${c.map((v, i) => `Box ${'ABCD'[i]} gets ${v}`).join(', ')}.`);
     const free = n - min * k; const places = free + k - 1;
-    formula.textContent = `${choose(places, k - 1)} ways`;
-    note.textContent = `${min ? `Each box first gets 1 ball (dashed). The other ${free} ball${free === 1 ? '' : 's'}` : `${n} ball${n === 1 ? '' : 's'}`} and ${k - 1} wall${k > 2 ? 's' : ''} make a row of ${places} places. `
+    const count = choose(places, k - 1); const one = count.split('= ').pop() === '1'; // "2 × 1 ÷ 2 = 1" or "1"
+    formula.textContent = `${count} way${one ? '' : 's'}`;
+    note.textContent = `${min ? `Each box first gets 1 ball (dashed). The other ${free} ball${free === 1 ? '' : 's'}` : `${n} ball${n === 1 ? '' : 's'}`} and ${k - 1} wall${k > 2 ? 's' : ''} make a row of ${places} place${places === 1 ? '' : 's'}. `
       + `A way to share is a choice of ${k - 1} place${k > 2 ? 's' : ''} for the wall${k > 2 ? 's' : ''}. This row is ${c.join(' + ')} = ${n}: way ${idx + 1} of ${all.length}.`;
   }
   reset();

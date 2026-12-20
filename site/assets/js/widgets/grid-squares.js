@@ -39,10 +39,11 @@ export default function mount(el, { h, svg }) {
       }
     }
     pic.replaceChildren(...parts);
-    pic.setAttribute('aria-label', `A ${n} by ${n} board. A ${k} by ${k} square can sit in ${places} places, one for each dot.`);
-    const all = Array.from({ length: n }, (_, i) => (n - i) ** 2);
-    formula.textContent = `${k} × ${k}: ${m} × ${m} = ${places} places`;
-    note.textContent = `Each dot is a place for the top-left corner of a ${k} × ${k} square. All sizes together: ${all.join(' + ')} = ${all.reduce((a, b) => a + b, 0)} squares.`;
+    const s = (x, word) => `${x} ${word}${x === 1 ? '' : 's'}`; // 1 place, 4 places
+    pic.setAttribute('aria-label', `A ${n} by ${n} board. A ${k} by ${k} square can sit in ${s(places, 'place')}, one for each dot.`);
+    const all = Array.from({ length: n }, (_, i) => (n - i) ** 2); const total = all.reduce((a, b) => a + b, 0);
+    formula.textContent = `${k} × ${k}: ${m} × ${m} = ${s(places, 'place')}`;
+    note.textContent = `Each dot is a place for the top-left corner of ${k === 8 ? 'an' : 'a'} ${k} × ${k} square. All sizes together: ${n > 1 ? `${all.join(' + ')} = ` : ''}${s(total, 'square')}.`;
   }
   draw();
 }
