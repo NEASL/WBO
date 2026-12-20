@@ -73,7 +73,8 @@ export default function mount(el, { h, svg }) {
       const u = [(A[0] - C[0]) / Math.hypot(A[0] - C[0], A[1] - C[1]), (A[1] - C[1]) / Math.hypot(A[0] - C[0], A[1] - C[1])];
       const v = [(B[0] - C[0]) / Math.hypot(B[0] - C[0], B[1] - C[1]), (B[1] - C[1]) / Math.hypot(B[0] - C[0], B[1] - C[1])];
       const q = (a, b) => `${(C[0] + 26 * a * u[0] + 26 * b * v[0]).toFixed(1)} ${(C[1] + 26 * a * u[1] + 26 * b * v[1]).toFixed(1)}`;
-      parts.push(svg('path', { d: `M ${q(1, 0)} L ${q(1, 1)} L ${q(0, 1)} Z`, style: 'fill:color-mix(in srgb, var(--t-geometry) 30%, transparent);stroke:var(--t-geometry);stroke-width:1.5' }));
+      parts.push(svg('path', { d: `M ${q(0, 0)} L ${q(1, 0)} L ${q(1, 1)} L ${q(0, 1)} Z`, style: 'fill:color-mix(in srgb, var(--t-geometry) 30%, transparent)' }),
+        svg('path', { d: `M ${q(1, 0)} L ${q(1, 1)} L ${q(0, 1)}`, class: 'd-line', style: 'stroke:var(--t-geometry);stroke-width:1.5' }));
     } else {
       parts.push(svg('path', { d: slice(C[0], C[1], 34, from, from + sweep), style: 'fill:color-mix(in srgb, var(--t-geometry) 30%, transparent)' }));
     }
