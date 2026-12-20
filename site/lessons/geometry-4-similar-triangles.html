@@ -83,6 +83,7 @@
           <svg viewBox="0 0 640 262" role="img" aria-label="Left, the A-shape: a triangle with a line parallel to its base, which cuts off a small triangle at the top. Right, the X-shape: two parallel lines, a short one at the top and a long one at the bottom, joined by two lines that cross. Equal angles have the same colour.">
             <polygon points="150,26 89.5,136 221.5,136" class="d-soft"/>
             <polygon points="150,26 40,226 280,226" class="d-line"/>
+            <line x1="40" y1="226" x2="280" y2="226" class="d-line" style="stroke:var(--t-geometry);stroke-width:3"/>
             <line x1="89.5" y1="136" x2="221.5" y2="136" class="d-line" style="stroke:var(--t-geometry);stroke-width:3"/>
             <path d="M 89.5 136 L 109.5 136.0 A 20 20 0 0 0 99.1 118.5 Z" style="fill:var(--t-number)"/>
             <path d="M 40 226 L 60.0 226.0 A 20 20 0 0 0 49.6 208.5 Z" style="fill:var(--t-number)"/>
@@ -116,20 +117,20 @@
         <p>The exam likes a triangle cut by a parallel line. Press <em>Next step</em>.</p>
         <div class="stepper" data-widget="stepper">
           <div class="step">
-            <p><strong>Question.</strong> In triangle ABC, a line DE is parallel to BC. D is on AB and E is on AC. AD = 4, DB = 2 and DE = 6. Triangle ABC has area 45.</p>
+            <p><strong>Question.</strong> In triangle ABC, a line DE is parallel to BC. D is on AB and E is on AC. AD = 6, DB = 3 and DE = 8. Triangle ABC has area 45.</p>
             <p>How long is BC? And what is the area of the strip DBCE under the line?</p>
             <figure class="figure">
-              <svg viewBox="0 0 640 282" role="img" aria-label="Triangle ABC with A at the top. A line DE parallel to the base BC cuts the triangle. AD is 4, DB is 2, DE is 6, and BC is a question mark.">
-                <polygon points="230,27.5 140,250 500,250" class="d-line"/>
-                <line x1="170" y1="175.8" x2="410" y2="175.8" class="d-line" style="stroke:var(--t-geometry);stroke-width:3"/>
+              <svg viewBox="0 0 640 282" role="img" aria-label="Triangle ABC with A at the top. A line DE parallel to the base BC cuts the triangle. AD is 6, DB is 3, DE is 8, and BC is a question mark.">
+                <polygon points="289.25,25 140,250 500,250" class="d-line"/>
+                <line x1="189.75" y1="175" x2="429.75" y2="175" class="d-line" style="stroke:var(--t-geometry);stroke-width:3"/>
                 <line x1="140" y1="250" x2="500" y2="250" class="d-line" style="stroke:var(--t-geometry);stroke-width:3"/>
                 <g class="d-text" style="font-size:20px;font-weight:700">
-                  <text x="188" y="106" text-anchor="end">4</text><text x="146" y="218" text-anchor="end">2</text>
-                  <text x="290" y="166" text-anchor="middle">6</text><text x="320" y="274" text-anchor="middle">?</text>
+                  <text x="227" y="106" text-anchor="end">6</text><text x="155" y="218" text-anchor="end">3</text>
+                  <text x="309.75" y="165" text-anchor="middle">8</text><text x="320" y="274" text-anchor="middle">?</text>
                 </g>
                 <g class="d-text d-text--muted" style="font-size:17px">
-                  <text x="230" y="18" text-anchor="middle">A</text><text x="128" y="262" text-anchor="end">B</text><text x="512" y="262">C</text>
-                  <text x="160" y="180" text-anchor="end">D</text><text x="420" y="180">E</text>
+                  <text x="289.25" y="17" text-anchor="middle">A</text><text x="128" y="262" text-anchor="end">B</text><text x="512" y="262">C</text>
+                  <text x="180" y="180" text-anchor="end">D</text><text x="440" y="180">E</text>
                 </g>
                 <text x="548" y="110" class="d-text" style="font-size:17px" text-anchor="middle">area of ABC</text>
                 <text x="548" y="134" class="d-text" style="font-size:20px;font-weight:700" text-anchor="middle">45</text>
@@ -140,26 +141,26 @@
             <p><strong>Same angles.</strong> DE is parallel to BC. So DE crosses AB at the same angle as BC does (purple), and AC at the same angle (pink). The angle at A is shared.</p>
             <figure class="figure">
               <svg viewBox="0 0 640 262" role="img" aria-label="The same triangle with equal angles marked: the angles at D and B are equal, and the angles at E and C are equal. The angle at A belongs to both triangles.">
-                <polygon points="230,27.5 170,175.8 410,175.8" class="d-soft"/>
-                <polygon points="230,27.5 140,250 500,250" class="d-line"/>
-                <line x1="170" y1="175.8" x2="410" y2="175.8" class="d-line" style="stroke:var(--t-geometry);stroke-width:3"/>
+                <polygon points="289.25,25 189.75,175 429.75,175" class="d-soft"/>
+                <polygon points="289.25,25 140,250 500,250" class="d-line"/>
+                <line x1="189.75" y1="175" x2="429.75" y2="175" class="d-line" style="stroke:var(--t-geometry);stroke-width:3"/>
                 <line x1="140" y1="250" x2="500" y2="250" class="d-line" style="stroke:var(--t-geometry);stroke-width:3"/>
-                <path d="M 170 175.8 L 192.0 175.8 A 22 22 0 0 0 178.2 155.4 Z" style="fill:var(--t-number)"/>
-                <path d="M 140 250 L 162.0 250.0 A 22 22 0 0 0 148.2 229.6 Z" style="fill:var(--t-number)"/>
-                <path d="M 410 175.8 L 393.0 161.8 A 22 22 0 0 0 388.0 175.8 Z" style="fill:var(--t-logic)"/>
-                <path d="M 500 250 L 483.0 236.0 A 22 22 0 0 0 478.0 250.0 Z" style="fill:var(--t-logic)"/>
-                <path d="M 230 27.5 L 220.2 51.6 A 26 26 0 0 0 250.1 44.0 Z" style="fill:var(--muted)"/>
+                <path d="M 189.75 175 L 211.75 175 A 22 22 0 0 0 201.9 156.7 Z" style="fill:var(--t-number)"/>
+                <path d="M 140 250 L 162 250 A 22 22 0 0 0 152.2 231.7 Z" style="fill:var(--t-number)"/>
+                <path d="M 429.75 175 L 414.7 158.9 A 22 22 0 0 0 407.75 175 Z" style="fill:var(--t-logic)"/>
+                <path d="M 500 250 L 485 233.9 A 22 22 0 0 0 478 250 Z" style="fill:var(--t-logic)"/>
+                <path d="M 289.25 25 L 274.9 46.7 A 26 26 0 0 0 307 44 Z" style="fill:var(--muted)"/>
                 <g class="d-text d-text--muted" style="font-size:17px">
-                  <text x="230" y="18" text-anchor="middle">A</text><text x="128" y="262" text-anchor="end">B</text><text x="512" y="262">C</text>
-                  <text x="160" y="180" text-anchor="end">D</text><text x="420" y="180">E</text>
+                  <text x="289.25" y="17" text-anchor="middle">A</text><text x="128" y="262" text-anchor="end">B</text><text x="512" y="262">C</text>
+                  <text x="180" y="180" text-anchor="end">D</text><text x="440" y="180">E</text>
                 </g>
               </svg>
             </figure>
-            <p>So triangle ADE has the same angles as triangle ABC. They are similar: ADE is a small copy of ABC.</p>
+            <p>So triangle ADE has the same angles as triangle ABC. They are similar: ABC is a bigger copy of ADE.</p>
           </div>
           <div class="step">
-            <p><strong>The scale factor.</strong> AD matches the whole side AB, not DB. <span class="math">AB = 4 + 2 = 6</span>. So <span class="math">k = AB / AD = 6 / 4 = 1.5</span>.</p>
-            <p>BC matches DE, so <span class="math">BC = 1.5 × 6 = <span class="answer">9</span></span>.</p>
+            <p><strong>The scale factor.</strong> AD matches the whole side AB, not DB. <span class="math">AB = 6 + 3 = 9</span>. So <span class="math">k = AB / AD = 9 / 6 = 1.5</span>.</p>
+            <p>BC matches DE, so <span class="math">BC = 1.5 × 8 = <span class="answer">12</span></span>.</p>
           </div>
           <div class="step">
             <p><strong>The areas.</strong> The area of ABC is <span class="math">k × k = 1.5 × 1.5 = 2.25</span> times the area of ADE. So ADE has area <span class="math">45 / 2.25 = 20</span>.</p>
