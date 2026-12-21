@@ -149,7 +149,7 @@
             <p><strong>Small cases.</strong> Length 1: 0 and 1, so 2 codes. Length 2: 00, 01 and 10, so 3 codes (11 is not allowed). Length 3: 000, 001, 010, 100 and 101, so 5 codes.</p>
           </div>
           <div class="step">
-            <p><strong>Split by the last digit.</strong> If it is 0, the digits before it are any good code of length n − 1. If it is 1, the digit before it must be 0, and the digits before that are any good code of length n − 2.</p>
+            <p><strong>Split by the last digit.</strong> If it is 0, the digits before it are any good code of length <span class="math">n − 1</span>. If it is 1, the digit before it must be 0, and the digits before that are any good code of length <span class="math">n − 2</span>.</p>
           </div>
           <div class="step">
             <p><strong>The rule.</strong> So <span class="math">a(n) = a(n − 1) + a(n − 2)</span>: the stairs rule again. Go on from 2 and 3: 5, 8, 13, 21, 34, 55. Answer: a(8) = <span class="answer">55</span>.</p>
@@ -169,14 +169,14 @@
           </div>
           <div class="q" data-answer="6">
             <p>2. With steps of 1 or 3 stairs, in how many ways can you climb 6 stairs?</p>
-            <div class="explain"><p>The last step is 1 or 3, so ways(n) = ways(n − 1) + ways(n − 3). Start with the floor as 1 way. Then 1, 1, 2, 3, 4, 6 for 1 to 6 stairs.</p></div>
+            <div class="explain"><p>The last step is 1 or 3, so <span class="math">ways(n) = ways(n − 1) + ways(n − 3)</span>. Start with the floor as 1 way. Then 1, 1, 2, 3, 4, 6 for 1 to 6 stairs.</p></div>
           </div>
           <div class="q" data-answer="8">
             <p>3. In how many ways can you cover a strip of 2 by 5 squares with dominoes of 1 by 2?</p>
             <div class="explain"><p>Look at the left end. One upright domino leaves a 2 by 4 strip. Two flat dominoes leave a 2 by 3 strip. So the counts go 1, 2, 3, 5, 8.</p></div>
           </div>
           <div class="q" data-choices="Yes|No" data-answer="No">
-            <p>4. Put points on a circle and join every two of them by a straight line, with no three lines through one point. With 1, 2, 3, 4 and 5 points, the circle is cut into 1, 2, 4, 8 and 16 pieces. With 6 points, are there 32 pieces?</p>
+            <p>4. Put points on a circle and join every two of them by a straight line. No three lines meet in one point inside the circle. With 1, 2, 3, 4 and 5 points, the circle is cut into 1, 2, 4, 8 and 16 pieces. With 6 points, are there 32 pieces?</p>
             <div class="explain"><p>No, there are 31. The doubling pattern has no reason behind it, so it breaks. Always look for why a pattern holds.</p></div>
           </div>
           <div class="q" data-answer="144">
