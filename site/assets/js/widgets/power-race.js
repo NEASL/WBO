@@ -41,7 +41,7 @@ export default function mount(el, { h, svg }) {
     chip.setAttribute('aria-pressed', String(st.group));
     const L = { A: A.e * Math.log10(A.b), B: B.e * Math.log10(B.b) }; const D = Math.max(L.A, L.B, 1);
     const px = (decades) => X0 + (W * decades) / D;
-    const parts = [svg('line', { x1: X0, y1: RULER, x2: X0 + W, y2: RULER, class: 'd-line' })];
+    const parts = [svg('line', { x1: X0, y1: RULER, x2: X0 + W, y2: RULER, class: 'd-line' })]; const names = [];
     const every = Math.max(1, Math.ceil(D / 8));
     for (let k = 0; k <= Math.floor(D); k += 1) {
       parts.push(svg('line', { x1: px(k).toFixed(1), y1: RULER - 7, x2: px(k).toFixed(1), y2: RULER + 7, class: 'd-line', style: 'stroke-width:1.5' }));
@@ -58,10 +58,14 @@ export default function mount(el, { h, svg }) {
       const end = px(e * step); const right = end <= 500; // the name goes right of the end, or below it on the left
       parts.push(svg('line', { x1: end.toFixed(1), y1: y, x2: end.toFixed(1), y2: RULER, class: 'd-line', style: `stroke:${COL[row]};stroke-width:1.5;stroke-dasharray:5 5` }),
         svg('circle', { cx: end.toFixed(1), cy: y, r: 6, style: `fill:${COL[row]}` }),
-        text(right ? end + 12 : end - 10, right ? y + 7 : y + 26, `${row}: ${b}${sup(e)}`, `font-weight:700;fill:${COL[row]}`, right ? 'start' : 'end'));
+        names[names.push(text(right ? end + 12 : end - 10, right ? y + 7 : y + 26, `${row}: ${b}${sup(e)}`, `font-weight:700;fill:${COL[row]}`, right ? 'start' : 'end')) - 1]);
       if (grouped) parts.push(text(px((size * step) / 2), y - lift - 10, `×${say(big(b, size))}`, `font-size:17px;font-weight:700;fill:${COL[row]}`));
     });
     pic.replaceChildren(...parts);
+    for (const t of names) { // a card-coloured box behind each name, so a dashed line never runs through it
+      const bb = t.getBBox();
+      if (bb.width) t.before(svg('rect', { x: (bb.x - 4).toFixed(1), y: (bb.y - 1).toFixed(1), width: (bb.width + 8).toFixed(1), height: (bb.height + 2).toFixed(1), rx: 4, style: 'fill:var(--surface)' }));
+    }
 
     const vA = big(A.b, A.e); const vB = big(B.b, B.e); const cmp = vA > vB ? '>' : vA < vB ? '<' : '=';
     const nameA = `${A.b}${sup(A.e)}`; const nameB = `${B.b}${sup(B.e)}`;
