@@ -596,7 +596,8 @@
       "widgetIdea": "Rectangle explorer: all whole-number rectangles with a given area.",
       "prereq": [
         "N2",
-        "N4"
+        "N4",
+        "A4"
       ],
       "sources": [
         {
