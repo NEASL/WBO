@@ -136,9 +136,9 @@
         <p>So <span class="math">2a + 2b + 2c = 32</span>, and <span class="math">a + b + c = 16</span>. Now take away each equation: <span class="math">c = 16 − 9 = 7</span>, <span class="math">a = 16 − 12 = 4</span> and <span class="math">b = 16 − 11 = 5</span>. Lesson A6 has more tricks for systems like this.</p>
 
         <h3>Polynomials: plug in a smart number</h3>
-        <p>A <dfn>polynomial</dfn> is a sum of powers of x, each with a number in front, like 2x³ − 5x + 4. The numbers in front are the <dfn>coefficients</dfn>. Two numbers save you from multiplying out:</p>
+        <p>A <dfn>polynomial</dfn> is a sum of powers of x, each with a number in front, like 2x³ − 5x + 4. The numbers in front are the <dfn>coefficients</dfn>: here 2, −5 and 4. Two numbers save you from multiplying out:</p>
         <ul>
-          <li><strong>x = 1</strong> turns every power of x into 1. So p(1) is the sum of the coefficients. Example: <span class="math">(x + 1)⁵</span> multiplied out has coefficients 1, 5, 10, 10, 5 and 1. They add up to <span class="math">(1 + 1)⁵ = 32</span>.</li>
+          <li><strong>x = 1</strong> turns every power of x into 1. So p(1), the value of the polynomial at x = 1, is the sum of the coefficients. Example: <span class="math">(x + 1)⁵</span> multiplied out has coefficients 1, 5, 10, 10, 5 and 1. They add up to <span class="math">(1 + 1)⁵ = 32</span>.</li>
           <li><strong>x = 0</strong> turns every power of x into 0. So p(0) is the number without an x.</li>
         </ul>
       </section>
@@ -157,7 +157,7 @@
             <p><strong>Question.</strong> A sequence starts with a₁ = 2. Each next term is 1 divided by (1 minus the term before), so a₂ = 1 ÷ (1 − a₁), and so on. (a) Find a₂, a₃ and a₄. (b) Find a₂₀₂₇. (c) Find the sum a₁ + a₂ + … + a₂₀₂₇.</p>
           </div>
           <div class="step">
-            <p><strong>Part (a).</strong> <span class="math">a₂ = 1 ÷ (1 − 2) = 1 ÷ (−1) = −1</span>. Then <span class="math">a₃ = 1 ÷ (1 − (−1)) = 1 ÷ 2 = 1/2</span>, and <span class="math">a₄ = 1 ÷ (1 − 1/2) = 1 ÷ 1/2 = 2</span>. Answers: <span class="answer">−1, 1/2 and 2</span>.</p>
+            <p><strong>Part (a).</strong> <span class="math">a₂ = 1 ÷ (1 − 2) = 1 ÷ (−1) = −1</span>. Then <span class="math">a₃ = 1 ÷ (1 − (−1)) = 1 ÷ 2 = 1/2</span>, and <span class="math">a₄ = 1 ÷ (1 − 1/2) = 1 ÷ (1/2) = 2</span>. Answers: <span class="answer">−1, 1/2 and 2</span>.</p>
           </div>
           <div class="step">
             <p><strong>Part (b).</strong> a₄ = 2 = a₁, and each term only needs the one before it. So the sequence repeats every 3 terms: 2, −1, 1/2, 2, −1, 1/2, … Divide: <span class="math">2027 = 675 × 3 + 2</span>. So a₂₀₂₇ = a₂ = <span class="answer">−1</span>.</p>
@@ -183,11 +183,11 @@
             <p>2. A sequence repeats every 3 terms: 5, 7, 9, 5, 7, 9, … Is a₃₀ equal to 5 or 9?</p>
             <div class="explain"><p>9. 30 = 10 × 3 + 0. A remainder of 0 means the last term of the cycle, a₃ = 9. The trap is to read 0 as the start.</p></div>
           </div>
-          <div class="q" data-answer="8">
+          <div class="q" data-answer="8|z=8">
             <p>3. x + y = 10, y + z = 14 and x + z = 12. What is z?</p>
             <div class="explain"><p>Add all three: 2x + 2y + 2z = 36, so x + y + z = 18. Then z = 18 − (x + y) = 18 − 10 = 8.</p></div>
           </div>
-          <div class="q" data-answer="1">
+          <div class="q" data-answer="1|one">
             <p>4. You multiply out (2x − 1)⁴. What do its coefficients add up to?</p>
             <div class="explain"><p>Plug in x = 1: (2 × 1 − 1)⁴ = 1⁴ = 1. Multiplying out gives 16x⁴ − 32x³ + 24x² − 8x + 1, and indeed 16 − 32 + 24 − 8 + 1 = 1.</p></div>
           </div>
