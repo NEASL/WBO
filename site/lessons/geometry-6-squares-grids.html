@@ -104,7 +104,7 @@
         <p>With it, you find the missing corners of a square: C = B + (−1, 3) = (3, 5), and D = A + (−1, 3) = (0, 4).</p>
         <p>The area: the box around this square has side 3 + 1 = 4. Take away 4 triangles of 3 × 1 / 2 = 1.5 each: 16 − 6 = 10. In general, a square with side step (a, b) has area <span class="math">a² + b²</span>: Pythagoras on the grid.</p>
         <h3>Any shape: the box method</h3>
-        <p>The same trick works for any shape with its corners on grid points. Draw the smallest upright box around it. Then subtract the right triangles outside the shape. Each one is half of a rectangle.</p>
+        <p>The same trick works for other shapes with their corners on grid points. Draw the smallest upright box around the shape. If every corner of the shape lies on the box, the parts outside it are right triangles. Subtract them: each one is half of a rectangle.</p>
         <figure class="figure">
           <svg viewBox="0 0 640 300" role="img" aria-label="A triangle with corners at 0, 1, at 5, 0 and at 3, 4, inside a 5 by 4 box. The three grey right triangles around it have areas 2.5, 4 and 4.5. The triangle itself has area 9.">
             <line x1="170" y1="262" x2="170" y2="22" style="stroke:var(--line-strong);stroke-width:1"/>
@@ -254,7 +254,7 @@
             <div class="explain"><p>The box has side 3 + 2 = 5. Take away 4 triangles of 3 × 2 / 2 = 3: <span class="math">25 − 12 = 13</span>. Or <span class="math">3² + 2² = 9 + 4 = 13</span>.</p></div>
           </div>
           <div class="q" data-choices="(3, 5)|(5, 5)|(4, 5)" data-answer="(3, 5)">
-            <p>2. A square has corners A (0, 0) and B (4, 1) next to each other. The square lies above AB. Which point is the corner next to B?</p>
+            <p>2. A square has corners A (0, 0) and B (4, 1) next to each other. The square lies above AB. Which point is the other corner next to B?</p>
             <div class="explain"><p>The step from A to B is (4, 1). A quarter turn makes it (−1, 4): 1 left and 4 up. From B (4, 1), that gives (3, 5).</p></div>
           </div>
           <div class="q" data-answer="5.5|11/2">
@@ -284,7 +284,7 @@
         <ul>
           <li>A point (x, y) is x squares right and y squares up. For the step from P to Q, subtract one number at a time.</li>
           <li>A square with side step (a, b) sits in a box of side a + b. Its area is <span class="math">a² + b²</span>.</li>
-          <li>Any shape with corners on grid points: draw the upright box around it, then subtract the right triangles. Each one is half of a rectangle.</li>
+          <li>A shape with every corner on its upright box: subtract the right triangles from the box. Each one is half of a rectangle.</li>
         </ul>
         <div class="callout callout--trap">
           <p><strong>Traps.</strong> The box is not the shape: the square with step (2, 2) has area 8, not 16. A step to the left or down is negative. And when a problem asks for all the squares, count the tilted ones too.</p>
