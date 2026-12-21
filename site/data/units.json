@@ -1131,7 +1131,8 @@
       "widgetIdea": "Touching-circles explorer.",
       "prereq": [
         "G4",
-        "G5"
+        "G5",
+        "A4"
       ],
       "sources": [
         {
