@@ -15,6 +15,11 @@ None.
 
 ## Fixed
 
+### I-010 · fixed 21 Dec 2026 · The quiz marked "35 crossings" wrong
+Problem: `quiz.js` ignored a unit word only up to 8 letters, so "35 crossings" or "105 handshakes" showed "Not yet".
+Fix: unit words up to 12 letters are ignored now. Lessons list other word forms themselves (`take 2`, `x=13`, `none`).
+Remember: type each quiz answer the way a learner says it ("35 crossings", "take 2", "x = 13", "none") and check that it gets "Right!".
+
 ### I-009 · fixed 20 Dec 2026 · Typed answers: units, simplest forms, and a phone keyboard without − or /
 Problem: the quiz said "Not yet" to 12 m, 5th and .625, but "Right!" to 6/8 where S4 asks for the simplest form. On a phone, the number pad has no − or /, so −4 (P5) or 1/8 (S4) could not be typed. The flash cards read 1,287 as 1.287.
 Fix: `quiz.js` ignores a unit or ending, has `data-strict`, and shows the number pad only for plain answers; `answer-check.js` always shows the full keyboard; `flash-cards.js` reads 1,287 as 1287.

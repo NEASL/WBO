@@ -21,7 +21,7 @@ function value(s) {
 }
 function readings(s) { // the answer as typed, its number without a unit, and 67,600 as 67600
   const t = String(s).trim().toLowerCase().replace(/−/g, '-').replace(/\s+/g, '');
-  const num = (/^€?(-?[\d.,/]*\d)(?:[a-z°²³'’]{1,8}\.?)?$/.exec(t) || [])[1] || t;
+  const num = (/^€?(-?[\d.,/]*\d)(?:[a-z°²³'’]{1,12}\.?)?$/.exec(t) || [])[1] || t;
   const out = [norm(t), norm(num)];
   if (/^-?[1-9]\d{0,2}(,\d{3})+$/.test(num)) out.push(num.replace(/,/g, ''));
   return out;
