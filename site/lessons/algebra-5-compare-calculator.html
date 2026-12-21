@@ -25,7 +25,7 @@
 
       <section data-section="toy">
         <h2><span class="num">1</span> Toy example</h2>
-        <p>Which is bigger: 2¹⁰ or 10³? Here 2¹⁰ means ten 2s multiplied: 2 × 2 × … × 2. So double 1 ten times: 2, 4, 8, and so on. And 10³ = 10 × 10 × 10 = 1000.</p>
+        <p>Which is bigger: 2¹⁰ or 10³? Here 2¹⁰ means ten 2s multiplied: 2 × 2 × … × 2. So double 1 ten times: 2, 4, 8, and so on. And 10³ = 10 × 10 × 10 = 1000. In 2¹⁰, the 2 is the <dfn>base</dfn> and the small 10 is the <dfn>exponent</dfn>.</p>
         <figure class="figure">
           <svg viewBox="0 0 640 276" role="img" aria-label="A ruler where every times 10 has the same length. Ten hops of times 2 go 2, 4, 8, up to 1024. Three hops of times 10 go 10, 100, 1000. The doubling row lands just past 1000.">
             <text x="40" y="30" class="d-text" style="font-size:21px;font-weight:700;fill:var(--t-counting)">2¹⁰: ten hops of ×2</text>
@@ -49,7 +49,7 @@
             <text x="544" y="122" text-anchor="middle" class="d-text" style="font-size:18px;fill:var(--t-counting)">512</text>
             <path d="M 544 96 Q 572 48 600 96" class="d-line" style="stroke:var(--t-counting);stroke-width:2.5"/>
             <text x="600" y="122" text-anchor="middle" class="d-text" style="font-size:18px;font-weight:700;fill:var(--t-counting)">1024</text>
-            <line x1="600" y1="96" x2="600" y2="232" class="d-line" style="stroke:var(--t-counting);stroke-width:1.5;stroke-dasharray:5 5"/>
+            <line x1="600" y1="128" x2="600" y2="232" class="d-line" style="stroke:var(--t-counting);stroke-width:1.5;stroke-dasharray:5 5"/>
             <text x="40" y="168" class="d-text" style="font-size:21px;font-weight:700;fill:var(--t-algebra)">10³: three hops of ×10</text>
             <path d="M 40 232 Q 133 168 226 232" class="d-line" style="stroke:var(--t-algebra);stroke-width:2.5"/>
             <path d="M 226 232 Q 319 168 412.1 232" class="d-line" style="stroke:var(--t-algebra);stroke-width:2.5"/>
@@ -66,7 +66,7 @@
           </svg>
           <figcaption>On this ruler, every ×2 is a hop of the same length, and so is every ×10. Ten hops of ×2 land just past three hops of ×10.</figcaption>
         </figure>
-        <p><span class="answer">2¹⁰ is bigger</span>: 1024 &gt; 1000, but only just. Keep this one in your head: <span class="math">2¹⁰ ≈ 10³</span>. Ten doublings are a little more than three times ×10.</p>
+        <p><span class="answer">2¹⁰ is bigger</span>: 1024 &gt; 1000, but only just. Keep this one in your head: <span class="math">2¹⁰ ≈ 10³</span>. Ten doublings are a little more than three hops of ×10.</p>
       </section>
 
       <section data-section="idea">
@@ -80,24 +80,24 @@
           <svg viewBox="0 0 640 222" role="img" aria-label="2 to the power 300 drawn as groups of 2 times 2 times 2: 100 groups of 8. 3 to the power 200 drawn as groups of 3 times 3: 100 groups of 9.">
             <text x="20" y="52" class="d-text" style="font-size:24px;font-weight:700;fill:var(--t-counting)">2³⁰⁰</text>
             <rect x="110" y="20" width="96" height="48" rx="9" style="fill:color-mix(in srgb, var(--t-counting) 18%, var(--surface));stroke:var(--t-counting);stroke-width:2"/>
-            <text x="158" y="52" text-anchor="middle" class="d-text" style="font-size:21px">2·2·2</text>
+            <text x="158" y="52" text-anchor="middle" class="d-text" style="font-size:21px">2×2×2</text>
             <rect x="214" y="20" width="96" height="48" rx="9" style="fill:color-mix(in srgb, var(--t-counting) 18%, var(--surface));stroke:var(--t-counting);stroke-width:2"/>
-            <text x="262" y="52" text-anchor="middle" class="d-text" style="font-size:21px">2·2·2</text>
+            <text x="262" y="52" text-anchor="middle" class="d-text" style="font-size:21px">2×2×2</text>
             <rect x="318" y="20" width="96" height="48" rx="9" style="fill:color-mix(in srgb, var(--t-counting) 18%, var(--surface));stroke:var(--t-counting);stroke-width:2"/>
-            <text x="366" y="52" text-anchor="middle" class="d-text" style="font-size:21px">2·2·2</text>
+            <text x="366" y="52" text-anchor="middle" class="d-text" style="font-size:21px">2×2×2</text>
             <rect x="422" y="20" width="96" height="48" rx="9" style="fill:color-mix(in srgb, var(--t-counting) 18%, var(--surface));stroke:var(--t-counting);stroke-width:2"/>
-            <text x="470" y="52" text-anchor="middle" class="d-text" style="font-size:21px">2·2·2</text>
+            <text x="470" y="52" text-anchor="middle" class="d-text" style="font-size:21px">2×2×2</text>
             <text x="530" y="52" class="d-text" style="font-size:24px;font-weight:700">…</text>
             <text x="110" y="96" class="d-text d-text--muted" style="font-size:20px">100 groups of 8: 2³⁰⁰ = 8¹⁰⁰</text>
             <text x="20" y="164" class="d-text" style="font-size:24px;font-weight:700;fill:var(--t-algebra)">3²⁰⁰</text>
             <rect x="110" y="132" width="96" height="48" rx="9" style="fill:color-mix(in srgb, var(--t-algebra) 18%, var(--surface));stroke:var(--t-algebra);stroke-width:2"/>
-            <text x="158" y="164" text-anchor="middle" class="d-text" style="font-size:21px">3·3</text>
+            <text x="158" y="164" text-anchor="middle" class="d-text" style="font-size:21px">3×3</text>
             <rect x="214" y="132" width="96" height="48" rx="9" style="fill:color-mix(in srgb, var(--t-algebra) 18%, var(--surface));stroke:var(--t-algebra);stroke-width:2"/>
-            <text x="262" y="164" text-anchor="middle" class="d-text" style="font-size:21px">3·3</text>
+            <text x="262" y="164" text-anchor="middle" class="d-text" style="font-size:21px">3×3</text>
             <rect x="318" y="132" width="96" height="48" rx="9" style="fill:color-mix(in srgb, var(--t-algebra) 18%, var(--surface));stroke:var(--t-algebra);stroke-width:2"/>
-            <text x="366" y="164" text-anchor="middle" class="d-text" style="font-size:21px">3·3</text>
+            <text x="366" y="164" text-anchor="middle" class="d-text" style="font-size:21px">3×3</text>
             <rect x="422" y="132" width="96" height="48" rx="9" style="fill:color-mix(in srgb, var(--t-algebra) 18%, var(--surface));stroke:var(--t-algebra);stroke-width:2"/>
-            <text x="470" y="164" text-anchor="middle" class="d-text" style="font-size:21px">3·3</text>
+            <text x="470" y="164" text-anchor="middle" class="d-text" style="font-size:21px">3×3</text>
             <text x="530" y="164" class="d-text" style="font-size:24px;font-weight:700">…</text>
             <text x="110" y="208" class="d-text d-text--muted" style="font-size:20px">100 groups of 9: 3²⁰⁰ = 9¹⁰⁰</text>
           </svg>
@@ -130,7 +130,7 @@
 
         <h3>Inequalities: safe moves</h3>
         <p>An <dfn>inequality</dfn> like 2 &lt; 3 says which side is smaller. Some moves keep it true: add the same number to both sides, multiply both sides by a positive number, or square two positive numbers. So √50 &gt; 7, because 50 &gt; 49.</p>
-        <p>Two moves turn it around. Multiply by a negative number: 2 &lt; 3, but <span class="math">−2 &gt; −3</span>. Or take 1 ÷ both sides: 2 &lt; 3, but <span class="math">1/2 &gt; 1/3</span>.</p>
+        <p>Two moves turn it around. Multiply by a negative number: 2 &lt; 3, but <span class="math">−2 &gt; −3</span>. Or, when both sides are positive, take 1 ÷ both sides: 2 &lt; 3, but <span class="math">1/2 &gt; 1/3</span>.</p>
       </section>
 
       <section data-section="see">
@@ -179,7 +179,7 @@
             <p>4. The numbers a and b are positive, and a &lt; b. Which is true?</p>
             <div class="explain"><p>1/a &gt; 1/b. Taking 1 ÷ both sides turns the order around. Try a = 2 and b = 3: 1/2 &gt; 1/3.</p></div>
           </div>
-          <div class="q" data-answer="10">
+          <div class="q" data-answer="10|ten">
             <p>5. How many digits does 2³⁰ have? Use 2¹⁰ ≈ 10³.</p>
             <div class="explain"><p>2³⁰ = (2¹⁰)³ = 1024³. That is a bit more than 1000³ = 10⁹, a 1 with 9 zeros, so it has 10 digits. In fact 2³⁰ = 1 073 741 824.</p></div>
           </div>
@@ -201,7 +201,7 @@
           <li>Inequalities: adding, multiplying by a positive number and squaring positive numbers keep the order.</li>
         </ul>
         <div class="callout callout--trap">
-          <p><strong>Traps.</strong> Multiplying by a negative number turns the order around, and so does 1 ÷ both sides: 2 &lt; 3, but 1/2 &gt; 1/3. And a bigger exponent alone does not win: 2³⁰⁰ &lt; 3²⁰⁰.</p>
+          <p><strong>Traps.</strong> Multiplying by a negative number turns the order around. So does 1 ÷ both sides, when both are positive: 2 &lt; 3, but 1/2 &gt; 1/3. And a bigger exponent alone does not win: 2³⁰⁰ &lt; 3²⁰⁰.</p>
         </div>
       </section>
 
