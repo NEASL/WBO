@@ -27,7 +27,7 @@
         <h2><span class="num">1</span> Toy example</h2>
         <p>4 friends, A, B, C and D, sit at a round table. They all shake hands at the same time, in 2 pairs. In how many ways can they pair up?</p>
         <figure class="figure">
-          <svg viewBox="0 0 640 214" role="img" aria-label="Three round tables with A, B, C and D. The pairs are A and B with C and D, then A and C with B and D, then A and D with B and C.">
+          <svg viewBox="0 0 640 214" role="img" aria-label="Three round tables with A, B, C and D. Table 1 pairs A with B and C with D. Table 2 pairs A with C and B with D. Table 3 pairs A with D and B with C.">
             <circle cx="107" cy="96" r="30" class="d-soft" style="opacity:0.6"/>
             <line x1="107.0" y1="34.0" x2="169.0" y2="96.0" class="d-line" style="stroke-width:4;stroke:var(--tc)"/>
             <line x1="107.0" y1="158.0" x2="45.0" y2="96.0" class="d-line" style="stroke-width:4;stroke:var(--tc)"/>
@@ -75,10 +75,10 @@
         <div class="rule">Count in a fixed order: always serve the first person who is still free. If that is hard, match what you count one-to-one with something that is easier to count.</div>
         <h3>Pairs: serve the first free person</h3>
         <p>To pair up 2n people, take the first person without a partner. They have 2n − 1 choices. Then the next free person has 2n − 3, and so on. So 8 people form pairs in <span class="math">7 × 5 × 3 × 1 = 105</span> ways.</p>
-        <p>Why the first free person? Then every pairing is made in exactly one way, so you count each one once. You may also pick a first pair of 6 people (15 ways), a second pair (6 ways) and the last pair (1 way). But that counts each pairing once for each order of its 3 pairs: <span class="math">90 ÷ 3! = 15</span>.</p>
+        <p>Why the first free person? Then every pairing is made in exactly one way, so you count each one once. You may also pick a first pair from the 6 people (15 ways), a second pair (6 ways) and the last pair (1 way). But <span class="math">15 × 6 × 1 = 90</span> counts each pairing once for each order of its 3 pairs: <span class="math">90 ÷ 3! = 15</span>.</p>
         <h3>One-to-one: count something easier</h3>
         <p>A <dfn>one-to-one match</dfn> joins each thing you want to count with exactly one easy thing, and the other way round. Then the two numbers are equal.</p>
-        <p>Example: the diagonals of a 5-gon cross inside it. Each crossing point belongs to exactly 4 corners: the ends of its two diagonals. And each group of 4 corners gives exactly one crossing point.</p>
+        <p>Example: the diagonals of a <dfn>5-gon</dfn> (a shape with 5 straight sides and 5 corners that all point outwards) cross inside it. Each crossing point belongs to exactly 4 corners: the ends of its two diagonals. And each group of 4 corners gives exactly one crossing point.</p>
         <figure class="figure">
           <svg viewBox="0 0 640 300" role="img" aria-label="A pentagon ABCDE with its 5 diagonals. They cross in 5 points. The point where AC and BD cross is marked, and it belongs to the corners A, B, C and D.">
             <polygon points="190.0,28.0 307.9,113.7 262.9,252.3 117.1,252.3 72.1,113.7" class="d-muted"/>
@@ -110,7 +110,7 @@
           </svg>
           <figcaption>Each crossing point matches one group of 4 corners, and each group of 4 corners matches one crossing point.</figcaption>
         </figure>
-        <p>So there are as many crossings as groups of 4 corners. A 6-gon in which no three diagonals meet has <span class="math">6 × 5 × 4 × 3 ÷ 4! = 15</span> crossings (lesson C3).</p>
+        <p>So there are as many crossings as groups of 4 corners. Take a 6-gon in which no three diagonals meet in one point inside it. It has <span class="math">6 × 5 × 4 × 3 ÷ 4! = 15</span> crossings (lesson C3).</p>
         <p><strong>Two more tools</strong> come back at the final. An <dfn>invariant</dfn> never changes, whatever you do (lesson C6). And the worst case shows how many you need to be sure (lesson C5).</p>
       </section>
 
@@ -181,8 +181,8 @@
             <p>1. In how many ways can 8 people form 4 pairs?</p>
             <div class="explain"><p>Serve the first free person each time: <span class="math">7 × 5 × 3 × 1 = 105</span>.</p></div>
           </div>
-          <div class="q" data-answer="35">
-            <p>2. In a 7-gon, no three diagonals meet in one point. In how many points do the diagonals cross inside it?</p>
+          <div class="q" data-answer="35|35 crossings">
+            <p>2. In a 7-gon, no three diagonals meet in one point inside it. In how many points do the diagonals cross?</p>
             <div class="explain"><p>Each crossing matches one group of 4 corners: <span class="math">7 × 6 × 5 × 4 ÷ 4! = 35</span>.</p></div>
           </div>
           <div class="q" data-choices="Yes|No" data-answer="No">

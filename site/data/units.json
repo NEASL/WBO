@@ -1097,7 +1097,8 @@
       "widgetIdea": "Pairing builder.",
       "prereq": [
         "C3",
-        "C5"
+        "C5",
+        "C6"
       ],
       "sources": [
         {
