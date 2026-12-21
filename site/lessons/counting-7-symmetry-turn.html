@@ -103,7 +103,7 @@
         <div class="rule">Patterns that a turn (or a flip) changes into each other are one ring: count the groups. Divide by the number of turns only if no pattern looks the same after a turn.</div>
         <p>A <dfn>turn</dfn> moves every bead one place round the ring. A <dfn>flip</dfn> turns the ring over, like a bracelet: then the order runs the other way. Read each problem with care: does it allow turns only, or turns and flips?</p>
         <h3>All different: divide</h3>
-        <p>4 friends sit at a round table. Only the neighbours matter, not the chairs. In fixed chairs, there are 4! = 24 seatings (lesson C3).</p>
+        <p>4 friends sit at a round table. Only who sits on each person's left and right matters, not the chairs. In fixed chairs, there are 4! = 24 seatings (lesson C3).</p>
         <figure class="figure">
           <svg viewBox="0 0 640 418" role="img" aria-label="Four round tables. The friends A, B, C and D sit in the same order round each table, but each time everyone has moved one chair.">
             <circle cx="190" cy="92" r="36" class="d-soft"/>
@@ -146,7 +146,7 @@
             <path d="M 300 292 h 34" class="d-line" style="stroke:var(--muted)"/><path d="M 340 292 l -10 -6 v 12 z" style="fill:var(--muted)"/>
             <text x="320" y="404" text-anchor="middle" class="d-text d-text--muted" style="font-size:19px">Each turn: everyone moves one chair round.</text>
           </svg>
-          <figcaption>4 seatings in fixed chairs, but 1 seating at a round table: everyone keeps the same neighbours.</figcaption>
+          <figcaption>4 seatings in fixed chairs, but 1 seating at a round table: everyone keeps the same neighbour on each side.</figcaption>
         </figure>
         <p>Every seating has 4 turns, and they all look different, because the friends are different. So the table has 24 ÷ 4 = 6 seatings. If flips count too, as with 4 different keys on a key ring, each group is twice as big: 24 ÷ 8 = 3.</p>
         <h3>Repeated colours: count the groups</h3>
@@ -231,7 +231,7 @@
             <p><strong>Question.</strong> A ring has 6 beads: 3 blue and 3 orange. How many different rings are there (a) if you may only turn it, and (b) if you may also flip it, like a bracelet?</p>
           </div>
           <div class="step">
-            <p><strong>Use the gaps.</strong> Go round the ring. The 3 blue beads leave 3 gaps, and the 3 orange beads sit in these gaps. So you can write a ring as 3 gap sizes that add up to 3.</p>
+            <p><strong>Use the gaps.</strong> Go round the ring clockwise. The 3 blue beads leave 3 gaps, and the 3 orange beads sit in these gaps. So you can write a ring as 3 gap sizes that add up to 3.</p>
           </div>
           <div class="step">
             <p><strong>List the gaps.</strong> All blue beads together: 3, 0, 0. All apart: 1, 1, 1. The rest: 2, 1, 0 or 2, 0, 1. A turn only changes where the list starts: 2, 1, 0 is the same ring as 1, 0, 2 and 0, 2, 1. But 2, 0, 1 is a different ring.</p>
@@ -302,7 +302,7 @@
             <p><strong>The answers.</strong> (a) With turns only, there are <span class="answer">4</span> rings. (b) A flip reverses the list: 2, 1, 0 becomes 0, 1, 2, and that is a turn of 2, 0, 1. So those two become one bracelet, and there are <span class="answer">3</span> bracelets.</p>
           </div>
           <div class="step">
-            <p><strong>Check.</strong> In a fixed position, choose the 3 blue places of 6: <span class="math">6 × 5 × 4 ÷ 6 = 20</span> patterns. The 4 rings stand for <span class="math">6 + 6 + 6 + 2 = 20</span> patterns. The ring <span class="math">B O B O B O</span> has only 2 turns, so 20 ÷ 6 does not work.</p>
+            <p><strong>Check.</strong> In a fixed position, choose the 3 blue places of 6: <span class="math">6 × 5 × 4 ÷ 6 = 20</span> patterns. The 4 rings stand for <span class="math">6 + 6 + 6 + 2 = 20</span> patterns. The ring <span class="math">B O B O B O</span> has only 2 different turns, so 20 ÷ 6 does not work.</p>
           </div>
         </div>
       </section>
@@ -311,7 +311,7 @@
         <h2><span class="num">5</span> Check yourself</h2>
         <div class="quiz" data-widget="quiz">
           <div class="q" data-answer="24">
-            <p>1. 5 friends sit at a round table. Only the neighbours matter, not the chairs. In how many ways can they sit?</p>
+            <p>1. 5 friends sit at a round table. Only who sits on each person's left and right matters, not the chairs. In how many ways can they sit?</p>
             <div class="explain"><p>In fixed chairs: 5! = 120. Each seating has 5 turns, all different. So <span class="math">120 ÷ 5 = 24</span>.</p></div>
           </div>
           <div class="q" data-answer="6">
