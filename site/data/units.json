@@ -456,7 +456,9 @@
       "widgetIdea": "Resize two touching circles; the centre distance updates.",
       "prereq": [
         "G3",
-        "G5"
+        "G5",
+        "A4",
+        "P4"
       ],
       "sources": [
         {
