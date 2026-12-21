@@ -45,7 +45,7 @@ export default function mount(el, { h, svg }) {
     }
     if (ok) parts.push(svg('circle', { cx: X(x).toFixed(1), cy: L, r: 8, style: `fill:${COL.x}` }), svg('circle', { cx: X(y).toFixed(1), cy: L, r: 8, style: `fill:${COL.y}` }));
     // the rectangle x by y and the biggest square m by m, from one corner
-    const u = Math.min(26, 340 / s); const T = 140; const Lft = 40;
+    const u = Math.min(26, 340 / s); const T = 140; const Lft = 60; // room for a label like 0.59 on the left
     parts.push(svg('rect', { x: Lft, y: T, width: (m * u).toFixed(1), height: (m * u).toFixed(1), class: 'd-muted', style: 'stroke-dasharray:6 5' }));
     if (ok && x > 0) {
       parts.push(svg('rect', { x: Lft, y: T, width: (y * u).toFixed(1), height: (x * u).toFixed(1), class: 'd-soft' }));
