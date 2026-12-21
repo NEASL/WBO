@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>C6 Grids, paths and colourings · WOB prep</title>
-  <meta name="description" content="Count paths on a grid by adding the ways into each crossing, and use a chessboard colouring to show that a cover or a tour is impossible.">
+  <meta name="description" content="Count paths on a grid by adding the ways into each crossing. Use a chessboard colouring to show that a cover or a tour is impossible.">
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
   <script src="../assets/js/theme.js"></script>
   <link rel="stylesheet" href="../assets/css/style.css">
@@ -27,7 +27,7 @@
         <h2><span class="num">1</span> Toy example</h2>
         <p>Streets form a grid of 2 × 2 <dfn>blocks</dfn>: the squares between the streets. You walk from corner A to corner B. Each step goes one block to the right (R) or one block up (U). How many different paths are there?</p>
         <figure class="figure">
-          <svg viewBox="0 0 640 358" role="img" aria-label="Six small 2 by 2 grids. Each one shows a path from A at the bottom left to B at the top right, with its steps below it: RRUU, RURU, RUUR, URRU, URUR and UURR.">
+          <svg viewBox="0 0 640 358" role="img" aria-label="Six small 2 by 2 grids. Each one shows a path from A at the bottom left to B at the top right. Its steps are below it: RRUU, RURU, RUUR, URRU, URUR and UURR.">
             <line x1="55" y1="22" x2="55" y2="126" class="d-muted"/>
             <line x1="55" y1="22" x2="159" y2="22" class="d-muted"/>
             <line x1="107" y1="22" x2="107" y2="126" class="d-muted"/>
@@ -128,7 +128,7 @@
         <h2><span class="num">2</span> The idea</h2>
         <div class="rule">Count paths by writing at each crossing the sum of the crossings you can come from. To show that something is impossible, colour it like a chessboard and find what never changes.</div>
         <h3>Add the ways into each crossing</h3>
-        <p>Write at each crossing the number of paths from A to it. On the bottom street and on the left street, the number is 1: you can only go straight. Every other path arrives from the left or from below. These are different paths, so add them (lesson C2).</p>
+        <p>Write at each crossing the number of paths from A to it. On the bottom street and on the left street, the number is 1: you can only go straight. At all the other crossings, a path arrives from the left or from below. These are different paths, so add them (lesson C2).</p>
         <figure class="figure">
           <svg viewBox="0 0 640 318" role="img" aria-label="The 2 by 2 grid with a number at each crossing. Bottom row: 1, 1, 1. Middle row: 1, 2, 3. Top row: 1, 3, 6. Arrows bring 3 from the left and 3 from below into the 6 at B.">
             <line x1="196" y1="282" x2="196" y2="34" class="d-muted"/>
@@ -165,7 +165,7 @@
           <figcaption>Each number is the number on its left plus the number below it. B gets 3 + 3 = 6: the 6 paths of the toy example.</figcaption>
         </figure>
         <p>A <strong>closed crossing</strong> gets 0, because no path may pass it. Then go on adding as before. This works on any grid, also on grids with holes, where a formula does not help.</p>
-        <p>Read the numbers along a slanted line: 1, 2, 1. That is a row of Pascal's triangle from lesson C3. On a big grid, you find all its rows, turned on their side.</p>
+        <p>Read the numbers along a slanted line: 1, 2, 1. That is a row of Pascal's triangle from lesson C3. On a big grid, each slanted line gives a row of the triangle.</p>
         <h3>Colour it like a chessboard</h3>
         <p>Here is a 4 × 4 board without two opposite corners. Can 7 <dfn>dominoes</dfn> (tiles of 2 squares side by side) cover the other 14 squares?</p>
         <figure class="figure">
@@ -210,7 +210,7 @@
         <p>Tap a crossing to close it, and tap it again to open it. Watch how the numbers change. The sliders change the size of the grid.</p>
         <div data-widget="grid-paths" data-w="3" data-h="3"></div>
         <p>Now the dominoes. Tap a square to cut it out, or to put it back. Compare the blue and orange squares, then press <em>Try to cover it</em>.</p>
-        <p>Can you find a board where the colours match, but no cover exists? Hint: cut out the two squares next to a corner. Then make the colours match again.</p>
+        <p>Can you find a board where the colours match, but no cover exists? Hint: put the two corners back first. Then cut out the two squares next to a corner, and make the colours match again.</p>
         <div data-widget="domino-board" data-w="4" data-h="4" data-gone="0,0;3,3"></div>
       </section>
 
