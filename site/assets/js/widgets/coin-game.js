@@ -60,7 +60,7 @@ export default function mount(el, { h, svg }) {
     if (st.over) {
       const youWin = (lastWho === 'you') === st.wins;
       say.textContent = `${lastWho === 'you' ? 'You' : 'The computer'} took the last coin: ${youWin ? 'you win!' : 'the computer wins.'}${youWin ? '' : ' Press Show W and L, and try to leave an L every time.'}`;
-    } else say.textContent = `${st.left} coins left. Your turn: take 1 to ${Math.min(st.k, st.left)}.${st.show ? ` This position is ${m[st.left]} for you.` : ''}`;
+    } else say.textContent = `${st.left} coin${st.left === 1 ? '' : 's'} left. Your turn: take ${Math.min(st.k, st.left) === 1 ? '1' : `1 to ${Math.min(st.k, st.left)}`}.${st.show ? ` This position is ${m[st.left]} for you.` : ''}`;
     log.textContent = st.log.join(' ');
   }
   draw();

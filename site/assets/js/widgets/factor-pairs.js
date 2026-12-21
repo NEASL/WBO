@@ -45,7 +45,7 @@ export default function mount(el, { h, svg }) {
     const sq = shapes.some(([a, b]) => a === b);
     note.textContent = `${pairs.length} pair${pairs.length === 1 ? '' : 's'} in order, so ${n} has ${pairs.length} divisor${pairs.length === 1 ? '' : 's'}. As shapes: ${shapes.length}. `
       + (sq ? `${Math.sqrt(n)} × ${Math.sqrt(n)} is a square: it is its own mirror, so the count is odd.` : 'Each pair has a mirror twin on the other side of the dotted line.')
-      + ' List them from 1 up to the square: after it, they repeat in reverse.';
+      + ` List them from 1 up to the square root of ${n}: after it, they repeat in reverse.`;
   }
   draw();
 }

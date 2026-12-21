@@ -67,7 +67,7 @@ export default function mount(el, { h, svg }) {
     if (all.length > 34) { list.replaceChildren(h('p', { class: 'small' }, `${all.length} climbs: too many to list. Remove some stairs.`)); return; }
     list.replaceChildren(...terms.map((s) => {
       const group = all.filter((c) => c[c.length - 1] === s);
-      return h('div', { class: 'st-group' }, h('p', { class: 'small' }, h('strong', { style: `color:${COL[s]}` }, `Last step ${s}`), `: ${group.length} climbs, as many as for ${n - s} stair${n - s === 1 ? '' : 's'}`),
+      return h('div', { class: 'st-group' }, h('p', { class: 'small' }, h('strong', { style: `color:${COL[s]}` }, `Last step ${s}`), `: ${group.length} climb${group.length === 1 ? '' : 's'}, as many as for ${n - s === 0 ? 'the floor' : `${n - s} stair${n - s === 1 ? '' : 's'}`}`),
         ...group.map((c) => h('div', { class: 'st-row', 'aria-label': c.join(' + ') }, ...c.map((b) => h('span', { class: 'st-b', style: `width:${b * 26 - 4}px;background:color-mix(in srgb, ${COL[b]} 30%, var(--surface));border-color:${COL[b]}` }, String(b))))));
     }));
   }
