@@ -6,6 +6,7 @@
 //   </div>
 // data-answer may list several accepted answers: "1/3|0.333". Numbers and fractions are compared by value.
 // A typed answer may have a unit or an ending (12 m, 5th, €50, .625), and 67,600 may use a thousands comma.
+// A mixed number 5 1/2 means 11/2, and a leading "x =" or "x + y =" is skipped.
 // data-strict: only the listed forms count, not other forms of the same value (for "write it in its simplest form").
 
 function norm(s) {
@@ -19,8 +20,12 @@ function value(s) {
   if (m && Number(m[2]) !== 0) return Number(m[1]) / Number(m[2]);
   return null;
 }
-function readings(s) { // the answer as typed, its number without a unit, and 67,600 as 67600
-  const t = String(s).trim().toLowerCase().replace(/−/g, '-').replace(/\s+/g, '');
+function readings(s) { // the answer as typed, its number without a unit, 67,600 as 67600, and 5 1/2 as 11/2
+  const raw = String(s).trim().toLowerCase().replace(/−/g, '-')
+    .replace(/^[a-z](\s*[+-]\s*[a-z])*\s*=\s*(?=\S)/, ''); // "x = 13" or "x + y = 8": keep the value
+  const mixed = /^(-?)(\d+)\s+(\d+)\/(\d+)\s*(?:[a-z°²³'’]{1,12}\.?)?$/.exec(raw); // not 51/2
+  if (mixed) return [`${mixed[1]}${Number(mixed[2]) * Number(mixed[4]) + Number(mixed[3])}/${mixed[4]}`];
+  const t = raw.replace(/\s+/g, '');
   const num = (/^€?(-?[\d.,/]*\d)(?:[a-z°²³'’]{1,12}\.?)?$/.exec(t) || [])[1] || t;
   const out = [norm(t), norm(num)];
   if (/^-?[1-9]\d{0,2}(,\d{3})+$/.test(num)) out.push(num.replace(/,/g, ''));

@@ -15,9 +15,9 @@ None.
 
 ## Fixed
 
-### I-010 · fixed 21 Dec 2026 · The quiz marked "35 crossings" wrong
-Problem: `quiz.js` ignored a unit word only up to 8 letters, so "35 crossings" or "105 handshakes" showed "Not yet".
-Fix: unit words up to 12 letters are ignored now. Lessons list other word forms themselves (`take 2`, `x=13`, `none`).
+### I-010 · fixed 21 Dec 2026 · The quiz misread "35 crossings", "5 1/2" and "x = 13"
+Problem: `quiz.js` ignored a unit word only up to 8 letters, so "35 crossings" showed "Not yet". It removed spaces first, so "5 1/2" became 51/2 = 25.5. "x = 13" was wrong.
+Fix: unit words up to 12 letters are ignored; "5 1/2" reads as 11/2; a leading "x =" or "x + y =" is skipped. Lessons list other word forms (`take 2`, `none`).
 Remember: type each quiz answer the way a learner says it ("35 crossings", "take 2", "x = 13", "none") and check that it gets "Right!".
 
 ### I-009 · fixed 20 Dec 2026 · Typed answers: units, simplest forms, and a phone keyboard without − or /

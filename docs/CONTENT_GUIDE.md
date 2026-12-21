@@ -222,7 +222,7 @@ Prefer a **reusable** widget ("number-grid" that shades cells by a rule) over a 
 
 - 3 to 5 questions. All **original**: never a past-paper problem.
 - Each question has an exact answer: a number, a short word, or 2–4 choices (`data-choices`, separated by `|`).
-- `data-answer` may list several accepted forms: `data-answer="1/3|2/6"`. Numbers and fractions are compared by value, so `0.5` and `1/2` both match `1/2`. A typed unit or ending is ignored (`12 m`, `5th`, `€50`), and `67,600` counts as 67600. List word forms yourself: `data-answer="5|fifth"`.
+- `data-answer` may list several accepted forms: `data-answer="1/3|2/6"`. Numbers and fractions are compared by value, so `0.5` and `1/2` both match `1/2`. A typed unit or ending is ignored (`12 m`, `5th`, `€50`), and `67,600` counts as 67600. A mixed number `5 1/2` counts as 11/2, and a leading `x =` or `x + y =` is skipped. List word forms yourself: `data-answer="5|fifth"`.
 - When the form matters ("write it in its simplest form"), add `data-strict`: then only the listed forms count, and `6/8` does not match `3/4`.
 - A phone shows its number pad only when the first accepted form is a plain number like `12` or `0.5`. A negative or a fraction gets the full keyboard, because the number pad has no − or /.
 - The `.explain` block shows the calculation in 1–3 sentences. It appears after a right answer or "Show answer".
