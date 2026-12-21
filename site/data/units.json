@@ -1069,7 +1069,10 @@
       "widgetIdea": "Remainder table explorer for n² + 1.",
       "prereq": [
         "N3",
-        "N5"
+        "N5",
+        "N6",
+        "A4",
+        "C3"
       ],
       "sources": [
         {

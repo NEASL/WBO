@@ -25,7 +25,7 @@
 
       <section data-section="toy">
         <h2><span class="num">1</span> Toy example</h2>
-        <p>For which whole numbers n is n² + 1 a multiple of 5? Try n = 1 to 10 first.</p>
+        <p>For which whole numbers n is <span class="math">n² + 1</span> a multiple of 5? Try n = 1 to 10 first.</p>
         <figure class="figure">
           <svg viewBox="0 0 640 274" role="img" aria-label="The numbers n from 1 to 10 in two rows of 5, with n squared plus 1 under each. It is a multiple of 5 for n = 2, 3, 7 and 8: 5, 10, 50 and 65.">
             <text x="112" y="48" text-anchor="end" class="d-text d-text--muted" style="font-size:20px">n</text>
@@ -69,16 +69,16 @@
           </svg>
           <figcaption>The hits are n = 2, 3, 7 and 8. The second row repeats the first: the pattern comes back every 5 steps.</figcaption>
         </figure>
-        <p>So n² + 1 is a multiple of 5 when n leaves remainder 2 or 3 after dividing by 5. The answer: <span class="answer">n = 2, 3, 7, 8, 12, 13, …</span></p>
+        <p>So <span class="math">n² + 1</span> is a multiple of 5 when n leaves remainder 2 or 3 after dividing by 5. The answer: <span class="answer">n = 2, 3, 7, 8, 12, 13, …</span></p>
       </section>
 
       <section data-section="idea">
         <h2><span class="num">2</span> The idea</h2>
         <div class="rule">Three tools do most of the work. Test one full cycle of remainders. Count the prime factors, also in n!. And factor the expression into a product.</div>
         <h3>Test one full cycle</h3>
-        <p>The remainder of n² + 1 after dividing by 5 only depends on the remainder of n (lesson N3). So test n = 0, 1, 2, 3 and 4: n² + 1 leaves 1, 2, 0, 0 and 2. These 5 cases answer the question for every n, however big.</p>
+        <p>The remainder of <span class="math">n² + 1</span> after dividing by 5 only depends on the remainder of n (lesson N3). So test n = 0, 1, 2, 3 and 4: <span class="math">n² + 1</span> leaves 1, 2, 0, 0 and 2. These 5 cases answer the question for every n, however big.</p>
         <h3>Count the primes in n!</h3>
-        <p>The number of zeros at the end of a number is how many times 10 = 2 × 5 divides it. In n!, there are many more 2s than 5s. So count the 5s.</p>
+        <p>The number of zeros at the end of a number is how many times <span class="math">10 = 2 × 5</span> divides it. In <span class="math">n! = 1 × 2 × … × n</span> (lesson C3), there are many more 2s than 5s. So count the 5s.</p>
         <figure class="figure">
           <svg viewBox="0 0 640 224" role="img" aria-label="The numbers 1 to 30. Each multiple of 5 has one dot. 25 is 5 times 5 and has two dots. That makes 7 dots.">
             <rect x="22" y="14" width="54" height="58" rx="10" class="d-box"/>
@@ -149,18 +149,18 @@
             <text x="598" y="182" text-anchor="middle" class="d-text" style="font-size:19px;font-weight:700">30</text>
             <circle cx="598" cy="199" r="6" style="fill:var(--t-algebra)"/>
           </svg>
-          <figcaption>Each multiple of 5 gives one 5, and 25 = 5 × 5 gives one more. So 30! has 6 + 1 = 7 fives, and it ends in 7 zeros.</figcaption>
+          <figcaption>Each multiple of 5 gives one 5, and <span class="math">25 = 5 × 5</span> gives one more. So 30! has <span class="math">6 + 1 = 7</span> fives, and it ends in 7 zeros.</figcaption>
         </figure>
-        <p>For 100!: there are 100 ÷ 5 = 20 multiples of 5, and 100 ÷ 25 = 4 of them give an extra 5. So 100! ends in 20 + 4 = 24 zeros.</p>
+        <p>For 100!: there are <span class="math">100 ÷ 5 = 20</span> multiples of 5, and <span class="math">100 ÷ 25 = 4</span> of them give an extra 5. So 100! ends in <span class="math">20 + 4 = 24</span> zeros.</p>
         <h3>Factor the expression</h3>
         <p>A product is easier to handle than a sum. Take a prime p bigger than 3. Then <span class="math">p² − 1 = (p − 1)(p + 1)</span> (lesson A4). Both factors are even, and one of them is a multiple of 4. So the product is a multiple of 8.</p>
-        <p>Also, one of p − 1, p and p + 1 is a multiple of 3, and it is not the prime p. So p² − 1 is a multiple of 8 × 3 = 24. Check: 5² − 1 = 24 and 7² − 1 = 48.</p>
-        <p>In whole-number equations, make a product too (lesson N5). Add 1 to both sides of xy − x − y = 5, and you get (x − 1)(y − 1) = 6. Then list the factor pairs of 6.</p>
+        <p>Also, one of p − 1, p and p + 1 is a multiple of 3, and it is not the prime p. So <span class="math">p² − 1</span> is a multiple of <span class="math">8 × 3 = 24</span>. Check: <span class="math">5² − 1 = 24</span> and <span class="math">7² − 1 = 48</span>.</p>
+        <p>In whole-number equations, make a product too (lesson N5). Add 1 to both sides of <span class="math">xy − x − y = 5</span>, and you get <span class="math">(x − 1)(y − 1) = 6</span>. Then list the factor pairs of 6.</p>
       </section>
 
       <section data-section="see">
         <h2><span class="num">3</span> See it</h2>
-        <p>The map from lesson N6, now for n² + 1. Divide by 5: which remainders of n lead to 0? Then divide by 3 and by 4: can n² + 1 ever be a multiple of 3 or of 4?</p>
+        <p>The map from lesson N6, now for <span class="math">n² + 1</span>. Divide by 5: which remainders of n lead to 0? Then divide by 3 and by 4: can <span class="math">n² + 1</span> ever be a multiple of 3 or of 4?</p>
         <div data-widget="remainder-map" data-m="5" data-mods="3,4,5,10" data-add="1"></div>
       </section>
 
@@ -169,13 +169,13 @@
         <p>A closing problem of our own, in three parts. Press <em>Next step</em>.</p>
         <div class="stepper" data-widget="stepper">
           <div class="step">
-            <p><strong>Question.</strong> Let S(n) = 1! + 2! + … + n!. (a) What is S(4)? (b) What is the last digit of S(100)? (c) For which n is S(n) a square?</p>
+            <p><strong>Question.</strong> Let <span class="math">S(n) = 1! + 2! + … + n!</span>. (a) What is S(4)? (b) What is the last digit of S(100)? (c) For which n is S(n) a square?</p>
           </div>
           <div class="step">
-            <p><strong>Part (a).</strong> S(4) = 1 + 2 + 6 + 24 = <span class="answer">33</span>.</p>
+            <p><strong>Part (a).</strong> <span class="math">S(4) = 1 + 2 + 6 + 24 = <span class="answer">33</span></span>.</p>
           </div>
           <div class="step">
-            <p><strong>Part (b).</strong> From 5! on, every factorial contains 5 × 2, so it ends in 0. So S(100) ends like S(4) = 33: in <span class="answer">3</span>.</p>
+            <p><strong>Part (b).</strong> From 5! on, every factorial contains 5 × 2, so it ends in 0. So S(100) ends like <span class="math">S(4) = 33</span>: in <span class="answer">3</span>.</p>
             <figure class="figure">
               <svg viewBox="0 0 640 156" role="img" aria-label="The factorials 1! to 7!: 1, 2, 6, 24, 120, 720 and 5040. Their last digits are 1, 2, 6, 4, 0, 0 and 0.">
                 <rect x="14" y="14" width="80" height="96" rx="12" class="d-box"/>
@@ -204,10 +204,10 @@
             </figure>
           </div>
           <div class="step">
-            <p><strong>Part (c).</strong> For n ≥ 4, S(n) ends in 3, and a square never ends in 3 (lesson N6). So only n = 1, 2 and 3 are left, with S = 1, 3 and 9. The squares are 1 and 9, so the answer is <span class="answer">n = 1 and n = 3</span>.</p>
+            <p><strong>Part (c).</strong> For n ≥ 4, S(n) ends in 3, and a square never ends in 3 (lesson N6). So only <span class="math">n = 1</span>, 2 and 3 are left, with <span class="math">S = 1</span>, 3 and 9. The squares are 1 and 9, so the answer is <span class="answer"><span class="math">n = 1</span> and <span class="math">n = 3</span></span>.</p>
           </div>
           <div class="step">
-            <p><strong>How the parts help.</strong> Part (a) gave the ending 33, part (b) showed that it never changes, and part (c) needed both. In part 2 of the WOB, the small parts often show the way like this (lesson P1).</p>
+            <p><strong>How the parts help.</strong> Part (a) gave the last digit 3, part (b) showed that it never changes, and part (c) needed both. In part 2 of the WOB, the small parts often show the way like this (lesson P1).</p>
           </div>
         </div>
       </section>
@@ -217,10 +217,10 @@
         <div class="quiz" data-widget="quiz">
           <div class="q" data-answer="12">
             <p>1. How many zeros does 50! end with?</p>
-            <div class="explain"><p>50 ÷ 5 = 10 multiples of 5, and 50 ÷ 25 = 2 of them give an extra 5. So 10 + 2 = 12.</p></div>
+            <div class="explain"><p><span class="math">50 ÷ 5 = 10</span> multiples of 5, and <span class="math">50 ÷ 25 = 2</span> of them give an extra 5. So <span class="math">10 + 2 = 12</span>.</p></div>
           </div>
           <div class="q" data-answer="12">
-            <p>2. For how many n from 1 to 30 is n² + 1 a multiple of 5?</p>
+            <p>2. For how many n from 1 to 30 is <span class="math">n² + 1</span> a multiple of 5?</p>
             <div class="explain"><p>n must leave remainder 2 or 3 after dividing by 5: 2, 3, 7, 8, …, 27, 28. That is 2 in every 5 numbers, so 2 × 6 = 12.</p></div>
           </div>
           <div class="q" data-answer="1">
@@ -229,18 +229,18 @@
           </div>
           <div class="q" data-choices="5|6" data-answer="6">
             <p>4. Does 25! end in 5 zeros or in 6 zeros?</p>
-            <div class="explain"><p>6. The multiples of 5 are 5, 10, 15, 20 and 25, but 25 = 5 × 5 gives two 5s. So 5 + 1 = 6.</p></div>
+            <div class="explain"><p>6. The multiples of 5 are 5, 10, 15, 20 and 25, but <span class="math">25 = 5 × 5</span> gives two 5s. So <span class="math">5 + 1 = 6</span>.</p></div>
           </div>
           <div class="q" data-answer="6">
-            <p>5. How many pairs of positive whole numbers x and y make xy − x − y = 11?</p>
-            <div class="explain"><p>Add 1 to both sides: (x − 1)(y − 1) = 12. The factor pairs of 12 are 1 × 12, 2 × 6 and 3 × 4, each in two orders: 6 pairs.</p></div>
+            <p>5. How many ordered pairs (x, y) of positive whole numbers make <span class="math">xy − x − y = 11</span>?</p>
+            <div class="explain"><p>Add 1 to both sides: <span class="math">(x − 1)(y − 1) = 12</span>. The factor pairs of 12 are <span class="math">1 × 12</span>, <span class="math">2 × 6</span> and <span class="math">3 × 4</span>, each in two orders: 6 pairs.</p></div>
           </div>
         </div>
       </section>
 
       <section data-section="practice">
         <h2><span class="num">6</span> Practice on real problems</h2>
-        <p>The hardest number problems of the first round. Like part 2, they are answer only. Give each one at most 10 minutes. You met two of them before: solve them again, without looking back.</p>
+        <p>The hardest number problems of the first round. Like part 2, they are answer only. Give each one at most 10 minutes. You met all four in earlier lessons: solve them again, without looking back.</p>
         <div data-widget="practice-list" data-filter="topic=number&amp;type=B&amp;from=2009&amp;to=2016&amp;ids=R1-2009-B2,R1-2016-B1,R1-2015-B3,R1-2013-B4"></div>
       </section>
 
@@ -248,12 +248,12 @@
         <h2><span class="num">7</span> Recap</h2>
         <p class="toolbox">Final-level number theory: test one full cycle of remainders; count the 5s in n! (n ÷ 5, n ÷ 25, …); factor first: p² − 1 = (p − 1)(p + 1).</p>
         <ul>
-          <li>A question about every n: the remainders repeat, so test one full cycle, n = 0 to m − 1.</li>
+          <li>A question about every n: when you divide by m, the remainders repeat. So test one full cycle, n = 0 to m − 1.</li>
           <li>Zeros at the end of n!: count the 5s. Every multiple of 5 gives one, and every multiple of 25 one more.</li>
           <li>Factor the expression. Then use factor pairs (lesson N5), or remainders on each factor.</li>
         </ul>
         <div class="callout callout--trap">
-          <p><strong>Traps.</strong> 25 = 5 × 5 gives two 5s: 25! ends in 6 zeros, not 5. And in a sum like 1! + 2! + …, the small factorials at the start decide the last digit.</p>
+          <p><strong>Traps.</strong> 25 = 5 × 5 gives two 5s: 25! ends in 6 zeros, not 5. And in a sum like <span class="math">1! + 2! + …</span>, the small factorials at the start decide the last digit.</p>
         </div>
       </section>
 
