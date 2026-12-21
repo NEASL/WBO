@@ -8,7 +8,7 @@ export default function mount(el, { h, svg }) {
   const st = { w: num(el.dataset.w, 2, 6, 4), h: num(el.dataset.h, 2, 6, 4), gone: new Set(), cover: null };
   for (const p of (el.dataset.gone || '').split(';')) {
     const [x, y] = p.split(',').map(Number);
-    if (Number.isInteger(x) && Number.isInteger(y) && x < st.w && y < st.h) st.gone.add(`${x},${y}`);
+    if (Number.isInteger(x) && Number.isInteger(y) && x >= 0 && y >= 0 && x < st.w && y < st.h) st.gone.add(`${x},${y}`);
   }
   const COL = ['var(--t-counting)', 'var(--t-algebra)']; const NAME = ['blue', 'orange']; const MIX = [55, 55];
   const tint = (k) => `color-mix(in srgb, ${COL[k]} ${MIX[k]}%, var(--surface))`;

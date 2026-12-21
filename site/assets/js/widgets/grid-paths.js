@@ -91,7 +91,7 @@ export default function mount(el, { h, svg }) {
     pic.setAttribute('aria-label', `Streets, ${w} blocks across and ${ht} up. ${st.closed.size} crossings closed. ${t[ht][w]} paths reach B.`);
     formula.replaceChildren('B: ', h('span', { style: `color:${R}` }, `${left} from the left`), ' + ', h('span', { style: `color:${U}` }, `${below} from below`), ` = ${t[ht][w]} paths`);
     note.textContent = st.closed.size === 0
-      ? `Every crossing is open. Each path has ${w + ht} steps, and ${ht} of them go up: ${all} paths.`
+      ? `Every crossing is open. Each path has ${w + ht} steps, and ${ht} of them ${ht === 1 ? 'goes' : 'go'} up: ${all} paths.`
       : `With every crossing open: ${all} paths. The closed crossings block ${all - t[ht][w]} of them.`;
   }
   build();
