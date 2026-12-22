@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Closing problem 2023: solution · WOB prep</title>
+  <meta name="description" content="Our own English solution of the WOB closing problem of 2023: a small circle between two touching circles on a line.">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <script src="../assets/js/theme.js"></script>
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <script type="module" src="../assets/js/pages/solution.js"></script>
+</head>
+<body data-solution="CP-2023">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header" data-shell="header"></header>
+  <main id="main" class="lesson" data-topic="closing">
+    <div class="wrap narrow">
+
+      <section data-section="intro">
+        <p class="eyebrow"><a href="../exams.html#closing">Closing problems</a> · 2023</p>
+        <h1>Closing problem 2023: solution</h1>
+        <p class="lead">Two circles with radius 4 and 9 touch each other and a line. A small circle fits in the gap below them. How big is it?</p>
+        <div data-slot="meta"></div>
+      </section>
+
+      <!-- Try first: the learner should solve it before reading on. -->
+      <section data-section="answer">
+        <h2><span class="num">1</span> Answers</h2>
+        <p>Try the problem first (20 minutes). Then open the answers.</p>
+        <details class="card">
+          <summary>Show the answers</summary>
+          <ul>
+            <li>a) |RS| = <span class="answer">12</span></li>
+            <li>b) c = <span class="answer">16</span></li>
+            <li>c) r = <span class="answer">36/25</span> (that is 1.44)</li>
+          </ul>
+        </details>
+      </section>
+
+      <!-- Our own steps, one stepper per part. Simple English. A picture where it helps. -->
+      <section data-section="steps">
+        <h2><span class="num">2</span> Step by step</h2>
+        <p>Press <em>Next step</em>. The tools are the radius at a tangent (lesson G5) and Pythagoras (lesson G3).</p>
+        <div class="stepper" data-widget="stepper">
+          <div class="step">
+            <p><strong>Draw the centres.</strong> A radius meets a tangent line at 90° (lesson G5). So the centre of c₁ is 4 straight above R, and the centre of c₂ is 9 straight above S.</p>
+            <p>The two circles touch, so their centres are <span class="math">4 + 9 = 13</span> apart.</p>
+          </div>
+          <div class="step">
+            <p><strong>a) A right triangle.</strong> Join the two centres, and draw a flat line from the lower centre. The long side is 13. The upright side is <span class="math">9 − 4 = 5</span>. The flat side is as long as RS.</p>
+            <div data-widget="touch-circles" data-a="4" data-b="9" data-max="12"></div>
+            <p>Pythagoras (lesson G3): <span class="math">RS² = 13² − 5² = 169 − 25 = 144</span>, so <span class="math"><span class="answer">RS = 12</span></span>.</p>
+          </div>
+          <div class="step">
+            <p><strong>A shortcut.</strong> The same works for any two radii p and q: <span class="math">(p + q)² − (p − q)² = 4 × p × q</span> (lesson A4).</p>
+            <p>So two circles that touch each other and a line touch the line <span class="math">2√(p × q)</span> apart. Here <span class="math">2√(4 × 9) = 2 × 6 = 12</span>.</p>
+          </div>
+          <div class="step">
+            <p><strong>b) The small circle and c₁.</strong> c₃ has radius r. It touches c₁ and the line, so the shortcut works with the radii 4 and r: <span class="math">RT = 2√(4r)</span>.</p>
+            <p>So <span class="math">RT² = 4 × 4r = 16r</span>, and <span class="math"><span class="answer">c = 16</span></span>.</p>
+          </div>
+          <div class="step">
+            <p><strong>c) The two parts make RS.</strong> In the same way, c₃ and c₂ give <span class="math">TS = 2√(9r) = 6√r</span>. And <span class="math">RT = 2√(4r) = 4√r</span>.</p>
+            <p>T lies between R and S, so <span class="math">RT + TS = RS</span>: <span class="math">4√r + 6√r = 12</span>. So <span class="math">10√r = 12</span> and <span class="math">√r = 1.2</span>.</p>
+            <p>So <span class="math"><span class="answer">r = 1.2² = 1.44 = 36/25</span></span>.</p>
+          </div>
+          <div class="step">
+            <p><strong>Check.</strong> <span class="math">RT = 4 × 1.2 = 4.8</span> and <span class="math">TS = 6 × 1.2 = 7.2</span>. Together they make 12. And <span class="math">4.8² = 23.04 = 16 × 1.44</span>.</p>
+            <p>In the picture of step 2, press <em>Add the small circle</em>. It shows the same small circle and the parts 4.8 and 7.2.</p>
+          </div>
+        </div>
+      </section>
+
+      <section data-section="idea">
+        <h2><span class="num">3</span> The key idea</h2>
+        <p class="toolbox">Two circles that touch each other and a line touch the line 2√(p × q) apart. To see why, draw the centres and a right triangle.</p>
+        <p>Then each pair of circles gives one part of the line, and the parts add up. Lesson P4 practises this with the same picture.</p>
+        <div class="callout callout--trap">
+          <p><strong>Trap.</strong> The upright side of the triangle is the difference of the radii, 9 − 4 = 5. The slanted side is their sum, 4 + 9 = 13.</p>
+        </div>
+        <p class="small muted">Checked: a script placed the three circles with exact fractions. Each pair of centres is exactly the sum of the two radii apart, so the circles touch. The answers match the official answers.</p>
+      </section>
+
+    </div>
+  </main>
+  <footer class="site-footer" data-shell="footer"></footer>
+</body>
+</html>
