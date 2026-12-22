@@ -340,7 +340,8 @@
       "use": "mock",
       "planDay": "D22",
       "note": "Part 2 of mock 4.",
-      "ownSolution": null
+      "ownSolution": "solutions/closing-2022.html",
+      "ownSolutionStatus": "ready"
     },
     {
       "id": "CP-2020",
