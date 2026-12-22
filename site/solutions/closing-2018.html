@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Closing problem 2018: solution · WOB prep</title>
+  <meta name="description" content="Our own English solution of the WOB closing problem of 2018: points in a tournament where everyone plays everyone.">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <script src="../assets/js/theme.js"></script>
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <script type="module" src="../assets/js/pages/solution.js"></script>
+</head>
+<body data-solution="CP-2018">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header" data-shell="header"></header>
+  <main id="main" class="lesson" data-topic="closing">
+    <div class="wrap narrow">
+
+      <section data-section="intro">
+        <p class="eyebrow"><a href="../exams.html#closing">Closing problems</a> · 2018</p>
+        <h1>Closing problem 2018: solution</h1>
+        <p class="lead">n players, and everyone plays everyone once: 1 point for a win, half a point each for a tie. From facts about the total points, find n.</p>
+        <div data-slot="meta"></div>
+      </section>
+
+      <!-- Try first: the learner should solve it before reading on. -->
+      <section data-section="answer">
+        <h2><span class="num">1</span> Answers</h2>
+        <p>Try the problem first (20 minutes). Then open the answers.</p>
+        <details class="card">
+          <summary>Show the answers</summary>
+          <ul>
+            <li>a) <span class="answer">n = 20 or n = 21</span></li>
+            <li>b) <span class="answer">n = 25</span></li>
+          </ul>
+        </details>
+      </section>
+
+      <!-- Our own steps, one stepper per part. Simple English. A picture where it helps. -->
+      <section data-section="steps">
+        <h2><span class="num">2</span> Step by step</h2>
+        <p>Press <em>Next step</em>. One fact does most of the work: every match hands out exactly 1 point in total.</p>
+        <div class="stepper" data-widget="stepper">
+          <div class="step">
+            <p><strong>Count the points.</strong> A match gives 1 + 0 or ½ + ½: always 1 point in total. With n players there are <span class="math">n(n − 1)/2</span> matches (each pair once).</p>
+            <p>So all scores together add up to <span class="math">n(n − 1)/2</span>, however the matches end.</p>
+          </div>
+          <div class="step">
+            <p><strong>a) The skipped player.</strong> That player played n − 1 matches, so their score is between 0 and n − 1. So 190 lies between <span class="math">n(n − 1)/2 − (n − 1)</span> and <span class="math">n(n − 1)/2</span>.</p>
+            <p>The lower end is <span class="math">(n − 1)(n − 2)/2</span>: the total for n − 1 players.</p>
+          </div>
+          <div class="step">
+            <p><strong>a) Find n.</strong> We need <span class="math">n(n − 1)/2 ≥ 190</span>. Since <span class="math">20 × 19 / 2 = 190</span>, this means n ≥ 20.</p>
+            <p>We also need <span class="math">(n − 1)(n − 2)/2 ≤ 190 = 20 × 19 / 2</span>. So n − 1 ≤ 20, and n ≤ 21.</p>
+          </div>
+          <div class="step">
+            <p><strong>a) Both can happen.</strong> n = 20: the total is 190, and the skipped player lost every match. n = 21: the total is 210, and the skipped player won all 20 matches.</p>
+            <p>So <span class="answer">n = 20 or n = 21</span>.</p>
+          </div>
+          <div class="step">
+            <p><strong>b) Two groups.</strong> Call the 10 lowest players the low group, and the other m = n − 10 players the rest.</p>
+            <figure class="figure">
+              <svg viewBox="0 0 640 250" role="img" aria-label="Two groups of players. Left: the 10 lowest, with 45 points from the matches inside the group. Right: the m other players, with m times m minus 1 over 2 points from the matches inside their group. Between the groups there are 10 times m matches: the low group gets 45 of those points, the other group gets m times m minus 1 over 2.">
+                <rect x="204" y="96" width="232" height="60" class="d-box"/>
+                <circle cx="108" cy="126" r="88" class="d-soft" style="--tc:var(--t-counting)"/>
+                <circle cx="532" cy="126" r="96" class="d-soft" style="--tc:var(--t-algebra)"/>
+                <g class="d-text" text-anchor="middle">
+                  <text x="108" y="100" style="font-size:19px;font-weight:700;fill:var(--t-counting)">10 lowest</text>
+                  <text x="108" y="132" style="font-size:17px">inside:</text>
+                  <text x="108" y="158" style="font-size:19px;font-weight:700">45 points</text>
+                  <text x="532" y="100" style="font-size:19px;font-weight:700;fill:var(--t-algebra)">m others</text>
+                  <text x="532" y="132" style="font-size:17px">inside:</text>
+                  <text x="532" y="158" style="font-size:19px;font-weight:700">m(m − 1)/2</text>
+                  <text x="320" y="84" class="d-text--muted" style="font-size:16px">between: 10m points</text>
+                  <text x="320" y="122" style="font-size:16px;font-weight:700;fill:var(--t-counting)">45 to the low</text>
+                  <text x="320" y="146" style="font-size:16px;font-weight:700;fill:var(--t-algebra)">m(m − 1)/2 to the rest</text>
+                </g>
+              </svg>
+              <figcaption>Every match is inside one group, or between the groups. Each one hands out 1 point.</figcaption>
+            </figure>
+            <p>Inside the low group there are <span class="math">10 × 9 / 2 = 45</span> matches, so 45 points. That is half of the group's points. So the low group also gets 45 points against the rest.</p>
+          </div>
+          <div class="step">
+            <p><strong>b) The rest.</strong> Each of them also gets half of their points against the low group. The other half comes from the <span class="math">m(m − 1)/2</span> matches inside the rest. So the rest also get m(m − 1)/2 points against the low group.</p>
+          </div>
+          <div class="step">
+            <p><strong>b) The matches between the groups.</strong> There are 10 × m of them, so 10m points: <span class="math">45 + m(m − 1)/2 = 10m</span>.</p>
+            <p>Times 2: <span class="math">m² − 21m + 90 = 0</span>, so <span class="math">(m − 6)(m − 15) = 0</span>. So m = 6 or m = 15, which means n = 16 or n = 25.</p>
+          </div>
+          <div class="step">
+            <p><strong>b) Which one works?</strong> With n = 16, the rest are 6 players with <span class="math">2 × 15 = 30</span> points: 5 each on average. The low group has 90 points: 9 each on average. But the 10 lowest cannot score more than the others. So n = 16 fails.</p>
+            <p>With n = 25, the rest have <span class="math">2 × 105 = 210</span> points: 14 each on average, more than 9. And it can really happen: let every match inside a group end in a tie. Number the low players 0 to 9 and the others 0 to 14. Low player i and other player j tie when i + j leaves remainder 0, 1 or 2 after dividing by 5. Otherwise, the other player wins.</p>
+            <p>Then every low player scores 9 and every other player scores 14, half of it against the low group. So <span class="answer">n = 25</span>.</p>
+          </div>
+        </div>
+      </section>
+
+      <section data-section="idea">
+        <h2><span class="num">3</span> The key idea</h2>
+        <p class="toolbox">Every match hands out exactly 1 point, so a group of k players shares k(k − 1)/2 points among themselves. Count points per group of matches.</p>
+        <p>An equation often gives two answers. Test each one against all the facts of the problem: here, the low group must really be the lowest.</p>
+        <div class="callout callout--trap">
+          <p><strong>Trap.</strong> In b), n = 16 solves the equation, but then the 10 "lowest" players would score more than the others. Drop it.</p>
+        </div>
+        <p class="small muted">Checked: a script tested every n up to 60 for a), and built the 25-player tournament of b): the 10 lowest score 9 each, the others 14, and everyone gets exactly half of their points against the 10 lowest. The answers match the official answers.</p>
+      </section>
+
+    </div>
+  </main>
+  <footer class="site-footer" data-shell="footer"></footer>
+</body>
+</html>

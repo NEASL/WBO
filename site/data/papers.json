@@ -393,7 +393,8 @@
       "use": "mock",
       "planDay": "D41",
       "note": "Part 2 of mock 9.",
-      "ownSolution": null
+      "ownSolution": "solutions/closing-2018.html",
+      "ownSolutionStatus": "ready"
     },
     {
       "id": "CP-2017",
