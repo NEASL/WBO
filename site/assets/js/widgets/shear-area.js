@@ -31,12 +31,12 @@ export default function mount(el, { h, svg }) {
     svg('text', { x: (ax + bx) / 2, y: y0 + 24, 'text-anchor': 'middle', class: 'd-text', style: 'font-weight:700' }, `base ${base}`),
     hLabel, trackLabel, handle);
 
-  const range = (label, min, max, value) => {
+  const range = (label, min, max, value, show = true) => { // show = false: no number (a grid column means nothing here)
     const out = h('output', {}, String(value));
     const input = h('input', { type: 'range', min: String(min), max: String(max), step: '1', value: String(value), 'aria-label': label });
-    return { out, input, node: h('label', { class: 'tree-counter__control' }, h('span', {}, `${label}: `), out, input) };
+    return { out, input, node: h('label', { class: 'tree-counter__control' }, h('span', {}, show ? `${label}: ` : label), show ? out : null, input) };
   };
-  const slide = range('Top corner, left to right', 1, W / U - 1, cu);
+  const slide = range('Top corner: slide it left or right', 1, W / U - 1, cu, false);
   const tall = range('Height', 1, maxH, ht);
   slide.input.addEventListener('input', () => { cu = Number(slide.input.value); draw(); });
   tall.input.addEventListener('input', () => { ht = Number(tall.input.value); draw(); });
