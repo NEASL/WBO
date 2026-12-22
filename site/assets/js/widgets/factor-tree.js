@@ -31,6 +31,9 @@ export default function mount(el, { h, svg }) {
     chips.append(b);
   });
   input.addEventListener('change', () => setNumber(input.value));
+  input.addEventListener('input', () => { // a new number: Split works at once (the change event sets the number first)
+    if (input.value !== '' && clamp(input.value) !== n) { split.disabled = false; all.disabled = false; }
+  });
   split.addEventListener('click', () => { shown += 1; draw(true); });
   all.addEventListener('click', () => { shown = 99; draw(); });
   again.addEventListener('click', () => { shown = 0; draw(); });

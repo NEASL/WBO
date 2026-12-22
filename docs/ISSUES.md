@@ -15,6 +15,11 @@ None.
 
 ## Fixed
 
+### I-013 · fixed 22 Dec 2026 · The N2 factor tree ignored a typed number
+Problem: after "Split all", Split and Split all were disabled. A typed number counted only after Enter or a tap elsewhere, so a tap on Split did nothing.
+Fix: typing a new number enables both buttons; the tap first sets the number (the `change` event), then splits.
+Remember: test a typed input by tapping the next button, as a learner does, not only with Enter.
+
 ### I-012 · fixed 22 Dec 2026 · The quiz marked "67.600" wrong
 Problem: many countries write a dot between groups of 3 digits. The quiz and the flash cards read 67.600 as 67.6, so a right answer showed "Not yet".
 Fix: `quiz.js` and `flash-cards.js` also read 67.600 as 67600; the plain reading (67.6) still counts too.
