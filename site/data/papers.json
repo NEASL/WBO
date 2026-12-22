@@ -436,7 +436,8 @@
       "use": "mock",
       "planDay": "D20",
       "note": "Part 2 of mock 3.",
-      "ownSolution": null
+      "ownSolution": "solutions/closing-2015.html",
+      "ownSolutionStatus": "ready"
     },
     {
       "id": "F-2026",

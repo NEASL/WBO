@@ -193,6 +193,15 @@
           "href": "lessons/geometry-7-circles-triangles.html"
         }
       ]
+    },
+    {
+      "date": "2026-12-22",
+      "items": [
+        {
+          "text": "English solution: closing problem 2015",
+          "href": "solutions/closing-2015.html"
+        }
+      ]
     }
   ]
 }

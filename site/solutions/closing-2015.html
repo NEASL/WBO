@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Closing problem 2015: solution · WOB prep</title>
+  <meta name="description" content="Our own English solution of the WOB closing problem of 2015: subtract the two equations and get two squares that add up to 0.">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <script src="../assets/js/theme.js"></script>
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <script type="module" src="../assets/js/pages/solution.js"></script>
+</head>
+<body data-solution="CP-2015">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header" data-shell="header"></header>
+  <main id="main" class="lesson" data-topic="closing">
+    <div class="wrap narrow">
+
+      <section data-section="intro">
+        <p class="eyebrow"><a href="../exams.html#closing">Closing problems</a> · 2015</p>
+        <h1>Closing problem 2015: solution</h1>
+        <p class="lead">Two equations with squares in three real unknowns x, y and z. Find every triple (x, y, z) that fits both.</p>
+        <div data-slot="meta"></div>
+      </section>
+
+      <!-- Try first: the learner should solve it before reading on. -->
+      <section data-section="answer">
+        <h2><span class="num">1</span> Answers</h2>
+        <p>Try the problem first (25 minutes). Then open the answers.</p>
+        <details class="card">
+          <summary>Show the answers</summary>
+          <p>There are exactly two triples:</p>
+          <ul>
+            <li>(x, y, z) = <span class="answer">(1, 3, 1)</span></li>
+            <li>(x, y, z) = <span class="answer">(2, 3, 1/2)</span></li>
+          </ul>
+        </details>
+      </section>
+
+      <!-- Our own steps, one stepper per part. Simple English. A picture where it helps. -->
+      <section data-section="steps">
+        <h2><span class="num">2</span> Step by step</h2>
+        <p>Press <em>Next step</em>. Lesson A4 has the tool we need: the square of a sum.</p>
+        <div class="stepper" data-widget="stepper">
+          <div class="step">
+            <p><strong>Look at the terms.</strong> Both equations have x², y² and 4z², and products of two letters: xy, xz and yz. And 4z² is (2z)².</p>
+            <p>That is what the square of three terms looks like, here x, y and 2z. So we try to build a square.</p>
+          </div>
+          <div class="step">
+            <p><strong>Make both equations “… = 0”.</strong> Move everything to the left side:</p>
+            <p class="math">x² + y² + 4z² − 6y + 4 = 0</p>
+            <p class="math">2xy − 4xz + 4yz − y² − 5 = 0</p>
+          </div>
+          <div class="step">
+            <p><strong>Subtract the second from the first.</strong> Both left sides are 0, so their difference is 0 too:</p>
+            <p class="math">x² + 2y² + 4z² − 2xy + 4xz − 4yz − 6y + 9 = 0</p>
+          </div>
+          <div class="step">
+            <p><strong>Find the squares.</strong> Multiply x − y + 2z by itself in a table. Every cell is a row term times a column term.</p>
+            <figure class="figure">
+              <svg viewBox="0 0 640 300" role="img" aria-label="A 3 by 3 table that multiplies x minus y plus 2z by itself. The diagonal cells are x squared, y squared and 4 z squared. The other six cells add up to minus 2xy plus 4xz minus 4yz.">
+                <g class="d-text" text-anchor="middle" style="font-size:22px;font-weight:700">
+                  <text x="165" y="36">x</text><text x="315" y="36">−y</text><text x="465" y="36">2z</text>
+                  <text x="66" y="85">x</text><text x="66" y="139">−y</text><text x="66" y="193">2z</text>
+                </g>
+                <rect x="90" y="50" width="150" height="54" class="d-soft" style="--tc:var(--t-algebra)"/>
+                <rect x="240" y="50" width="150" height="54" class="d-soft" style="--tc:var(--t-counting)"/>
+                <rect x="390" y="50" width="150" height="54" class="d-soft" style="--tc:var(--t-counting)"/>
+                <rect x="90" y="104" width="150" height="54" class="d-soft" style="--tc:var(--t-counting)"/>
+                <rect x="240" y="104" width="150" height="54" class="d-soft" style="--tc:var(--t-algebra)"/>
+                <rect x="390" y="104" width="150" height="54" class="d-soft" style="--tc:var(--t-counting)"/>
+                <rect x="90" y="158" width="150" height="54" class="d-soft" style="--tc:var(--t-counting)"/>
+                <rect x="240" y="158" width="150" height="54" class="d-soft" style="--tc:var(--t-counting)"/>
+                <rect x="390" y="158" width="150" height="54" class="d-soft" style="--tc:var(--t-algebra)"/>
+                <g class="d-text" text-anchor="middle" style="font-size:22px">
+                  <text x="165" y="85">x²</text><text x="315" y="85">−xy</text><text x="465" y="85">2xz</text>
+                  <text x="165" y="139">−xy</text><text x="315" y="139">y²</text><text x="465" y="139">−2yz</text>
+                  <text x="165" y="193">2xz</text><text x="315" y="193">−2yz</text><text x="465" y="193">4z²</text>
+                </g>
+                <g class="d-text" text-anchor="middle" style="font-size:20px;font-weight:700">
+                  <text x="315" y="250" style="fill:var(--t-algebra)">Diagonal: x² + y² + 4z²</text>
+                  <text x="315" y="284" style="fill:var(--t-counting)">Other 6 cells: −2xy + 4xz − 4yz</text>
+                </g>
+              </svg>
+              <figcaption>So <span class="math">(x − y + 2z)²</span> = <span class="math">x² + y² + 4z² − 2xy + 4xz − 4yz</span>. That is every term of step 3, except <span class="math">y² − 6y + 9</span>.</figcaption>
+            </figure>
+            <p>What is left over is <span class="math">y² − 6y + 9</span>, and that is <span class="math">(y − 3)²</span>. So step 3 says:</p>
+            <p class="math">(x − y + 2z)² + (y − 3)² = 0</p>
+          </div>
+          <div class="step">
+            <p><strong>Two squares that add up to 0.</strong> A square is never negative. So if two squares add up to 0, both are 0.</p>
+            <p>So <span class="math">y − 3 = 0</span>, which gives <span class="math">y = 3</span>. And <span class="math">x − y + 2z = 0</span>, which gives <span class="math">x = 3 − 2z</span>.</p>
+          </div>
+          <div class="step">
+            <p><strong>Back into the first equation.</strong> With y = 3 it says <span class="math">x² + 9 + 4z² = 14</span>, so <span class="math">x² + 4z² = 5</span>.</p>
+            <p>Put in x = 3 − 2z: (3 − 2z)² + 4z² = 9 − 12z + 8z² = 5. So 8z² − 12z + 4 = 0, or 2z² − 3z + 1 = 0.</p>
+            <p>This splits as (2z − 1)(z − 1) = 0. So z = 1/2 or z = 1.</p>
+          </div>
+          <div class="step">
+            <p><strong>Two triples.</strong> z = 1 gives x = 3 − 2 = 1. And z = 1/2 gives x = 3 − 1 = 2.</p>
+            <p>Check (1, 3, 1): 1 + 9 + 4 = 14 = 6 × 3 − 4, and 6 − 4 + 12 = 14 = 3² + 5.</p>
+            <p>Check (2, 3, 1/2): 4 + 9 + 1 = 14, and 12 − 4 + 6 = 14. Both fit, so the answer is <span class="answer">(1, 3, 1) and (2, 3, 1/2)</span>.</p>
+          </div>
+        </div>
+      </section>
+
+      <section data-section="idea">
+        <h2><span class="num">3</span> The key idea</h2>
+        <p class="toolbox">Two squares that add up to 0 are both 0. So combine the equations into a sum of squares.</p>
+        <p>When equations are full of squares and products, add or subtract them. Then look for the square of a sum, as in lesson A4.</p>
+        <div class="callout callout--trap">
+          <p><strong>Trap.</strong> The last equation for z has two roots, so there are two triples. An answer with only one of them is not complete.</p>
+        </div>
+        <p class="small muted">Checked: both triples fit both equations, with exact fractions. A script tested that first − second = <span class="math">(x − y + 2z)² + (y − 3)²</span> for 1000 random values. A search over fractions found no other solutions. The answers match the official answers.</p>
+      </section>
+
+    </div>
+  </main>
+  <footer class="site-footer" data-shell="footer"></footer>
+</body>
+</html>
