@@ -359,7 +359,8 @@
       "use": "drill",
       "planDay": "D35",
       "note": "Drill: 20 minutes, answer only.",
-      "ownSolution": null
+      "ownSolution": "solutions/closing-2020.html",
+      "ownSolutionStatus": "ready"
     },
     {
       "id": "CP-2019",

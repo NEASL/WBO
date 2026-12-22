@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Closing problem 2020: solution · WOB prep</title>
+  <meta name="description" content="Our own English solution of the WOB closing problem of 2020: term 1001 of two sequences, found by writing out the first terms and spotting the pattern.">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <script src="../assets/js/theme.js"></script>
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <script type="module" src="../assets/js/pages/solution.js"></script>
+</head>
+<body data-solution="CP-2020">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header" data-shell="header"></header>
+  <main id="main" class="lesson" data-topic="closing">
+    <div class="wrap narrow">
+
+      <section data-section="intro">
+        <p class="eyebrow"><a href="../exams.html#closing">Closing problems</a> · 2020</p>
+        <h1>Closing problem 2020: solution</h1>
+        <p class="lead">Two sequences where each term comes from the terms before it. Find term number 1001 of each.</p>
+        <div data-slot="meta"></div>
+      </section>
+
+      <!-- Try first: the learner should solve it before reading on. -->
+      <section data-section="answer">
+        <h2><span class="num">1</span> Answers</h2>
+        <p>Try the problem first (20 minutes). Then open the answers.</p>
+        <details class="card">
+          <summary>Show the answers</summary>
+          <ul>
+            <li>a) a<sub>1001</sub> = <span class="answer">998000</span></li>
+            <li>b) b<sub>1001</sub> = <span class="answer">1002 × 2<sup>999</sup></span> (the same as 501 × 2<sup>1000</sup>)</li>
+          </ul>
+        </details>
+      </section>
+
+      <!-- Our own steps, one stepper per part. Simple English. A picture where it helps. -->
+      <section data-section="steps">
+        <h2><span class="num">2</span> Step by step</h2>
+        <p>Press <em>Next step</em>. In both parts: write out the first terms, find the pattern, then explain it.</p>
+        <div class="stepper" data-widget="stepper">
+          <div class="step">
+            <p><strong>a) Write out the first terms.</strong> Each step adds 2n − 3. For n = 1, 2, 3, … the steps are −1, 1, 3, 5, 7, …: the odd numbers, starting at −1.</p>
+            <div class="table-scroll">
+              <table class="table">
+                <tbody>
+                  <tr><td><strong>n</strong></td><td><strong>1</strong></td><td><strong>2</strong></td><td><strong>3</strong></td><td><strong>4</strong></td><td><strong>5</strong></td><td><strong>6</strong></td></tr>
+                  <tr><td><strong>a<sub>n</sub></strong></td><td>0</td><td>−1</td><td>0</td><td>3</td><td>8</td><td>15</td></tr>
+                  <tr><td><strong>step to the next</strong></td><td>−1</td><td>1</td><td>3</td><td>5</td><td>7</td><td>9</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <div class="step">
+            <p><strong>a) Add up the steps.</strong> To get from a<sub>1</sub> to a<sub>1001</sub>, you take 1000 steps: n = 1 to 1000. The first step is −1, the last is <span class="math">2 × 1000 − 3 = 1997</span>.</p>
+            <p>Pair them up, as in lesson A3: 1000 steps, each pair of first + last is 1996. So the sum is <span class="math">1000 × 1996 / 2 = 998000</span>.</p>
+            <p>So <span class="math"><span class="answer">a<sub>1001</sub> = 0 + 998000 = 998000</span></span>.</p>
+          </div>
+          <div class="step">
+            <p><strong>a) A second way.</strong> The table fits <span class="math">a<sub>n</sub> = (n − 1) × (n − 3)</span>: for n = 5 that is 4 × 2 = 8. Then <span class="math">a<sub>1001</sub> = 1000 × 998 = 998000</span>, the same.</p>
+          </div>
+          <div class="step">
+            <p><strong>b) Write out the first terms, and their sums.</strong> Call <span class="math">S<sub>n</sub> = b<sub>1</sub> + b<sub>2</sub> + … + b<sub>n</sub></span>. Then <span class="math">b<sub>n+1</sub> = (n + 2) / n × S<sub>n</sub></span>.</p>
+            <div class="table-scroll">
+              <table class="table">
+                <tbody>
+                  <tr><td><strong>n</strong></td><td><strong>1</strong></td><td><strong>2</strong></td><td><strong>3</strong></td><td><strong>4</strong></td><td><strong>5</strong></td></tr>
+                  <tr><td><strong>b<sub>n</sub></strong></td><td>1</td><td>3</td><td>8</td><td>20</td><td>48</td></tr>
+                  <tr><td><strong>S<sub>n</sub></strong></td><td>1</td><td>4</td><td>12</td><td>32</td><td>80</td></tr>
+                  <tr><td><strong>S<sub>n</sub> ÷ n</strong></td><td>1</td><td>2</td><td>4</td><td>8</td><td>16</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p>The last row doubles every time. So <span class="math">S<sub>n</sub> = n × 2<sup>n−1</sup></span>.</p>
+          </div>
+          <div class="step">
+            <p><strong>b) Why it doubles.</strong> The next sum is the old sum plus the new term:</p>
+            <p class="math">S<sub>n+1</sub> = S<sub>n</sub> + (n + 2) / n × S<sub>n</sub></p>
+            <p class="math">= (2n + 2) / n × S<sub>n</sub></p>
+            <p>Divide both sides by n + 1: <span class="math">S<sub>n+1</sub> ÷ (n + 1) = 2 × (S<sub>n</sub> ÷ n)</span>. So the last row of the table doubles at every step, starting at 1.</p>
+          </div>
+          <div class="step">
+            <p><strong>b) Term 1001.</strong> Put the sum back into the rule: <span class="math">b<sub>n+1</sub> = (n + 2) / n × n × 2<sup>n−1</sup></span>, so <span class="math">b<sub>n+1</sub> = (n + 2) × 2<sup>n−1</sup></span>.</p>
+            <p>Check with the table: n = 3 gives 5 × 4 = 20 = b<sub>4</sub>. Now take n = 1000: <span class="math"><span class="answer">b<sub>1001</sub> = 1002 × 2<sup>999</sup></span></span>.</p>
+          </div>
+        </div>
+      </section>
+
+      <section data-section="idea">
+        <h2><span class="num">3</span> The key idea</h2>
+        <p class="toolbox">Write out the first terms and look for a pattern. When the rule uses the sum of all earlier terms, study the sums themselves.</p>
+        <p>Then explain the pattern in one line, so you know it does not break at term 1001.</p>
+        <div class="callout callout--trap">
+          <p><strong>Trap.</strong> Count the steps: from term 1 to term 1001 there are 1000 steps, not 1001. Check the count on a small case, like a<sub>3</sub>: 2 steps.</p>
+        </div>
+        <p class="small muted">Checked: a script worked out all 1001 terms of both sequences with exact fractions. It found 998000 and 1002 × 2<sup>999</sup>, and both formulas fit every term. The answers match the official answers.</p>
+      </section>
+
+    </div>
+  </main>
+  <footer class="site-footer" data-shell="footer"></footer>
+</body>
+</html>
