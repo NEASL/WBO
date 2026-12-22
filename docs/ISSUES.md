@@ -15,6 +15,16 @@ None.
 
 ## Fixed
 
+### I-012 · fixed 22 Dec 2026 · The quiz marked "67.600" wrong
+Problem: many countries write a dot between groups of 3 digits. The quiz and the flash cards read 67.600 as 67.6, so a right answer showed "Not yet".
+Fix: `quiz.js` and `flash-cards.js` also read 67.600 as 67600; the plain reading (67.6) still counts too.
+Remember: test big answers as 67600, 67,600, 67 600 and 67.600.
+
+### I-011 · fixed 22 Dec 2026 · The C1 tree sliders moved only one step
+Problem: `tree-counter.js` rebuilt its sliders on every change. A slider that is replaced while you drag it stops, and the keyboard focus was lost, so each drag or arrow key moved it only one step.
+Fix: the sliders are built only when a step is added or removed; a change updates the number, the word "option(s)" and the tree.
+Remember: never redraw an `input type="range"` from its own `input` event. A script that drags every slider in every lesson found only this one (22 Dec 2026).
+
 ### I-010 · fixed 21 Dec 2026 · The quiz misread "35 crossings", "5 1/2" and "x = 13"
 Problem: `quiz.js` ignored a unit word only up to 8 letters, so "35 crossings" showed "Not yet". It removed spaces first, so "5 1/2" became 51/2 = 25.5. "x = 13" was wrong.
 Fix: unit words up to 12 letters are ignored; "5 1/2" reads as 11/2; a leading "x =" or "x + y =" is skipped. Lessons list other word forms (`take 2`, `none`).

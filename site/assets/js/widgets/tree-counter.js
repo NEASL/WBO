@@ -19,21 +19,23 @@ export default function mount(el, { h, svg }) {
   el.classList.add('tree-counter');
   el.append(controls, h('div', { class: 'row' }, add, remove), formula, words, holder);
 
-  add.addEventListener('click', () => { if (steps.length < maxSteps) { steps.push({ name: `Step ${steps.length + 1}`, n: 2 }); draw(true); } });
-  remove.addEventListener('click', () => { if (steps.length > 1) { steps.pop(); draw(false); } });
+  add.addEventListener('click', () => { if (steps.length < maxSteps) { steps.push({ name: `Step ${steps.length + 1}`, n: 2 }); drawControls(); draw(true); } });
+  remove.addEventListener('click', () => { if (steps.length > 1) { steps.pop(); drawControls(); draw(false); } });
+  const unit = (n) => ` option${n === 1 ? '' : 's'}`;
 
+  // Built only when a step is added or removed: a slider that is redrawn while you drag it stops moving.
   function drawControls() {
     controls.replaceChildren(...steps.map((s, i) => {
       const out = h('output', {}, String(s.n));
+      const word = h('span', { class: 'muted' }, unit(s.n));
       const range = h('input', { type: 'range', min: '1', max: String(maxOpt), value: String(s.n), 'aria-label': `${s.name}: number of options` });
-      range.addEventListener('input', () => { s.n = Number(range.value); out.textContent = range.value; draw(false); });
+      range.addEventListener('input', () => { s.n = Number(range.value); out.textContent = range.value; word.textContent = unit(s.n); draw(false); });
       return h('label', { class: 'tree-counter__control', style: `border-left: 4px solid ${COLOURS[i % 4]}` },
-        h('span', {}, `${s.name}: `), out, h('span', { class: 'muted' }, ' options'), range);
+        h('span', {}, `${s.name}: `), out, word, range);
     }));
   }
 
   function draw(grew) {
-    drawControls();
     add.disabled = steps.length >= maxSteps;
     remove.disabled = steps.length <= 1;
     const total = steps.reduce((a, s) => a * s.n, 1);
@@ -41,7 +43,7 @@ export default function mount(el, { h, svg }) {
     formula.replaceChildren(...steps.flatMap((s, i) => [
       i ? ' × ' : '', h('span', { style: `color:${COLOURS[i % 4]}` }, String(s.n)),
     ]), ` = ${total}`);
-    const parts = steps.map((s, i) => `${i ? 'for each of them, ' : ''}${s.n} option${s.n === 1 ? '' : 's'} for the ${s.name.toLowerCase()}`);
+    const parts = steps.map((s, i) => `${i ? 'for each of them, ' : ''}${s.n}${unit(s.n)} for ${/^Step \d+$/.test(s.name) ? '' : 'the '}${s.name.toLowerCase()}`);
     const sentence = parts.join('; ');
     words.textContent = `${sentence.charAt(0).toUpperCase()}${sentence.slice(1)}. That makes ${total} outcome${total === 1 ? '' : 's'}.`;
 
@@ -86,5 +88,6 @@ export default function mount(el, { h, svg }) {
     }
     holder.replaceChildren(g);
   }
+  drawControls();
   draw(false);
 }
