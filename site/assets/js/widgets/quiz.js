@@ -5,7 +5,7 @@
 //     <div class="q" data-choices="12|6" data-answer="6"> ... </div>
 //   </div>
 // data-answer may list several accepted answers: "1/3|0.333". Numbers and fractions are compared by value.
-// A typed answer may have a unit or an ending (12 m, 5th, €50, .625), and 67,600 may use a thousands comma.
+// A typed answer may have a unit or an ending (12 m, 5th, €50, .625), and 67,600 or 67.600 may group the thousands.
 // A mixed number 5 1/2 means 11/2, and a leading "x =" or "x + y =" is skipped.
 // data-strict: only the listed forms count, not other forms of the same value (for "write it in its simplest form").
 
@@ -29,6 +29,7 @@ function readings(s) { // the answer as typed, its number without a unit, 67,600
   const num = (/^€?(-?[\d.,/]*\d)(?:[a-z°²³'’]{1,12}\.?)?$/.exec(t) || [])[1] || t;
   const out = [norm(t), norm(num)];
   if (/^-?[1-9]\d{0,2}(,\d{3})+$/.test(num)) out.push(num.replace(/,/g, ''));
+  if (/^-?[1-9]\d{0,2}(\.\d{3})+$/.test(num)) out.push(num.replace(/\./g, '')); // 67.600 as 67600 (it may still mean 67.6)
   return out;
 }
 export function isRight(given, accepted, strict = false) {
