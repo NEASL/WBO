@@ -52,9 +52,9 @@ export default function mount(el, { h, svg }) {
 
     const n = st.A + st.B; const d = st.A * st.B;
     sum.replaceChildren(h('span', { style: `color:${COL.A}` }, frac(1, st.A)), ' + ', h('span', { style: `color:${COL.B}` }, frac(1, st.B)),
-      ` = ${frac(n, d)} bath per hour`);
+      ` = ${frac(n, d)} bath${n > d ? 's' : ''} per hour`);
     const exact = Number.isInteger(full / 60) ? '' : ` = ${Number.isInteger(full) ? '' : 'about '}${hm(full)}`;
-    note.textContent = `Together the rates add up. A full bath takes 1 ÷ ${frac(n, d)} = ${frac(d, n)} hour${d === n ? '' : 's'}${exact}. `
+    note.textContent = `Together the rates add up. A full bath takes 1 ÷ ${frac(n, d)} = ${frac(d, n)} hour${d > n ? 's' : ''}${exact}. `
       + (level === 1 ? 'The bath is full.' : `After ${hm(st.t)} it is ${Math.round(level * 100)}% full.`);
   }
   draw();
