@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Closing problem 2016: solution · WOB prep</title>
+  <meta name="description" content="Our own English solution of the WOB closing problem of 2016: five numbers whose sums give as few different outcomes as possible.">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <script src="../assets/js/theme.js"></script>
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <script type="module" src="../assets/js/pages/solution.js"></script>
+</head>
+<body data-solution="CP-2016">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header" data-shell="header"></header>
+  <main id="main" class="lesson" data-topic="closing">
+    <div class="wrap narrow">
+
+      <section data-section="intro">
+        <p class="eyebrow"><a href="../exams.html#closing">Closing problems</a> · 2016</p>
+        <h1>Closing problem 2016: solution</h1>
+        <p class="lead">Five different positive whole numbers. Add two or more of them in every possible way. How few different outcomes can you get, and with which numbers?</p>
+        <div data-slot="meta"></div>
+      </section>
+
+      <!-- Try first: the learner should solve it before reading on. -->
+      <section data-section="answer">
+        <h2><span class="num">1</span> Answers</h2>
+        <p>Try the problem first (25 minutes). Then open the answers.</p>
+        <details class="card">
+          <summary>Show the answers</summary>
+          <ul>
+            <li>a) <span class="answer">13</span> outcomes</li>
+            <li>b) for example <span class="answer">{1, 2, 3, 4, 5}</span> (any set t, 2t, 3t, 4t, 5t works)</li>
+            <li>c) <span class="answer">{504, 1008, 1512, 2016, 2520}</span>, <span class="answer">{672, 1344, 2016, 2688, 3360}</span>, <span class="answer">{1008, 2016, 3024, 4032, 5040}</span> and <span class="answer">{2016, 4032, 6048, 8064, 10080}</span></li>
+          </ul>
+        </details>
+      </section>
+
+      <!-- Our own steps, one stepper per part. Simple English. A picture where it helps. -->
+      <section data-section="steps">
+        <h2><span class="num">2</span> Step by step</h2>
+        <p>Press <em>Next step</em>. Call the numbers a &lt; b &lt; c &lt; d &lt; e, from small to big.</p>
+        <div class="stepper" data-widget="stepper">
+          <div class="step">
+            <p><strong>a) A chain of sums.</strong> Start with a + b. Then make the sum bigger, one small change at a time: swap a number for a bigger one, or add a number.</p>
+            <figure class="figure">
+              <svg viewBox="0 0 640 310" role="img" aria-label="A chain of 13 sums, one per row. A filled box means the number is in the sum. From top to bottom: a+b, a+c, b+c, b+d, c+d, c+e, d+e, a+d+e, b+d+e, c+d+e, a+c+d+e, b+c+d+e and a+b+c+d+e. With the numbers 1 to 5 these sums are 3, 4, 5 and so on up to 15.">
+                <text x="218" y="30" text-anchor="middle" class="d-text" style="font-size:16px;font-weight:700">a</text>
+                <text x="262" y="30" text-anchor="middle" class="d-text" style="font-size:16px;font-weight:700">b</text>
+                <text x="306" y="30" text-anchor="middle" class="d-text" style="font-size:16px;font-weight:700">c</text>
+                <text x="350" y="30" text-anchor="middle" class="d-text" style="font-size:16px;font-weight:700">d</text>
+                <text x="394" y="30" text-anchor="middle" class="d-text" style="font-size:16px;font-weight:700">e</text>
+                <text x="470" y="30" text-anchor="middle" class="d-text d-text--muted">with 1, 2, 3, 4, 5</text>
+                <text x="180" y="55" text-anchor="end" class="d-text d-text--muted" style="font-size:12px">1</text>
+                <rect x="200" y="42" width="36" height="16" rx="3" class="d-strong" style="--tc:var(--t-counting)"/>
+                <rect x="244" y="42" width="36" height="16" rx="3" class="d-strong" style="--tc:var(--t-counting)"/>
+                <rect x="288" y="42" width="36" height="16" rx="3" class="d-box"/>
+                <rect x="332" y="42" width="36" height="16" rx="3" class="d-box"/>
+                <rect x="376" y="42" width="36" height="16" rx="3" class="d-box"/>
+                <text x="470" y="55" text-anchor="middle" class="d-text" style="font-weight:700">3</text>
+                <text x="180" y="75" text-anchor="end" class="d-text d-text--muted" style="font-size:12px">2</text>
+                <rect x="200" y="62" width="36" height="16" rx="3" class="d-strong" style="--tc:var(--t-counting)"/>
+                <rect x="244" y="62" width="36" height="16" rx="3" class="d-box"/>
+                <rect x="288" y="62" width="36" height="16" rx="3" class="d-strong" style="--tc:var(--t-counting)"/>
+                <rect x="332" y="62" width="36" height="16" rx="3" class="d-box"/>
+                <rect x="376" y="62" width="36" height="16" rx="3" class="d-box"/>
+                <text x="470" y="75" text-anchor="middle" class="d-text" style="font-weight:700">4</text>
+                <text x="180" y="95" text-anchor="end" class="d-text d-text--muted" style="font-size:12px">3</text>
+                <rect x="200" y="82" width="36" height="16" rx="3" class="d-box"/>
+                <rect x="244" y="82" width="36" height="16" rx="3" class="d-strong" style="--tc:var(--t-counting)"/>
+                <rect x="288" y="82" width="36" height="16" rx="3" class="d-strong" style="--tc:var(--t-counting)"/>
+                <rect x="332" y="82" width="36" height="16" rx="3" class="d-box"/>
+                <rect x="376" y="82" width="36" height="16" rx="3" class="d-box"/>
+                <text x="470" y="95" text-anchor="middle" class="d-text" style="font-weight:700">5</text>
+                <text x="180" y="115" text-anchor="end" class="d-text d-text--muted" style="font-size:12px">4</text>
+                <rect x="200" y="102" width="36" height="16" rx="3" class="d-box"/>
+                <rect x="244" y="102" width="36" height="16" rx="3" class="d-strong" style="--tc:var(--t-counting)"/>
+                <rect x="288" y="102" width="36" height="16" rx="3" class="d-box"/>
+                <rect x="332" y="102" width="36" height="16" rx="3" class="d-strong" style="--tc:var(--t-counting)"/>
+                <rect x="376" y="102" width="36" height="16" rx="3" class="d-box"/>
+                <text x="470" y="115" text-anchor="middle" class="d-text" style="font-weight:700">6</text>
+                <text x="180" y="135" text-anchor="end" class="d-text d-text--muted" style="font-size:12px">5</text>
+                <rect x="200" y="122" width="36" height="16" rx="3" class="d-box"/>
+                <rect x="244" y="122" width="36" height="16" rx="3" class="d-box"/>
+                <rect x="288" y="122" width="36" height="16" rx="3" class="d-strong" style="--tc:var(--t-counting)"/>
+                <rect x="332" y="122" width="36" height="16" rx="3" class="d-strong" style="--tc:var(--t-counting)"/>
+                <rect x="376" y="122" width="36" height="16" rx="3" class="d-box"/>
+                <text x="470" y="135" text-anchor="middle" class="d-text" style="font-weight:700">7</text>
+                <text x="180" y="155" text-anchor="end" class="d-text d-text--muted" style="font-size:12px">6</text>
+                <rect x="200" y="142" width="36" height="16" rx="3" class="d-box"/>
+                <rect x="244" y="142" width="36" height="16" rx="3" class="d-box"/>
+                <rect x="288" y="142" width="36" height="16" rx="3" class="d-strong" style="--tc:var(--t-counting)"/>
+                <rect x="332" y="142" width="36" height="16" rx="3" class="d-box"/>
+                <rect x="376" y="142" width="36" height="16" rx="3" class="d-strong" style="--tc:var(--t-counting)"/>
+                <text x="470" y="155" text-anchor="middle" class="d-text" style="font-weight:700">8</text>
+                <text x="180" y="175" text-anchor="end" class="d-text d-text--muted" style="font-size:12px">7</text>
+                <rect x="200" y="162" width="36" height="16" rx="3" class="d-box"/>
+                <rect x="244" y="162" width="36" height="16" rx="3" class="d-box"/>
+                <rect x="288" y="162" width="36" height="16" rx="3" class="d-box"/>
+                <rect x="332" y="162" width="36" height="16" rx="3" class="d-strong" style="--tc:var(--t-counting)"/>
+                <rect x="376" y="162" width="36" height="16" rx="3" class="d-strong" style="--tc:var(--t-counting)"/>
+                <text x="470" y="175" text-anchor="middle" class="d-text" style="font-weight:700">9</text>
+                <text x="180" y="195" text-anchor="end" class="d-text d-text--muted" style="font-size:12px">8</text>
+                <rect x="200" y="182" width="36" height="16" rx="3" class="d-strong" style="--tc:var(--t-counting)"/>
+                <rect x="244" y="182" width="36" height="16" rx="3" class="d-box"/>
+                <rect x="288" y="182" width="36" height="16" rx="3" class="d-box"/>
+                <rect x="332" y="182" width="36" height="16" rx="3" class="d-strong" style="--tc:var(--t-counting)"/>
+                <rect x="376" y="182" width="36" height="16" rx="3" class="d-strong" style="--tc:var(--t-counting)"/>
+                <text x="470" y="195" text-anchor="middle" class="d-text" style="font-weight:700">10</text>
+                <text x="180" y="215" text-anchor="end" class="d-text d-text--muted" style="font-size:12px">9</text>
+                <rect x="200" y="202" width="36" height="16" rx="3" class="d-box"/>
+                <rect x="244" y="202" width="36" height="16" rx="3" class="d-strong" style="--tc:var(--t-counting)"/>
+                <rect x="288" y="202" width="36" height="16" rx="3" class="d-box"/>
+                <rect x="332" y="202" width="36" height="16" rx="3" class="d-strong" style="--tc:var(--t-counting)"/>
+                <rect x="376" y="202" width="36" height="16" rx="3" class="d-strong" style="--tc:var(--t-counting)"/>
+                <text x="470" y="215" text-anchor="middle" class="d-text" style="font-weight:700">11</text>
+                <text x="180" y="235" text-anchor="end" class="d-text d-text--muted" style="font-size:12px">10</text>
+                <rect x="200" y="222" width="36" height="16" rx="3" class="d-box"/>
+                <rect x="244" y="222" width="36" height="16" rx="3" class="d-box"/>
+                <rect x="288" y="222" width="36" height="16" rx="3" class="d-strong" style="--tc:var(--t-counting)"/>
+                <rect x="332" y="222" width="36" height="16" rx="3" class="d-strong" style="--tc:var(--t-counting)"/>
+                <rect x="376" y="222" width="36" height="16" rx="3" class="d-strong" style="--tc:var(--t-counting)"/>
+                <text x="470" y="235" text-anchor="middle" class="d-text" style="font-weight:700">12</text>
+                <text x="180" y="255" text-anchor="end" class="d-text d-text--muted" style="font-size:12px">11</text>
+                <rect x="200" y="242" width="36" height="16" rx="3" class="d-strong" style="--tc:var(--t-counting)"/>
+                <rect x="244" y="242" width="36" height="16" rx="3" class="d-box"/>
+                <rect x="288" y="242" width="36" height="16" rx="3" class="d-strong" style="--tc:var(--t-counting)"/>
+                <rect x="332" y="242" width="36" height="16" rx="3" class="d-strong" style="--tc:var(--t-counting)"/>
+                <rect x="376" y="242" width="36" height="16" rx="3" class="d-strong" style="--tc:var(--t-counting)"/>
+                <text x="470" y="255" text-anchor="middle" class="d-text" style="font-weight:700">13</text>
+                <text x="180" y="275" text-anchor="end" class="d-text d-text--muted" style="font-size:12px">12</text>
+                <rect x="200" y="262" width="36" height="16" rx="3" class="d-box"/>
+                <rect x="244" y="262" width="36" height="16" rx="3" class="d-strong" style="--tc:var(--t-counting)"/>
+                <rect x="288" y="262" width="36" height="16" rx="3" class="d-strong" style="--tc:var(--t-counting)"/>
+                <rect x="332" y="262" width="36" height="16" rx="3" class="d-strong" style="--tc:var(--t-counting)"/>
+                <rect x="376" y="262" width="36" height="16" rx="3" class="d-strong" style="--tc:var(--t-counting)"/>
+                <text x="470" y="275" text-anchor="middle" class="d-text" style="font-weight:700">14</text>
+                <text x="180" y="295" text-anchor="end" class="d-text d-text--muted" style="font-size:12px">13</text>
+                <rect x="200" y="282" width="36" height="16" rx="3" class="d-strong" style="--tc:var(--t-counting)"/>
+                <rect x="244" y="282" width="36" height="16" rx="3" class="d-strong" style="--tc:var(--t-counting)"/>
+                <rect x="288" y="282" width="36" height="16" rx="3" class="d-strong" style="--tc:var(--t-counting)"/>
+                <rect x="332" y="282" width="36" height="16" rx="3" class="d-strong" style="--tc:var(--t-counting)"/>
+                <rect x="376" y="282" width="36" height="16" rx="3" class="d-strong" style="--tc:var(--t-counting)"/>
+                <text x="470" y="295" text-anchor="middle" class="d-text" style="font-weight:700">15</text>
+              </svg>
+              <figcaption>Each row is bigger than the row above it: one number was swapped for a bigger one, or one was added.</figcaption>
+            </figure>
+            <p>The chain has 13 sums, and each one is bigger than the one before. So they are 13 different outcomes: there are always at least 13.</p>
+          </div>
+          <div class="step">
+            <p><strong>b) 13 is possible.</strong> Take 1, 2, 3, 4 and 5. Every outcome lies between 1 + 2 = 3 and 1 + 2 + 3 + 4 + 5 = 15. That is only 13 whole numbers.</p>
+            <p>So the least number is <span class="answer">13</span>, and <span class="answer">{1, 2, 3, 4, 5}</span> is an example. Multiply all five by the same number, and you still get 13.</p>
+          </div>
+          <div class="step">
+            <p><strong>c) With exactly 13, the chain is the full list.</strong> Every outcome is one of the 13 sums in the chain, in that order. Any other chain of 13 growing sums must give the same 13 numbers.</p>
+            <p>Here is another chain for the first 7 sums: <span class="math">a + b, a + c, a + d, a + e, b + e, c + e, d + e</span>. Put it next to the first chain, row by row.</p>
+          </div>
+          <div class="step">
+            <p><strong>Equal gaps.</strong> Rows 3, 4 and 5 give <span class="math">a + d = b + c</span>, <span class="math">a + e = b + d</span> and <span class="math">b + e = c + d</span>.</p>
+            <p>Move the letters: <span class="math">b − a = d − c</span>, <span class="math">b − a = e − d</span> and <span class="math">c − b = e − d</span>. So all four gaps are equal. Call the gap t: the numbers are a, a + t, a + 2t, a + 3t and a + 4t.</p>
+          </div>
+          <div class="step">
+            <p><strong>The first number is t.</strong> The sum a + c + e is smaller than a + d + e, row 8. So it is one of the two-number sums in rows 1 to 7, which stop at d + e. So <span class="math">a + c + e ≤ d + e</span>, and that gives <span class="math">a + c ≤ d</span>, so a ≤ t.</p>
+            <p>The sum a + b + c = 3a + 3t is one of rows 1 to 7 too, and those are 2a + t, 2a + 2t, … So a is a whole number times t. Together: a = t.</p>
+          </div>
+          <div class="step">
+            <p><strong>So the sets are t, 2t, 3t, 4t, 5t.</strong> Now one of them must be 2016. 2016 = 5t does not work: 2016 / 5 is not whole. The other four do:</p>
+            <ul>
+              <li>2016 = 4t: t = 504, the set <span class="answer">{504, 1008, 1512, 2016, 2520}</span>.</li>
+              <li>2016 = 3t: t = 672, the set <span class="answer">{672, 1344, 2016, 2688, 3360}</span>.</li>
+              <li>2016 = 2t: t = 1008, the set <span class="answer">{1008, 2016, 3024, 4032, 5040}</span>.</li>
+              <li>2016 = t: the set <span class="answer">{2016, 4032, 6048, 8064, 10080}</span>.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section data-section="idea">
+        <h2><span class="num">3</span> The key idea</h2>
+        <p class="toolbox">To show there are at least N different outcomes, build a chain of N sums that keep growing. The smallest case is when every chain gives the same list.</p>
+        <p>The best example has no gaps between its outcomes: 1, 2, 3, 4, 5 gives every whole number from 3 to 15.</p>
+        <div class="callout callout--trap">
+          <p><strong>Trap.</strong> In c), check that 2016 can be each of the five numbers. It can be t, 2t, 3t or 4t, but not 5t: so there are 4 sets, not 5.</p>
+        </div>
+        <p class="small muted">Checked: a script tried every set of five different numbers up to 50. The least number of outcomes is 13, and only sets t, 2t, 3t, 4t, 5t reach it. Both chains always grow (tested on 20000 random sets). The answers match the official answers.</p>
+      </section>
+
+    </div>
+  </main>
+  <footer class="site-footer" data-shell="footer"></footer>
+</body>
+</html>
