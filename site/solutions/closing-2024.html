@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Closing problem 2024: solution · WOB prep</title>
+  <meta name="description" content="Our own English solution of the WOB closing problem of 2024: choose chairs so that nobody sits next to or opposite someone else.">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <script src="../assets/js/theme.js"></script>
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <script type="module" src="../assets/js/pages/solution.js"></script>
+</head>
+<body data-solution="CP-2024">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header" data-shell="header"></header>
+  <main id="main" class="lesson" data-topic="closing">
+    <div class="wrap narrow">
+
+      <section data-section="intro">
+        <p class="eyebrow"><a href="../exams.html#closing">Closing problems</a> · 2024</p>
+        <h1>Closing problem 2024: solution</h1>
+        <p class="lead">Count the ways to choose chairs for a team, so that no two people sit side by side, and in part c) not opposite each other either.</p>
+        <div data-slot="meta"></div>
+      </section>
+
+      <!-- Try first: the learner should solve it before reading on. -->
+      <section data-section="answer">
+        <h2><span class="num">1</span> Answers</h2>
+        <p>Try the problem first (20 minutes). Then open the answers.</p>
+        <details class="card">
+          <summary>Show the answers</summary>
+          <ul>
+            <li>a) <span class="answer">20</span> ways</li>
+            <li>b) <span class="answer">462</span> ways</li>
+            <li>c) <span class="answer">92</span> ways</li>
+          </ul>
+        </details>
+      </section>
+
+      <!-- Our own steps, one stepper per part. Simple English. A picture where it helps. -->
+      <section data-section="steps">
+        <h2><span class="num">2</span> Step by step</h2>
+        <p>Press <em>Next step</em>. Parts a) and b) use the gaps method of lesson C4. Part c) turns the table into a word.</p>
+        <div class="stepper" data-widget="stepper">
+          <div class="step">
+            <p><strong>a) Put the empty chairs down first.</strong> 3 people use 3 of the 8 chairs, so 5 chairs stay empty. The 5 empty chairs make 6 gaps: before, between and after them.</p>
+            <figure class="figure">
+              <svg viewBox="0 0 640 200" role="img" aria-label="Top: 5 empty chairs in a row make 6 gaps, numbered 1 to 6. Gaps 1, 3 and 6 are chosen. Bottom: the 8 chairs that this gives: a person, 2 empty chairs, a person, 3 empty chairs, a person.">
+                <rect x="120" y="40" width="44" height="44" rx="6" class="d-box"/>
+                <rect x="200" y="40" width="44" height="44" rx="6" class="d-box"/>
+                <rect x="280" y="40" width="44" height="44" rx="6" class="d-box"/>
+                <rect x="360" y="40" width="44" height="44" rx="6" class="d-box"/>
+                <rect x="440" y="40" width="44" height="44" rx="6" class="d-box"/>
+                <circle cx="102" cy="62" r="13" class="d-soft" style="--tc:var(--t-counting)"/>
+                <text x="102" y="67" text-anchor="middle" class="d-text" style="font-weight:700;fill:var(--t-counting)">1</text>
+                <text x="182" y="67" text-anchor="middle" class="d-text d-text--muted">2</text>
+                <circle cx="262" cy="62" r="13" class="d-soft" style="--tc:var(--t-counting)"/>
+                <text x="262" y="67" text-anchor="middle" class="d-text" style="font-weight:700;fill:var(--t-counting)">3</text>
+                <text x="342" y="67" text-anchor="middle" class="d-text d-text--muted">4</text>
+                <text x="422" y="67" text-anchor="middle" class="d-text d-text--muted">5</text>
+                <circle cx="502" cy="62" r="13" class="d-soft" style="--tc:var(--t-counting)"/>
+                <text x="502" y="67" text-anchor="middle" class="d-text" style="font-weight:700;fill:var(--t-counting)">6</text>
+                <text x="548" y="68" class="d-text d-text--muted" style="font-size:16px">6 gaps</text>
+                <rect x="88" y="130" width="44" height="44" rx="6" class="d-soft" style="--tc:var(--t-counting)"/>
+                <circle cx="110" cy="152" r="10" style="fill:var(--t-counting)"/>
+                <rect x="146" y="130" width="44" height="44" rx="6" class="d-box"/>
+                <rect x="204" y="130" width="44" height="44" rx="6" class="d-box"/>
+                <rect x="262" y="130" width="44" height="44" rx="6" class="d-soft" style="--tc:var(--t-counting)"/>
+                <circle cx="284" cy="152" r="10" style="fill:var(--t-counting)"/>
+                <rect x="320" y="130" width="44" height="44" rx="6" class="d-box"/>
+                <rect x="378" y="130" width="44" height="44" rx="6" class="d-box"/>
+                <rect x="436" y="130" width="44" height="44" rx="6" class="d-box"/>
+                <rect x="494" y="130" width="44" height="44" rx="6" class="d-soft" style="--tc:var(--t-counting)"/>
+                <circle cx="516" cy="152" r="10" style="fill:var(--t-counting)"/>
+                <text x="548" y="158" class="d-text d-text--muted" style="font-size:16px">8 chairs</text>
+                <line x1="320" y1="96" x2="320" y2="116" class="d-line" style="stroke:var(--muted)"/><path d="M 320 124 L 314 113 L 326 113 Z" style="fill:var(--muted)"/>
+              </svg>
+              <figcaption>Each person takes a different gap, so nobody sits side by side. Gaps 1, 3 and 6 give the row below.</figcaption>
+            </figure>
+            <p>Only the chairs matter, not who sits where. So choose 3 of the 6 gaps: <span class="math">6 × 5 × 4 / (3 × 2 × 1) = <span class="answer">20</span></span>.</p>
+          </div>
+          <div class="step">
+            <p><strong>b) The same with 16 chairs.</strong> 6 people leave 10 empty chairs, and these make 11 gaps. Choose 6 of the 11 gaps. That is the same as choosing the 5 gaps that stay unused:</p>
+            <p class="math">11 × 10 × 9 × 8 × 7 / (5 × 4 × 3 × 2 × 1) = 462</p>
+            <p>So there are <span class="answer">462</span> ways.</p>
+          </div>
+          <div class="step">
+            <p><strong>c) One person per row.</strong> Two people in the same row would sit opposite each other. So the 6 people use 6 of the 8 rows, and 2 rows stay empty.</p>
+            <p>Read the used rows from top to bottom. You get a word of 3 A's and 3 B's.</p>
+            <figure class="figure">
+              <svg viewBox="0 0 640 320" role="img" aria-label="A wide table with 8 rows of chairs. Team A sits on the left side, team B on the right side. From top to bottom the rows are: A, B, empty, B, A, B, A, empty. Read as a word this is A B B A B A, and the two B rows have an empty row between them.">
+                <rect x="290" y="16" width="60" height="288" rx="8" class="d-box"/>
+                <rect x="246" y="20" width="36" height="28" rx="5" class="d-soft" style="--tc:var(--t-counting)"/><text x="264" y="40" text-anchor="middle" class="d-text" style="font-weight:700;fill:var(--t-counting)">A</text>
+                <rect x="358" y="20" width="36" height="28" rx="5" class="d-box"/>
+                <text x="226" y="40" text-anchor="end" class="d-text d-text--muted" style="font-size:13px">row 1</text>
+                <rect x="246" y="56" width="36" height="28" rx="5" class="d-box"/>
+                <rect x="358" y="56" width="36" height="28" rx="5" class="d-soft" style="--tc:var(--t-algebra)"/><text x="376" y="76" text-anchor="middle" class="d-text" style="font-weight:700;fill:var(--t-algebra)">B</text>
+                <text x="226" y="76" text-anchor="end" class="d-text d-text--muted" style="font-size:13px">row 2</text>
+                <rect x="246" y="92" width="36" height="28" rx="5" class="d-box"/>
+                <rect x="358" y="92" width="36" height="28" rx="5" class="d-box"/>
+                <text x="226" y="112" text-anchor="end" class="d-text d-text--muted" style="font-size:13px">row 3</text>
+                <rect x="246" y="128" width="36" height="28" rx="5" class="d-box"/>
+                <rect x="358" y="128" width="36" height="28" rx="5" class="d-soft" style="--tc:var(--t-algebra)"/><text x="376" y="148" text-anchor="middle" class="d-text" style="font-weight:700;fill:var(--t-algebra)">B</text>
+                <text x="226" y="148" text-anchor="end" class="d-text d-text--muted" style="font-size:13px">row 4</text>
+                <rect x="246" y="164" width="36" height="28" rx="5" class="d-soft" style="--tc:var(--t-counting)"/><text x="264" y="184" text-anchor="middle" class="d-text" style="font-weight:700;fill:var(--t-counting)">A</text>
+                <rect x="358" y="164" width="36" height="28" rx="5" class="d-box"/>
+                <text x="226" y="184" text-anchor="end" class="d-text d-text--muted" style="font-size:13px">row 5</text>
+                <rect x="246" y="200" width="36" height="28" rx="5" class="d-box"/>
+                <rect x="358" y="200" width="36" height="28" rx="5" class="d-soft" style="--tc:var(--t-algebra)"/><text x="376" y="220" text-anchor="middle" class="d-text" style="font-weight:700;fill:var(--t-algebra)">B</text>
+                <text x="226" y="220" text-anchor="end" class="d-text d-text--muted" style="font-size:13px">row 6</text>
+                <rect x="246" y="236" width="36" height="28" rx="5" class="d-soft" style="--tc:var(--t-counting)"/><text x="264" y="256" text-anchor="middle" class="d-text" style="font-weight:700;fill:var(--t-counting)">A</text>
+                <rect x="358" y="236" width="36" height="28" rx="5" class="d-box"/>
+                <text x="226" y="256" text-anchor="end" class="d-text d-text--muted" style="font-size:13px">row 7</text>
+                <rect x="246" y="272" width="36" height="28" rx="5" class="d-box"/>
+                <rect x="358" y="272" width="36" height="28" rx="5" class="d-box"/>
+                <text x="226" y="292" text-anchor="end" class="d-text d-text--muted" style="font-size:13px">row 8</text>
+                <text x="430" y="112" class="d-text d-text--muted" style="font-size:16px">The word, top to bottom:</text>
+                <text x="430" y="150" class="d-text" style="font-size:26px;font-weight:700;letter-spacing:4px"><tspan style="fill:var(--t-counting)">A</tspan><tspan style="fill:var(--t-algebra)">BB</tspan><tspan style="fill:var(--t-counting)">A</tspan><tspan style="fill:var(--t-algebra)">B</tspan><tspan style="fill:var(--t-counting)">A</tspan></text>
+                <text x="430" y="192" class="d-text d-text--muted" style="font-size:16px">B and B: row 3 must</text>
+                <text x="430" y="214" class="d-text d-text--muted" style="font-size:16px">be empty between them.</text>
+              </svg>
+              <figcaption>An A and a B in rows next to each other are fine: they sit on different sides, and not opposite.</figcaption>
+            </figure>
+          </div>
+          <div class="step">
+            <p><strong>The rule in the word.</strong> Two A's in rows next to each other would sit side by side. So two equal letters next to each other in the word need an empty row between them.</p>
+            <p>There are only 2 empty rows. So we sort the words by their pairs of equal neighbours, like the BB in ABBABA.</p>
+          </div>
+          <div class="step">
+            <p><strong>Count the words and the empty rows.</strong></p>
+            <ul>
+              <li><strong>No pairs:</strong> ABABAB and BABABA. The 2 empty rows can be any 2 of the 8 rows: 8 × 7 / 2 = 28 ways each. That gives 56.</li>
+              <li><strong>One pair:</strong> ABBABA, ABABBA, BAABAB and BABAAB. One empty row must go into the pair. The other can go into any of the 7 gaps of the word: 7 ways each. That gives 28.</li>
+              <li><strong>Two pairs:</strong> 8 words, like AABBAB. Both empty rows are fixed: 1 way each. That gives 8.</li>
+              <li><strong>Three pairs or more:</strong> impossible with only 2 empty rows.</li>
+            </ul>
+          </div>
+          <div class="step">
+            <p><strong>Add the cases.</strong> <span class="math">56 + 28 + 8 = <span class="answer">92</span></span> ways.</p>
+            <p>Why 8 words with two pairs? Then each letter makes one pair and one single, like AA and A. The A's can come pair first or single first: 2 ways. The B's too: 2 ways. And the word can start with A or B: 2 ways. So 2 × 2 × 2 = 8.</p>
+          </div>
+        </div>
+      </section>
+
+      <section data-section="idea">
+        <h2><span class="num">3</span> The key idea</h2>
+        <p class="toolbox">Not side by side: put the empty seats down first, then choose gaps. With two sides of a table, read the used rows as a word.</p>
+        <p>In the word, equal letters next to each other need an empty row between them. Then a few cases are left.</p>
+        <div class="callout callout--trap">
+          <p><strong>Trap.</strong> In c), an A and a B in rows next to each other are allowed. Only the same row (opposite) and the same side (next to each other) are forbidden.</p>
+        </div>
+        <p class="small muted">Checked: a script tried every choice of chairs for a), b) and c), and found 20, 462 and 92. It also listed the words by their pairs: 2, 4 and 8. The answers match the official answers.</p>
+      </section>
+
+    </div>
+  </main>
+  <footer class="site-footer" data-shell="footer"></footer>
+</body>
+</html>
