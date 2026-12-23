@@ -96,3 +96,6 @@ Short records of choices that shape the repo. Do not undo one without a good rea
 **Choice:** asked by the learner. Dark is the default; the automatic theme of D18 is gone, and the header button switches to light and back. Hairline dividers, tints instead of solid colour, one primary button per area. Under 900 px a menu button opens the pages as a grid. A live countdown on Home, Plan and in the header. The Apple system font on Apple devices, self-hosted Inter elsewhere (the one exception to "no web fonts"). The font and tokens are locked by `make check` (`DESIGN_LOCK`).
 **Why:** a calm, modern site that stays clear on an iPhone and an iPad mini, and stays the same for every agent run.
 
+## D22. Times for right and wrong marks (23 Dec 2026)
+**Choice:** the progress store keeps the time of each right or wrong mark (`markedAt`, in `wobprep.v1`). The Redo list on Home (F1) and Practice with status Wrong show the oldest mistake first. "Wrong again" gives a problem a new time, so it moves to the end.
+**Why:** a mistake made days ago is the best one to redo now. A new optional field keeps old data and old backups valid, so no `wobprep.v2` key is needed.

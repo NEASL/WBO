@@ -234,6 +234,15 @@
           "href": "solutions/closing-2018.html"
         }
       ]
+    },
+    {
+      "date": "2026-12-23",
+      "items": [
+        {
+          "text": "Redo list on Home: your wrong problems, the oldest first, with your notes",
+          "href": "index.html#redo"
+        }
+      ]
     }
   ]
 }

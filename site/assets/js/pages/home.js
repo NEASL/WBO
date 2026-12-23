@@ -1,6 +1,6 @@
-import { renderShell, loadData, store, h, url, parseDate, today, daysBetween, fmtDate, progressBar, showError, keepFocus, timeLeft, everyMinute } from '../core.js';
+import { renderShell, loadData, store, h, fill, url, parseDate, today, daysBetween, fmtDate, progressBar, showError, keepFocus, timeLeft, everyMinute, topicTag, levelDots } from '../core.js';
 import { planContext, renderTask, isDayDone, startButton } from '../plan-tasks.js';
-import { loadBank } from '../problems.js';
+import { loadBank, wrongOldestFirst, problemLabel, paperLinks, noteBox } from '../problems.js';
 import { stackedBar, topicMix, weakTopicBars, pointsSplit } from '../charts.js';
 
 renderShell();
@@ -69,6 +69,56 @@ async function main() {
       ' or in a ', h('a', { href: url('mock.html') }, 'mock'), '. Your weakest topics will show here, worst first.'));
   }
 
+  // Redo list: every problem marked wrong, the oldest first, with its note (the error log in one place).
+  // It redraws only when the list changes, so a note that is being typed keeps its place.
+  const REDO_FIRST = 5;
+  const redoCount = h('p', { class: 'small muted', style: 'margin:0', 'aria-live': 'polite' });
+  const redoList = h('ul', { class: 'list' });
+  const redoMore = h('div', {});
+  slot('redo').replaceChildren(redoCount, redoList, redoMore);
+  let redoKey = null; let redoAll = false;
+  const redoItem = (p, time) => {
+    const paper = bank.papersById[p.paper];
+    const note = noteBox(p.id);
+    const again = (value) => () => {
+      store.setMark(p.id, value);
+      if (document.activeElement === document.body) redoCount.focus({ preventScroll: true });
+    };
+    return h('li', { class: 'item', 'data-topic': p.topic },
+      h('div', { class: 'stack' },
+        h('div', { class: 'item__top' },
+          h('span', { class: 'pill-id' }, problemLabel(p, paper)),
+          topicTag(p.topic, bank.tracksById), levelDots(p.level),
+          time ? h('span', { class: 'small muted' }, `Wrong since ${fmtDate(new Date(time))}`) : null),
+        h('div', {}, p.desc),
+        h('div', { class: 'item__links' }, paperLinks(paper)),
+        note.area),
+      h('div', { class: 'item__actions', role: 'group', 'aria-label': `Redo ${problemLabel(p, paper)}` }, note.btn,
+        h('button', { type: 'button', class: 'btn btn--small', 'data-focus-key': `redo:${p.id}:right`, onclick: again('right') }, 'Right this time'),
+        h('button', { type: 'button', class: 'btn btn--small', 'data-focus-key': `redo:${p.id}:wrong`, onclick: again('wrong') }, 'Wrong again')));
+  };
+  function renderRedo() {
+    const list = wrongOldestFirst(bank);
+    const times = store.markedAt();
+    const key = `${redoAll}|${list.map((p) => `${p.id}@${times[p.id] || ''}`).join(',')}`;
+    if (key === redoKey) return;
+    redoKey = key;
+    redoList.hidden = !list.length;
+    redoMore.hidden = list.length <= REDO_FIRST;
+    if (!list.length) {
+      redoCount.textContent = 'Nothing to redo. When you mark a problem wrong (in Practice, a lesson or a mock), it comes here. The oldest comes first.';
+      fill(redoList); fill(redoMore);
+      return;
+    }
+    redoCount.textContent = `${list.length} problem${list.length === 1 ? '' : 's'} to redo, the oldest first. Solve each one again without the solution. Right this time? It leaves the list. Wrong again? It moves to the end.`;
+    fill(redoList, (redoAll ? list : list.slice(0, REDO_FIRST)).map((p) => redoItem(p, times[p.id])));
+    fill(redoMore, list.length > REDO_FIRST ? h('button', {
+      type: 'button', class: 'btn btn--small btn--ghost', 'data-focus-key': 'redo-more',
+      onclick: () => { redoAll = !redoAll; keepFocus(renderRedo)(); },
+    }, redoAll ? 'Show fewer' : `Show all ${list.length}`) : null);
+  }
+  redoCount.tabIndex = -1;
+
   // What's new: the latest entries of data/changelog.json (agents add one entry per run).
   const { entries } = await loadData('changelog');
   const latest = [...entries].sort((a, b) => b.date.localeCompare(a.date)).slice(0, 3);
@@ -83,6 +133,8 @@ async function main() {
 
   render();
   store.onChange(keepFocus(render));
+  renderRedo();
+  store.onChange(keepFocus(renderRedo));
 
   // Backup.
   document.querySelector('[data-action="export"]').addEventListener('click', () => {

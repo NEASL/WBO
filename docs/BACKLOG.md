@@ -52,7 +52,7 @@ Build each widget when its first lesson needs it. Prefer one general widget over
 
 | # | Feature | Why | Size | Status |
 |---|---|---|---|---|
-| F1 | "Redo list" on Home: wrong problems, oldest first, with their notes | The error log in one place (Days 29, 42) | small | open |
+| F1 | "Redo list" on Home: wrong problems, oldest first, with their notes | The error log in one place (Days 29, 42) | small | done |
 | F2 | Print view of the toolbox and the recaps | Review on paper (Day 44) | small | open |
 | F3 | Tag the second-round B-problems 2011–2016 in `problems.json` | More answer-only drills for part 2 | medium | open |
 | F4 | Tag the finals 2010–2017 in `problems.json` | More final-level ideas | medium | open |

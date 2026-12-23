@@ -31,6 +31,7 @@ function readState() {
   if (!s.marks || typeof s.marks !== 'object') s.marks = {};
   if (!s.notes || typeof s.notes !== 'object') s.notes = {};
   if (!Array.isArray(s.mocks)) s.mocks = [];
+  if (!s.markedAt || typeof s.markedAt !== 'object') s.markedAt = {};
   return s;
 }
 function writeState(s) {
@@ -40,18 +41,22 @@ function writeState(s) {
 
 /**
  * Marks use these keys (never rename the ids behind them):
- *   day:D1      -> 'done'
+ *   task:D1:0   -> 'done'
  *   unit:C1     -> 'done'
  *   paper:CP-2019 -> 'done'
  *   R1-2012-A5  -> 'right' | 'wrong'   (problem ids from problems.json)
+ * markedAt keeps the time of each right or wrong mark (an ISO string), for the Redo list on Home.
+ * Marks set before 23 Dec 2026 have no time.
  */
 export const store = {
   mark(id) { return readState().marks[id] ?? null; },
   setMark(id, value) {
     const s = readState();
     if (value) s.marks[id] = value; else delete s.marks[id];
+    if (value === 'right' || value === 'wrong') s.markedAt[id] = new Date().toISOString(); else delete s.markedAt[id];
     writeState(s);
   },
+  markedAt() { return readState().markedAt; },
   toggleDone(id) {
     const s = readState();
     if (s.marks[id] === 'done') delete s.marks[id]; else s.marks[id] = 'done';
@@ -74,7 +79,8 @@ export const store = {
   importJSON(text) {
     const d = JSON.parse(text);
     if (!d || d.app !== 'wobprep') throw new Error('This file is not a WOB prep backup.');
-    writeState({ marks: d.marks || {}, notes: d.notes || {}, mocks: Array.isArray(d.mocks) ? d.mocks : [] });
+    const map = (v) => (v && typeof v === 'object' && !Array.isArray(v) ? v : {});
+    writeState({ marks: map(d.marks), notes: map(d.notes), mocks: Array.isArray(d.mocks) ? d.mocks : [], markedAt: map(d.markedAt) });
   },
   onChange(fn) { listeners.add(fn); return () => listeners.delete(fn); },
 };

@@ -6,7 +6,7 @@ A static website with no build step. The browser loads plain HTML, CSS, JavaScri
 
 ```
 site/                         published as-is
-  index.html                  Home: countdown, next step, progress, weak topics
+  index.html                  Home: countdown, next step, progress, redo list, weak topics
   plan.html                   The 45 days, with tasks to tick
   topics.html                 Tracks and lessons, the toolbox
   practice.html               The problem bank with filters
@@ -143,7 +143,7 @@ The problem bank: first round 2009–2026 (216), closing problems 2015–2026 (1
 
 Progress stays in the learner's browser. Nothing is sent anywhere.
 
-- Key `wobprep.v1`: `{ "marks": {…}, "notes": {…}, "mocks": […] }`.
+- Key `wobprep.v1`: `{ "marks": {…}, "notes": {…}, "mocks": […], "markedAt": {…} }`.
 - Mark keys:
 
 | Key | Value | Set by |
@@ -153,12 +153,13 @@ Progress stays in the learner's browser. Nothing is sent anywhere.
 | `paper:R1-2019` | `done` | Exams page, a saved mock |
 | `R1-2012-A5` (a problem id) | `right` or `wrong` | Practice, lessons, a saved mock |
 
+- `markedAt`: the time (ISO string) of each right or wrong mark, by problem id; `store.setMark` keeps it. The **Redo list** on Home (and Practice with status Wrong) shows wrong problems with the oldest mark first. Marks from before 23 Dec 2026 have no time and count as the oldest.
 - `notes`: one note per problem id (the error log).
 - `mocks[]`: `{ id, date, r1, cp, aRight, bRight, part2, total, label }`.
 - Key `wobprep.v1.mockdraft`: the mock in progress, so a reload does not lose answers.
 - Home has **Export backup** and **Import backup**.
 
-**Never rename ids.** If the store must change shape, add a new key (`wobprep.v2`) and code that copies the old data over.
+**Never rename ids.** If the store must change shape, add a new key (`wobprep.v2`) and code that copies the old data over. A new optional field (like `markedAt`) is not a change of shape: `readState()` gives it a default, and `importJSON` reads it when a backup has it.
 
 ## 6. Widgets
 

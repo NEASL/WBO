@@ -78,6 +78,19 @@ export function sortProblems(list, papersById) {
   });
 }
 
+/** Oldest mark first. Marks without a time (set before 23 Dec 2026) count as the oldest, in the order they were made. */
+function byMarkTime(marks) {
+  const times = store.markedAt();
+  const order = Object.keys(marks);
+  return (a, b) => (times[a.id] || '').localeCompare(times[b.id] || '') || order.indexOf(a.id) - order.indexOf(b.id);
+}
+
+/** The Redo list: every problem marked wrong, oldest mark first. */
+export function wrongOldestFirst(bank) {
+  const marks = store.marks();
+  return bank.problems.filter((p) => marks[p.id] === 'wrong' && bank.papersById[p.paper]).sort(byMarkTime(marks));
+}
+
 /** Apply a filter. Returns { items, total } where total ignores the limit. */
 export function applyFilter(bank, f) {
   const marks = store.marks();
@@ -98,8 +111,11 @@ export function applyFilter(bank, f) {
     if (f.hideMocks && f.status !== 'wrong' && f.status !== 'right' && isLockedMock(paper)) return false;
     return true;
   });
-  // A hand-picked list (ids=...) keeps the order it was given in; otherwise newest paper first.
-  items = f.ids?.length ? items.sort((a, b) => f.ids.indexOf(a.id) - f.ids.indexOf(b.id)) : sortProblems(items, bank.papersById);
+  // A hand-picked list (ids=...) keeps the order it was given in. Wrong problems: oldest mark first,
+  // as in the Redo list on Home. Otherwise: newest paper first.
+  if (f.ids?.length) items = items.sort((a, b) => f.ids.indexOf(a.id) - f.ids.indexOf(b.id));
+  else if (f.status === 'wrong') items = items.sort(byMarkTime(marks));
+  else items = sortProblems(items, bank.papersById);
   const total = items.length;
   if (f.limit && items.length > f.limit) {
     // Prefer problems you have not tried yet, but keep the order stable.
@@ -151,7 +167,7 @@ export function markButtons(id, onChange) {
 }
 
 /** A small note per problem: your error log ("what was the key idea?"). */
-function noteBox(id) {
+export function noteBox(id) {
   const saved = store.note(id);
   const area = h('textarea', { 'aria-label': `Note for ${id}`, placeholder: 'One line: what was the key idea? What went wrong?', hidden: saved ? null : true });
   area.value = saved;
