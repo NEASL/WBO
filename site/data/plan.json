@@ -489,6 +489,7 @@
           "label": "Try 3 counting problems (level 2-3)",
           "filter": {
             "topic": "counting",
+            "type": "A,B",
             "from": 2009,
             "to": 2016,
             "level": "2-3",

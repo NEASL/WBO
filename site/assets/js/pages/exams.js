@@ -6,7 +6,7 @@ renderShell();
 const SECTIONS = [
   { id: 'first', round: 'first', title: 'First round (WOB part 1)', note: '2017–2026 are saved for the ten mocks. 2009–2016 are your practice bank.' },
   { id: 'closing', round: 'closing', title: 'Closing problems (WOB part 2)', note: 'Official English solutions exist for 2025 and 2026. For the other years we write our own English solutions, in time for each mock.' },
-  { id: 'second', round: 'second', title: 'Second round (bonus)', note: 'Use the B-problems: answer only, a step harder than the first round.' },
+  { id: 'second', round: 'second', title: 'Second round (bonus)', note: 'Use the B-problems: answer only, a step harder than the first round.', more: ['practice.html?type=S', 'The B-problems of 2011–2016 in Practice'] },
   { id: 'final', round: 'final', title: 'Final', note: 'The hardest round. Part 2 of the WOB is set at this level. From 2014 the link is the hardest of the three final papers.' },
 ];
 
@@ -48,7 +48,7 @@ async function main() {
       const list = papers.filter((p) => p.round === s.round).sort((a, b) => b.year - a.year);
       return h('section', { id: s.id },
         h('h2', {}, s.title, ' ', h('span', { class: 'small muted' }, `${list.length} papers`)),
-        h('p', { class: 'muted' }, s.note),
+        h('p', { class: 'muted' }, s.note, s.more ? [' ', h('a', { href: url(s.more[0]) }, s.more[1]), '.'] : null),
         h('ul', { class: 'list card' }, list.map(row)));
     }));
   }

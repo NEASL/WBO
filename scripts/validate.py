@@ -25,7 +25,7 @@ SECTIONS = ["intro", "toy", "idea", "see", "core", "check", "practice", "recap"]
 UNIT_STATUS = {"planned", "draft", "ready"}
 TASK_TYPES = {"lesson", "practice", "mock", "paper", "review", "rest", "read"}
 DAY_KINDS = {"learn", "mock", "review", "light", "rest"}
-PROBLEM_TYPES = {"A", "B", "P", "F"}
+PROBLEM_TYPES = {"A", "B", "P", "F", "S"}  # S: a second-round B-problem (F3)
 FILTER_KEYS = {"topic", "type", "level", "from", "to", "status", "paper", "limit", "mocks", "ids"}
 HARD_WORDS = ["obviously", "clearly", "trivially", "it is easy to see", "it follows that", "hence", "thus", "whence", "wlog"]
 MAX_WORDS = 25
@@ -214,7 +214,7 @@ def check_changelog(units, papers):
             href = it.get("href")
             if href:
                 hrefs.add(href)
-                if not (SITE / href.split("#")[0]).is_file():
+                if not (SITE / href.split("#")[0].split("?")[0]).is_file():
                     err("changelog.json", f"{e.get('date')}: link {href} does not exist")
     published = [u["file"] for u in units["units"] if u["status"] == "ready"]
     published += [p["ownSolution"] for p in papers["papers"] if p.get("ownSolutionStatus") == "ready"]

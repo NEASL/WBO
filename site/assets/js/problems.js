@@ -1,7 +1,7 @@
 // problems.js: the problem bank (filter, sort, render). Used by practice.html and the practice-list widget.
 import { loadData, store, h, url, levelDots, topicTag } from './core.js';
 
-export const TYPE_LABEL = { A: 'A-problem', B: 'B-problem', P: 'Closing problem', F: 'Final problem' };
+export const TYPE_LABEL = { A: 'A-problem', B: 'B-problem', P: 'Closing problem', F: 'Final problem', S: 'Second-round problem' };
 const ROUND_ORDER = { first: 0, closing: 1, final: 2, second: 3 };
 
 /** Load everything the bank needs, once. */
@@ -129,6 +129,7 @@ export function applyFilter(bank, f) {
 export function problemLabel(p, paper) {
   if (paper.round === 'closing') return `Closing ${paper.year}`;
   if (paper.round === 'final') return `Final ${paper.year} · ${p.no}`;
+  if (paper.round === 'second') return `Second round ${paper.year} · ${p.no}`;
   return `${paper.year} · ${p.no}`;
 }
 

@@ -2741,6 +2741,306 @@
       "topic": "counting",
       "level": 3,
       "desc": "Fewest questions to find a prize when one answer may lie"
+    },
+    {
+      "id": "R2-2016-B1",
+      "paper": "R2-2016",
+      "no": "B1",
+      "type": "S",
+      "points": 4,
+      "topic": "number",
+      "level": 3,
+      "desc": "Two-digit numbers equal to 4 times their digit sum"
+    },
+    {
+      "id": "R2-2016-B2",
+      "paper": "R2-2016",
+      "no": "B2",
+      "type": "S",
+      "points": 4,
+      "topic": "counting",
+      "level": 3,
+      "desc": "Cards 1 to 100: how many to draw so the product is surely a multiple of 6"
+    },
+    {
+      "id": "R2-2016-B3",
+      "paper": "R2-2016",
+      "no": "B3",
+      "type": "S",
+      "points": 4,
+      "topic": "geometry",
+      "level": 3,
+      "desc": "A trapezium with three equal sides and an equilateral triangle: an area"
+    },
+    {
+      "id": "R2-2016-B4",
+      "paper": "R2-2016",
+      "no": "B4",
+      "type": "S",
+      "points": 4,
+      "topic": "counting",
+      "level": 3,
+      "desc": "Games of three, every pair meets once, a girl in every game: most players"
+    },
+    {
+      "id": "R2-2016-B5",
+      "paper": "R2-2016",
+      "no": "B5",
+      "type": "S",
+      "points": 4,
+      "topic": "geometry",
+      "level": 3,
+      "desc": "A square between the long side of a right triangle and a circle: its side"
+    },
+    {
+      "id": "R2-2015-B1",
+      "paper": "R2-2015",
+      "no": "B1",
+      "type": "S",
+      "points": 4,
+      "topic": "counting",
+      "level": 3,
+      "desc": "Five-digit numbers where every two neighbouring digits make a multiple of 13"
+    },
+    {
+      "id": "R2-2015-B2",
+      "paper": "R2-2015",
+      "no": "B2",
+      "type": "S",
+      "points": 4,
+      "topic": "geometry",
+      "level": 3,
+      "desc": "A quadrilateral with two right angles and two equal sides: all lengths of BC"
+    },
+    {
+      "id": "R2-2015-B3",
+      "paper": "R2-2015",
+      "no": "B3",
+      "type": "S",
+      "points": 4,
+      "topic": "number",
+      "level": 3,
+      "desc": "756 berries shared equally, some given back: how many did one person eat?"
+    },
+    {
+      "id": "R2-2015-B4",
+      "paper": "R2-2015",
+      "no": "B4",
+      "type": "S",
+      "points": 4,
+      "topic": "geometry",
+      "level": 3,
+      "desc": "A rectangle cut into eight pieces: one area from three others"
+    },
+    {
+      "id": "R2-2015-B5",
+      "paper": "R2-2015",
+      "no": "B5",
+      "type": "S",
+      "points": 4,
+      "topic": "counting",
+      "level": 3,
+      "desc": "1 to 5 in every row and column: the most numbers in order both ways"
+    },
+    {
+      "id": "R2-2014-B1",
+      "paper": "R2-2014",
+      "no": "B1",
+      "type": "S",
+      "points": 4,
+      "topic": "counting",
+      "level": 3,
+      "desc": "Bags with more red than blue marbles, at most 25: how many kinds?"
+    },
+    {
+      "id": "R2-2014-B2",
+      "paper": "R2-2014",
+      "no": "B2",
+      "type": "S",
+      "points": 4,
+      "topic": "geometry",
+      "level": 3,
+      "desc": "Fold an equilateral triangle so a corner lands on a side: an angle"
+    },
+    {
+      "id": "R2-2014-B3",
+      "paper": "R2-2014",
+      "no": "B3",
+      "type": "S",
+      "points": 4,
+      "topic": "number",
+      "level": 3,
+      "desc": "For how many n up to 100 is 8n + 1 a square?"
+    },
+    {
+      "id": "R2-2014-B4",
+      "paper": "R2-2014",
+      "no": "B4",
+      "type": "S",
+      "points": 4,
+      "topic": "algebra",
+      "level": 3,
+      "desc": "Ten people in a circle say the average of their neighbours: one number"
+    },
+    {
+      "id": "R2-2014-B5",
+      "paper": "R2-2014",
+      "no": "B5",
+      "type": "S",
+      "points": 4,
+      "topic": "logic",
+      "level": 3,
+      "desc": "Nine glued dice, opposite faces add up to 7: the hidden number"
+    },
+    {
+      "id": "R2-2013-B1",
+      "paper": "R2-2013",
+      "no": "B1",
+      "type": "S",
+      "points": 4,
+      "topic": "algebra",
+      "level": 3,
+      "desc": "Average 76, every score at least 60, five perfect scores: fewest students"
+    },
+    {
+      "id": "R2-2013-B2",
+      "paper": "R2-2013",
+      "no": "B2",
+      "type": "S",
+      "points": 4,
+      "topic": "geometry",
+      "level": 3,
+      "desc": "Two half circles inside a square: the grey area"
+    },
+    {
+      "id": "R2-2013-B3",
+      "paper": "R2-2013",
+      "no": "B3",
+      "type": "S",
+      "points": 4,
+      "topic": "algebra",
+      "level": 3,
+      "desc": "Two clocks that run 1% and 5% fast: the time when they agree again"
+    },
+    {
+      "id": "R2-2013-B4",
+      "paper": "R2-2013",
+      "no": "B4",
+      "type": "S",
+      "points": 4,
+      "topic": "algebra",
+      "level": 3,
+      "desc": "A square of numbers with equal products in rows, columns and diagonals"
+    },
+    {
+      "id": "R2-2013-B5",
+      "paper": "R2-2013",
+      "no": "B5",
+      "type": "S",
+      "points": 4,
+      "topic": "geometry",
+      "level": 3,
+      "desc": "A regular hexagon cut by parallel lines into triangles: its side"
+    },
+    {
+      "id": "R2-2012-B1",
+      "paper": "R2-2012",
+      "no": "B1",
+      "type": "S",
+      "points": 4,
+      "topic": "number",
+      "level": 3,
+      "desc": "A letter sum where each letter is a digit: the product of two digits"
+    },
+    {
+      "id": "R2-2012-B2",
+      "paper": "R2-2012",
+      "no": "B2",
+      "type": "S",
+      "points": 4,
+      "topic": "counting",
+      "level": 3,
+      "desc": "2012 camels in 40 fields, all numbers different: the largest field at least"
+    },
+    {
+      "id": "R2-2012-B3",
+      "paper": "R2-2012",
+      "no": "B3",
+      "type": "S",
+      "points": 4,
+      "topic": "logic",
+      "level": 3,
+      "desc": "Four dwarfs, liars and stolen gold: how many statements are true?"
+    },
+    {
+      "id": "R2-2012-B4",
+      "paper": "R2-2012",
+      "no": "B4",
+      "type": "S",
+      "points": 4,
+      "topic": "algebra",
+      "level": 3,
+      "desc": "Every 2 × 2 block of a 100 × 100 board adds up to 20: the corner number"
+    },
+    {
+      "id": "R2-2012-B5",
+      "paper": "R2-2012",
+      "no": "B5",
+      "type": "S",
+      "points": 4,
+      "topic": "geometry",
+      "level": 3,
+      "desc": "Fold a square so a corner lands on the middle of a side: a triangle area"
+    },
+    {
+      "id": "R2-2011-B1",
+      "paper": "R2-2011",
+      "no": "B1",
+      "type": "S",
+      "points": 4,
+      "topic": "algebra",
+      "level": 3,
+      "desc": "Dancing pairs: what part of the guests is dancing?"
+    },
+    {
+      "id": "R2-2011-B2",
+      "paper": "R2-2011",
+      "no": "B2",
+      "type": "S",
+      "points": 4,
+      "topic": "geometry",
+      "level": 3,
+      "desc": "A small square inside a big square: a shaded area"
+    },
+    {
+      "id": "R2-2011-B3",
+      "paper": "R2-2011",
+      "no": "B3",
+      "type": "S",
+      "points": 4,
+      "topic": "algebra",
+      "level": 3,
+      "desc": "Girls, boys, French and German: one number from three facts"
+    },
+    {
+      "id": "R2-2011-B4",
+      "paper": "R2-2011",
+      "no": "B4",
+      "type": "S",
+      "points": 4,
+      "topic": "number",
+      "level": 3,
+      "desc": "Remove the square numbers, number again, repeat: how many rounds?"
+    },
+    {
+      "id": "R2-2011-B5",
+      "paper": "R2-2011",
+      "no": "B5",
+      "type": "S",
+      "points": 4,
+      "topic": "geometry",
+      "level": 3,
+      "desc": "A ribbon wound round a pole at 45°: its width"
     }
   ]
 }

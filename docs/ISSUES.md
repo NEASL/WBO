@@ -15,6 +15,11 @@ None.
 
 ## Fixed
 
+### I-014 · fixed 23 Dec 2026 · "What's new" refused a link with a query
+Problem: the changelog check read `practice.html?type=S` as a file name, so a link to a filtered Practice list failed `make check`. Page links with a query already passed.
+Fix: `scripts/validate.py` drops the `?…` part before it looks for the file, as it does for `#…`.
+Remember: a link to Practice with a filter (`practice.html?type=S`) is a good "What's new" link.
+
 ### I-013 · fixed 22 Dec 2026 · The N2 factor tree ignored a typed number
 Problem: after "Split all", Split and Split all were disabled. A typed number counted only after Enter or a tap elsewhere, so a tap on Split did nothing.
 Fix: typing a new number enables both buttons; the tap first sets the number (the `change` event), then splits.

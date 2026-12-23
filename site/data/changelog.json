@@ -245,6 +245,10 @@
         {
           "text": "Print view of the toolbox and the recaps of all 40 lessons (Topics page, Your toolbox)",
           "href": "topics.html#toolbox"
+        },
+        {
+          "text": "30 second-round B-problems (2011–2016) in Practice: answer only, a step harder than the first round",
+          "href": "practice.html?type=S"
         }
       ]
     }

@@ -99,3 +99,7 @@ Short records of choices that shape the repo. Do not undo one without a good rea
 ## D22. Times for right and wrong marks (23 Dec 2026)
 **Choice:** the progress store keeps the time of each right or wrong mark (`markedAt`, in `wobprep.v1`). The Redo list on Home (F1) and Practice with status Wrong show the oldest mistake first. "Wrong again" gives a problem a new time, so it moves to the end.
 **Why:** a mistake made days ago is the best one to redo now. A new optional field keeps old data and old backups valid, so no `wobprep.v2` key is needed.
+
+## D23. Second-round problems get their own type (23 Dec 2026)
+**Choice:** the B-problems of the second round 2011–2016 are in `problems.json` with type `S`, 4 points and level 3 (F3). `scripts/validate.py` accepts the type. Practice labels them "Second round 2014 · B3".
+**Why:** with type `B` they would mix into the first-round B-problem lists of the plan. Day 36 lists the B-problems of 2015 and 2016, and the second round of 2015 is the drill of Day 37.
