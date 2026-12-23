@@ -257,6 +257,10 @@
         {
           "text": "A stopwatch on every problem: your minutes, and your average next to the exam pace (Practice)",
           "href": "practice.html"
+        },
+        {
+          "text": "Practice lists checked against the official papers: better-fitting problems in 16 lessons, clearer one-line summaries",
+          "href": "topics.html"
         }
       ]
     }

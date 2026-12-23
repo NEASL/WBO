@@ -64,7 +64,7 @@ Build each widget when its first lesson needs it. Prefer one general widget over
 - Check that each lesson only uses tools from its prerequisites.
 - Re-check every number in every lesson and solution with a script.
 - Look at every page on a phone width and in dark mode.
-- Check the hand-picked practice problems against the official PDFs. They were picked from the `desc` lines while the paper site was blocked (until 22 Dec 2026).
+- Check the hand-picked practice problems against the official PDFs. They were picked from the `desc` lines while the paper site was blocked (until 22 Dec 2026). **Done 23 Dec 2026:** all 141 picks read in the PDFs; 9 `desc` lines and 1 topic fixed; 17 picks swapped and 3 dropped in 16 lessons.
 
 ## 6. Questions for the learner
 
