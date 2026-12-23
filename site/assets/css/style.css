@@ -622,3 +622,10 @@ input:focus-visible, select:focus-visible, textarea:focus-visible { outline: non
   .recap li + li { margin-top: 0.5mm; }
   .recap a { color: inherit; text-decoration: none; }
 }
+
+/* ---------- Minutes per problem (Practice, practice lists) ---------- */
+.item__time { display: flex; flex-wrap: wrap; gap: 6px var(--s2); align-items: center; }
+.item__time .btn { font-variant-numeric: tabular-nums; }
+.item__time input { width: 76px; min-height: 32px; padding: 4px 8px; font-size: 0.9rem; }
+.pace--ok { color: var(--good); }
+.pace--slow { color: var(--warn); }

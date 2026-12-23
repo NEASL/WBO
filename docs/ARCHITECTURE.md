@@ -144,7 +144,7 @@ The problem bank: first round 2009–2026 (216), closing problems 2015–2026 (1
 
 Progress stays in the learner's browser. Nothing is sent anywhere.
 
-- Key `wobprep.v1`: `{ "marks": {…}, "notes": {…}, "mocks": […], "markedAt": {…} }`.
+- Key `wobprep.v1`: `{ "marks": {…}, "notes": {…}, "mocks": […], "markedAt": {…}, "minutes": {…} }`.
 - Mark keys:
 
 | Key | Value | Set by |
@@ -155,12 +155,13 @@ Progress stays in the learner's browser. Nothing is sent anywhere.
 | `R1-2012-A5` (a problem id) | `right` or `wrong` | Practice, lessons, a saved mock |
 
 - `markedAt`: the time (ISO string) of each right or wrong mark, by problem id; `store.setMark` keeps it. The **Redo list** on Home (and Practice with status Wrong) shows wrong problems with the oldest mark first. Marks from before 23 Dec 2026 have no time and count as the oldest.
+- `minutes`: the minutes spent on a problem, by problem id (steps of 0.5), from the stopwatch or the typed minutes in every problem list (`problems.js`). Practice shows your average per type next to the exam pace (`PACE`: A about 3, B about 9, closing problem 20).
 - `notes`: one note per problem id (the error log).
 - `mocks[]`: `{ id, date, r1, cp, aRight, bRight, part2, total, label }`.
 - Key `wobprep.v1.mockdraft`: the mock in progress, so a reload does not lose answers.
 - Home has **Export backup** and **Import backup**.
 
-**Never rename ids.** If the store must change shape, add a new key (`wobprep.v2`) and code that copies the old data over. A new optional field (like `markedAt`) is not a change of shape: `readState()` gives it a default, and `importJSON` reads it when a backup has it.
+**Never rename ids.** If the store must change shape, add a new key (`wobprep.v2`) and code that copies the old data over. A new optional field (like `markedAt` or `minutes`) is not a change of shape: `readState()` gives it a default, and `importJSON` reads it when a backup has it.
 
 ## 6. Widgets
 

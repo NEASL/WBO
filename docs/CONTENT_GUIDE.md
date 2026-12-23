@@ -150,7 +150,7 @@ The "see it" section needs a widget where the learner **changes something and se
 |---|---|---|
 | `stepper` | `<div class="stepper" data-widget="stepper"><div class="step">…</div>…</div>` | Worked examples, one step at a time |
 | `quiz` | see section 8 | Check questions |
-| `practice-list` | `<div data-widget="practice-list" data-filter="topic=counting&amp;level=1&amp;from=2009&amp;to=2016&amp;limit=4"></div>` | Real past problems |
+| `practice-list` | `<div data-widget="practice-list" data-filter="topic=counting&amp;level=1&amp;from=2009&amp;to=2016&amp;limit=4"></div>` | Real past problems, each with Right / Wrong, a note and a stopwatch for the minutes |
 | `tree-counter` | `<div data-widget="tree-counter" data-steps="Shirt:3,Trousers:2" data-max="4" data-max-steps="3"></div>` | Choice trees |
 | `wob-score` | `<div data-widget="wob-score" data-a="6" data-b="2" data-p="4"></div>` | Scores out of 46 |
 | `timer` | `<div data-widget="timer" data-minutes="25" data-label="A-sprint"></div>` | Timed sprints (used in S1) |

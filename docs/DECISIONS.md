@@ -103,3 +103,7 @@ Short records of choices that shape the repo. Do not undo one without a good rea
 ## D23. Second-round problems get their own type (23 Dec 2026)
 **Choice:** the B-problems of the second round 2011–2016 are in `problems.json` with type `S`, 4 points and level 3 (F3). `scripts/validate.py` accepts the type. Practice labels them "Second round 2014 · B3".
 **Why:** with type `B` they would mix into the first-round B-problem lists of the plan. Day 36 lists the B-problems of 2015 and 2016, and the second round of 2015 is the drill of Day 37.
+
+## D24. Minutes per problem and an exam pace (23 Dec 2026)
+**Choice:** every problem list has a stopwatch and a box for the minutes (F5), saved as `minutes` in `wobprep.v1`. Practice compares your average per type with the exam pace: an A-problem about 3 minutes, a B-problem about 9, the closing problem 20. Final problems get no pace.
+**Why:** speed is the main limit. The pace follows lessons S1 and S3 and the plan's A-sprint (8 A-problems in 25 minutes, so about 35 minutes for the 4 B-problems).

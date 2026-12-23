@@ -56,7 +56,7 @@ Build each widget when its first lesson needs it. Prefer one general widget over
 | F2 | Print view of the toolbox and the recaps | Review on paper (Day 44) | small | done |
 | F3 | Tag the second-round B-problems 2011–2016 in `problems.json` | More answer-only drills for part 2 | medium | done |
 | F4 | Tag the finals 2010–2017 in `problems.json` | More final-level ideas | medium | done |
-| F5 | "Minutes spent" per problem in Practice | Speed is the main limit | small | open |
+| F5 | "Minutes spent" per problem in Practice | Speed is the main limit | small | done |
 
 ## 5. Quality pass (after the features)
 

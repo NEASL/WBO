@@ -1,5 +1,5 @@
-import { renderShell, h, showError } from '../core.js';
-import { loadBank, parseFilter, filterToParams, applyFilter, renderProblem, TYPE_LABEL } from '../problems.js';
+import { renderShell, h, store, showError } from '../core.js';
+import { loadBank, parseFilter, filterToParams, applyFilter, renderProblem, averageMinutes, TYPE_LABEL, PACE } from '../problems.js';
 
 renderShell();
 
@@ -87,6 +87,14 @@ async function main() {
     slot('more').replaceChildren(more);
   }
 
+  // Speed: your average minutes per type of problem, next to the exam pace (F5).
+  function renderPace() {
+    const avg = averageMinutes(bank);
+    slot('pace').textContent = avg
+      ? `Your average time: ${avg.map((a) => `${TYPE_LABEL[a.type]}s ${a.avg} min (${a.n} timed)`).join(', ')}. Exam pace: A about ${PACE.A} min, B about ${PACE.B} min.`
+      : `Speed matters. Press Start when you begin a problem, or type your minutes. In the exam, an A-problem gets about ${PACE.A} minutes and a B-problem about ${PACE.B}.`;
+  }
+
   document.querySelector('[data-action="reset"]').addEventListener('click', () => {
     Object.assign(f, parseFilter(''));
     drawFilters(); changed();
@@ -94,5 +102,7 @@ async function main() {
 
   drawFilters();
   renderList();
+  renderPace();
+  store.onChange(renderPace);
 }
 main().catch(showError);

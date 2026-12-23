@@ -1,7 +1,10 @@
 // problems.js: the problem bank (filter, sort, render). Used by practice.html and the practice-list widget.
-import { loadData, store, h, url, levelDots, topicTag } from './core.js';
+import { loadData, store, h, url, levelDots, topicTag, fmtClock } from './core.js';
 
 export const TYPE_LABEL = { A: 'A-problem', B: 'B-problem', P: 'Closing problem', F: 'Final problem', S: 'Second-round problem' };
+/** Exam pace in minutes: 8 A-problems in about 25 minutes, 4 B-problems in about 35, the closing problem in 20.
+    A second-round B-problem is held to the B pace. A final problem has no pace (part 2 is answer only). */
+export const PACE = { A: 3, B: 9, S: 9, P: 20 };
 const ROUND_ORDER = { first: 0, closing: 1, final: 2, second: 3 };
 
 /** Load everything the bank needs, once. */
@@ -183,6 +186,68 @@ export function noteBox(id) {
   return { btn, area };
 }
 
+/** Minutes spent on one problem: a stopwatch (Start, Stop), or type the minutes. Only one stopwatch runs at a time. */
+let stopRunning = null;
+function timeBox(p) {
+  const pace = PACE[p.type];
+  // A text box, not type="number": then "2,5" and "4 min" work in every language setting.
+  const input = h('input', { type: 'text', inputmode: 'decimal', autocomplete: 'off', 'aria-label': `Minutes spent on ${p.id}` });
+  const saved = store.minutes()[p.id];
+  if (saved) input.value = String(saved);
+  const note = h('span', { class: 'small muted' });
+  const showNote = (text) => {
+    const m = store.minutes()[p.id];
+    note.className = `small ${text || !m || !pace ? 'muted' : m <= pace ? 'pace--ok' : 'pace--slow'}`;
+    note.textContent = text || (!pace || !m ? '' : m <= pace ? 'On exam pace.' : `Slower than exam pace (about ${pace} min).`);
+  };
+  const btn = h('button', { type: 'button', class: 'btn btn--small btn--ghost', 'aria-pressed': 'false', 'aria-label': `Start the stopwatch for ${p.id}` }, 'Start');
+  let start = 0; let tick = null;
+  const stop = () => {
+    clearInterval(tick); tick = null;
+    if (stopRunning === stop) stopRunning = null;
+    btn.setAttribute('aria-pressed', 'false');
+    btn.setAttribute('aria-label', `Start the stopwatch for ${p.id}`);
+    btn.textContent = 'Start';
+    const m = Math.max(0.5, Math.round((Date.now() - start) / 30000) / 2);  // to the nearest half minute
+    input.value = String(m);
+    store.setMinutes(p.id, m);
+    showNote();
+  };
+  btn.addEventListener('click', () => {
+    if (tick) { stop(); return; }
+    stopRunning?.();
+    start = Date.now(); stopRunning = stop;
+    btn.setAttribute('aria-pressed', 'true');
+    btn.setAttribute('aria-label', `Stop the stopwatch for ${p.id}`);
+    const draw = () => { if (!btn.isConnected) stop(); else btn.textContent = `Stop · ${fmtClock((Date.now() - start) / 1000)}`; };
+    draw(); tick = setInterval(draw, 1000);
+  });
+  input.addEventListener('change', () => {
+    const text = input.value.trim();
+    const v = Number.parseFloat(text.replace(',', '.'));
+    if (text && !(v > 0 && v <= 300)) { showNote('Type the minutes as a number, like 4 or 2.5.'); return; }
+    const m = text ? Math.round(v * 2) / 2 || 0.5 : null;
+    if (m) input.value = String(m);
+    store.setMinutes(p.id, m);
+    showNote();
+  });
+  showNote();
+  return h('div', { class: 'item__time', role: 'group', 'aria-label': `Time for ${p.id}` },
+    h('span', { class: 'small muted' }, 'Time'), btn, input, h('span', { class: 'small muted' }, 'min'), note);
+}
+
+/** Your average minutes per type of problem, from every timed problem (null if none is timed yet). */
+export function averageMinutes(bank) {
+  const mins = store.minutes(); const sums = {};
+  for (const p of bank.problems) {
+    if (!(mins[p.id] > 0)) continue;
+    const s = (sums[p.type] ||= { total: 0, n: 0 });
+    s.total += mins[p.id]; s.n += 1;
+  }
+  const out = Object.entries(sums).map(([type, s]) => ({ type, n: s.n, avg: Math.round((s.total / s.n) * 10) / 10 }));
+  return out.length ? out.sort((a, b) => Object.keys(TYPE_LABEL).indexOf(a.type) - Object.keys(TYPE_LABEL).indexOf(b.type)) : null;
+}
+
 /** One problem as a list item. */
 export function renderProblem(p, bank, { onChange } = {}) {
   const paper = bank.papersById[p.paper];
@@ -200,6 +265,7 @@ export function renderProblem(p, bank, { onChange } = {}) {
         locked ? h('span', { class: 'tag tag--warn', title: 'Saved for a timed mock' }, `Mock paper · ${paper.planDay}`) : null),
       h('div', {}, p.desc),
       h('div', { class: 'item__links' }, paperLinks(paper)),
+      timeBox(p),
       note.area),
     actions);
 }
