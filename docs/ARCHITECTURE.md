@@ -104,7 +104,7 @@ One entry per past paper that has an English version.
 - `planDay`: the plan day that uses the paper, if any. `minutes`: for closing problems.
 
 ### `problems.json`
-The problem bank: first round 2009–2026 (216), closing problems 2015–2026 (11), finals 2018–2026, hardest paper (45), second-round B-problems 2011–2016 (30).
+The problem bank: first round 2009–2026 (216), closing problems 2015–2026 (11), finals 2010–2026, hardest paper (85), second-round B-problems 2011–2016 (30).
 - `id`: `<paper>-<no>`, for example `R1-2012-A5`, `F-2024-P3`; a closing problem uses its paper id, `CP-2019`.
 - `paper`, `no` (`A1`…`B4`, `B1`…`B5` in a second round, `P1`…`P5`, `Closing`), `type` (`A`, `B`, `P` = closing problem, `F` = final, `S` = second-round B-problem), `points`.
 - `topic`: a track id. `level`: 1–3, estimated from the position (A1–A4 = 1, A5–B2 = 2, B3–B4 = 3; closing, final and second-round problems = 3).

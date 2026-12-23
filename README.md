@@ -1,6 +1,6 @@
 # WOB 2027 prep
 
-A visual study site for the **Mathematical Olympiad for Companies (WOB)** on Fri 29 Jan 2027, with the company round on Wed 13 Jan 2027. A 45-day plan with short lessons you can click, 302 real past problems and ten timed mocks. English only.
+A visual study site for the **Mathematical Olympiad for Companies (WOB)** on Fri 29 Jan 2027, with the company round on Wed 13 Jan 2027. A 45-day plan with short lessons you can click, 342 real past problems and ten timed mocks. English only.
 
 **Pages:** Home (next step, progress) · Plan (45 days) · Topics (lessons) · Practice (past problems) · Exams (all papers) · Mock (timer and marking) · Sources. The site is dark; the moon button at the top right switches to light and back. The time left until the internal round and the WOB updates by itself. Your progress stays in your browser: use **Export backup** on Home now and then.
 

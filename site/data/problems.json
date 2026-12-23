@@ -2743,6 +2743,406 @@
       "desc": "Fewest questions to find a prize when one answer may lie"
     },
     {
+      "id": "F-2017-P1",
+      "paper": "F-2017",
+      "no": "P1",
+      "type": "F",
+      "points": 10,
+      "topic": "number",
+      "level": 3,
+      "desc": "Numbers whose digits in odd places are peaks: sums of two such numbers"
+    },
+    {
+      "id": "F-2017-P2",
+      "paper": "F-2017",
+      "no": "P2",
+      "type": "F",
+      "points": 10,
+      "topic": "geometry",
+      "level": 3,
+      "desc": "A parallelogram with equal lengths and a bisector: find an angle"
+    },
+    {
+      "id": "F-2017-P3",
+      "paper": "F-2017",
+      "no": "P3",
+      "type": "F",
+      "points": 10,
+      "topic": "counting",
+      "level": 3,
+      "desc": "Six hockey teams, each 2 points above the next: the wins of the fourth"
+    },
+    {
+      "id": "F-2017-P4",
+      "paper": "F-2017",
+      "no": "P4",
+      "type": "F",
+      "points": 10,
+      "topic": "number",
+      "level": 3,
+      "desc": "Remainders that add up to the number itself"
+    },
+    {
+      "id": "F-2017-P5",
+      "paper": "F-2017",
+      "no": "P5",
+      "type": "F",
+      "points": 10,
+      "topic": "geometry",
+      "level": 3,
+      "desc": "Fewest circles through 8 points of a square so that every pair shares one"
+    },
+    {
+      "id": "F-2016-P1",
+      "paper": "F-2016",
+      "no": "P1",
+      "type": "F",
+      "points": 10,
+      "topic": "counting",
+      "level": 3,
+      "desc": "999 numbers with 1 to 500 circled in two ways: facts about the middle one"
+    },
+    {
+      "id": "F-2016-P2",
+      "paper": "F-2016",
+      "no": "P2",
+      "type": "F",
+      "points": 10,
+      "topic": "algebra",
+      "level": 3,
+      "desc": "2n numbers from −1, 0 and 1: the smallest sum of all pair products"
+    },
+    {
+      "id": "F-2016-P3",
+      "paper": "F-2016",
+      "no": "P3",
+      "type": "F",
+      "points": 10,
+      "topic": "number",
+      "level": 3,
+      "desc": "Three numbers with no common factor that each divide their sum"
+    },
+    {
+      "id": "F-2016-P4",
+      "paper": "F-2016",
+      "no": "P4",
+      "type": "F",
+      "points": 10,
+      "topic": "geometry",
+      "level": 3,
+      "desc": "Bisectors at the midpoint of a side and two right angles: prove a midpoint"
+    },
+    {
+      "id": "F-2016-P5",
+      "paper": "F-2016",
+      "no": "P5",
+      "type": "F",
+      "points": 10,
+      "topic": "number",
+      "level": 3,
+      "desc": "Colour the whole numbers by three rules: prove they are all blue"
+    },
+    {
+      "id": "F-2015-P1",
+      "paper": "F-2015",
+      "no": "P1",
+      "type": "F",
+      "points": 10,
+      "topic": "counting",
+      "level": 3,
+      "desc": "Groups of five numbers where any two groups share four: how many groups?"
+    },
+    {
+      "id": "F-2015-P2",
+      "paper": "F-2015",
+      "no": "P2",
+      "type": "F",
+      "points": 10,
+      "topic": "counting",
+      "level": 3,
+      "desc": "Dominoes on a 1000 × 1000 board that may not share an edge: the most"
+    },
+    {
+      "id": "F-2015-P3",
+      "paper": "F-2015",
+      "no": "P3",
+      "type": "F",
+      "points": 10,
+      "topic": "geometry",
+      "level": 3,
+      "desc": "Two equilateral triangles on one line: prove an angle is 60°"
+    },
+    {
+      "id": "F-2015-P4",
+      "paper": "F-2015",
+      "no": "P4",
+      "type": "F",
+      "points": 10,
+      "topic": "number",
+      "level": 3,
+      "desc": "An equation in two primes p and q: all pairs"
+    },
+    {
+      "id": "F-2015-P5",
+      "paper": "F-2015",
+      "no": "P5",
+      "type": "F",
+      "points": 10,
+      "topic": "algebra",
+      "level": 3,
+      "desc": "Three inequalities with absolute values: one number is the sum of the others"
+    },
+    {
+      "id": "F-2014-P1",
+      "paper": "F-2014",
+      "no": "P1",
+      "type": "F",
+      "points": 10,
+      "topic": "number",
+      "level": 3,
+      "desc": "abc = 2(a + b + c) in whole numbers: all solutions"
+    },
+    {
+      "id": "F-2014-P2",
+      "paper": "F-2014",
+      "no": "P2",
+      "type": "F",
+      "points": 10,
+      "topic": "geometry",
+      "level": 3,
+      "desc": "Right isosceles triangles on the sides of a triangle: prove a parallelogram"
+    },
+    {
+      "id": "F-2014-P3",
+      "paper": "F-2014",
+      "no": "P3",
+      "type": "F",
+      "points": 10,
+      "topic": "counting",
+      "level": 3,
+      "desc": "A volleyball round robin with a rule on losses: 6 teams no, 7 teams yes"
+    },
+    {
+      "id": "F-2014-P4",
+      "paper": "F-2014",
+      "no": "P4",
+      "type": "F",
+      "points": 10,
+      "topic": "number",
+      "level": 3,
+      "desc": "ab + 1, bc + 1 and ca + 1 divisible by a prime: a bound on a + b + c"
+    },
+    {
+      "id": "F-2014-P5",
+      "paper": "F-2014",
+      "no": "P5",
+      "type": "F",
+      "points": 10,
+      "topic": "geometry",
+      "level": 3,
+      "desc": "Cut a square into rectangles that all have the same perimeter: possible?"
+    },
+    {
+      "id": "F-2013-P1",
+      "paper": "F-2013",
+      "no": "P1",
+      "type": "F",
+      "points": 10,
+      "topic": "counting",
+      "level": 3,
+      "desc": "A black and white grid with no one-colour rectangle corners: the largest n"
+    },
+    {
+      "id": "F-2013-P2",
+      "paper": "F-2013",
+      "no": "P2",
+      "type": "F",
+      "points": 10,
+      "topic": "algebra",
+      "level": 3,
+      "desc": "Three equations in x, y and z with powers 1, 2 and 3: all solutions"
+    },
+    {
+      "id": "F-2013-P3",
+      "paper": "F-2013",
+      "no": "P3",
+      "type": "F",
+      "points": 10,
+      "topic": "geometry",
+      "level": 3,
+      "desc": "A trapezium with equal lengths and a bisector: find an angle"
+    },
+    {
+      "id": "F-2013-P4",
+      "paper": "F-2013",
+      "no": "P4",
+      "type": "F",
+      "points": 10,
+      "topic": "number",
+      "level": 3,
+      "desc": "The product of all divisors of n is 15n: find n"
+    },
+    {
+      "id": "F-2013-P5",
+      "paper": "F-2013",
+      "no": "P5",
+      "type": "F",
+      "points": 10,
+      "topic": "number",
+      "level": 3,
+      "desc": "The sum 1 + 10 + 19 + … up to a power of 10: how many digits 5?"
+    },
+    {
+      "id": "F-2012-P1",
+      "paper": "F-2012",
+      "no": "P1",
+      "type": "F",
+      "points": 10,
+      "topic": "number",
+      "level": 3,
+      "desc": "The product of the six differences of four whole numbers divides by 12"
+    },
+    {
+      "id": "F-2012-P2",
+      "paper": "F-2012",
+      "no": "P2",
+      "type": "F",
+      "points": 10,
+      "topic": "counting",
+      "level": 3,
+      "desc": "Numbers 1 to n in every row and column: equal blue cells in every row?"
+    },
+    {
+      "id": "F-2012-P3",
+      "paper": "F-2012",
+      "no": "P3",
+      "type": "F",
+      "points": 10,
+      "topic": "number",
+      "level": 3,
+      "desc": "A prime p and a whole number m in one equation: all pairs"
+    },
+    {
+      "id": "F-2012-P4",
+      "paper": "F-2012",
+      "no": "P4",
+      "type": "F",
+      "points": 10,
+      "topic": "geometry",
+      "level": 3,
+      "desc": "Altitudes of a triangle and two perpendiculars: prove two lines are parallel"
+    },
+    {
+      "id": "F-2012-P5",
+      "paper": "F-2012",
+      "no": "P5",
+      "type": "F",
+      "points": 10,
+      "topic": "counting",
+      "level": 3,
+      "desc": "Orders of 1 to 12 with exactly one step down: count them"
+    },
+    {
+      "id": "F-2011-P1",
+      "paper": "F-2011",
+      "no": "P1",
+      "type": "F",
+      "points": 10,
+      "topic": "number",
+      "level": 3,
+      "desc": "a! + b! is a power of 2: all solutions"
+    },
+    {
+      "id": "F-2011-P2",
+      "paper": "F-2011",
+      "no": "P2",
+      "type": "F",
+      "points": 10,
+      "topic": "geometry",
+      "level": 3,
+      "desc": "Points at thirds of the sides lie on a circle: prove the triangle is equilateral"
+    },
+    {
+      "id": "F-2011-P3",
+      "paper": "F-2011",
+      "no": "P3",
+      "type": "F",
+      "points": 10,
+      "topic": "counting",
+      "level": 3,
+      "desc": "Six teams, 3 points for a win: can the scores be six numbers in a row?"
+    },
+    {
+      "id": "F-2011-P4",
+      "paper": "F-2011",
+      "no": "P4",
+      "type": "F",
+      "points": 10,
+      "topic": "algebra",
+      "level": 3,
+      "desc": "Two equations with square roots: find a and b"
+    },
+    {
+      "id": "F-2011-P5",
+      "paper": "F-2011",
+      "no": "P5",
+      "type": "F",
+      "points": 10,
+      "topic": "number",
+      "level": 3,
+      "desc": "A black and white colouring of the integers: prove 2011 is white"
+    },
+    {
+      "id": "F-2010-P1",
+      "paper": "F-2010",
+      "no": "P1",
+      "type": "F",
+      "points": 10,
+      "topic": "geometry",
+      "level": 3,
+      "desc": "Three touching circles at the corners of a 30-60-90 triangle: the area between"
+    },
+    {
+      "id": "F-2010-P2",
+      "paper": "F-2010",
+      "no": "P2",
+      "type": "F",
+      "points": 10,
+      "topic": "number",
+      "level": 3,
+      "desc": "Sums of numbers in a row against powers of 2"
+    },
+    {
+      "id": "F-2010-P3",
+      "paper": "F-2010",
+      "no": "P3",
+      "type": "F",
+      "points": 10,
+      "topic": "geometry",
+      "level": 3,
+      "desc": "Lines through a point parallel to the sides: six lengths with a square product"
+    },
+    {
+      "id": "F-2010-P4",
+      "paper": "F-2010",
+      "no": "P4",
+      "type": "F",
+      "points": 10,
+      "topic": "number",
+      "level": 3,
+      "desc": "x + my and mx + y both whole, x and y between 0 and 1: count the pairs"
+    },
+    {
+      "id": "F-2010-P5",
+      "paper": "F-2010",
+      "no": "P5",
+      "type": "F",
+      "points": 10,
+      "topic": "logic",
+      "level": 3,
+      "desc": "A game of splitting piles of coins: show that the first player wins"
+    },
+    {
       "id": "R2-2016-B1",
       "paper": "R2-2016",
       "no": "B1",
