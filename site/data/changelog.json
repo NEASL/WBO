@@ -241,6 +241,10 @@
         {
           "text": "Redo list on Home: your wrong problems, the oldest first, with your notes",
           "href": "index.html#redo"
+        },
+        {
+          "text": "Print view of the toolbox and the recaps of all 40 lessons (Topics page, Your toolbox)",
+          "href": "topics.html#toolbox"
         }
       ]
     }

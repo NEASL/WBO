@@ -23,7 +23,8 @@ def pages():
     papers = json.loads((SITE / "data" / "papers.json").read_text(encoding="utf-8"))["papers"]
     lessons = [u["file"] for u in units if u.get("status") in ("ready", "draft") and u.get("file")]
     solutions = [p["ownSolution"] for p in papers if p.get("ownSolution")]
-    return ["index.html", "plan.html", "topics.html", "practice.html", "exams.html", "mock.html", "sources.html", *lessons, *solutions]
+    views = ["topics.html?view=print"]  # the print view of the toolbox and recaps (F2)
+    return ["index.html", "plan.html", "topics.html", "practice.html", "exams.html", "mock.html", "sources.html", *views, *lessons, *solutions]
 
 
 class QuietHandler(http.server.SimpleHTTPRequestHandler):
@@ -109,7 +110,7 @@ def main():
                 if problems:
                     failures.append((tag, path, problems))
                 if shots:
-                    name = path.replace("/", "_").replace(".html", "")
+                    name = path.replace("/", "_").replace(".html", "").replace("?", "_").replace("=", "-")
                     page.screenshot(path=str(shots / f"{name}-{tag}.png"), full_page=True)
                 page.close()
             ctx.close()

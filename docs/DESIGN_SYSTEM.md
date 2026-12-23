@@ -20,6 +20,7 @@
 - **Dark is the default.** The tokens in `:root` are the dark theme.
 - **Light** is the learner's choice: the moon/sun button in the header stores `light` in the browser (`wobprep.theme`). `assets/js/theme.js` applies it before the page paints. There is **no automatic theme**: the device setting is not used.
 - `:root[data-theme="light"]` repeats every colour token with a light value. `make check` fails if a token is missing in either theme.
+- **Paper is light.** When the learner prints, `core.js` switches to the light tokens and back after (`beforeprint`, `afterprint`); the print block in `style.css` makes the background white and hides the header, footer and buttons. The print view of the toolbox and recaps is `topics.html?view=print`.
 - **Never write a colour anywhere else.** Use the tokens, or `color-mix()` of tokens.
 
 | Token | Use |

@@ -1,4 +1,4 @@
-import { renderShell, loadData, store, h, url, levelDots, showError, keepFocus } from '../core.js';
+import { renderShell, loadData, store, h, fill, url, params, levelDots, showError, keepFocus } from '../core.js';
 import { loadBank } from '../problems.js';
 import { stackedBar, topicMix } from '../charts.js';
 
@@ -8,6 +8,7 @@ const STEPS = ['Toy example', 'The idea', 'See it', 'Core example', 'Check yours
 
 async function main() {
   const { tracks, units } = await loadData('units');
+  if (params().get('view') === 'print') return printView(tracks, units);
   const bank = await loadBank();
 
   document.querySelector('[data-slot="strip"]').replaceChildren(
@@ -46,4 +47,36 @@ async function main() {
   store.onChange(keepFocus(render));
   if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView();
 }
+/** Print view (topics.html?view=print): the recap of every written lesson, by track, for review on paper. */
+async function printView(tracks, units) {
+  document.title = 'Toolbox and recaps · WOB prep';
+  const ready = units.filter((u) => u.status === 'ready' && u.file);
+  const sheet = h('div', { class: 'recaps', 'aria-busy': 'true' }, h('p', { class: 'muted' }, 'Loading the recaps …'));
+  fill(document.querySelector('main .wrap'),
+    h('p', { class: 'eyebrow' }, 'Print view'),
+    h('h1', {}, 'Toolbox and recaps'),
+    h('p', { class: 'lead' }, `The recap of all ${ready.length} lessons: the toolbox line, the key points and the traps. Read it on the last days, on screen or on paper.`),
+    h('div', { class: 'row no-print' },
+      h('button', { type: 'button', class: 'btn btn--primary', onclick: () => window.print() }, 'Print'),
+      h('a', { class: 'btn btn--ghost', href: url('topics.html#toolbox') }, 'Back to Topics')),
+    sheet);
+  // Each lesson page holds its recap (section data-section="recap"); copy everything in it except the heading.
+  const parser = new DOMParser();
+  const recaps = Object.fromEntries(await Promise.all(ready.map(async (u) => {
+    const res = await fetch(url(u.file));
+    if (!res.ok) throw new Error(`Could not load ${u.file} (HTTP ${res.status}).`);
+    const recap = parser.parseFromString(await res.text(), 'text/html').querySelector('[data-section="recap"]');
+    return [u.id, recap ? [...recap.children].filter((el) => el.tagName !== 'H2').map((el) => document.importNode(el, true)) : []];
+  })));
+  sheet.removeAttribute('aria-busy');
+  fill(sheet, tracks.map((t) => {
+    const list = ready.filter((u) => u.track === t.id).sort((a, b) => a.order - b.order);
+    return list.length ? h('section', { class: 'recaps__track', 'data-topic': t.id },
+      h('h2', {}, t.name),
+      list.map((u) => h('article', { class: 'recap', 'data-topic': u.track },
+        h('h3', {}, h('span', { class: 'tag', 'data-topic': u.track }, u.id), h('a', { href: url(u.file) }, u.title)),
+        recaps[u.id].length ? recaps[u.id] : h('p', { class: 'toolbox' }, u.toolbox)))) : null;
+  }));
+}
+
 main().catch(showError);

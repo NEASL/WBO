@@ -8,7 +8,7 @@ A static website with no build step. The browser loads plain HTML, CSS, JavaScri
 site/                         published as-is
   index.html                  Home: countdown, next step, progress, redo list, weak topics
   plan.html                   The 45 days, with tasks to tick
-  topics.html                 Tracks and lessons, the toolbox
+  topics.html                 Tracks and lessons, the toolbox; topics.html?view=print: every recap, for paper
   practice.html               The problem bank with filters
   exams.html                  All papers by round and year
   mock.html                   Timer, answer sheet, marking, score history
@@ -224,7 +224,7 @@ Rules:
 - Draft lessons only get warnings, so you can commit work in progress.
 
 ### `scripts/smoke_test.py` (`make smoke`)
-Opens every page, lesson and solution at 1280, 768 and 390 px in a headless browser (Playwright's Chromium, or an installed Chrome; set `CHROME_PATH` if needed). It fails on console errors, page errors, widgets that did not start, error messages on the page, or a page wider than the screen. `--shots DIR` saves screenshots.
+Opens every page (and the print view `topics.html?view=print`), lesson and solution at 1280, 768 and 390 px in a headless browser (Playwright's Chromium, or an installed Chrome; set `CHROME_PATH` if needed). It fails on console errors, page errors, widgets that did not start, error messages on the page, or a page wider than the screen. `--shots DIR` saves screenshots.
 
 ### `scripts/check_links.py` (`make links`)
 Opens every outside link. Broken links (404, 5xx, no answer) fail it; links that refuse robots (403, 429) are listed to check by hand. Without internet it says so and skips.
