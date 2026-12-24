@@ -36,7 +36,8 @@ export default function mount(el, { h, svg }) {
     modes.forEach((m) => m.b.setAttribute('aria-pressed', String(m.diff === diff)));
     move.hidden = !diff; move.setAttribute('aria-pressed', String(moved)); move.textContent = moved ? 'Put it back' : 'Move the strip';
     const W = a + b; const H = diff ? a : a + b; // the most room the pictures of this mode need, in squares
-    const u = Math.min(60, 540 / W, 300 / H); const x0 = (640 - W * u) / 2; const y0 = 44;
+    const u = Math.min(60, (diff ? 512 : 540) / W, 300 / H); const y0 = 44;
+    const x0 = Math.max(diff ? 108 : 0, (640 - W * u) / 2); // room for "a − b = 6" on the left
     const parts = [];
     const piece = (x, y, w, hh, col, text) => { // a rectangle of w × hh squares at square (x, y), with its grid
       const X = x0 + x * u; const Y = y0 + y * u;

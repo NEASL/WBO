@@ -7,6 +7,16 @@ import { draggable, slice } from '../drag.js';
 const CX = 320; const CY = 178; const R = 140; const RAD = Math.PI / 180;
 const pt = (a) => [CX + R * Math.cos(a * RAD), CY - R * Math.sin(a * RAD)]; // maths angle: 0 = right, counter-clockwise
 const dir = (p, q) => Math.atan2(p[1] - q[1], q[0] - p[0]) / RAD; // direction from p to q, in maths degrees
+const toLine = (p, [a, b]) => { // distance from p to the segment ab
+  const v = [b[0] - a[0], b[1] - a[1]]; const s = ((p[0] - a[0]) * v[0] + (p[1] - a[1]) * v[1]) / (v[0] ** 2 + v[1] ** 2 || 1);
+  const k = Math.min(1, Math.max(0, s)); return Math.hypot(p[0] - a[0] - k * v[0], p[1] - a[1] - k * v[1]);
+};
+/** The first place where a label of half-width w (and half-height 9) is free of the lines and the other labels ({ p, w }); else the best one. */
+const place = (spots, w, lines, others) => {
+  const flat = ([x, y]) => [(x * 9) / w, y]; // squeeze the label to a circle of radius 9
+  const room = (p) => Math.min(...lines.map((l) => toLine(flat(p), l.map(flat)) - 10.5), ...others.map((o) => Math.max(Math.abs(p[0] - o.p[0]) - w - o.w, Math.abs(p[1] - o.p[1]) - 21)), R - Math.hypot(p[0] - CX, p[1] - CY) - w);
+  return spots.find((p) => room(p) >= 0) || spots.reduce((a, b) => (room(b) > room(a) ? b : a));
+};
 
 export default function mount(el, { h, svg }) {
   const t0 = Math.round(Number(el.dataset.centre) / 10) * 10;
@@ -61,8 +71,19 @@ export default function mount(el, { h, svg }) {
     const dA = dir(C, A); const dB = dir(C, B);
     let sweep = ((dA - dB) % 360 + 360) % 360; let from = dB;
     if (sweep > 180) { sweep = 360 - sweep; from = dA; }
-    const angC = Math.round(sweep); const mid = (from + sweep / 2) * RAD;
-    const far = Math.min(150, Math.max(58, 22 / Math.tan((sweep / 2) * RAD))); // a narrow angle puts its label further in
+    const angC = Math.round(sweep);
+    // the labels O, r and the angle at C keep clear of the lines and of each other
+    const lines = [[A, B], [A, C], [B, C], [[CX, CY], A], [[CX, CY], B], ...(st.radius ? [[[CX, CY], C]] : [])];
+    const ab = R * Math.cos((t / 2) * RAD); // the line AB lies this far below O
+    const pT = place([54, 48, Math.max(48, ab + 18), ab + 26].map((y) => [CX, CY + y]), 17, lines, []);
+    const pO = place([[-4, -20], [-19, -9], [19, -9], [-12, -20], [12, -20], [-22, 2], [22, 2]].map(([x, y]) => [CX + x, CY + y]), 8, lines, [{ p: pT, w: 18 }]);
+    const rs = st.radius ? [aA, aB, aC].map((a) => [0.55, 0.65, 0.45, 0.75].flatMap((k) => [1, -1].map((s) => [CX + k * R * Math.cos(a * RAD) + s * 14 * Math.sin(a * RAD), CY - k * R * Math.sin(a * RAD) + s * 14 * Math.cos(a * RAD)]))) : [];
+    const others = [{ p: out(aA, 18), w: 8 }, { p: out(aB, 18), w: 8 }, { p: pO, w: 8 }, { p: pT, w: 18 }];
+    const pr = rs.map((spots) => { const p = place(spots, 7, lines, others); others.push({ p, w: 6 }); return p; });
+    const at = (deg, d) => [C[0] + d * Math.cos(deg * RAD), C[1] - d * Math.sin(deg * RAD)];
+    const inside = [58, 66, 76, 88].flatMap((d) => [0, 0.2, -0.2, 0.3, -0.3].map((k) => at(from + (0.5 + k) * sweep, d))); // in the angle, else just beside it
+    const beside = [54, 62, 72].flatMap((d) => [20, 27, 35].flatMap((k) => [at(from - k, d), at(from + sweep + k, d)]));
+    const pC = place([...inside, ...beside], 17, lines, others);
     const parts = [
       svg('path', { d: slice(CX, CY, 34, aA, aB), style: 'fill:color-mix(in srgb, var(--t-algebra) 30%, transparent)' }),
       svg('line', { x1: CX, y1: CY, x2: A[0], y2: A[1], class: 'd-line', style: 'stroke:var(--t-algebra);stroke-dasharray:7 5' }),
@@ -82,10 +103,10 @@ export default function mount(el, { h, svg }) {
       svg('circle', { cx: CX, cy: CY, r: 4.5, style: 'fill:var(--ink)' }),
       svg('circle', { cx: A[0].toFixed(1), cy: A[1].toFixed(1), r: 5, style: 'fill:var(--ink)' }),
       svg('circle', { cx: B[0].toFixed(1), cy: B[1].toFixed(1), r: 5, style: 'fill:var(--ink)' }),
-      label([CX - 4, CY - 20], 'O', 'var(--ink)'), label(out(aA, 18), 'A', 'var(--ink)'), label(out(aB, 18), 'B', 'var(--ink)'), label(out(aC, 26), 'C', 'var(--t-geometry)'),
-      label([CX, CY + 54], `${t}°`, 'var(--t-algebra)', 17),
-      label([C[0] + far * Math.cos(mid), C[1] - far * Math.sin(mid)], `${angC}°`, 'var(--t-geometry)', 17));
-    if (st.radius) [aA, aB, aC].forEach((a) => parts.push(label([CX + 0.55 * R * Math.cos(a * RAD) + 14 * Math.sin(a * RAD), CY - 0.55 * R * Math.sin(a * RAD) + 14 * Math.cos(a * RAD)], 'r', 'var(--muted)', 16)));
+      label(pO, 'O', 'var(--ink)'), label(out(aA, 18), 'A', 'var(--ink)'), label(out(aB, 18), 'B', 'var(--ink)'), label(out(aC, 26), 'C', 'var(--t-geometry)'),
+      label(pT, `${t}°`, 'var(--t-algebra)'),
+      label(pC, `${angC}°`, 'var(--t-geometry)'));
+    pr.forEach((p) => parts.push(label(p, 'r', 'var(--muted)')));
     layer.replaceChildren(...parts);
     handle.setAttribute('transform', `translate(${C[0].toFixed(1)} ${C[1].toFixed(1)})`);
     pic.setAttribute('aria-label', `A circle with centre O. A and B are on the circle, and the angle AOB is ${t} degrees. C is on the big arc. The angle ACB is ${angC} degrees.`);

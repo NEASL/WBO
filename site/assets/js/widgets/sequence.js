@@ -26,6 +26,8 @@ export default function mount(el, { h, svg }) {
     const X0 = 40; const W = 560; const Y0 = 236; const top = 20;
     const scale = (Y0 - top) / Math.max(1, st.pair ? a + last : last);
     const bw = W / n; const gap = Math.min(6, bw * 0.15);
+    const digits = String(last).length; const fits = (w) => Math.min(19, Math.floor((w - 4) / (0.6 * digits)));
+    const every = fits(bw) >= 17; const fs = every ? fits(bw) : fits(2 * bw); // narrow bars: label every second one, and the last
     const parts = [svg('line', { x1: X0, y1: Y0, x2: X0 + W, y2: Y0, class: 'd-line', style: 'stroke:var(--muted)' })];
     for (let i = 0; i < n; i += 1) {
       const v = a + i * d; const x = X0 + i * bw + gap / 2; const hgt = v * scale;
@@ -34,7 +36,7 @@ export default function mount(el, { h, svg }) {
         const w2 = a + (n - 1 - i) * d; const h2 = w2 * scale; // the same terms in reverse order, on top
         parts.push(svg('rect', { x: x.toFixed(1), y: (Y0 - hgt - h2).toFixed(1), width: (bw - gap).toFixed(1), height: h2.toFixed(1), rx: 3, class: 'd-soft', style: '--tc:var(--t-counting)' }));
       }
-      if (bw >= 22) parts.push(svg('text', { x: (x + (bw - gap) / 2).toFixed(1), y: Y0 + 20, 'text-anchor': 'middle', class: 'd-text', style: `font-size:${bw >= 34 ? 15 : 12}px` }, String(v)));
+      if (every || i === n - 1 || (i % 2 === 0 && i < n - 2)) parts.push(svg('text', { x: (x + (bw - gap) / 2).toFixed(1), y: Y0 + 22, 'text-anchor': 'middle', class: 'd-text', style: `font-size:${fs}px` }, String(v)));
     }
     if (st.pair) parts.push(svg('line', { x1: X0, y1: (Y0 - (a + last) * scale).toFixed(1), x2: X0 + W, y2: (Y0 - (a + last) * scale).toFixed(1), class: 'd-line', style: 'stroke:var(--t-counting);stroke-dasharray:6 5' }));
     pic.replaceChildren(...parts);
