@@ -133,7 +133,7 @@ Every lesson has **at least one inline SVG** (the validator checks the toy, idea
 - Colours only as `style="fill:var(--t-counting)"` and the other tokens.
 - Label things directly. Avoid legends.
 - One idea per picture. Two pictures are better than one busy one.
-- Text at 12px or more.
+- Text at 18 units or more, and 20 inside a stepper step: a phone shows the picture at about half size (`docs/ISSUES.md`, I-016).
 - A `<figcaption>` that says what to notice.
 
 **Colour has meaning.** The same thing keeps the same colour in the whole lesson. Example: in C1 each level of the tree has its own colour, and the numbers in the product use the same colours.

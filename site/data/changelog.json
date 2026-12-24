@@ -263,6 +263,27 @@
           "href": "topics.html"
         }
       ]
+    },
+    {
+      "date": "2026-12-24",
+      "items": [
+        {
+          "text": "The mock clock keeps running when your phone reloads the page, for example while you read the paper",
+          "href": "mock.html"
+        },
+        {
+          "text": "Bigger labels in the pictures of all lessons and solutions, easier to read on a phone",
+          "href": "topics.html"
+        },
+        {
+          "text": "Lesson S3: the time plan now shows what the second pass wins",
+          "href": "lessons/exam-4-5-minute.html"
+        },
+        {
+          "text": "Home shows your next step first",
+          "href": "index.html"
+        }
+      ]
     }
   ]
 }

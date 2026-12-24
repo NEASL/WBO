@@ -15,6 +15,16 @@ None.
 
 ## Fixed
 
+### I-016 · fixed 24 Dec 2026 · Picture labels too small on a phone
+Problem: a 640-wide picture is shown at about 55% on a phone (50% inside a stepper step), so labels of 12 to 15 units were only 6 to 8 px high.
+Fix: every label in the lessons, solutions and widgets is now 17 units or more, so at least 9 px on a phone. Crowded pictures are drawn bigger. Exponents use `dy`, not `baseline-shift`, which some browsers skip.
+Remember: look at a new picture at 390 px wide. Stacked labels need a line height of 1.2. Test a widget at both ends of every slider: labels collided there in G5, A4, G2 and G7.
+
+### I-015 · fixed 24 Dec 2026 · The clocks stopped when a phone reloaded the page
+Problem: phones reload a background tab, for example while you read the paper in another tab. The mock clock came back "Paused" with time that never ran; the lesson timer and the stopwatch per problem were lost. "Set up another mock" offered the paper that was just saved.
+Fix: the clocks store the moment they end or start (`endAt` in the mock draft; `sessionStorage` for the other two) and go on after a reload. Away for more than 2 hours counts as a pause (45 minutes for the stopwatch).
+Remember: a page can be reloaded at any moment. Keep a running clock as a point in time, not as seconds left.
+
 ### I-014 · fixed 23 Dec 2026 · "What's new" refused a link with a query
 Problem: the changelog check read `practice.html?type=S` as a file name, so a link to a filtered Practice list failed `make check`. Page links with a query already passed.
 Fix: `scripts/validate.py` drops the `?…` part before it looks for the file, as it does for `#…`.
