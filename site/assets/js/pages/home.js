@@ -59,7 +59,7 @@ async function main() {
       h('p', { class: 'small muted', style: 'margin:0' }, note));
     slot('progress').replaceChildren(
       stat('days', daysDone, plan.days.length, 'A day is done when all its tasks are ticked.'),
-      stat('lessons', lessonsDone, ctx.units.length, `${ready.length} lessons are written so far.`),
+      stat('lessons', lessonsDone, ctx.units.length, ready.length === ctx.units.length ? 'Press “Mark lesson done” at the end of each lesson.' : `${ready.length} lessons are written so far.`),
       stat('mocks', mocksDone, mocksPlanned, 'Saved in the Mock page.'));
 
     // Weak topics.

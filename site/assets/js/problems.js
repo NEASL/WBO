@@ -186,10 +186,17 @@ export function noteBox(id) {
   return { btn, area };
 }
 
-/** Minutes spent on one problem: a stopwatch (Start, Stop), or type the minutes. Only one stopwatch runs at a time. */
-let stopRunning = null;
+/** Minutes spent on one problem: a stopwatch (Start, Stop), or type the minutes. Only one stopwatch runs at a time.
+    This tab remembers the running one (sessionStorage), because a phone may reload the page while you read the paper. */
+let running = null; // { id, stop }
+const RUN_KEY = 'wobprep.stopwatch';
+function keepRun(run) { try { if (run) sessionStorage.setItem(RUN_KEY, JSON.stringify(run)); else sessionStorage.removeItem(RUN_KEY); } catch { /* not remembered */ } }
+function keptRun() {
+  try { const run = JSON.parse(sessionStorage.getItem(RUN_KEY)); return run && Date.now() - run.start < 45 * 60e3 ? run : null; } catch { return null; }
+}
 function timeBox(p) {
   const pace = PACE[p.type];
+  if (running?.id === p.id) running.stop(); // the list is drawn again: save the time first
   // A text box, not type="number": then "2,5" and "4 min" work in every language setting.
   const input = h('input', { type: 'text', inputmode: 'decimal', autocomplete: 'off', 'aria-label': `Minutes spent on ${p.id}` });
   const saved = store.minutes()[p.id];
@@ -203,8 +210,7 @@ function timeBox(p) {
   const btn = h('button', { type: 'button', class: 'btn btn--small btn--ghost', 'aria-pressed': 'false', 'aria-label': `Start the stopwatch for ${p.id}` }, 'Start');
   let start = 0; let tick = null;
   const stop = () => {
-    clearInterval(tick); tick = null;
-    if (stopRunning === stop) stopRunning = null;
+    clearInterval(tick); tick = null; running = null; keepRun(null);
     btn.setAttribute('aria-pressed', 'false');
     btn.setAttribute('aria-label', `Start the stopwatch for ${p.id}`);
     btn.textContent = 'Start';
@@ -213,15 +219,15 @@ function timeBox(p) {
     store.setMinutes(p.id, m);
     showNote();
   };
-  btn.addEventListener('click', () => {
-    if (tick) { stop(); return; }
-    stopRunning?.();
-    start = Date.now(); stopRunning = stop;
+  const run = (from) => {
+    running?.stop();
+    start = from; running = { id: p.id, stop }; keepRun({ id: p.id, start });
     btn.setAttribute('aria-pressed', 'true');
     btn.setAttribute('aria-label', `Stop the stopwatch for ${p.id}`);
-    const draw = () => { if (!btn.isConnected) stop(); else btn.textContent = `Stop · ${fmtClock((Date.now() - start) / 1000)}`; };
-    draw(); tick = setInterval(draw, 1000);
-  });
+    const draw = () => { btn.textContent = `Stop · ${fmtClock((Date.now() - start) / 1000)}`; };
+    draw(); tick = setInterval(() => { if (btn.isConnected) draw(); else stop(); }, 1000);
+  };
+  btn.addEventListener('click', () => { if (tick) stop(); else run(Date.now()); });
   input.addEventListener('change', () => {
     const text = input.value.trim();
     const v = Number.parseFloat(text.replace(',', '.'));
@@ -232,6 +238,7 @@ function timeBox(p) {
     showNote();
   });
   showNote();
+  if (!running && keptRun()?.id === p.id) run(keptRun().start);
   return h('div', { class: 'item__time', role: 'group', 'aria-label': `Time for ${p.id}` },
     h('span', { class: 'small muted' }, 'Time'), btn, input, h('span', { class: 'small muted' }, 'min'), note);
 }

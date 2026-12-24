@@ -22,12 +22,18 @@ async function main() {
 
   // Which papers to use: the link wins, then an unfinished draft, then the next planned mock.
   const q = params();
-  const nextPlanned = mockTasks.find((t) => store.mark(`paper:${t.r1}`) !== 'done') || mockTasks.at(-1);
+  const nextPlanned = () => mockTasks.find((t) => store.mark(`paper:${t.r1}`) !== 'done') || mockTasks.at(-1); // asked again after each saved mock
   const fresh = (r1, cp) => ({ r1, cp: cp || '', answers: {}, phase: 'ready', left: ex.part1.minutes * 60, marks: {}, part2: 0 });
   let s = readDraft();
   if (q.get('r1') && byId[q.get('r1')] && (!s || s.r1 !== q.get('r1'))) s = fresh(q.get('r1'), q.get('cp'));
-  if (!s || !byId[s.r1]) s = fresh(nextPlanned.r1, nextPlanned.cp);
+  if (!s || !byId[s.r1]) s = fresh(nextPlanned().r1, nextPlanned().cp);
+  // A phone may reload this page while you read the paper in another tab. The exam clock does not stop for that:
+  // s.endAt is the moment the running clock reaches 0. After more than 2 hours away, the clock counts as paused.
+  if (s.endAt && Date.now() - s.endAt > 2 * 3600e3) delete s.endAt;
+  if (s.endAt) s.left = Math.max(0, Math.ceil((s.endAt - Date.now()) / 1000));
   const save = () => writeDraft(s);
+  /** Papers picked by hand: drop the papers from the address, so a reload keeps your pick. */
+  const ownPick = () => history.replaceState(null, '', location.pathname);
 
   const slot = (n) => document.querySelector(`[data-slot="${n}"]`);
   let timer = null;
@@ -42,8 +48,8 @@ async function main() {
     const r1Sel = h('select', { id: 'r1', disabled: locked ? true : null }, firsts.map((p) => h('option', { value: p.id, selected: p.id === s.r1 ? true : null }, mockLabel(p))));
     const cpSel = h('select', { id: 'cp', disabled: locked ? true : null }, h('option', { value: '' }, 'None (part 1 only)'),
       closings.map((p) => h('option', { value: p.id, selected: p.id === s.cp ? true : null }, `${p.year}${p.minutes !== 20 ? ` (${p.minutes} min in that year)` : ''}`)));
-    r1Sel.addEventListener('change', () => { s.r1 = r1Sel.value; save(); renderAll(); });
-    cpSel.addEventListener('change', () => { s.cp = cpSel.value; save(); renderAll(); });
+    r1Sel.addEventListener('change', () => { s.r1 = r1Sel.value; save(); ownPick(); renderAll(); });
+    cpSel.addEventListener('change', () => { s.cp = cpSel.value; save(); ownPick(); renderAll(); });
     const r1 = byId[s.r1]; const cp = byId[s.cp];
     const note = s.phase === 'saved' ? 'This mock is saved. Use "Set up another mock" below to start a new one.'
       : locked ? 'The mock has started. Reset the timer to change papers.'
@@ -97,7 +103,7 @@ async function main() {
     nextBtn.hidden = !(s.phase === 'p1' || s.phase === 'p2');
     startBtn.addEventListener('click', () => {
       if (s.phase === 'ready') { s.phase = 'p1'; save(); renderSetup(); }
-      if (timer?.running) { timer.pause(); s.left = timer.left; save(); } else { startTimer(); }
+      if (timer?.running) { timer.pause(); s.left = timer.left; delete s.endAt; save(); } else { startTimer(); }
       renderClock();
     });
     nextBtn.addEventListener('click', () => endPhase());
@@ -138,10 +144,11 @@ async function main() {
       onEnd: () => endPhase(),
     });
     timer.start();
+    if (timer?.running) { s.endAt = timer.endAt; save(); }
   }
 
   function endPhase() {
-    timer?.pause(); timer = null;
+    timer?.pause(); timer = null; delete s.endAt;
     if (s.phase === 'p1' && s.cp) { s.phase = 'p2'; s.left = phaseSeconds('p2'); save(); renderClock(); return; }
     s.phase = 'marking'; s.left = 0; save();
     renderAll();
@@ -183,7 +190,7 @@ async function main() {
     if (s.phase === 'saved') {
       fill(box, h('p', { style: 'margin:0' }, h('strong', {}, 'Saved. '), 'Your score is in the chart below, and every problem is marked in Practice. ',
         h('a', { href: url('index.html') }, 'See your weak topics on Home'), '.'),
-      h('div', { class: 'row' }, h('button', { type: 'button', class: 'btn', onclick: () => { s = fresh(nextPlanned.r1, nextPlanned.cp); save(); renderAll(); } }, 'Set up another mock')));
+      h('div', { class: 'row' }, h('button', { type: 'button', class: 'btn', onclick: () => { s = fresh(nextPlanned().r1, nextPlanned().cp); save(); ownPick(); renderAll(); } }, 'Set up another mock')));
       return;
     }
     const r1 = byId[s.r1]; const cp = byId[s.cp];
@@ -266,5 +273,6 @@ async function main() {
   function renderAll() { renderSetup(); renderClock(); renderSheet(); renderMarking(); renderHistory(); }
   store.onChange(renderHistory);
   renderAll();
+  if (s.endAt && s.left > 0) { startTimer(); renderClock(); } else if (s.endAt) endPhase(); // the clock went on while the page was away
 }
 main().catch(showError);
