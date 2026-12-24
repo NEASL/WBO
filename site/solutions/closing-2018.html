@@ -64,16 +64,16 @@
                 <rect x="204" y="96" width="232" height="60" class="d-box"/>
                 <circle cx="108" cy="126" r="88" class="d-soft" style="--tc:var(--t-counting)"/>
                 <circle cx="532" cy="126" r="96" class="d-soft" style="--tc:var(--t-algebra)"/>
-                <g class="d-text" text-anchor="middle">
-                  <text x="108" y="100" style="font-size:19px;font-weight:700;fill:var(--t-counting)">10 lowest</text>
-                  <text x="108" y="132" style="font-size:17px">inside:</text>
-                  <text x="108" y="158" style="font-size:19px;font-weight:700">45 points</text>
-                  <text x="532" y="100" style="font-size:19px;font-weight:700;fill:var(--t-algebra)">m others</text>
-                  <text x="532" y="132" style="font-size:17px">inside:</text>
-                  <text x="532" y="158" style="font-size:19px;font-weight:700">m(m − 1)/2</text>
-                  <text x="320" y="84" class="d-text--muted" style="font-size:16px">between: 10m points</text>
-                  <text x="320" y="122" style="font-size:16px;font-weight:700;fill:var(--t-counting)">45 to the low</text>
-                  <text x="320" y="146" style="font-size:16px;font-weight:700;fill:var(--t-algebra)">m(m − 1)/2 to the rest</text>
+                <g class="d-text" text-anchor="middle" style="font-size:20px">
+                  <text x="108" y="100" style="font-size:20px;font-weight:700;fill:var(--t-counting)">10 lowest</text>
+                  <text x="108" y="132" style="font-size:20px">inside:</text>
+                  <text x="108" y="158" style="font-size:20px;font-weight:700">45 points</text>
+                  <text x="532" y="100" style="font-size:20px;font-weight:700;fill:var(--t-algebra)">m others</text>
+                  <text x="532" y="132" style="font-size:20px">inside:</text>
+                  <text x="532" y="158" style="font-size:20px;font-weight:700">m(m − 1)/2</text>
+                  <text x="320" y="84" class="d-text--muted" style="font-size:20px">between: 10m points</text>
+                  <text x="320" y="122" style="font-size:20px;font-weight:700;fill:var(--t-counting)">45 to the low</text>
+                  <text x="320" y="146" style="font-size:20px;font-weight:700;fill:var(--t-algebra)">m(m − 1)/2 to the rest</text>
                 </g>
               </svg>
               <figcaption>Every match is inside one group, or between the groups. Each one hands out 1 point.</figcaption>
@@ -85,7 +85,7 @@
           </div>
           <div class="step">
             <p><strong>b) The matches between the groups.</strong> There are 10 × m of them, so 10m points: <span class="math">45 + m(m − 1)/2 = 10m</span>.</p>
-            <p>Times 2: <span class="math">m² − 21m + 90 = 0</span>, so <span class="math">(m − 6)(m − 15) = 0</span>. So m = 6 or m = 15, which means n = 16 or n = 25.</p>
+            <p>Times 2: <span class="math">m² − 21m + 90 = 0</span>. Two numbers with sum 21 and product 90 are 6 and 15 (lesson A6). So <span class="math">(m − 6)(m − 15) = 0</span>, and m = 6 or m = 15, which means n = 16 or n = 25.</p>
           </div>
           <div class="step">
             <p><strong>b) Which one works?</strong> With n = 16, the rest are 6 players with <span class="math">2 × 15 = 30</span> points: 5 each on average. The low group has 90 points: 9 each on average. But the 10 lowest cannot score more than the others. So n = 16 fails.</p>
