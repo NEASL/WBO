@@ -41,12 +41,12 @@ export default function mount(el, { h, svg }) {
     for (let k = 0; k <= n; k += 1) d += ` L ${X(k)} ${top(k)} L ${X(k + 1)} ${top(k)}`;
     d += ` L ${X(n + 1)} ${B} Z`;
     const parts = [svg('path', { d, class: 'd-soft' })];
-    const size = W >= 50 ? 19 : 16;
+    const size = W >= 50 ? 19 : 18;
     for (let k = 0; k <= n; k += 1) {
       const now = k === n; const from = steps.includes(n - k);
       parts.push(text(X(k) + W / 2, top(k) - 10, String(w[k]), `font-size:${size}px;font-weight:${now || from ? 700 : 400};fill:${now ? 'var(--accent)' : from ? COL[n - k] : 'var(--ink)'}`));
     }
-    parts.push(text(X(0) + W / 2, top(0) + 22, 'start', 'font-size:14px;fill:var(--muted)'));
+    parts.push(text(X(0) + W / 2, top(0) + 23, 'start', 'font-size:18px;fill:var(--muted)'));
     steps.filter((s) => s <= n).forEach((s) => { // an arrow from stair n − s up to stair n
       const x1 = X(n - s) + W / 2; const y1 = top(n - s) - 34; const x2 = X(n) + W / 2 - 6; const y2 = top(n) - 34;
       const cy = Math.min(y1, y2) - 26 - 14 * s;

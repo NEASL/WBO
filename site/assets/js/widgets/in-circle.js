@@ -58,7 +58,10 @@ export default function mount(el, { h, svg }) {
     const lab = (p, q, s, col, dx, dy, anchor) => parts.push(text((p[0] + q[0]) / 2 + dx, (p[1] + q[1]) / 2 + dy, s, `fill:${col}`, anchor));
     lab(A, B, `a = ${a}`, COL.a, 0, 30); lab(A, C, `b = ${b}`, COL.b, -14, 6, 'end'); lab(B, C, whole ? `c = ${Math.round(c)}` : `c ≈ ${num(c)}`, COL.c, 16, -14, 'start');
     parts.push(text(A[0] - 12, A[1] + 24, 'A', 'fill:var(--ink)', 'end'), text(B[0] + 12, B[1] + 24, 'B', 'fill:var(--ink)', 'start'), text(C[0] - 12, C[1] + 6, 'C', 'fill:var(--ink)', 'end'));
-    parts.push(text(I[0] + 12, I[1] + 24, `r = ${num(r)}`, `fill:${COL.r}`, 'start'));
+    // the radius: inside the circle when it fits, else beside the triangle (to its right; above it when it is flat)
+    const rText = `r = ${num(r)}`; const R = r * u; const fits = R > 30 && 14 + 10.5 * rText.length < Math.sqrt(R * R - 26 * 26);
+    const at = fits ? [I[0] + 12, I[1] + 24] : a <= 2 * b ? [B[0] + 14, B[1] - 12] : [A[0] + 16, C[1] - 16];
+    parts.push(text(at[0], at[1], rText, `fill:${COL.r}`, 'start'));
     pic.replaceChildren(...parts);
 
     pic.setAttribute('aria-label', `A right triangle with legs ${a} and ${b} and long side ${whole ? Math.round(c) : `about ${num(c)}`}. The circle inside touches all three sides; its radius is ${num(r)}.`);

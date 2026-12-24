@@ -43,16 +43,18 @@ export default function mount(el, { h, svg }) {
     lastChips.replaceChildren(...[true, false].map((w) => { const c = h('button', { type: 'button', class: 'chip', 'aria-pressed': String(w === st.wins) }, w ? 'Last coin wins' : 'Last coin loses'); c.addEventListener('click', () => { st.wins = w; reset(); draw(); }); return c; }));
     range.value = String(st.n); out.textContent = String(st.n); showBtn.setAttribute('aria-pressed', String(st.show));
     takes.forEach((b, i) => { b.hidden = i + 1 > st.k; b.disabled = st.over || i + 1 > st.left; });
-    // coins on top, positions 0 … n below
-    const gap = Math.min(40, 600 / (st.n + 1)); const x = (p) => 20 + gap / 2 + p * gap; const r = Math.min(13, gap / 2 - 2);
+    // coins on top, positions 0 … n below; more than 14 coins take two rows, so the numbers stay big enough on a phone
+    const two = st.n > 14; const per = two ? Math.ceil((st.n + 1) / 2) : st.n + 1; const gap = Math.min(40, 600 / per); const r = Math.min(13, gap / 2 - 2);
+    const x = (p) => 20 + gap / 2 + (p % per) * gap; const y = (p) => Math.floor(p / per) * 132;
+    pic.setAttribute('viewBox', `0 0 640 ${two ? 276 : 144}`);
     const parts = [];
-    for (let p = 1; p <= st.n; p += 1) parts.push(svg('circle', { cx: x(p).toFixed(1), cy: 34, r: r.toFixed(1), style: p <= st.left ? 'fill:color-mix(in srgb, var(--t-algebra) 40%, var(--surface));stroke:var(--t-algebra);stroke-width:2' : 'fill:none;stroke:var(--line-strong);stroke-width:1.5;stroke-dasharray:3 3' }));
+    for (let p = 1; p <= st.n; p += 1) parts.push(svg('circle', { cx: x(p).toFixed(1), cy: y(p) + 30, r: r.toFixed(1), style: p <= st.left ? 'fill:color-mix(in srgb, var(--t-algebra) 40%, var(--surface));stroke:var(--t-algebra);stroke-width:2' : 'fill:none;stroke:var(--line-strong);stroke-width:1.5;stroke-dasharray:3 3' }));
     for (let p = 0; p <= st.n; p += 1) {
       const lose = st.show && L(p); const here = p === st.left;
-      parts.push(svg('rect', { x: (x(p) - gap / 2 + 2).toFixed(1), y: 70, width: (gap - 4).toFixed(1), height: 34, rx: 6,
+      parts.push(svg('rect', { x: (x(p) - gap / 2 + 2).toFixed(1), y: y(p) + 62, width: (gap - 4).toFixed(1), height: 34, rx: 6,
         style: `fill:${lose ? 'color-mix(in srgb, var(--tc) 30%, var(--surface))' : 'var(--surface)'};stroke:${here ? 'var(--accent)' : 'var(--line-strong)'};stroke-width:${here ? 3 : 1.5}` }),
-      svg('text', { x: x(p).toFixed(1), y: 93, 'text-anchor': 'middle', class: 'd-text', style: `font-size:${gap < 30 ? 13 : 16}px;font-weight:${here ? 700 : 400}` }, String(p)));
-      if (st.show) parts.push(svg('text', { x: x(p).toFixed(1), y: 128, 'text-anchor': 'middle', class: 'd-text', style: `font-size:${gap < 30 ? 13 : 16}px;font-weight:700;fill:${lose ? 'var(--tc)' : 'var(--muted)'}` }, m[p]));
+      svg('text', { x: x(p).toFixed(1), y: y(p) + 85, 'text-anchor': 'middle', class: 'd-text', style: `font-size:18px;font-weight:${here ? 700 : 400}` }, String(p)));
+      if (st.show) parts.push(svg('text', { x: x(p).toFixed(1), y: y(p) + 119, 'text-anchor': 'middle', class: 'd-text', style: `font-size:18px;font-weight:700;fill:${lose ? 'var(--tc)' : 'var(--muted)'}` }, m[p]));
     }
     pic.replaceChildren(...parts);
     pic.setAttribute('aria-label', `${st.left} of ${st.n} coins left. Positions 0 to ${st.n}` + (st.show ? `; the L positions are ${m.map((v, p) => (v === 'L' ? p : null)).filter((v) => v !== null).join(', ')}.` : '.'));
