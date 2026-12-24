@@ -52,7 +52,7 @@ export default function mount(el, { h, svg }) {
     const pic = svg('svg', { viewBox: `0 0 640 ${H}`, role: 'img', 'aria-label': `Factor tree of ${n}` });
     const node = (x, y, value, prime, next) => {
       const g = svg('g', {}, svg('circle', { cx: x, cy: y, r: R, class: prime ? 'd-soft' : 'd-box', style: prime ? `--tc:${pcol(value)}` : (next ? 'stroke:var(--accent);stroke-width:3' : null) }),
-        svg('text', { x, y: y + 5, 'text-anchor': 'middle', class: 'd-text', style: `font-size:15px;font-weight:700${prime ? `;fill:${pcol(value)}` : ''}` }, String(value)));
+        svg('text', { x, y: y + 6, 'text-anchor': 'middle', class: 'd-text', style: `font-size:18px;font-weight:700${prime ? `;fill:${pcol(value)}` : ''}` }, String(value)));
       if (next) {
         Object.entries({ tabindex: '0', role: 'button', 'aria-label': `Split ${value}`, class: 'svg-button' }).forEach(([k, v]) => g.setAttribute(k, v));
         g.addEventListener('click', () => { shown += 1; draw(true); });

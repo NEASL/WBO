@@ -50,8 +50,8 @@ export default function mount(el, { h, svg }) {
   draggable(pic, hB, { label: 'Corner B, the end of leg b', step: U, get: () => [ox, oy - st.b * U], set: (x, y) => { st.b = clamp((oy - y) / U); draw(); } });
 
   const put = (node, x, y, text, side) => {
-    node.setAttribute('x', ox + x * U); node.setAttribute('y', oy - y * U + (side >= 2 ? 7 : 5));
-    node.style.fontSize = side >= 2 ? '20px' : '13px';
+    node.setAttribute('x', ox + x * U); node.setAttribute('y', oy - y * U + 7);
+    node.style.fontSize = side >= 2 ? '20px' : '18px';
     node.textContent = text;
   };
 
@@ -62,8 +62,8 @@ export default function mount(el, { h, svg }) {
     sq.b.setAttribute('points', poly([0, 0], [0, b], [-b, b], [-b, 0]));
     sq.c.setAttribute('points', poly([a, 0], [0, b], [b, a + b], [a + b, a]));
     tri.setAttribute('points', poly([0, 0], [a, 0], [0, b]));
-    put(lab.a, a / 2, -a / 2, String(a * a), a);
-    put(lab.b, -b / 2, b / 2, String(b * b), b);
+    put(lab.a, a / 2, a === 1 ? -1.6 : -a / 2, String(a * a), a); // a square of side 1 is too small for its label: put it beside
+    put(lab.b, b === 1 ? -1.5 : -b / 2, b / 2, String(b * b), b);
     put(lab.c, (a + b) / 2, (a + b) / 2, String(c2), c);
     hA.setAttribute('transform', `translate(${ox + a * U} ${oy})`);
     hB.setAttribute('transform', `translate(${ox} ${oy - b * U})`);

@@ -44,11 +44,11 @@ export default function mount(el, { h, svg }) {
       svg('path', { d: `M ${X} ${Y - 6} V ${Y + H} H ${X + W} V ${Y - 6}`, class: 'd-line', style: 'stroke-width:4' }),
       svg('rect', { x: 196, y: 8, width: 64, height: 22, rx: 6, style: `fill:${COL.A}` }), svg('rect', { x: 222, y: 30, width: 12, height: 22, style: `fill:${COL.A}` }),
       svg('rect', { x: 380, y: 8, width: 64, height: 22, rx: 6, style: `fill:${COL.B}` }), svg('rect', { x: 406, y: 30, width: 12, height: 22, style: `fill:${COL.B}` }),
-      svg('text', { x: 186, y: 24, 'text-anchor': 'end', class: 'd-text', style: `fill:${COL.A};font-weight:700` }, `A: ${frac(1, st.A)} per hour`),
-      svg('text', { x: 454, y: 24, class: 'd-text', style: `fill:${COL.B};font-weight:700` }, `B: ${frac(1, st.B)} per hour`),
-      svg('text', { x: X + W + 14, y: Y + H - H * level + 5, class: 'd-text', style: 'font-weight:700' }, level === 1 ? 'full' : `${Math.round(level * 100)}%`),
+      svg('text', { x: 186, y: 24, 'text-anchor': 'end', class: 'd-text', style: `font-size:18px;fill:${COL.A};font-weight:700` }, `A: ${frac(1, st.A)} per hour`),
+      svg('text', { x: 454, y: 24, class: 'd-text', style: `font-size:18px;fill:${COL.B};font-weight:700` }, `B: ${frac(1, st.B)} per hour`),
+      svg('text', { x: X + W + 14, y: Y + H - H * level + 5, class: 'd-text', style: 'font-size:18px;font-weight:700' }, level === 1 ? 'full' : `${Math.round(level * 100)}%`),
       svg('line', { x1: X - 10, y1: Y, x2: X - 4, y2: Y, class: 'd-line' }),
-      svg('text', { x: X - 14, y: Y + 5, 'text-anchor': 'end', class: 'd-text d-text--muted' }, 'full'));
+      svg('text', { x: X - 14, y: Y + 5, 'text-anchor': 'end', class: 'd-text d-text--muted', style: 'font-size:18px' }, 'full'));
 
     const n = st.A + st.B; const d = st.A * st.B;
     sum.replaceChildren(h('span', { style: `color:${COL.A}` }, frac(1, st.A)), ' + ', h('span', { style: `color:${COL.B}` }, frac(1, st.B)),

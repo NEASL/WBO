@@ -10,7 +10,7 @@ const X0 = 40; const X1 = 600;
 export default function mount(el, { h, svg }) {
   const per = (el.dataset.lights || '4,6').split(',').map((v) => Math.min(12, Math.max(2, Math.round(Number(v)) || 4))).slice(0, 3);
   if (per.length < 2) per.push(6);
-  const rows = per.length; const axisY = 36 + rows * 44; const H = axisY + 46;
+  const rows = per.length; const axisY = 36 + rows * 44; const H = axisY + 54;
   const pic = svg('svg', { viewBox: `0 0 640 ${H}`, role: 'img' });
   const sliders = per.map((p, i) => {
     const out = h('output', {}, `${p} s`);
@@ -30,12 +30,12 @@ export default function mount(el, { h, svg }) {
     const parts = [];
     for (let t = 0; t <= T; t += L) { // the times when every light blinks
       parts.push(svg('rect', { x: (x(t) - 13).toFixed(1), y: 10, width: 26, height: axisY - 2, rx: 8, style: 'fill:color-mix(in srgb, var(--tc) 18%, transparent)' }),
-        svg('text', { x: x(t).toFixed(1), y: axisY + 40, 'text-anchor': 'middle', class: 'd-text', style: 'font-weight:700;fill:var(--tc);font-size:15px' }, t === 0 ? 'start' : 'together'));
+        svg('text', { x: x(t).toFixed(1), y: axisY + 46, 'text-anchor': 'middle', class: 'd-text', style: 'font-weight:700;fill:var(--tc);font-size:18px' }, t === 0 ? 'start' : 'together'));
     }
     parts.push(svg('line', { x1: X0, y1: axisY, x2: X1, y2: axisY, class: 'd-line', style: 'stroke:var(--muted)' }));
     const step = T <= 30 ? 1 : T <= 72 ? 2 : 5; // small ticks for the seconds
     for (let t = 0; t <= T; t += step) parts.push(svg('line', { x1: x(t).toFixed(1), y1: axisY, x2: x(t).toFixed(1), y2: axisY + (t % L === 0 ? 8 : 4), class: 'd-muted', style: 'stroke-width:1.5' }));
-    for (let t = 0; t <= T; t += L) parts.push(svg('text', { x: x(t).toFixed(1), y: axisY + 22, 'text-anchor': 'middle', class: 'd-text', style: 'font-size:15px' }, `${t} s`));
+    for (let t = 0; t <= T; t += L) parts.push(svg('text', { x: x(t).toFixed(1), y: axisY + 24, 'text-anchor': 'middle', class: 'd-text', style: 'font-size:18px' }, `${t} s`));
     per.forEach((p, i) => {
       const y = 32 + i * 44;
       parts.push(svg('line', { x1: X0, y1: y, x2: X1, y2: y, style: 'stroke:var(--line);stroke-width:2' }));

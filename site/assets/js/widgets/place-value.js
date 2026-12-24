@@ -16,7 +16,7 @@ export default function mount(el, { h, svg }) {
 
   const sizes = h('div', { class: 'chips', role: 'group', 'aria-label': 'How many digits' });
   const controls = h('div', { class: 'tree-counter__controls' });
-  const pic = svg('svg', { viewBox: '0 0 640 214', role: 'img' });
+  const pic = svg('svg', { viewBox: '0 0 640 222', role: 'img' });
   const diff = h('p', { class: 'tree-counter__formula', 'aria-live': 'polite' });
   const diffNote = h('p', { class: 'small muted' });
   const sum = h('p', { 'aria-live': 'polite' });
@@ -52,7 +52,7 @@ export default function mount(el, { h, svg }) {
     const g = svg('g', {});
     const places = PLACE.slice(3 - n);
     const worth = places.map((_, k) => 10 ** (n - 1 - k));
-    g.append(svg('text', { x: 8, y: y + 38, class: 'd-text d-text--muted' }, title));
+    g.append(svg('text', { x: 8, y: y + 38, class: 'd-text d-text--muted', style: 'font-size:18px' }, title));
     order.forEach((i, k) => {
       const x = 104 + k * 72;
       g.append(svg('rect', { x, y, width: 60, height: 60, rx: 8, class: 'd-box' }),
@@ -73,8 +73,8 @@ export default function mount(el, { h, svg }) {
     const places = PLACE.slice(3 - n);
     pic.setAttribute('aria-label', `The number ${a} and, below it, the number with its digits reversed: ${r}.`);
     pic.replaceChildren(row(10, 'number', fwd), row(104, 'reversed', back),
-      ...places.map((p, k) => svg('text', { x: 104 + k * 72 + 30, y: 192, 'text-anchor': 'middle', class: 'd-text d-text--muted', style: 'font-size:12px' }, p)),
-      svg('text', { x: 104 + n * 36, y: 210, 'text-anchor': 'middle', class: 'd-text d-text--muted', style: 'font-size:12px' }, 'what each box is worth'));
+      ...places.map((p, k) => svg('text', { x: 104 + k * 72 + 30, y: 187, 'text-anchor': 'middle', class: 'd-text d-text--muted', style: 'font-size:18px' }, p)),
+      svg('text', { x: 104 + n * 36, y: 212, 'text-anchor': 'middle', class: 'd-text d-text--muted', style: 'font-size:18px' }, 'what each box is worth'));
 
     // The difference: bigger minus smaller is 9 (or 99) times (first digit minus last digit).
     const big = Math.max(a, r); const small = Math.min(a, r);

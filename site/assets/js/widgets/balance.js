@@ -43,15 +43,15 @@ export default function mount(el, { h, svg }) {
     for (let k = 0; k < s.a; k += 1) {
       const x = 84 + k * 36;
       beam.append(svg('rect', { x, y: 110, width: 32, height: 40, rx: 8, class: 'd-soft', style: '--tc:var(--t-algebra)' }),
-        svg('text', { x: x + 16, y: 136, 'text-anchor': 'middle', class: 'd-text', style: 'font-weight:700;fill:var(--t-algebra)' }, 'x'));
+        svg('text', { x: x + 16, y: 136, 'text-anchor': 'middle', class: 'd-text', style: 'font-size:20px;font-weight:700;fill:var(--t-algebra)' }, 'x'));
     }
     blocks(beam, s.b, 84 + s.a * 36 + 6, 300, 150);
     blocks(beam, s.c, 344, 556, 150);
     pic.replaceChildren(
       svg('path', { d: 'M 320 154 L 290 200 L 350 200 Z', style: 'fill:var(--muted)' }),
       beam,
-      svg('text', { x: 190, y: 22, 'text-anchor': 'middle', class: 'd-text d-text--muted' }, 'left side'),
-      svg('text', { x: 450, y: 22, 'text-anchor': 'middle', class: 'd-text d-text--muted' }, 'right side'));
+      svg('text', { x: 190, y: 22, 'text-anchor': 'middle', class: 'd-text d-text--muted', style: 'font-size:18px' }, 'left side'),
+      svg('text', { x: 450, y: 22, 'text-anchor': 'middle', class: 'd-text d-text--muted', style: 'font-size:18px' }, 'right side'));
 
     const balanced = diff === 0;
     eq.replaceChildren(term(s.a, s.b), h('span', { style: `color:${balanced ? 'var(--ink)' : 'var(--bad)'}` }, balanced ? ' = ' : ' ≠ '), String(s.c));

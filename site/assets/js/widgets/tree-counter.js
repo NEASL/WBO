@@ -49,7 +49,7 @@ export default function mount(el, { h, svg }) {
 
     // Layout: leaves spread evenly; each parent sits above the middle of its children.
     const W = 640; const left = 96; const top = 28; const gap = 72;
-    const H = top + gap * steps.length + (total <= 16 ? 34 : 18);
+    const H = top + gap * steps.length + (total <= 16 ? 38 : 18);
     const levels = [[{ x: (left + W) / 2 }]];
     let leafCount = total;
     for (let d = steps.length; d >= 1; d -= 1) {
@@ -69,8 +69,8 @@ export default function mount(el, { h, svg }) {
     }
 
     const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': `Choice tree with ${total} leaves` });
-    steps.forEach((s, i) => g.append(svg('text', { x: 4, y: top + gap * (i + 1) + 5, class: 'd-text', style: `fill:${COLOURS[i % 4]}` }, s.name)));
-    g.append(svg('text', { x: 4, y: top + 5, class: 'd-text d-text--muted' }, 'Start'));
+    steps.forEach((s, i) => g.append(svg('text', { x: 4, y: top + gap * (i + 1) + 6, class: 'd-text', style: `font-size:18px;fill:${COLOURS[i % 4]}` }, s.name)));
+    g.append(svg('text', { x: 4, y: top + 6, class: 'd-text d-text--muted', style: 'font-size:18px' }, 'Start'));
     const r = total > 40 ? 3 : 5;
     for (let d = 1; d <= steps.length; d += 1) {
       const kids = steps[d - 1].n;
@@ -84,7 +84,7 @@ export default function mount(el, { h, svg }) {
       g.append(svg('circle', { cx: node.x, cy: top + gap * d, r: d === 0 ? 6 : r, style: `fill:${d === 0 ? 'var(--ink)' : COLOURS[(d - 1) % 4]}` }));
     }));
     if (total <= 16) {
-      levels[steps.length].forEach((node, k) => g.append(svg('text', { x: node.x, y: top + gap * steps.length + 24, 'text-anchor': 'middle', class: 'd-text d-text--muted', style: 'font-size:12px' }, String(k + 1))));
+      levels[steps.length].forEach((node, k) => g.append(svg('text', { x: node.x, y: top + gap * steps.length + 27, 'text-anchor': 'middle', class: 'd-text d-text--muted', style: 'font-size:18px' }, String(k + 1))));
     }
     holder.replaceChildren(g);
   }

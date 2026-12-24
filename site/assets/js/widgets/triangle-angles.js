@@ -7,7 +7,7 @@ import { draggable, slice } from '../drag.js';
 const COL = { A: 'var(--t-geometry)', B: 'var(--t-counting)', C: 'var(--t-algebra)' };
 const RAD = Math.PI / 180;
 const AX = 70; const BX = 330; const Y0 = 262; // the bottom side runs from A to B (short enough for 60-60-60)
-const FX = 530; const FY = 236; const FR = 92; // the fan of the three corners
+const FX = 520; const FY = 236; const FR = 82; // the fan of the three corners (room on the right for the label of a thin slice)
 
 export default function mount(el, { h, svg }) {
   const start = (v, d) => Math.min(150, Math.max(10, Math.round(Number(v) || d)));
@@ -25,10 +25,10 @@ export default function mount(el, { h, svg }) {
   const tri = svg('polygon', { class: 'd-line' });
   const wedge = { A: svg('path', { style: `fill:${COL.A}` }), B: svg('path', { style: `fill:${COL.B}` }), C: svg('path', { style: `fill:${COL.C}` }) };
   const fan = { A: svg('path', { style: `fill:${COL.A}` }), B: svg('path', { style: `fill:${COL.B}` }), C: svg('path', { style: `fill:${COL.C}` }) };
-  const label = (k) => svg('text', { class: 'd-text', 'text-anchor': 'middle', style: `fill:${COL[k]};font-size:17px;font-weight:700` });
+  const label = (k) => svg('text', { class: 'd-text', 'text-anchor': 'middle', style: `fill:${COL[k]};font-size:18px;font-weight:700` });
   const inLabel = { A: label('A'), B: label('B'), C: label('C') };
   const fanLabel = { A: label('A'), B: label('B'), C: label('C') };
-  const name = (t) => svg('text', { class: 'd-text d-text--muted', 'text-anchor': 'middle' }, t);
+  const name = (t) => svg('text', { class: 'd-text d-text--muted', 'text-anchor': 'middle', style: 'font-size:17px' }, t);
   const nameC = name('C');
   const ticks = [0, 1, 2].map(() => svg('line', { class: 'd-line', style: 'stroke-width:2.5' }));
   const handle = svg('g', {},
@@ -40,9 +40,9 @@ export default function mount(el, { h, svg }) {
   pic.append(
     wedge.A, wedge.B, wedge.C, tri, ...ticks, inLabel.A, inLabel.B, inLabel.C,
     t(AX - 4, Y0 + 24, 'A'), t(BX + 4, Y0 + 24, 'B'), nameC,
-    svg('line', { x1: '424', y1: FY, x2: '636', y2: FY, class: 'd-line' }),
+    svg('line', { x1: FX - 104, y1: FY, x2: FX + 104, y2: FY, class: 'd-line' }),
     fan.A, fan.C, fan.B, fanLabel.A, fanLabel.B, fanLabel.C,
-    t(FX, 110, 'The 3 corners, side by side'), t(FX, FY + 26, 'a straight line: 180°'),
+    t(FX, 116, 'The 3 corners, side by side'), t(FX, FY + 26, 'a straight line: 180°'),
     handle);
 
   const sum = h('p', { class: 'tree-counter__formula', 'aria-live': 'polite' });
@@ -82,7 +82,7 @@ export default function mount(el, { h, svg }) {
     for (const [k, [p, v]] of Object.entries({ A: [pA, A], B: [pB, B], C: [pC, C] })) {
       const [a1, a2] = arcs[k];
       wedge[k].setAttribute('d', slice(p[0], p[1], 30, a1, a2));
-      const mid = ((a1 + a2) / 2) * RAD; const r = v < 25 ? 66 : 50;
+      const mid = ((a1 + a2) / 2) * RAD; const r = Math.min(110, Math.max(50, 14 / Math.sin((v / 2) * RAD))); // a narrow angle puts its label further in
       place(inLabel[k], p[0] + r * Math.cos(mid), p[1] - r * Math.sin(mid) + 6);
       inLabel[k].textContent = `${v}°`;
     }
@@ -91,7 +91,7 @@ export default function mount(el, { h, svg }) {
     for (const [k, [a1, a2]] of Object.entries(parts)) {
       fan[k].setAttribute('d', slice(FX, FY, FR, a1, a2));
       const inside = a2 - a1 >= 22; // a thin slice gets its label outside, in its own colour
-      const mid = ((a1 + a2) / 2) * RAD; const r = inside ? FR * 0.62 : FR + 18;
+      const mid = ((a1 + a2) / 2) * RAD; const r = inside ? FR * 0.64 : FR + 20;
       place(fanLabel[k], FX + r * Math.cos(mid), FY - r * Math.sin(mid) + 6);
       fanLabel[k].style.fill = inside ? 'var(--surface)' : COL[k];
       fanLabel[k].textContent = `${a2 - a1}°`;

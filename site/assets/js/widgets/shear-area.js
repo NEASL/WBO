@@ -22,13 +22,13 @@ export default function mount(el, { h, svg }) {
   const extend = svg('line', { y1: y0, y2: y0, class: 'd-line', style: 'stroke:var(--muted);stroke-width:1.5;stroke-dasharray:3 5' });
   const height = svg('line', { y2: y0, class: 'd-line', style: 'stroke:var(--t-algebra);stroke-dasharray:6 4' });
   const corner = svg('path', { class: 'd-line', style: 'stroke:var(--t-algebra);stroke-width:1.5' });
-  const hLabel = svg('text', { class: 'd-text', style: 'fill:var(--t-algebra);font-weight:700' });
-  const trackLabel = svg('text', { class: 'd-text d-text--muted', style: 'font-size:12px' }, 'the top corner moves along this line');
+  const hLabel = svg('text', { class: 'd-text', style: 'fill:var(--t-algebra);font-size:18px;font-weight:700' });
+  const trackLabel = svg('text', { class: 'd-text d-text--muted', style: 'font-size:18px' }, 'the top corner moves along this line');
   const handle = svg('g', {}, svg('circle', { r: '22', style: 'fill:transparent' }), svg('circle', { r: '15', class: 'drag-ring' }),
     svg('circle', { r: '9', class: 'drag-dot', style: 'fill:var(--t-geometry)' }));
   pic.append(grid, box, track, tri, extend, height, corner,
     svg('line', { x1: ax, y1: y0, x2: bx, y2: y0, class: 'd-line', style: 'stroke-width:4' }),
-    svg('text', { x: (ax + bx) / 2, y: y0 + 24, 'text-anchor': 'middle', class: 'd-text', style: 'font-weight:700' }, `base ${base}`),
+    svg('text', { x: (ax + bx) / 2, y: y0 + 26, 'text-anchor': 'middle', class: 'd-text', style: 'font-size:18px;font-weight:700' }, `base ${base}`),
     hLabel, trackLabel, handle);
 
   const range = (label, min, max, value, show = true) => { // show = false: no number (a grid column means nothing here)
@@ -68,10 +68,12 @@ export default function mount(el, { h, svg }) {
     corner.setAttribute('d', `M ${cx + side * 12} ${y0} V ${y0 - 12} H ${cx}`);
     // Put the height label on the side of the height line that is free of the triangle.
     hLabel.textContent = `height ${ht}`;
-    let right = bx - cx >= cx - ax; let ly = (cy + y0) / 2 + 5;
-    if (cx > bx) { right = cx + 80 <= W; if (!right) ly = y0 - 14; }
-    if (cx < ax) { right = cx - 80 < 0; if (right) ly = y0 - 14; }
-    hLabel.setAttribute('x', right ? cx + 10 : cx - 10); hLabel.setAttribute('text-anchor', right ? 'start' : 'end');
+    let right = bx - cx >= cx - ax; let ly = (cy + y0) / 2 + 6;
+    if (cx > bx) { right = cx + 92 <= W; if (!right) ly = y0 - 14; }
+    if (cx < ax) { right = cx - 92 < 0; if (right) ly = y0 - 14; }
+    let gap = 10;
+    if (ht === 1) { gap = 18; ly = cy - 12; right = cx < W / 2 ? cx < 100 : cx + 100 <= W; } // no room beside a height of 1: above the line, away from its text
+    hLabel.setAttribute('x', right ? cx + gap : cx - gap); hLabel.setAttribute('text-anchor', right ? 'start' : 'end');
     hLabel.setAttribute('y', ly);
     const outside = cx < ax || cx > bx;
     extend.toggleAttribute('hidden', !outside);

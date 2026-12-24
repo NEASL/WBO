@@ -39,13 +39,13 @@ export default function mount(el, { h, svg }) {
       const [x, y] = at(i, n);
       const on = i === hot;
       nodes.push(svg('circle', { cx: f1(x), cy: f1(y), r: big ? 27 : 23, class: on ? 'd-strong' : 'd-box', style: on ? null : 'stroke-width:1.5' }),
-        svg('text', { x: f1(x), y: f1(y + 6), 'text-anchor': 'middle', class: 'd-text', style: `font-size:${big ? 16 : 19}px;font-weight:${on ? 700 : 500};${on ? 'fill:var(--surface)' : ''}` }, name(i)));
+        svg('text', { x: f1(x), y: f1(y + 6), 'text-anchor': 'middle', class: 'd-text', style: `font-size:${big ? 18 : 19}px;font-weight:${on ? 700 : 500};${on ? 'fill:var(--surface)' : ''}` }, name(i)));
     }
     pic.replaceChildren(svg('circle', { cx: CX, cy: CY, r: R, class: 'd-muted' }), ...extra, ...nodes);
   }
   const center = (big, small) => [
     svg('text', { x: CX, y: CY, 'text-anchor': 'middle', class: 'd-text', style: 'font-size:36px;font-weight:700;fill:var(--tc)' }, big),
-    svg('text', { x: CX, y: CY + 28, 'text-anchor': 'middle', class: 'd-text d-text--muted', style: 'font-size:16px' }, small)];
+    svg('text', { x: CX, y: CY + 30, 'text-anchor': 'middle', class: 'd-text d-text--muted', style: 'font-size:18px' }, small)];
 
   function drawSteps() {
     const { n, N } = st; const q = Math.floor(N / n); const r = N % n;
