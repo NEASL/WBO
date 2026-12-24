@@ -34,9 +34,9 @@ export default function mount(el, { h, svg }) {
     parts.push(svg('line', { x1: X0, y1: Y0, x2: X(n) + 8, y2: Y0, class: 'd-line' }), svg('line', { x1: X0, y1: Y0, x2: X0, y2: Y(n) - 8, class: 'd-line' }),
       svg('line', { x1: X0, y1: Y0, x2: X(Math.sqrt(n)) + 30, y2: Y(Math.sqrt(n)) - 30, class: 'd-line', style: 'stroke:var(--t-algebra);stroke-width:1.5;stroke-dasharray:3 5' }));
     pairs.forEach(([a, b]) => parts.push(svg('circle', { cx: X(a), cy: Y(b), r: 6, style: 'fill:var(--t-number)' })));
-    parts.push(svg('text', { x: X(n), y: Y0 + 24, 'text-anchor': 'middle', class: 'd-text d-text--muted', style: 'font-size:16px' }, `${n}`),
-      svg('text', { x: X0 - 10, y: Y(n) + 6, 'text-anchor': 'end', class: 'd-text d-text--muted', style: 'font-size:16px' }, `${n}`),
-      svg('text', { x: X0 - 10, y: Y0 + 6, 'text-anchor': 'end', class: 'd-text d-text--muted', style: 'font-size:16px' }, '0'));
+    parts.push(svg('text', { x: X(n), y: Y0 + 24, 'text-anchor': 'middle', class: 'd-text d-text--muted', style: 'font-size:18px' }, `${n}`),
+      svg('text', { x: X0 - 10, y: Y(n) + 6, 'text-anchor': 'end', class: 'd-text d-text--muted', style: 'font-size:18px' }, `${n}`),
+      svg('text', { x: X0 - 10, y: Y0 + 6, 'text-anchor': 'end', class: 'd-text d-text--muted', style: 'font-size:18px' }, '0'));
     pic.replaceChildren(...parts);
     pic.setAttribute('aria-label', `All rectangles with area ${n}, drawn from one corner: ${pairs.map(([a, b]) => `${a} by ${b}`).join(', ')}.`);
     const shapes = pairs.filter(([a, b]) => a <= b);
