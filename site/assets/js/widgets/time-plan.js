@@ -20,7 +20,7 @@ export default function mount(el, { h, svg }) {
     b.addEventListener('click', () => { skip = s; draw(); });
     return { b, s };
   });
-  const pic = svg('svg', { viewBox: '0 0 640 196', role: 'img' });
+  const pic = svg('svg', { viewBox: '0 0 640 204', role: 'img' });
   const list = h('div', { class: 'chips', 'aria-label': 'What happened to each problem' });
   const formula = h('p', { class: 'tree-counter__formula', 'aria-live': 'polite' });
   const note = h('p', { class: 'small muted', style: 'margin-top:var(--s2)', 'aria-live': 'polite' });
@@ -45,22 +45,22 @@ export default function mount(el, { h, svg }) {
   function draw() {
     chips.forEach((c) => c.b.setAttribute('aria-pressed', String(c.s === skip)));
     const { slices, solved, firstEnd } = plan();
-    const X0 = 70; const W = 560; const x = (m) => X0 + (W * m) / total;
-    const parts = [svg('text', { x: X0 - 10, y: 56, 'text-anchor': 'end', class: 'd-text d-text--muted', style: 'font-size:15px' }, 'Pass 1'),
-      svg('text', { x: X0 - 10, y: 116, 'text-anchor': 'end', class: 'd-text d-text--muted', style: 'font-size:15px' }, 'Pass 2')];
+    const X0 = 68; const W = 556; const x = (m) => X0 + (W * m) / total;
+    const parts = [svg('text', { x: X0 - 10, y: 56, 'text-anchor': 'end', class: 'd-text d-text--muted', style: 'font-size:18px' }, 'Pass 1'),
+      svg('text', { x: X0 - 10, y: 116, 'text-anchor': 'end', class: 'd-text d-text--muted', style: 'font-size:18px' }, 'Pass 2')];
     slices.forEach(({ p, t, use, pass, done }) => {
       const y = pass === 1 ? 30 : 90; const col = COL[p.name[0]] || COL.A;
       parts.push(svg('rect', { x: x(t) + 1, y, width: Math.max(2, x(t + use) - x(t) - 2), height: 40, rx: 6, class: 'd-soft',
         style: `--tc:${col}${done ? '' : ';stroke-dasharray:4 3;fill:transparent'}` }));
-      if (x(t + use) - x(t) >= 26) parts.push(svg('text', { x: (x(t) + x(t + use)) / 2, y: y + 26, 'text-anchor': 'middle', class: 'd-text', style: `font-size:14px;font-weight:700;fill:${col}` }, p.name));
+      if (x(t + use) - x(t) >= 26) parts.push(svg('text', { x: (x(t) + x(t + use)) / 2, y: y + 26, 'text-anchor': 'middle', class: 'd-text', style: `font-size:17px;font-weight:700;fill:${col}` }, p.name));
     });
     parts.push(svg('rect', { x: x(total - 1) + 1, y: 90, width: x(total) - x(total - 1) - 2, height: 40, rx: 4, style: 'fill:var(--muted);opacity:0.5' }),
       svg('line', { x1: X0, y1: 146, x2: X0 + W, y2: 146, class: 'd-line', style: 'stroke:var(--muted);stroke-width:1.5' }));
     for (let m = 0; m <= total; m += 10) {
       parts.push(svg('line', { x1: x(m), y1: 146, x2: x(m), y2: 153, class: 'd-line', style: 'stroke:var(--muted);stroke-width:1.5' }),
-        svg('text', { x: x(m), y: 172, 'text-anchor': 'middle', class: 'd-text d-text--muted', style: 'font-size:14px' }, `${m}`));
+        svg('text', { x: x(m), y: 173, 'text-anchor': 'middle', class: 'd-text d-text--muted', style: 'font-size:18px' }, `${m}`));
     }
-    parts.push(svg('text', { x: X0 + W, y: 192, 'text-anchor': 'end', class: 'd-text d-text--muted', style: 'font-size:13px' }, 'minutes · grey: guesses'));
+    parts.push(svg('text', { x: X0 + W, y: 197, 'text-anchor': 'end', class: 'd-text d-text--muted', style: 'font-size:18px' }, 'minutes · grey: guesses'));
     pic.replaceChildren(...parts);
     const pts = paper.filter((p) => solved.has(p.name)).reduce((a, p) => a + p.pts, 0);
     const guesses = paper.filter((p) => !solved.has(p.name) && p.name[0] === 'A');
