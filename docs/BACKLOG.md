@@ -60,23 +60,25 @@ Build each widget when its first lesson needs it. Prefer one general widget over
 
 ## 5. Quality pass (after the features)
 
+**Done 24 Dec 2026**, for all 40 lessons and 9 solutions:
 - Read every lesson as the learner would: is each sentence short and clear? Is the picture the clearest it can be?
 - Check that each lesson only uses tools from its prerequisites.
 - Re-check every number in every lesson and solution with a script.
-- Look at every page on a phone width and in dark mode.
+- Look at every page on a phone width and in dark mode (labels: I-016).
 - Check the hand-picked practice problems against the official PDFs. They were picked from the `desc` lines while the paper site was blocked (until 22 Dec 2026). **Done 23 Dec 2026:** all 141 picks read in the PDFs; 9 `desc` lines and 1 topic fixed; 17 picks swapped and 3 dropped in 16 lessons.
 
 ## 6. Questions for the learner
 
 Write questions here that only the learner can answer. Go on with other work meanwhile.
 
-- (none open: on 22 Dec 2026 the learner allowed www.wiskundeolympiade.nl, and all content is ready, so the features may start)
+- 24 Dec 2026: everything planned is done (40 lessons, 9 solutions, features F1–F5, the quality pass). Which of the ideas in section 7 do you want? Or was something in a lesson unclear? One line in section 1 is enough.
 
 ## 7. Ideas (not approved; ask the learner first)
 
 - A short daily warm-up page with 3 random A-problems from the practice bank.
 - A sound at the end of the mock timer.
 - English versions of the parked Dutch sources (`docs/PARKED.md`).
+- For agents: let `scripts/smoke_test.py` open its pages in parallel. `make check` then takes about 25 seconds instead of 3 minutes (tried on 24 Dec 2026, same pages and checks).
 
 ## 8. Known limits
 

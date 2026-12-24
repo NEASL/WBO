@@ -42,12 +42,12 @@ English solutions ready: CP-2024, CP-2023, CP-2022, CP-2020, CP-2019, CP-2018, C
 
 ## Questions for the learner
 
-- (none open: on 22 Dec 2026 the learner allowed www.wiskundeolympiade.nl, and all content is ready, so the features may start)
+- 24 Dec 2026: everything planned is done (40 lessons, 9 solutions, features F1–F5, the quality pass). Which of the ideas in section 7 do you want? Or was something in a lesson unclear? One line in section 1 is enough.
 
 ## Last sessions
 
 Newest last. The full log is `docs/SESSION_LOG.md`.
 
-- **22 Dec 2026, Day 9 run: review of Days 1–5.** The paper site is still blocked, so no English solution (CP-2015 due Thu 31 Dec). Checked the 10 lessons of Days 1–5 by script and in the browser, and dragged every slider of every lesson. Fixed the C1 tree sliders (I-011), 67.600 in quizzes (I-012), typed numbers in the N2 factor tree (I-013), S2's practice (3 repeats of Day 4), labels in G2, G4, G6 and A1, and widget English. Next: CP-2015 once the site is allowed.
 - **22 Dec 2026, all 9 English solutions.** The learner allowed the paper site, so this session wrote CP-2015, 2022, 2023, 2024, 2019, 2016, 2020, 2017 and 2018, each pushed to `main` on its own. Every answer was checked by script (brute force, exact fractions) and against the official answers; every page was seen wide and narrow, dark and light. All content is now ready. Next: features F1–F5, then the quality pass (check practice picks against the PDFs).
 - **23 Dec 2026, Day 10 run: features F1–F5 and the practice check.** Built the Redo list on Home (wrong problems, oldest first; the store now keeps mark times), the print view of every recap (`topics.html?view=print`), 30 second-round B-problems (new type S) and 40 finals 2010–2017 in Practice, and a stopwatch with average minutes per type. Read all 141 practice picks in the official PDFs: fixed 9 summaries and 1 topic, swapped 17 picks, dropped 3. Checked each change in a browser, wide and narrow, dark and light. Next: the rest of the quality pass (BACKLOG, section 5).
+- **24 Dec 2026, Day 11 run: the quality pass.** Re-read all 40 lessons and 9 solutions as the learner and re-checked every number with new scripts (644 checks, no errors). Picture labels were 6–8 px high on a phone: now at least 9 px, and crowded pictures are redrawn (I-016). Fixed the mock clock, the lesson timer and the stopwatch after a page reload (I-015), S3's time plan (its second pass was always empty), roots in S4, S5, P4 and G7, and a same-day repeat in A4. Next step now comes first on Home. Next: the learner's requests; nothing else is planned (question in BACKLOG, section 6).
