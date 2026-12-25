@@ -20,6 +20,10 @@ export function draggable(svgEl, handle, { get, set, step = 6, label = 'Point' }
     return [p.x, p.y];
   };
 
+  // A finger on the handle must not scroll the page: scrolling cancels the drag. The CSS rule touch-action does
+  // nothing on a part inside an SVG picture (it only works on boxes), so keep the touch from its very start.
+  handle.addEventListener('touchstart', (e) => e.preventDefault(), { passive: false });
+
   handle.addEventListener('pointerdown', (e) => {
     e.preventDefault();
     handle.setPointerCapture(e.pointerId);

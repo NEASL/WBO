@@ -284,8 +284,8 @@ export function renderShell() {
     menu.addEventListener('click', () => setOpen(!header.classList.contains('is-open')));
     nav.addEventListener('click', (e) => { if (e.target.closest('a')) setOpen(false); });
     document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && header.classList.contains('is-open')) { setOpen(false); menu.focus(); } });
-    // composedPath() is fixed when the tap starts, so a redrawn icon still counts as inside the header.
-    document.addEventListener('click', (e) => { if (!e.composedPath().includes(header)) setOpen(false); });
+    // A press outside closes the menu. Not "click": an iPhone sends no click for a tap on plain text or empty space.
+    document.addEventListener('pointerdown', (e) => { if (!e.composedPath().includes(header)) setOpen(false); });
     window.matchMedia('(min-width: 900px)').addEventListener('change', (m) => { if (m.matches) setOpen(false); });
     header.replaceChildren(h('div', { class: 'wrap' },
       h('a', { class: 'brand', href: url('index.html') }, brandMark(), 'WOB prep'), nav, wideCount, themeButton(), menu));

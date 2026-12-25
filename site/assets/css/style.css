@@ -95,6 +95,8 @@ a { color: var(--accent); text-underline-offset: 3px; text-decoration-thickness:
 a:hover { text-decoration-color: currentColor; }
 ::selection { background: color-mix(in srgb, var(--accent) 30%, transparent); color: var(--ink); }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 6px; }
+/* Quick taps on a button or in a widget must not zoom the page on a phone. Scrolling and pinching still work. */
+button, label, select, [data-widget] { touch-action: manipulation; }
 h1, h2, h3 { line-height: 1.2; font-weight: 700; text-wrap: balance; }
 h1 { font-size: clamp(1.75rem, 1.35rem + 1.6vw, 2.35rem); margin: 0 0 var(--s3); letter-spacing: -0.03em; }
 h2 { font-size: 1.3rem; margin: var(--s6) 0 var(--s3); letter-spacing: -0.02em; font-weight: 650; }
@@ -201,6 +203,7 @@ main { padding: var(--s6) 0 var(--s7); min-height: 60vh; }
 label { font-size: 0.92rem; }
 .field { display: grid; gap: 6px; justify-items: start; }
 .field select { max-width: 100%; }
+/* 1rem (16 px) or more: an iPhone zooms in on a field with smaller text. */
 input[type="text"], input[type="number"], select, textarea { font: inherit; font-size: 1rem; color: var(--ink); background: var(--surface-2); border: 1px solid var(--line-strong); border-radius: var(--radius-sm); padding: 8px 12px; min-height: 40px; transition: border-color .15s, box-shadow .15s; }
 input::placeholder, textarea::placeholder { color: var(--muted); opacity: 0.85; }
 textarea { width: 100%; min-height: 72px; }
@@ -313,7 +316,7 @@ input:focus-visible, select:focus-visible, textarea:focus-visible { outline: non
 @keyframes fade { from { opacity: 0; } to { opacity: 1; } }
 
 /* ---------- Drag handles (assets/js/drag.js) ---------- */
-.drag-handle { cursor: grab; touch-action: none; outline: none; }
+.drag-handle { cursor: grab; outline: none; }
 .drag-handle.is-dragging { cursor: grabbing; }
 .drag-dot { stroke: var(--surface); stroke-width: 3; }
 .drag-ring { fill: none; stroke: none; }
@@ -489,7 +492,7 @@ input:focus-visible, select:focus-visible, textarea:focus-visible { outline: non
 .ng-n { margin-bottom: var(--s3); }
 .ng-controls { display: grid; gap: var(--s3); grid-template-columns: repeat(auto-fit, minmax(min(250px, 100%), 1fr)); }
 .ng-rule__name { display: flex; align-items: center; gap: var(--s2); margin: 0 0 6px; font-weight: 600; }
-.ng-rule select { min-height: 36px; padding: 4px 8px; font-size: 0.92rem; max-width: 100%; }
+.ng-rule select { min-height: 36px; padding: 4px 8px; max-width: 100%; }
 .ng-swatch { display: inline-block; width: 18px; height: 18px; border-radius: 5px; }
 .ng-rule--a .ng-swatch { background: color-mix(in srgb, var(--t-counting) 26%, var(--surface)); }
 .ng-rule--b .ng-swatch { outline: 2.5px solid var(--t-algebra); outline-offset: -2.5px; }
@@ -626,6 +629,6 @@ input:focus-visible, select:focus-visible, textarea:focus-visible { outline: non
 /* ---------- Minutes per problem (Practice, practice lists) ---------- */
 .item__time { display: flex; flex-wrap: wrap; gap: 6px var(--s2); align-items: center; }
 .item__time .btn { font-variant-numeric: tabular-nums; }
-.item__time input { width: 76px; min-height: 32px; padding: 4px 8px; font-size: 0.9rem; }
+.item__time input { width: 76px; min-height: 32px; padding: 4px 8px; }
 .pace--ok { color: var(--good); }
 .pace--slow { color: var(--warn); }

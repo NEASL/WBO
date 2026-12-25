@@ -15,6 +15,21 @@ None.
 
 ## Fixed
 
+### I-019 · fixed 25 Dec 2026 · The score chart was unreadable on a phone
+Problem: I-016 missed the charts. The labels of the score chart on the Mock page were 6 px high on a phone, high bars hid the words "winning teams", and a score of 46 was cut off. The labels under the pace bar were 9 px.
+Fix: a taller chart with labels of 18 units or more, room above a full bar, and the winners' band in the legend.
+Remember: the label rule of I-016 holds for every picture, also in `charts.js` and in the pages. Look at a chart with 2 and with 10 mocks.
+
+### I-018 · fixed 25 Dec 2026 · Three things an iPhone does and our tests do not show
+Problem: an iPhone zooms in when you tap a field with text under 16 px (the minutes box, the lists of the number grid). It zooms on two quick taps. And it sends no click for a tap on plain text, so the open menu did not close.
+Fix: every field has text of 1rem or more; buttons and widgets have `touch-action: manipulation`; the menu closes on `pointerdown`.
+Remember: our tests run in Chromium, but the learner may use Safari on an iPhone or iPad. Use `pointerdown`, not `click`, for a press anywhere on the page.
+
+### I-017 · fixed 25 Dec 2026 · A finger could not drag the corners and walls
+Problem: on a phone or tablet, the handle moved a few pixels, then the page scrolled and the drag stopped (G1, G2, G3, G5, G6, C4). The CSS rule `touch-action: none` does nothing on a part inside an SVG picture: it only works on boxes.
+Fix: `drag.js` cancels the `touchstart` event on the handle, so the page stays still. All 8 handles now follow the finger.
+Remember: test a drag with real touch events (in Playwright: a CDP session and `Input.dispatchTouchEvent`). A test with the mouse passes even when a finger fails.
+
 ### I-016 · fixed 24 Dec 2026 · Picture labels too small on a phone
 Problem: a 640-wide picture is shown at about 55% on a phone (50% inside a stepper step), so labels of 12 to 15 units were only 6 to 8 px high.
 Fix: every label in the lessons, solutions and widgets is now 17 units or more, so at least 9 px on a phone. Crowded pictures are drawn bigger. Exponents use `dy`, not `baseline-shift`, which some browsers skip.

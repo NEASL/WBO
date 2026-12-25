@@ -111,7 +111,7 @@ Pictures are hand-written inline SVG inside the lesson HTML, or drawn by a widge
 | `d-text--big` | 20 px bold text (numbers in slots) |
 
 - Colours by token only: `style="fill:var(--t-geometry)"`, `style="stroke:var(--muted)"`. A label inside a filled shape uses `fill:var(--surface)`.
-- Text at least 12 px. Label things directly, next to what they name.
+- Text at 18 units or more, and 20 inside a stepper step: a phone shows the picture at about half size (`docs/ISSUES.md`, I-016). Set the size yourself: the classes start at 14. Label things directly, next to what they name.
 - One idea per picture. Keep empty space.
 - An arrow: draw the line, then a small filled triangle at the end with a `path`. Keep arrows rare.
 - If two `clipPath`, `pattern` or other ids are needed, prefix them with the lesson id (`c2-…`), so they stay unique.
@@ -129,7 +129,7 @@ Pictures are hand-written inline SVG inside the lesson HTML, or drawn by a widge
 - Toggles use `aria-pressed`; groups of buttons use `role="group"` and an `aria-label`. The menu button uses `aria-expanded`.
 - Live feedback (quiz results, timers, counts) uses `aria-live="polite"`.
 - Colour is never the only signal: right and wrong also say "Right" and "Not yet".
-- Every input has a label or an `aria-label`. Touch targets are at least 32 px high, most are 40 px.
+- Every input has a label or an `aria-label`. Touch targets are at least 32 px high, most are 40 px. Text in a field is 1rem or more: an iPhone zooms in on smaller text.
 - Elements that must keep focus after a full re-render carry `data-focus-key` (see `keepFocus` in `core.js`).
 
 ## 9. The plan: days by number, never by date
