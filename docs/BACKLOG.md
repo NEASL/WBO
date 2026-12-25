@@ -72,6 +72,7 @@ Build each widget when its first lesson needs it. Prefer one general widget over
 Write questions here that only the learner can answer. Go on with other work meanwhile.
 
 - 24 Dec 2026: everything planned is done (40 lessons, 9 solutions, features F1–F5, the quality pass). Which of the ideas in section 7 do you want? Or was something in a lesson unclear? One line in section 1 is enough.
+- 25 Dec 2026: the B-problem marathon (Day 27) and the B-sprint (Day 36) repeat problems that you know by then. May we put nine unused second-round problems there? (Section 7 has the list.) "Yes" in section 1 is enough.
 
 ## 7. Ideas (not approved; ask the learner first)
 
@@ -79,6 +80,7 @@ Write questions here that only the learner can answer. Go on with other work mea
 - A sound at the end of the mock timer.
 - English versions of the parked Dutch sources (`docs/PARKED.md`).
 - New problems for the B-problem marathon (Day 27) and the B-sprint (Day 36): by then you know almost all of their problems. Nine second-round problems are still unused: 2011 B1, B3, B5; 2012 B1, B2, B3; 2013 B1, B3, B5.
+- For agents: a touch check in `scripts/smoke_test.py`: drag every handle with a real touch, and measure what you can tap at 390 px. It would have found I-017 and I-020.
 - For agents: let `scripts/smoke_test.py` open its pages in parallel. `make check` then takes about 25 seconds instead of 3 minutes (tried on 24 Dec 2026, same pages and checks).
 
 ## 8. Known limits
