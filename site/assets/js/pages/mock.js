@@ -77,10 +77,10 @@ async function main() {
     const g = svg('svg', { viewBox: `0 0 ${W} 64`, role: 'img', style: 'width:100%;height:auto;display:block', 'aria-label': `Pace guide. ${Math.floor(elapsed)} of ${span} minutes used.` });
     zones.forEach(([a, b, label, c]) => {
       g.append(svg('rect', { x: sx(a), y: 8, width: sx(b) - sx(a) - 2, height: 22, rx: 4, style: `fill:${c};opacity:.25` }));
-      g.append(svg('text', { x: (sx(a) + sx(b)) / 2, y: 24, 'text-anchor': 'middle', class: 'd-text', style: 'font-size:12px' }, label));
-      g.append(svg('text', { x: sx(a), y: 46, 'text-anchor': 'middle', class: 'd-text d-text--muted', style: 'font-size:11px' }, `${a}`));
+      g.append(svg('text', { x: (sx(a) + sx(b)) / 2, y: 24, 'text-anchor': 'middle', class: 'd-text', style: 'font-size:14px' }, label));
+      g.append(svg('text', { x: sx(a), y: 48, 'text-anchor': 'middle', class: 'd-text d-text--muted', style: 'font-size:13px' }, `${a}`));
     });
-    g.append(svg('text', { x: sx(span), y: 46, 'text-anchor': 'end', class: 'd-text d-text--muted', style: 'font-size:11px' }, `${span} min`));
+    g.append(svg('text', { x: sx(span), y: 48, 'text-anchor': 'end', class: 'd-text d-text--muted', style: 'font-size:13px' }, `${span} min`));
     g.append(svg('line', { x1: sx(elapsed), x2: sx(elapsed), y1: 2, y2: 36, style: 'stroke:var(--ink);stroke-width:3;stroke-linecap:round' }));
     return h('div', { 'data-pace': '' }, g, h('p', { class: 'small muted', style: 'margin:4px 0 0' },
       phase === 'p2' ? 'Pace guide: do the easy parts first.' : 'Pace guide: A-problems about 20 minutes, B-problems about 30, then check and guess.'));
