@@ -15,6 +15,11 @@ None.
 
 ## Fixed
 
+### I-020 · fixed 25 Dec 2026 · Tick boxes and handles too small for a finger
+Problem: on a phone, long task texts squeezed the tick boxes on Plan and Home to 13 × 18 px, and the touch area of the drag handles was 24 px. Our own rule says 32 px or more.
+Fix: the box is 22 px and never shrinks, and the word next to it (Lesson, Mock, …) ticks it too. Handles have a touch area of 35 to 44 px. Folded rows ("Stuck?", "Show the answers") are higher.
+Remember: a flex row squeezes a checkbox, so give it `flex: none`. Measure what you can tap at 390 px wide, not only how it looks.
+
 ### I-019 · fixed 25 Dec 2026 · The score chart was unreadable on a phone
 Problem: I-016 missed the charts. The labels of the score chart on the Mock page were 6 px high on a phone, high bars hid the words "winning teams", and a score of 46 was cut off. The labels under the pace bar were 9 px.
 Fix: a taller chart with labels of 18 units or more, room above a full bar, and the winners' band in the legend.

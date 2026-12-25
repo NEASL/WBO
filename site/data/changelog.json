@@ -299,6 +299,10 @@
         {
           "text": "The score chart on the Mock page is easy to read on a phone",
           "href": "mock.html"
+        },
+        {
+          "text": "Bigger tick boxes on Home and Plan: easy to tap on a phone",
+          "href": "plan.html"
         }
       ]
     }

@@ -30,7 +30,7 @@ export default function mount(el, { h, svg }) {
   const legA = svg('text', { class: 'd-text', 'text-anchor': 'middle', style: `font-size:17px;font-weight:700;fill:${COL.a}` });
   const legB = svg('text', { class: 'd-text', style: `font-size:17px;font-weight:700;fill:${COL.b}` });
   const names = ['A', 'B', 'C', 'D'].map((n) => svg('text', { class: 'd-text', 'text-anchor': 'middle', style: 'font-size:17px;font-weight:700' }, n));
-  const handle = svg('g', {}, svg('circle', { r: '22', style: 'fill:transparent' }), svg('circle', { r: '15', class: 'drag-ring' }),
+  const handle = svg('g', {}, svg('circle', { r: '40', style: 'fill:transparent' }), svg('circle', { r: '15', class: 'drag-ring' }),
     svg('circle', { r: '9', class: 'drag-dot', style: 'fill:var(--tc, var(--accent))' }));
   pic.append(grid, box, ...tris, square, legA, legB, ...names, handle);
 

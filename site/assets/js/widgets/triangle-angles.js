@@ -32,7 +32,7 @@ export default function mount(el, { h, svg }) {
   const nameC = name('C');
   const ticks = [0, 1, 2].map(() => svg('line', { class: 'd-line', style: 'stroke-width:2.5' }));
   const handle = svg('g', {},
-    svg('circle', { r: '22', style: 'fill:transparent' }),
+    svg('circle', { r: '40', style: 'fill:transparent' }),
     svg('circle', { r: '15', class: 'drag-ring' }),
     svg('circle', { r: '9', class: 'drag-dot', style: `fill:${COL.C}` }));
   const t = (x, y, txt) => { const n = name(txt); n.setAttribute('x', x); n.setAttribute('y', y); return n; };

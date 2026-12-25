@@ -3,7 +3,8 @@
 //
 //   draggable(svgEl, handle, { get: () => [x, y], set: (x, y) => {...}, step: 6, label: 'Corner C' })
 //
-// The handle is an SVG element (usually a <g> with circles). It gets keyboard focus.
+// The handle is an SVG element (usually a <g> with circles). It gets keyboard focus. Give it a transparent circle
+// with r = 40 (r = 32 if two handles can be close): about 44 px on a phone, enough for a finger.
 // set() receives SVG coordinates; the widget clamps or snaps them and redraws.
 // Do not replace the handle element while dragging: update its attributes instead.
 

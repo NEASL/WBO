@@ -108,6 +108,7 @@ li + li { margin-top: var(--s1); }
 dfn { font-style: normal; font-weight: 650; }
 code, kbd { font-family: var(--mono); font-size: 0.9em; }
 hr { border: 0; border-top: 1px solid var(--line); margin: var(--s6) 0; }
+summary { padding: 4px 0; cursor: pointer; }
 [hidden] { display: none !important; }
 
 .skip { position: absolute; left: -999px; top: 8px; background: var(--surface); padding: 8px 12px; border-radius: var(--radius-sm); z-index: 100; box-shadow: var(--shadow); }
@@ -347,7 +348,10 @@ input:focus-visible, select:focus-visible, textarea:focus-visible { outline: non
   .item__actions { justify-content: flex-end; }
 }
 .tasks { list-style: none; padding: 0; margin: var(--s2) 0 0; }
-.tasks li { display: flex; gap: var(--s2); align-items: baseline; margin: 8px 0; }
+.tasks li { display: flex; gap: var(--s2); align-items: flex-start; margin: 8px 0; }
+/* The tick box and its word are one label, as high as the first line of the task, plus 4 px above and below for a finger. */
+.tick { flex: none; display: inline-flex; align-items: center; gap: var(--s2); box-sizing: content-box; height: 1.65em; padding: 4px 0; margin: -4px 0; font-size: inherit; cursor: pointer; }
+.tick input { flex: none; width: 22px; height: 22px; margin: 0; cursor: pointer; }
 .tasks .kind { flex: none; font-size: 0.7rem; font-weight: 650; text-transform: uppercase; letter-spacing: 0.07em; color: var(--muted); width: 70px; }
 @media (max-width: 520px) { .tasks .kind { width: 62px; } }
 

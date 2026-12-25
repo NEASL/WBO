@@ -24,7 +24,7 @@ export default function mount(el, { h, svg }) {
   const corner = svg('path', { class: 'd-line', style: 'stroke:var(--t-algebra);stroke-width:1.5' });
   const hLabel = svg('text', { class: 'd-text', style: 'fill:var(--t-algebra);font-size:18px;font-weight:700' });
   const trackLabel = svg('text', { class: 'd-text d-text--muted', style: 'font-size:18px' }, 'the top corner moves along this line');
-  const handle = svg('g', {}, svg('circle', { r: '22', style: 'fill:transparent' }), svg('circle', { r: '15', class: 'drag-ring' }),
+  const handle = svg('g', {}, svg('circle', { r: '40', style: 'fill:transparent' }), svg('circle', { r: '15', class: 'drag-ring' }),
     svg('circle', { r: '9', class: 'drag-dot', style: 'fill:var(--t-geometry)' }));
   pic.append(grid, box, track, tri, extend, height, corner,
     svg('line', { x1: ax, y1: y0, x2: bx, y2: y0, class: 'd-line', style: 'stroke-width:4' }),

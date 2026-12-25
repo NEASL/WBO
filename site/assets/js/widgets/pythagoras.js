@@ -30,7 +30,8 @@ export default function mount(el, { h, svg }) {
   }
   const tri = svg('polygon', { class: 'd-line', style: 'stroke-width:3;fill:var(--surface)' });
   const mark = svg('path', { class: 'd-line', style: 'stroke-width:1.5', d: `M ${ox + 12} ${oy} V ${oy - 12} H ${ox}` });
-  const handle = (k) => svg('g', {}, svg('circle', { r: '22', style: 'fill:transparent' }), svg('circle', { r: '15', class: 'drag-ring' }),
+  // The touch areas (r = 32) lie a little outward, so that with legs of 1 and 1 each finger still finds its own corner.
+  const handle = (k) => svg('g', {}, svg('circle', { r: '32', cx: k === 'a' ? 10 : 0, cy: k === 'b' ? -10 : 0, style: 'fill:transparent' }), svg('circle', { r: '15', class: 'drag-ring' }),
     svg('circle', { r: '9', class: 'drag-dot', style: `fill:${COL[k]}` }));
   const hA = handle('a'); const hB = handle('b');
   pic.append(grid, sq.a, sq.b, sq.c, tri, mark, lab.a, lab.b, lab.c, hA, hB);

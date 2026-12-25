@@ -37,7 +37,7 @@ export default function mount(el, { h, svg }) {
 
   const pic = svg('svg', { viewBox: '0 0 640 350', role: 'img' });
   const layer = svg('g', {});
-  const handle = svg('g', {}, svg('circle', { r: '22', style: 'fill:transparent' }), svg('circle', { r: '15', class: 'drag-ring' }),
+  const handle = svg('g', {}, svg('circle', { r: '40', style: 'fill:transparent' }), svg('circle', { r: '15', class: 'drag-ring' }),
     svg('circle', { r: '9', class: 'drag-dot', style: 'fill:var(--t-geometry)' }));
   pic.append(svg('circle', { cx: CX, cy: CY, r: R, class: 'd-line', style: 'stroke-width:2.5' }), layer, handle);
   const formula = h('p', { class: 'tree-counter__formula', 'aria-live': 'polite' });

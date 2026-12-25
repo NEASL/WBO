@@ -98,14 +98,14 @@ export function startButton(day, ctx, { primary = true } = {}) {
     `${started ? 'Continue' : 'Start'} Day ${day.day}`);
 }
 
-/** One task row with a tick box. */
+/** One task row with a tick box. The word next to the box (Lesson, Mock, …) ticks it too: more room for a finger. */
 export function renderTask(day, i, ctx) {
   const task = day.tasks[i];
   const key = taskKey(day, i);
   const box = h('input', { type: 'checkbox', 'aria-label': `Done: ${task.label || task.unit || task.type}`, 'data-focus-key': key });
   box.checked = isTaskDone(task, key);
   box.addEventListener('change', () => { setTaskDone(task, key, box.checked); ctx.onChange?.(); });
-  return h('li', {}, box, h('span', { class: 'kind' }, KIND_LABEL[task.type] || task.type), taskBody(task, ctx));
+  return h('li', {}, h('label', { class: 'tick' }, box, h('span', { class: 'kind' }, KIND_LABEL[task.type] || task.type)), taskBody(task, ctx));
 }
 
 export async function planContext(loadData) {
