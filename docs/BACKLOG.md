@@ -78,6 +78,7 @@ Write questions here that only the learner can answer. Go on with other work mea
 - A short daily warm-up page with 3 random A-problems from the practice bank.
 - A sound at the end of the mock timer.
 - English versions of the parked Dutch sources (`docs/PARKED.md`).
+- New problems for the B-problem marathon (Day 27) and the B-sprint (Day 36): by then you know almost all of their problems. Nine second-round problems are still unused: 2011 B1, B3, B5; 2012 B1, B2, B3; 2013 B1, B3, B5.
 - For agents: let `scripts/smoke_test.py` open its pages in parallel. `make check` then takes about 25 seconds instead of 3 minutes (tried on 24 Dec 2026, same pages and checks).
 
 ## 8. Known limits

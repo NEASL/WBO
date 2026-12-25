@@ -237,6 +237,8 @@ Prefer a **reusable** widget ("number-grid" that shades cells by a rule) over a 
 - Filter by the lesson's topic and level. Use the **practice bank**, years 2009–2016: `from=2009&amp;to=2016`. Show 3–5 problems (`limit=4`).
 - **Never link mock papers** in a lesson: the first-round papers 2017–2026 and the closing problems with `"use": "mock"` in `papers.json`.
 - Tell the learner what to do and how long: "Give each problem at most 5 minutes."
+- **Something new in every later lesson.** The 96 first-round problems of 2009–2016 are used up by about Day 17. So the lessons from Day 15 on also have one or two problems that the learner has not met: second-round B-problems (type `S`) and older finals with a short answer (type `F`, 2010–2013). Say which ones are new, and what the learner met before (D25).
+- **Hints stay folded.** A hard problem gets one short hint in `<details class="card">` with "Stuck? Open the hint" (see P4). Never give the answer.
 - Filter keys: `topic`, `type` (A, B, P = closing problem, F = final, S = second-round B-problem), `level` (`1`, `2-3`), `from`, `to`, `status` (new, right, wrong), `paper` (for example `R1-2014`), `limit`. Without `type`, a filter also finds final and second-round problems of those years (all level 3); add `type=A,B` to keep to the first round.
 - **Pick by hand** when the topic filter would show problems that do not fit the lesson (for example, the level-1 geometry problems are about areas, not angles). Read the `desc` lines in `problems.json` and list the ids, easiest first: `topic=geometry&amp;from=2009&amp;to=2016&amp;ids=R1-2011-A8,R1-2010-B1`. The list keeps your order. `make check` fails on unknown ids, on mock papers, and on ids that do not match the other keys. The "More problems" link drops the ids, so it shows all problems of that topic.
 
@@ -255,7 +257,7 @@ Prefer a **reusable** widget ("number-grid" that shades cells by a rule) over a 
 
 ## 11. Our own English solutions
 
-Seven closing problems used in mocks and drills have official solutions in Dutch only. We write our own English solution for each, before the day it is needed (`make next` shows when).
+The nine closing problems of 2015–2024 have official solutions in Dutch only. We write our own English solution for each, before the day it is needed (`make next` shows when).
 
 1. `make solution ID=CP-2019` creates `site/solutions/closing-2019.html` from `site/solutions/_template.html`.
 2. Read the **official English problem** (linked on the page). Solve it yourself.
