@@ -110,4 +110,4 @@ Short records of choices that shape the repo. Do not undo one without a good rea
 
 ## D25. New problems in the later lessons (25 Dec 2026)
 **Choice:** the practice lists of C5, G5, N5, C6, G6, N6, P2–P5, A6, C8, L3 and G7 each got one or two problems that the plan did not use yet: second-round B-problems of 2011–2014 and 2016, and five finals of 2010–2013: four with a short answer, and one game. They replace first-round problems that the learner had met two or three times. Hard ones have a folded hint.
-**Why:** the 96 first-round practice problems are used up by about Day 17, and the "final-level" lessons had no problem of a final. The drills of Day 34 (second round 2014, the problems with a figure) and Day 37 (second round 2015) stay unseen, and so do the mocks.
+**Why:** by Day 18, the plan has used 92 of the 96 first-round practice problems, and the "final-level" lessons had no problem of a final. The drills of Day 34 (second round 2014, the problems with a figure) and Day 37 (second round 2015) stay unseen, and so do the mocks.
