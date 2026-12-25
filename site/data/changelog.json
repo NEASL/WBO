@@ -284,6 +284,23 @@
           "href": "index.html"
         }
       ]
+    },
+    {
+      "date": "2026-12-25",
+      "items": [
+        {
+          "text": "You can now drag the corners and walls in the pictures with your finger: the page stays still",
+          "href": "lessons/geometry-1-angles-lines.html"
+        },
+        {
+          "text": "New practice problems in 14 lessons, from Day 15 on: second rounds and real finals, with a hint if you are stuck",
+          "href": "topics.html"
+        },
+        {
+          "text": "The score chart on the Mock page is easy to read on a phone",
+          "href": "mock.html"
+        }
+      ]
     }
   ]
 }
