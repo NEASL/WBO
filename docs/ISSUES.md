@@ -15,6 +15,11 @@ None.
 
 ## Fixed
 
+### I-024 · fixed 26 Dec 2026 · The mock answer sheet was too wide for small phones
+Problem: on phones under 380 px, or with bigger text, the rows of the answer sheet stuck out of the card; at 320 px the page was wider than the screen. Our smoke test opens 390 px only.
+Fix: the B boxes shrink with the screen, and the circles A to E go from 40 to 36 px on the smallest phones.
+Remember: a text field has a default width of about 270 px. In a grid, use `minmax(0, 1fr)` and `width: 100%`. Look at a new layout at 320, 360 and 375 px too.
+
 ### I-023 · fixed 26 Dec 2026 · Exams showed the topic of closing problems that are saved for a mock
 Problem: Practice hides mock papers until the mock is saved, but the Exams page showed the topic and the summary of all 11 closing problems.
 Fix: `exams.js` hides both while `isLockedMock(paper)` is true. The three drills (2016, 2019, 2020) still show them.

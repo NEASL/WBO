@@ -417,11 +417,12 @@ input:focus-visible, select:focus-visible, textarea:focus-visible { outline: non
 
 /* ---------- Mock answer sheet ---------- */
 .sheet { display: grid; gap: var(--s2); }
-.sheet__row { display: grid; grid-template-columns: 44px 1fr; gap: var(--s2); align-items: center; padding: 6px 0; border-bottom: 1px solid var(--line); }
+.sheet__row { display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: var(--s2); align-items: center; padding: 6px 0; border-bottom: 1px solid var(--line); }
 .sheet__row:last-child { border-bottom: 0; }
 .sheet__no { font-family: var(--mono); font-weight: 700; }
-.opts { display: flex; gap: 6px; flex-wrap: wrap; }
-.opts label { display: inline-grid; place-items: center; width: 40px; height: 40px; border: 1px solid var(--line-strong); border-radius: 50%; cursor: pointer; background: transparent; transition: background-color .15s, border-color .15s; }
+.sheet__row > input { width: 100%; max-width: 320px; }
+.opts { display: flex; gap: 6px; }
+.opts label { display: grid; place-items: center; flex: 0 1 40px; aspect-ratio: 1; border: 1px solid var(--line-strong); border-radius: 50%; cursor: pointer; background: transparent; transition: background-color .15s, border-color .15s; }
 .opts label:hover { background: var(--surface-2); }
 .opts input { position: absolute; opacity: 0; pointer-events: none; }
 .opts input:checked + span { color: var(--accent-ink); }
