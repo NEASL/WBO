@@ -59,6 +59,25 @@
         <div class="rule">Angles on a straight line add up to 180°. The three angles of a triangle add up to 180° too.</div>
         <p>We measure angles in <dfn>degrees</dfn> (°). A full turn is 360°. A straight line is half a turn: 180°. A square corner is 90°: a <dfn>right angle</dfn>.</p>
         <p>Why 180° for every triangle? Tear off the corners of any paper triangle. They always fill a straight line, as in the toy example.</p>
+        <p><strong>Two lines that cross.</strong> They make four angles. Two angles next to each other fill a straight line. So the two <dfn>opposite angles</dfn> are always equal.</p>
+        <figure class="figure">
+          <svg viewBox="0 0 640 200" role="img" aria-label="Two lines that cross. The angle on the right is 50 degrees, the angle at the top is 130 degrees, and the angle on the left, opposite the first one, is marked with a question mark. It is 50 degrees too.">
+            <path d="M 170 100 L 210 100 A 40 40 0 0 0 195.7 69.4 Z" style="fill:var(--t-geometry)"/>
+            <path d="M 170 100 L 195.7 69.4 A 40 40 0 0 0 130 100 Z" style="fill:var(--muted)"/>
+            <path d="M 170 100 L 130 100 A 40 40 0 0 0 144.3 130.6 Z" style="fill:var(--t-geometry)"/>
+            <line x1="40" y1="100" x2="300" y2="100" class="d-line"/>
+            <line x1="94.2" y1="190.4" x2="245.8" y2="9.6" class="d-line"/>
+            <g class="d-text" text-anchor="middle" style="font-size:18px;font-weight:700">
+              <text x="235" y="78" style="fill:var(--t-geometry)">50°</text><text x="141" y="48">130°</text><text x="112" y="133" style="fill:var(--t-geometry)">?</text>
+            </g>
+            <g class="d-text" style="font-size:20px">
+              <text x="350" y="68">130° + 50° = 180°</text>
+              <text x="350" y="102">130° + ? = 180°</text>
+              <text x="350" y="146" style="font-weight:700;fill:var(--t-geometry)">so ? = 50°</text>
+            </g>
+          </svg>
+          <figcaption>Each green angle fills a straight line together with the grey angle of 130°. So the green angles are equal.</figcaption>
+        </figure>
         <p><strong>More sides.</strong> Cut a shape into triangles with lines from one corner. A shape with n sides gives n − 2 triangles. So its angles add up to (n − 2) × 180°.</p>
         <figure class="figure">
           <svg viewBox="0 0 640 272" role="img" aria-label="A pentagon cut into 3 triangles from its top corner, and a hexagon cut into 4 triangles from its top corner.">
@@ -194,7 +213,7 @@
         <h2><span class="num">7</span> Recap</h2>
         <p class="toolbox">Line or triangle: 180°. A shape with n sides: (n − 2) × 180°. Equal sides, equal base angles.</p>
         <ul>
-          <li>Write each angle you find on the figure. One angle often leads to the next.</li>
+          <li>Write each angle you find on the figure. One angle often leads to the next. Where two lines cross, opposite angles are equal.</li>
           <li>A regular shape with n sides has angles of (n − 2) × 180 / n degrees: 60°, 90°, 108°, 120° for 3, 4, 5, 6 sides.</li>
           <li>Look for equal lengths, such as the sides of a regular shape. They give isosceles triangles.</li>
         </ul>

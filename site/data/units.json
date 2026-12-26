@@ -285,7 +285,8 @@
         "angles on a line add to 180",
         "triangle angles add to 180",
         "polygon angle sum (n - 2) x 180",
-        "isosceles: equal base angles"
+        "isosceles: equal base angles",
+        "opposite angles where two lines cross are equal"
       ],
       "widgetIdea": "Drag a triangle corner; the three angles change but always add to 180.",
       "prereq": [],
@@ -311,7 +312,8 @@
       "core": [
         "triangle = base x height / 2",
         "same base and height means same area",
-        "cut, move and fill"
+        "cut, move and fill",
+        "trapezium: (top + bottom) / 2 x height"
       ],
       "widgetIdea": "Slide the top corner of a triangle along a line; the area stays the same.",
       "prereq": [],
@@ -337,7 +339,8 @@
       "core": [
         "Pythagoras",
         "triples 3-4-5 and 5-12-13",
-        "distance between two points"
+        "distance between two points",
+        "half of an equilateral triangle: 30-60-90, sides 1, √3, 2"
       ],
       "widgetIdea": "Change the legs; squares on the sides grow and the areas add up.",
       "prereq": [
@@ -394,7 +397,8 @@
         "draw the radius",
         "tangent is perpendicular to the radius",
         "angle in a semicircle is 90",
-        "inscribed angle is half the centre angle"
+        "inscribed angle is half the centre angle",
+        "a slice of the circle: angle / 360"
       ],
       "widgetIdea": "Move a point on a circle; the angle on the diameter stays 90.",
       "prereq": [
@@ -706,7 +710,8 @@
         "arithmetic sequences",
         "1 + 2 + ... + n",
         "step-by-step (recursive) rules",
-        "repeating patterns"
+        "repeating patterns",
+        "averages: total = count x average"
       ],
       "widgetIdea": "Sequence builder: set the start and the step; see terms and their sum.",
       "prereq": [

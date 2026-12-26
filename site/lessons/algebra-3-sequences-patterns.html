@@ -85,6 +85,25 @@
           </svg>
           <figcaption>Two copies of the staircase make a rectangle. Every column holds first + last = 1 + 5 = 6 blocks. So 1 + 2 + … + n = n × (n + 1) / 2.</figcaption>
         </figure>
+        <p><strong>The average.</strong> The <dfn>average</dfn> of a list is its total divided by the count: how many numbers it has. So total = count × average. In an arithmetic sequence, the average is (first + last) / 2: that is the sum rule again.</p>
+        <p>Totals help when a number goes away. Five numbers have an average of 12. You take one away, and the other four have an average of 10. Which number did you take away?</p>
+        <figure class="figure">
+          <svg viewBox="0 0 640 216" role="img" aria-label="Left: five bars of 8, 12, 9, 11 and 20 with a dashed line at the average, 12. Their total is 5 times 12, which is 60. Right: the bars 8, 12, 9 and 11 with a dashed line at the average, 10. Their total is 4 times 10, which is 40.">
+            <g class="d-soft" style="--tc:var(--t-counting);stroke-width:1.5"><rect x="60" y="116" width="34" height="60"/><rect x="104" y="86" width="34" height="90"/><rect x="148" y="108.5" width="34" height="67.5"/><rect x="192" y="93.5" width="34" height="82.5"/></g>
+            <rect x="236" y="26" width="34" height="150" class="d-soft" style="--tc:var(--t-algebra);stroke-width:1.5"/>
+            <g class="d-soft" style="--tc:var(--t-counting);stroke-width:1.5"><rect x="400" y="116" width="34" height="60"/><rect x="444" y="86" width="34" height="90"/><rect x="488" y="108.5" width="34" height="67.5"/><rect x="532" y="93.5" width="34" height="82.5"/></g>
+            <g class="d-line" style="stroke-dasharray:7 5"><line x1="50" y1="86" x2="282" y2="86"/><line x1="390" y1="101" x2="578" y2="101"/></g>
+            <g class="d-text" text-anchor="middle" style="font-size:18px">
+              <text x="77" y="166">8</text><text x="121" y="166">12</text><text x="165" y="166">9</text><text x="209" y="166">11</text><text x="253" y="166" style="font-weight:700">20</text>
+              <text x="417" y="166">8</text><text x="461" y="166">12</text><text x="505" y="166">9</text><text x="549" y="166">11</text>
+            </g>
+            <g class="d-text" text-anchor="end" style="font-size:18px;font-weight:700"><text x="43" y="92">12</text><text x="383" y="107">10</text></g>
+            <line x1="306" y1="130" x2="336" y2="130" class="d-line" style="stroke:var(--muted)"/>
+            <path d="M 346 130 L 334 123 L 334 137 Z" style="fill:var(--muted)"/>
+            <g class="d-text" text-anchor="middle" style="font-size:18px;font-weight:700"><text x="165" y="206">total: 5 × 12 = 60</text><text x="483" y="206">total: 4 × 10 = 40</text></g>
+          </svg>
+          <figcaption>The dashed line is the average. Compare the totals: 60 − 40 = 20, so the orange number is 20.</figcaption>
+        </figure>
         <p><strong>Other rules.</strong> Some sequences give each term from the one before, for example "double it and add 1": 1, 3, 7, 15, 31, …. Write out a few terms, then look for the pattern.</p>
         <p><strong>Repeating patterns.</strong> In A, B, C, A, B, C, … the cycle has length 3. Place 3, 6, 9, … is always C. So divide the place number by 3: the remainder tells you where you are in the cycle.</p>
       </section>
@@ -155,7 +174,7 @@
         <p class="toolbox">Term n = first + (n − 1) × step. Sum = number of terms × (first + last) / 2. For any other rule, write out a few terms and find the pattern.</p>
         <ul>
           <li>Count the terms: (last − first) / step + 1.</li>
-          <li>1 + 2 + … + n = n × (n + 1) / 2. For n = 100, that is 5050.</li>
+          <li>1 + 2 + … + n = n × (n + 1) / 2. For n = 100, that is 5050. For every list: total = count × average.</li>
           <li>A repeating pattern: divide the place number by the length of the cycle. The remainder gives the place in the cycle.</li>
         </ul>
         <div class="callout callout--trap">

@@ -310,6 +310,18 @@
       "date": "2026-12-26",
       "items": [
         {
+          "text": "Lesson G3 has a new part: half of an equilateral triangle (30°, 60°, 90°). It comes back in many past problems",
+          "href": "lessons/geometry-3-pythagoras-everywhere.html"
+        },
+        {
+          "text": "Lesson A3 has a new part about averages: total = count × average",
+          "href": "lessons/algebra-3-sequences-patterns.html"
+        },
+        {
+          "text": "Two more small parts with a picture: angles where two lines cross (lesson G1), and the trapezium (lesson G2)",
+          "href": "lessons/geometry-2-area-cut.html"
+        },
+        {
           "text": "Your notes are stored at every key press, so a quick tap on a link no longer loses them",
           "href": "practice.html"
         },

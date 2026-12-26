@@ -87,6 +87,29 @@
           </svg>
           <figcaption>Cut off the triangle at the left end (orange). Move it to the right end. Now it is a rectangle: base × height = 5 × 3 = 15.</figcaption>
         </figure>
+        <p><strong>Two parallel sides.</strong> A <dfn>trapezium</dfn> has two sides that are <dfn>parallel</dfn>: always the same distance apart, like the rails of a train track. Cut it from corner to corner, and you get two triangles with the same height. So its area is (top + bottom) / 2 × height.</p>
+        <figure class="figure">
+          <svg viewBox="0 0 640 216" role="img" aria-label="A trapezium with a bottom side of 6, a top side of 4 and height 3, drawn twice. Left: a line from corner to corner cuts it into triangles with areas 9 and 6. Right: halfway up, it is 5 wide. Both ways give an area of 15.">
+            <polygon points="30,160 270,160 230,40" class="d-soft"/>
+            <polygon points="30,160 70,40 230,40" class="d-soft" style="--tc:var(--t-algebra)"/>
+            <line x1="30" y1="160" x2="230" y2="40" class="d-line" style="stroke-dasharray:6 4;stroke-width:1.5"/>
+            <polygon points="30,160 270,160 230,40 70,40" class="d-line" style="stroke-width:2.5"/>
+            <line x1="292" y1="40" x2="292" y2="160" class="d-line" style="stroke:var(--muted);stroke-dasharray:4 4;stroke-width:1.5"/>
+            <polygon points="350,160 590,160 550,40 390,40" class="d-soft"/>
+            <polygon points="350,160 590,160 550,40 390,40" class="d-line" style="stroke-width:2.5"/>
+            <line x1="370" y1="100" x2="570" y2="100" class="d-line" style="stroke:var(--t-algebra);stroke-width:4"/>
+            <g class="d-text d-text--muted" text-anchor="middle" style="font-size:18px">
+              <text x="150" y="30">4</text><text x="150" y="181">6</text><text x="306" y="106">3</text>
+              <text x="470" y="30">4</text><text x="470" y="181">6</text>
+            </g>
+            <g class="d-text" text-anchor="middle" style="font-size:18px;font-weight:700">
+              <text x="186" y="128" style="fill:var(--t-geometry)">9</text><text x="104" y="82" style="fill:var(--t-algebra)">6</text>
+              <text x="470" y="90" style="fill:var(--t-algebra)">5</text>
+              <text x="150" y="208">9 + 6 = 15</text><text x="470" y="208">5 × 3 = 15</text>
+            </g>
+          </svg>
+          <figcaption>Left: the triangles are 6 × 3 / 2 = 9 and 4 × 3 / 2 = 6. Right: halfway up, the width is halfway between 4 and 6, so it is 5.</figcaption>
+        </figure>
       </section>
 
       <section data-section="see">
@@ -176,7 +199,7 @@
       <section data-section="practice">
         <h2><span class="num">6</span> Practice on real problems</h2>
         <p>Real area problems from the first round. Look for a cut or a move that turns the shape into boxes and triangles. Give each problem at most 5 minutes.</p>
-        <div data-widget="practice-list" data-filter="topic=geometry&amp;from=2009&amp;to=2016&amp;ids=R1-2016-A2,R1-2010-A3,R1-2011-A3,R1-2012-A6"></div>
+        <div data-widget="practice-list" data-filter="topic=geometry&amp;from=2009&amp;to=2016&amp;ids=R1-2016-A2,R1-2010-A3,R1-2012-A6"></div>
       </section>
 
       <section data-section="recap">
@@ -184,7 +207,7 @@
         <p class="toolbox">Triangle = base × height / 2. Same base and height, same area. Cut, move and fill.</p>
         <ul>
           <li>The height makes a right angle with the base. It may fall outside the triangle: then make the base line longer.</li>
-          <li>A triangle is half of the box around it. Look for that box.</li>
+          <li>A triangle is half of the box around it. Look for that box. A trapezium is (top + bottom) / 2 × height.</li>
           <li>For a strange shape: cut it into simple pieces, or fill it up to a box and subtract the extra pieces.</li>
         </ul>
         <div class="callout callout--trap">
