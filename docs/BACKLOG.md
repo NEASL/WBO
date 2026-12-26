@@ -71,13 +71,18 @@ Build each widget when its first lesson needs it. Prefer one general widget over
 
 Write questions here that only the learner can answer. Go on with other work meanwhile.
 
-- 24 Dec 2026: everything planned is done (40 lessons, 9 solutions, features F1–F5, the quality pass). Which of the ideas in section 7 do you want? Or was something in a lesson unclear? One line in section 1 is enough.
-- 25 Dec 2026: the B-problem marathon (Day 27) and the B-sprint (Day 36) repeat problems that you know by then. May we put nine unused second-round problems there? (Section 7 has the list.) "Yes" in section 1 is enough.
+One line in section 1 is enough, for example "yes to 2 and 3".
+
+- Question 1 (24 Dec 2026): everything planned is done (40 lessons, 9 solutions, features F1–F5, the quality pass). Which of the ideas in section 7 do you want? Or was something in a lesson unclear?
+- Question 2 (25 Dec 2026): the B-problem marathon (Day 27) and the B-sprint (Day 36) repeat problems that you know by then. May we put nine unused second-round problems there? (Section 7 has the list.)
+- Question 3 (26 Dec 2026): two kinds of problems come back in the papers, but have no lesson: chains and networks, and cubes and dice (section 7 has the numbers). May we add two short extra lessons? The days of the plan stay the same.
 
 ## 7. Ideas (not approved; ask the learner first)
 
 - A short daily warm-up page with 3 random A-problems from the practice bank.
 - A sound at the end of the mock timer.
+- An extra lesson "Points and lines": who can be next to whom, who knows whom, who shakes hands with whom. Draw points and lines, look for a point with one line, and count the lines twice. About 7 of the 108 first-round problems of 2018–2026 need it, and many finals. Now only C3, C6 and P3 touch it.
+- An extra lesson "Cubes, dice and nets": 6 first-round problems of 2012–2022, and one second-round problem. No lesson has a cube.
 - English versions of the parked Dutch sources (`docs/PARKED.md`).
 - New problems for the B-problem marathon (Day 27) and the B-sprint (Day 36): by then you know almost all of their problems. Nine second-round problems are still unused: 2011 B1, B3, B5; 2012 B1, B2, B3; 2013 B1, B3, B5.
 - For agents: a touch check in `scripts/smoke_test.py`: drag every handle with a real touch, and measure what you can tap at 390 px. It would have found I-017 and I-020.
