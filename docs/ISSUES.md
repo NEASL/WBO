@@ -16,7 +16,7 @@ None.
 ## Fixed
 
 ### I-025 · fixed 26 Dec 2026 · Practice problems needed facts that no lesson taught
-Problem: the official solutions of our own practice picks use opposite angles (G1, G5), half of an equilateral triangle (G3) and a slice of a circle (G5). No lesson said a word about them, nor about a trapezium or averages. And 2011 A3 stood in G2 (Day 2), but needs Pythagoras (Day 9).
+Problem: the official solutions of our own practice picks use opposite angles (G1, G5), half of an equilateral triangle (G3) and a slice of a circle (G5). No lesson taught them (P4, on Day 34, only names two of them in its hints), nor a trapezium or averages. And 2011 A3 stood in G2 (Day 2), but needs Pythagoras (Day 9).
 Fix: a short part with a picture in G1, G2, G3 and A3, and one sentence in G5. 2011 A3 moved to G3, and 2014 A7 to G4.
 Remember: read the official solution of a pick, and write down every fact it uses. Each fact must be in a lesson that comes first.
 
