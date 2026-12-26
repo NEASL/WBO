@@ -170,13 +170,13 @@ export function markButtons(id, onChange) {
   return h('div', { class: 'item__actions', role: 'group', 'aria-label': `Mark ${id}` }, right, wrong);
 }
 
-/** A small note per problem: your error log ("what was the key idea?"). */
+/** A small note per problem: your error log ("what was the key idea?"). It is stored at every key press,
+    so nothing is lost when you tap a link, or when a phone reloads the page, right after typing. */
 export function noteBox(id) {
   const saved = store.note(id);
   const area = h('textarea', { 'aria-label': `Note for ${id}`, placeholder: 'One line: what was the key idea? What went wrong?', hidden: saved ? null : true });
   area.value = saved;
-  let t = null;
-  area.addEventListener('input', () => { clearTimeout(t); t = setTimeout(() => store.setNote(id, area.value), 400); });
+  area.addEventListener('input', () => store.setNote(id, area.value));
   const btn = h('button', { type: 'button', class: 'btn btn--small btn--ghost', 'aria-expanded': String(Boolean(saved)) }, saved ? 'Note' : '+ Note');
   btn.addEventListener('click', () => {
     area.hidden = !area.hidden;

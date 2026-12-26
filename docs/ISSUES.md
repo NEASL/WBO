@@ -15,6 +15,21 @@ None.
 
 ## Fixed
 
+### I-023 · fixed 26 Dec 2026 · Exams showed the topic of closing problems that are saved for a mock
+Problem: Practice hides mock papers until the mock is saved, but the Exams page showed the topic and the summary of all 11 closing problems.
+Fix: `exams.js` hides both while `isLockedMock(paper)` is true. The three drills (2016, 2019, 2020) still show them.
+Remember: a mock paper must be a surprise. Before you show `topic` or `desc` anywhere, check `isLockedMock`.
+
+### I-022 · fixed 26 Dec 2026 · Notes and mock answers could get lost
+Problem: a note was stored 0.4 seconds after the last key press. A tap on a link, or a reload, right after typing lost it. And a plan link to another mock, plus Start, deleted a mock that was not saved yet.
+Fix: a note is stored at every key press. The Mock page says "Your mock of 2021 is not saved yet", with a button to go back, and keeps the old answers until the new mock starts.
+Remember: store what the learner types at once, without a delay. Before you replace something that is not saved, say so.
+
+### I-021 · fixed 26 Dec 2026 · Wrong words in the countdown on the last days
+Problem: on the day of an exam, the header said "today to the WOB" and Home said "0 today". The day before, every page said "0 days".
+Fix: one helper, `eventLeft()` in `core.js`, gives "12 days to the WOB", "Tomorrow: the WOB" or "Today: the WOB". Home shows "Tomorrow" or "Today" in the place of the number.
+Remember: test text about dates with a fake clock (Playwright: `page.clock.install(time=...)`): the day before, the day, the day after.
+
 ### I-020 · fixed 25 Dec 2026 · Tick boxes and handles too small for a finger
 Problem: on a phone, long task texts squeezed the tick boxes on Plan and Home to 13 × 18 px, and the touch area of the drag handles was 24 px. Our own rule says 32 px or more.
 Fix: the box is 22 px and never shrinks, and the word next to it (Lesson, Mock, …) ticks it too. Handles have a touch area of 35 to 44 px. Folded rows ("Stuck?", "Show the answers") are higher.

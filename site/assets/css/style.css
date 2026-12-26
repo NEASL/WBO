@@ -239,6 +239,8 @@ input:focus-visible, select:focus-visible, textarea:focus-visible { outline: non
 .countdown { display: grid; gap: var(--s3); grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); margin-top: var(--s5); }
 .count { display: flex; align-items: center; gap: var(--s4); }
 .count__num { display: block; font-size: 2.8rem; font-weight: 750; line-height: 1; letter-spacing: -0.04em; font-variant-numeric: tabular-nums; color: var(--accent); }
+.count__num--word { font-size: 1.15rem; font-weight: 700; letter-spacing: -0.01em; }
+.count__unit:empty { display: none; }
 .count__unit { display: block; margin-top: 4px; font-size: 0.72rem; font-weight: 650; text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted); }
 .count__big { flex: none; min-width: 4.6rem; text-align: center; padding-right: var(--s4); border-right: 1px solid var(--line); }
 .count__body { min-width: 0; }

@@ -1,11 +1,11 @@
 import { renderShell, loadData, store, h, url, showError, keepFocus } from '../core.js';
-import { paperLinks } from '../problems.js';
+import { paperLinks, isLockedMock } from '../problems.js';
 
 renderShell();
 
 const SECTIONS = [
   { id: 'first', round: 'first', title: 'First round (WOB part 1)', note: '2017–2026 are saved for the ten mocks. 2009–2016 are your practice bank.' },
-  { id: 'closing', round: 'closing', title: 'Closing problems (WOB part 2)', note: 'Official English solutions exist for 2025 and 2026. For the other years we write our own English solutions, in time for each mock.' },
+  { id: 'closing', round: 'closing', title: 'Closing problems (WOB part 2)', note: 'Official English solutions exist for 2025 and 2026. For the other years, the link opens our own English solution. If a problem is saved for a mock, its topic shows after the mock.' },
   { id: 'second', round: 'second', title: 'Second round (bonus)', note: 'Use the B-problems: answer only, a step harder than the first round.', more: ['practice.html?type=S', 'The B-problems of 2011–2016 in Practice'] },
   { id: 'final', round: 'final', title: 'Final', note: 'The hardest round. Part 2 of the WOB is set at this level. From 2014 the link is the hardest of the three final papers.', more: ['practice.html?type=F', 'All final problems in Practice'] },
 ];
@@ -30,15 +30,16 @@ async function main() {
       done ? 'Done' : 'Mark done');
     toggle.addEventListener('click', () => store.toggleDone(doneKey));
     const cp = cpTopic[p.id];
+    const secret = cp && isLockedMock(p); // a mock should be a surprise: no topic and no summary before it
     const mockBtn = p.round === 'first' && p.use === 'mock'
       ? h('a', { class: 'btn btn--small', href: url(`mock.html?r1=${p.id}${p.mockCp ? `&cp=${p.mockCp}` : ''}`) }, 'Start mock') : null;
     return h('li', { class: 'item', id: p.id },
       h('div', { class: 'stack' },
         h('div', { class: 'item__top' },
           h('strong', {}, String(p.year)), useTag(p),
-          cp ? h('span', { class: 'tag', 'data-topic': cp.topic }, tracksById[cp.topic].short) : null,
+          cp && !secret ? h('span', { class: 'tag', 'data-topic': cp.topic }, tracksById[cp.topic].short) : null,
           p.minutes && p.minutes !== 20 ? h('span', { class: 'tag tag--plain' }, `${p.minutes} min`) : null),
-        cp ? h('div', { class: 'small' }, cp.desc) : null,
+        cp && !secret ? h('div', { class: 'small' }, cp.desc) : null,
         h('div', { class: 'item__links' }, paperLinks(p))),
       h('div', { class: 'item__actions' }, mockBtn, toggle));
   }

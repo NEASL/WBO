@@ -24,14 +24,17 @@ async function main() {
   const q = params();
   const nextPlanned = () => mockTasks.find((t) => store.mark(`paper:${t.r1}`) !== 'done') || mockTasks.at(-1); // asked again after each saved mock
   const fresh = (r1, cp) => ({ r1, cp: cp || '', answers: {}, phase: 'ready', left: ex.part1.minutes * 60, marks: {}, part2: 0 });
-  let s = readDraft();
+  const draft = readDraft();
+  let s = draft;
   if (q.get('r1') && byId[q.get('r1')] && (!s || s.r1 !== q.get('r1'))) s = fresh(q.get('r1'), q.get('cp'));
   if (!s || !byId[s.r1]) s = fresh(nextPlanned().r1, nextPlanned().cp);
+  // A link can open another paper while a mock is not saved yet. Its answers stay until the new mock starts, and the setup says so.
+  let unsaved = s !== draft && ['p1', 'p2', 'marking'].includes(draft?.phase) && byId[draft.r1] ? draft : null;
   // A phone may reload this page while you read the paper in another tab. The exam clock does not stop for that:
   // s.endAt is the moment the running clock reaches 0. After more than 2 hours away, the clock counts as paused.
   if (s.endAt && Date.now() - s.endAt > 2 * 3600e3) delete s.endAt;
   if (s.endAt) s.left = Math.max(0, Math.ceil((s.endAt - Date.now()) / 1000));
-  const save = () => writeDraft(s);
+  const save = () => { if (!unsaved) writeDraft(s); };
   /** Papers picked by hand: drop the papers from the address, so a reload keeps your pick. */
   const ownPick = () => history.replaceState(null, '', location.pathname);
 
@@ -54,8 +57,12 @@ async function main() {
     const note = s.phase === 'saved' ? 'This mock is saved. Use "Set up another mock" below to start a new one.'
       : locked ? 'The mock has started. Reset the timer to change papers.'
         : 'Open the paper in a new tab, but do not read it before you start the timer.';
+    const oldYear = unsaved && byId[unsaved.r1].year;
     fill(slot('setup'),
       h('h3', { style: 'margin:0' }, 'Papers'),
+      unsaved ? h('div', { class: 'callout callout--trap stack', style: 'margin-bottom:0' },
+        h('span', {}, h('strong', {}, `Your mock of ${oldYear} is not saved yet. `), `If you start the mock of ${r1.year}, the answers of ${oldYear} are deleted.`),
+        h('div', { class: 'row' }, h('a', { class: 'btn btn--small', href: url('mock.html') }, `Go back to ${oldYear}`))) : null,
       h('div', { class: 'field' }, h('label', { for: 'r1' }, 'Part 1: first-round paper'), r1Sel,
         h('div', { class: 'item__links' }, paperLinks(r1).slice(0, 1))),
       h('div', { class: 'field' }, h('label', { for: 'cp' }, 'Part 2: closing problem'), cpSel,
@@ -102,7 +109,7 @@ async function main() {
     startBtn.hidden = s.phase === 'marking' || s.phase === 'saved';
     nextBtn.hidden = !(s.phase === 'p1' || s.phase === 'p2');
     startBtn.addEventListener('click', () => {
-      if (s.phase === 'ready') { s.phase = 'p1'; save(); renderSetup(); }
+      if (s.phase === 'ready') { s.phase = 'p1'; unsaved = null; save(); renderSetup(); }
       if (timer?.running) { timer.pause(); s.left = timer.left; delete s.endAt; save(); } else { startTimer(); }
       renderClock();
     });

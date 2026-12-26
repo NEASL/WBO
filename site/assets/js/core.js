@@ -234,12 +234,19 @@ function brandMark() {
 }
 
 /* ---------------- Time left ---------------- */
-/** Time from now until the start of a date (local midnight): { days, hours, minutes, past, today }. */
+/** Time from now until the start of a date (local midnight): { days, hours, minutes, tomorrow, today, past }. */
 export function timeLeft(iso, now = new Date()) {
   const ms = parseDate(iso) - now;
   const mins = Math.max(0, Math.floor(ms / 60000));
   return { days: Math.floor(mins / 1440), hours: Math.floor((mins % 1440) / 60), minutes: mins % 60,
-    today: ms <= 0 && ms > -86400000, past: ms <= -86400000 };
+    tomorrow: ms > 0 && ms < 86400000, today: ms <= 0 && ms > -86400000, past: ms <= -86400000 };
+}
+/** The time left in a few words: "12 days to the WOB", "Tomorrow: the WOB", "Today: the WOB". Null when the day is over. */
+export function eventLeft(e) {
+  const t = timeLeft(e.date);
+  if (t.past) return null;
+  if (t.today || t.tomorrow) return [h('b', {}, t.today ? 'Today' : 'Tomorrow'), `: ${e.label}`];
+  return [h('b', {}, `${t.days} day${t.days === 1 ? '' : 's'}`), ` to ${e.label}`];
 }
 /** Run fn now and then every minute, so countdowns stay right while the page is open. */
 export function everyMinute(fn) {
@@ -249,11 +256,10 @@ export function everyMinute(fn) {
 async function fillHeaderCount(wide, menu) {
   const { events } = await loadData('config');
   const wob = events.find((e) => e.id === 'wob'); const internal = events.find((e) => e.id === 'internal');
-  const say = (e) => { const t = timeLeft(e.date); return t.past ? null : t.today ? 'today' : `${t.days} day${t.days === 1 ? '' : 's'}`; };
   everyMinute(() => {
-    const w = wob && say(wob); const i = internal && say(internal);
-    fill(wide, w ? [h('b', {}, w), ' to the WOB'] : null);
-    fill(menu, [i ? [h('b', {}, i), ' to the internal round'] : null, w && i ? ' · ' : null, w ? [h('b', {}, w), ' to the WOB'] : null]);
+    fill(wide, wob && eventLeft(wob));
+    const i = internal && eventLeft(internal); const w = wob && eventLeft(wob);
+    fill(menu, i, i && w ? ' · ' : null, w);
   });
 }
 

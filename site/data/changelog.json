@@ -305,6 +305,23 @@
           "href": "plan.html"
         }
       ]
+    },
+    {
+      "date": "2026-12-26",
+      "items": [
+        {
+          "text": "Your notes are stored at every key press, so a quick tap on a link no longer loses them",
+          "href": "practice.html"
+        },
+        {
+          "text": "The Mock page warns you before a new mock deletes one that is not saved yet",
+          "href": "mock.html"
+        },
+        {
+          "text": "Every problem compared with its official paper: 6 topics and 6 summaries fixed, so “Where you lose points” sends you to the right lessons",
+          "href": "practice.html"
+        }
+      ]
     }
   ]
 }

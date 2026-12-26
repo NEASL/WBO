@@ -12,6 +12,7 @@ async function main() {
   const slot = (name) => document.querySelector(`[data-slot="${name}"]`);
 
   // Countdown to the two events: days in big, then days, hours and minutes. It updates every minute.
+  // The day before and on the day, a word takes the place of the number.
   const counts = config.events.map((e) => {
     const num = h('span', { class: 'count__num' }); const unit = h('span', { class: 'count__unit' });
     const title = h('strong', {}); const live = h('div', { class: 'count__live', 'aria-live': 'off' });
@@ -22,10 +23,12 @@ async function main() {
   slot('countdown').replaceChildren(...counts.map((c) => c.card));
   everyMinute(() => counts.forEach(({ e, num, unit, title, live }) => {
     const t = timeLeft(e.date);
-    num.textContent = t.past ? '✓' : String(t.days);
-    unit.textContent = t.past ? 'done' : t.today ? 'today' : t.days === 1 ? 'day' : 'days';
-    title.textContent = t.past || t.today ? e.name : `to ${e.label}`;
-    live.textContent = t.past ? 'Done.' : t.today ? 'It is today. Good luck!' : `${t.days} d ${t.hours} h ${t.minutes} min left`;
+    const word = t.today ? 'Today' : t.tomorrow ? 'Tomorrow' : null;
+    num.classList.toggle('count__num--word', Boolean(word));
+    num.textContent = t.past ? '✓' : word || String(t.days);
+    unit.textContent = t.past ? 'done' : word ? '' : t.days === 1 ? 'day' : 'days';
+    title.textContent = t.past || word ? e.name : `to ${e.label}`;
+    live.textContent = t.past ? 'Done.' : t.today ? 'Good luck!' : t.tomorrow ? 'Rest, and sleep well.' : `${t.days} d ${t.hours} h ${t.minutes} min left`;
   }));
 
   function render() {

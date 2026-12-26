@@ -148,7 +148,7 @@ The learner must always see how much time is left. It is computed in the browser
 - **Home:** two cards, the internal round and the WOB: the days in big, then "29 d 6 h 48 min left".
 - **Plan:** one line under the title: "29 days to the internal round · 45 days to the WOB".
 - **Header:** "45 days to the WOB" on wide screens; both events at the top of the menu on compact screens.
-- The count runs to the start of the event's day. On the day it says "today", after it "done".
+- The count runs to the start of the event's day. The day before, a word takes the place of the number: "Tomorrow". On the day it says "Today", after it "done".
 
 ## 11. Keeping the design
 
