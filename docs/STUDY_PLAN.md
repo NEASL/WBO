@@ -116,11 +116,11 @@ From the topic counts in `docs/research/sources.md`, section 4.2 (our own labels
 
 | Topic | Share | Note |
 |---|---|---|
-| Counting | 29% | The biggest topic; B4 was counting in 7 of 10 years. 8 counting lessons |
+| Counting | 30% | The biggest topic; B4 was counting in 7 of 10 years. 8 counting lessons |
 | Geometry | 23% | Exactly one geometry B-problem every year. 7 lessons |
 | Number theory | 19% | 6 lessons |
-| Algebra | 16% | 6 lessons |
-| Logic | 13% | Only in A-problems. 3 lessons |
+| Algebra | 17% | 6 lessons |
+| Logic | 11% | Only in A-problems. 3 lessons |
 
 Points:
 - The 4 B-problems give 20 of the 36 points of part 1 (56%). So the plan trains B-problems hard (marathons, sprints).

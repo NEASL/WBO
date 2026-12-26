@@ -37,6 +37,7 @@ Short records of choices that shape the repo. Do not undo one without a good rea
 ## D8. Topic labels are our own (14 Dec 2026)
 **Choice:** one main topic per problem (counting, geometry, number theory, algebra, logic).
 **Why:** the organisers publish no syllabus or topic labels per problem. Treat the counts as rough.
+**Update (26 Dec 2026):** the label is a track whose lessons teach the main tool of the official solution. "Where you lose points" on Home sends the learner to that track, so a label must lead to a lesson that helps. For example, "no two numbers add up to 10" is counting (pigeonhole, C5), not logic.
 
 ## D9. Progress in localStorage, with export (14 Dec 2026)
 **Choice:** no accounts and no server. Progress is stored in the browser under `wobprep.v1`; Home can export and import a backup.

@@ -63,7 +63,7 @@ Sources: [WOB page, NL](https://www.wiskundeolympiade.nl/organisatie/sponsors/wi
 Details worth knowing:
 - **Partial credit on part 2 changes from year to year.** The 2017–2023 papers say partial credit is possible. The 2024 paper says only a correct and complete answer earns points. The 2025 paper asked for a list of numbers: a partial list earned partial credit, and wrong numbers cost points. So read the first lines of the paper on the day.
 - **Individual ties.** In 2023 and 2024 a tie-breaker decided individual places ([Optiver 2023, EN](https://optiver.com/optiver-takes-first-place-at-the-dutch-mathematical-olympiad-for-businesses/), [Optiver 2024, EN](https://www.optiver.com/insights/news/optiver-leads-at-the-2024-dutch-mathematical-olympiad-for-businesses/)). How the tie-break works is **not published**.
-- **The 2027 paper is new.** Past papers say that problems and solutions go online from 1 February. So the 2027 paper will not be public before 29 January.
+- **The 2027 paper is new.** Past papers say that problems and solutions go online from 1 February. The organisers now say that the 2027 problems and solutions go online on Sat 30 January 2027 ([instructions, EN](https://www.wiskundeolympiade.nl/docenten/instructions-first-round), checked 26 Dec 2026). So the paper will not be public before the WOB, and you can check your answers the day after.
 - **An old rule.** In 2013 only the best individual score of each team counted ([Leiden University 2013, NL](https://www.universiteitleiden.nl/nieuws/2013/02/wiskunde-olympiade-voor-bedrijven)). Today the three scores are added.
 - **Who may enter.** Staff of partners, sponsors and business relations. A company that is thinking about becoming a sponsor may join once.
 
@@ -238,17 +238,17 @@ One PDF per season, in English. Each has the first round (answers only), the sec
 
 ### 4.2 How often each topic appears (my count)
 
-**Method.** I gave each problem one main topic, using the official English papers: first round 2017–2026 (120 problems), final klas 6 2018–2026 (45 problems), and WOB closing problems 2015–2026 (11 problems). Many problems mix topics, so treat the counts as rough. Shares are rounded.
+**Method.** I gave each problem one main topic, using the official English papers: first round 2017–2026 (120 problems), final klas 6 2018–2026 (45 problems), and WOB closing problems 2015–2026 (11 problems). Many problems mix topics, so treat the counts as rough. Shares are rounded. *Checked again on 26 Dec 2026:* all 342 labels in `site/data/problems.json` were compared with the papers. The label is now always a track whose lessons teach the main tool, so 6 labels moved (`docs/DECISIONS.md`, D8).
 
 **First round 2017–2026 = WOB part 1 (120 problems)**
 
 | Topic | Count | Share | In A-problems (2 pts) | In B-problems (5 pts) |
 |---|---|---|---|---|
-| Combinatorics and counting | 35 | 29% | 21 | 14 |
+| Combinatorics and counting | 36 | 30% | 22 | 14 |
 | Geometry | 28 | 23% | 18 | 10 |
 | Number theory (digits, divisibility, primes) | 23 | 19% | 15 | 8 |
-| Algebra (equations, sequences, ratios) | 19 | 16% | 11 | 8 |
-| Logic puzzles (truth-tellers, deduction) | 15 | 13% | 15 | 0 |
+| Algebra (equations, sequences, ratios) | 20 | 17% | 12 | 8 |
+| Logic puzzles (truth-tellers, deduction) | 13 | 11% | 13 | 0 |
 
 Patterns in my count:
 - Every year from 2017 to 2026 had **exactly one geometry B-problem**. It was B3 in 7 of the 10 years.
@@ -267,18 +267,19 @@ Per year:
 | 2022 | 5 | 2 | 1 | 2 | 2 |
 | 2021 | 3 | 2 | 3 | 3 | 1 |
 | 2020 | 3 | 4 | 3 | 1 | 1 |
-| 2019 | 3 | 3 | 2 | 2 | 2 |
+| 2019 | 4 | 3 | 2 | 2 | 1 |
 | 2018 | 2 | 3 | 4 | 2 | 1 |
-| 2017 | 3 | 4 | 2 | 1 | 2 |
+| 2017 | 3 | 4 | 2 | 2 | 1 |
 
 **Final, klas 6 paper, 2018–2026 (45 problems)**
 
 | Topic | Count | Share |
 |---|---|---|
-| Combinatorics | 19 | 42% |
+| Combinatorics | 18 | 40% |
 | Number theory | 12 | 27% |
 | Geometry | 9 | 20% |
 | Algebra | 5 | 11% |
+| Logic (a game) | 1 | 2% |
 
 Every final in this period had **exactly one geometry problem**. It was usually a "prove that" problem.
 
@@ -408,7 +409,7 @@ Source: [WOB page, NL](https://www.wiskundeolympiade.nl/organisatie/sponsors/wis
 
 | Year | Date | Host | 1st | 2nd | 3rd |
 |---|---|---|---|---|---|
-| 2028 | 28 Jan 2028 (planned) | Cito, Arnhem | – | – | – |
+| 2028 | 4 Feb 2028 (planned; it said 28 Jan before) | Cito, Arnhem | – | – | – |
 | **2027** | **29 Jan 2027** | **IMC Trading** | – | – | – |
 | 2026 | 30 Jan 2026 | CBS, The Hague | IMC Trading | Rabobank 1 | Sioux Mathware 1 |
 | 2025 | 31 Jan 2025 | ORTEC, Zoetermeer | Da Vinci Derivatives | Sioux Mathware 1 | Optiver 1 |
@@ -472,7 +473,7 @@ Not found:
 4. **[Second-round archive](https://www.wiskundeolympiade.nl/wedstrijdarchief/2e-ronde)** (NL + EN, free). Its B-problems are answer-only and sit between the first round and the final (*my view*).
 5. **[English yearly booklets](https://www.wiskundeolympiade.nl/publicaties/overig/jaarverslagen)** (EN, free). All rounds of one season in one English PDF, easy to print.
 6. **[*Successtrategieën*](https://www.wiskundeolympiade.nl/phocadownload/boeken/successtrategieen.pdf)** (NL, free). The organisers' own guide to the methods behind first-round problems.
-7. **[AoPS *Introduction to Counting & Probability*](https://artofproblemsolving.com/store/list/introductory)** (EN, paid). Counting is the most common topic in my count: 29% of the first round and 42% of the final.
+7. **[AoPS *Introduction to Counting & Probability*](https://artofproblemsolving.com/store/list/introductory)** (EN, paid). Counting is the most common topic in my count: 30% of the first round and 40% of the final.
 8. **[*Finaletraining* with solutions](https://www.wiskundeolympiade.nl/phocadownload/finaletraining/finaletraining_binnenwerk_uitwerkingen_2025.pdf)** (NL, free). The official theory for final-level number theory, geometry and proofs.
 9. **[AIME problems on the AoPS Wiki](https://artofproblemsolving.com/wiki/index.php/AIME_Problems_and_Solutions)** (EN, free). A large bank of answer-only problems with solutions, near the level of the closing problem (*my view*).
 10. **[AoPS: *Stop Making Stupid Mistakes*](https://artofproblemsolving.com/news/articles/stop-making-stupid-mistakes)** (EN, free). B-problems give no partial credit, so one slip costs 5 points.
@@ -504,7 +505,7 @@ All other links come straight from the official archive pages and follow the sam
 - How individual ties are broken.
 - The format of your company's round on 13 January.
 
-**Main official sources** (all checked 14 Dec 2026, Dutch unless noted):
+**Main official sources** (all checked 14 Dec 2026, Dutch unless noted; the first four again on 26 Dec 2026: the date, the host, the format and the tools are the same):
 - [WOB page](https://www.wiskundeolympiade.nl/organisatie/sponsors/wiskunde-olympiade-voor-bedrijven)
 - [Competition rules](https://www.wiskundeolympiade.nl/docenten/wedstrijdreglement)
 - [Instructions first round (EN)](https://www.wiskundeolympiade.nl/docenten/instructions-first-round)

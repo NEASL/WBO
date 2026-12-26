@@ -68,7 +68,7 @@
       "points": 2,
       "topic": "counting",
       "level": 2,
-      "desc": "Sequences of 100 numbers with spacing rules"
+      "desc": "Sequences of 100 numbers from 1 to 4 where neighbours differ by 2 or more"
     },
     {
       "id": "R1-2026-A8",
@@ -158,7 +158,7 @@
       "points": 2,
       "topic": "number",
       "level": 1,
-      "desc": "Which expression plus one is a square"
+      "desc": "Four numbers in a row, multiplied, plus 1: the square of which number?"
     },
     {
       "id": "R1-2025-A5",
@@ -298,7 +298,7 @@
       "points": 2,
       "topic": "geometry",
       "level": 2,
-      "desc": "Ball radius from its height above a holder"
+      "desc": "A ball rests in a holder and touches the table: its radius"
     },
     {
       "id": "R1-2024-A7",
@@ -478,7 +478,7 @@
       "points": 5,
       "topic": "number",
       "level": 3,
-      "desc": "Four-digit numbers whose reverse squares nicely"
+      "desc": "A four-digit number and its reverse: their squares are reversed too"
     },
     {
       "id": "R1-2022-A1",
@@ -688,7 +688,7 @@
       "points": 5,
       "topic": "number",
       "level": 2,
-      "desc": "Two-digit pairs where reversing changes the sum"
+      "desc": "Two two-digit numbers: reversing both makes their sum 4 times as big"
     },
     {
       "id": "R1-2021-B2",
@@ -806,7 +806,7 @@
       "no": "B1",
       "type": "B",
       "points": 5,
-      "topic": "algebra",
+      "topic": "number",
       "level": 2,
       "desc": "Choose plus and minus signs in 1 to 2020"
     },
@@ -826,7 +826,7 @@
       "no": "B3",
       "type": "B",
       "points": 5,
-      "topic": "number",
+      "topic": "algebra",
       "level": 3,
       "desc": "Favourite number from sum and product clues"
     },
@@ -846,7 +846,7 @@
       "no": "A1",
       "type": "A",
       "points": 2,
-      "topic": "logic",
+      "topic": "counting",
       "level": 1,
       "desc": "Five small numbers, no two adding to ten"
     },
@@ -1086,7 +1086,7 @@
       "no": "A1",
       "type": "A",
       "points": 2,
-      "topic": "logic",
+      "topic": "number",
       "level": 1,
       "desc": "Weekday of 31 August from Monday counts"
     },
@@ -1096,7 +1096,7 @@
       "no": "A2",
       "type": "A",
       "points": 2,
-      "topic": "number",
+      "topic": "algebra",
       "level": 1,
       "desc": "Which number fits the hexagon pattern"
     },
@@ -2688,7 +2688,7 @@
       "no": "P5",
       "type": "F",
       "points": 10,
-      "topic": "counting",
+      "topic": "logic",
       "level": 3,
       "desc": "Card game decided by divisibility by 3"
     },
@@ -2740,7 +2740,7 @@
       "points": 10,
       "topic": "counting",
       "level": 3,
-      "desc": "Fewest questions to find a prize when one answer may lie"
+      "desc": "Fewest questions to find a prize when up to 10 answers may be lies"
     },
     {
       "id": "F-2017-P1",
