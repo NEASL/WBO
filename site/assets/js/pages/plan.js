@@ -71,7 +71,7 @@ async function main() {
       h('div', { class: 'day__head' },
         h('span', { class: 'day__no', 'aria-hidden': 'true' }, String(d.day)),
         h('div', { class: 'day__title' },
-          h('span', { class: 'eyebrow', style: 'margin:0' }, `Day ${d.day} · ${KIND[d.kind]} · ${d.minutes ? `about ${d.minutes} min` : 'rest'}`),
+          h('span', { class: 'eyebrow', style: 'margin:0' }, `Day ${d.day} · ${KIND[d.kind]}${d.minutes ? ` · about ${d.minutes} min` : ''}`),
           h('h3', { style: 'margin:2px 0 0' }, d.title)),
         h('span', { class: 'row' }, done ? h('span', { class: 'tag tag--good' }, '✓ Done') : null,
           isNext ? h('span', { class: 'tag tag--accent' }, 'Next') : null)),
