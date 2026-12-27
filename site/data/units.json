@@ -343,7 +343,8 @@
         "Pythagoras",
         "triples 3-4-5 and 5-12-13",
         "distance between two points",
-        "half of an equilateral triangle: 30-60-90, sides 1, √3, 2"
+        "half of an equilateral triangle: 30-60-90, sides 1, √3, 2",
+        "rhombus: the diagonals cross in the middle at a right angle"
       ],
       "widgetIdea": "Change the legs; squares on the sides grow and the areas add up.",
       "prereq": [
@@ -434,7 +435,9 @@
       ],
       "widgetIdea": "Drag the corners of a tilted square on a grid; area shown as big square minus triangles.",
       "prereq": [
-        "G3"
+        "G3",
+        "G4",
+        "A4"
       ],
       "sources": [
         {
@@ -740,7 +743,7 @@
       "goal": "Use identities to calculate fast.",
       "toy": "99 x 101 = 100² − 1 = 9999.",
       "core": [
-        "(a + b)²",
+        "(a + b)² and (a − b)²",
         "a² − b² = (a − b)(a + b)",
         "take out a common factor",
         "an equation with x²: two numbers with a sum and a product; a product is 0"

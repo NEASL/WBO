@@ -100,9 +100,10 @@
 
       <section data-section="idea">
         <h2><span class="num">2</span> The idea</h2>
-        <div class="rule">Before you multiply, look for a pattern. Three shortcuts, called <dfn>identities</dfn>, are true for every a and b:
+        <div class="rule">Before you multiply, look for a pattern. Four shortcuts, called <dfn>identities</dfn>, are true for every a and b:
           <ul>
             <li>(a + b)² = a² + 2ab + b²</li>
+            <li>(a − b)² = a² − 2ab + b²</li>
             <li>(a − b)(a + b) = a² − b²</li>
             <li>a × b + a × c = a × (b + c)</li>
           </ul>
@@ -148,8 +149,31 @@
           <figcaption>Four pieces: a², b² and two rectangles ab. So (a + b)² = a² + 2ab + b². The two rectangles are easy to forget.</figcaption>
         </figure>
         <p>Example: 21² = (20 + 1)² = 400 + 2 × 20 × 1 + 1 = 441.</p>
+        <h3>The square of a difference</h3>
+        <p>Start with a square with side a. Take away two strips of a × b. The corner b² was in both strips, so you took it away twice. Give it back once.</p>
+        <figure class="figure">
+          <svg viewBox="0 0 640 246" role="img" aria-label="A square with side a. A strip of width b on the right and a strip of width b at the bottom are taken away. The square a minus b squared is left. The corner b squared lies in both strips.">
+            <rect x="96" y="40" width="140" height="140" class="d-soft" style="--tc:var(--t-counting)"/>
+            <rect x="236" y="40" width="46" height="140" class="d-soft" style="--tc:var(--t-algebra);stroke-dasharray:6 4"/>
+            <rect x="96" y="180" width="140" height="46" class="d-soft" style="--tc:var(--t-algebra);stroke-dasharray:6 4"/>
+            <rect x="236" y="180" width="46" height="46" class="d-soft" style="--tc:var(--t-geometry);stroke-dasharray:6 4"/>
+            <g class="d-text" text-anchor="middle" style="font-weight:700">
+              <text x="166" y="118" style="font-size:23px;fill:var(--t-counting)">(a − b)²</text><text x="259" y="210" style="font-size:20px;fill:var(--t-geometry)">b²</text>
+              <text x="166" y="28" style="font-size:20px">a − b</text><text x="259" y="28" style="font-size:20px">b</text>
+            </g>
+            <g class="d-text" text-anchor="end" style="font-size:20px;font-weight:700"><text x="84" y="117">a − b</text><text x="84" y="210">b</text></g>
+            <g class="d-text" style="font-size:20px">
+              <text x="320" y="84">start with a²</text>
+              <text x="320" y="118" style="font-weight:700;fill:var(--t-algebra)">two strips away: − 2ab</text>
+              <text x="320" y="152" style="font-weight:700;fill:var(--t-geometry)">the corner back: + b²</text>
+            </g>
+          </svg>
+          <figcaption>So (a − b)² = a² − 2ab + b². The last sign is a plus.</figcaption>
+        </figure>
+        <p>Example: 19² = (20 − 1)² = 400 − 40 + 1 = 361. In geometry you often need it with a letter: <span class="math">(5 − r)² = 25 − 10r + r²</span>.</p>
         <h3>The difference of two squares</h3>
         <p>Two numbers the same distance from a round number? Multiply them as the round number squared, minus the distance squared. 52 × 48 = 50² − 2² = 2500 − 4 = 2496. It also works backwards: 51² − 49² = (51 − 49) × (51 + 49) = 2 × 100 = 200.</p>
+        <p>With a root, it makes the root disappear: <span class="math">(√5 + 2)(√5 − 2) = 5 − 4 = 1</span>. So <span class="math">1 ÷ (√5 − 2) = √5 + 2</span>, a simpler exact answer.</p>
         <h3>A common factor</h3>
         <p>When every part has the same factor, take it out once. 17 × 23 + 17 × 77 = 17 × (23 + 77) = 17 × 100 = 1700.</p>
         <h3>An equation with x²</h3>
@@ -257,7 +281,7 @@
         <h2><span class="num">7</span> Recap</h2>
         <p class="toolbox">(a + b)² = a² + 2ab + b². a² − b² = (a − b)(a + b). Take out a common factor. x² − 10x + 21 = 0: find two numbers with sum 10 and product 21.</p>
         <ul>
-          <li>Near a round number: 99 × 101 = 100² − 1, and 41² = 40² + 2 × 40 + 1 = 1681.</li>
+          <li>Near a round number: 99 × 101 = 100² − 1, 41² = 40² + 2 × 40 + 1 = 1681 and 39² = 40² − 2 × 40 + 1 = 1521.</li>
           <li>A big number in many places: give it a letter, like n = 2026, and simplify first.</li>
           <li>An equation with x²: put 0 on one side, write the other side as a product, and make each factor 0.</li>
         </ul>

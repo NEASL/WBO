@@ -614,6 +614,7 @@ input:focus-visible, select:focus-visible, textarea:focus-visible { outline: non
 .recaps__track > h2 { margin: var(--s6) 0 var(--s2); }
 .recap { padding: var(--s3) 0; border-top: 1px solid var(--line); break-inside: avoid; }
 .recap h3 { display: flex; flex-wrap: wrap; gap: var(--s2); align-items: center; margin: 0 0 var(--s2); }
+.recap .tag { background: color-mix(in srgb, var(--tc, var(--muted)) 8%, transparent); }  /* it stands on the page, not on a card: a lighter tint keeps the contrast above 4.5 */
 .recap .toolbox { padding: var(--s2) var(--s3); margin-bottom: var(--s2); }
 .recap ul { margin-bottom: var(--s2); }
 .recap .callout { margin: 0; padding: var(--s2) var(--s3); }
