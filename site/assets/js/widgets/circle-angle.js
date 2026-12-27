@@ -58,7 +58,7 @@ export default function mount(el, { h, svg }) {
   });
 
   const label = (p, text, col, size = 18) => svg('text', { x: p[0].toFixed(1), y: (p[1] + size * 0.35).toFixed(1), 'text-anchor': 'middle', class: 'd-text',
-    style: `font-size:${size}px;font-weight:700;fill:${col}` }, text);
+    style: `font-size:${size}px;font-weight:700;fill:${col};paint-order:stroke;stroke:var(--surface);stroke-width:4px;stroke-linejoin:round` }, text); // the outline keeps a number readable on a line
   const out = (a, d) => [CX + (R + d) * Math.cos(a * RAD), CY - (R + d) * Math.sin(a * RAD)];
 
   function draw() {

@@ -7,6 +7,7 @@ import { draggable, slice } from '../drag.js';
 const COL = { A: 'var(--t-geometry)', B: 'var(--t-counting)', C: 'var(--t-algebra)' };
 const RAD = Math.PI / 180;
 const AX = 70; const BX = 330; const Y0 = 262; // the bottom side runs from A to B (short enough for 60-60-60)
+const FLAT = 40; const LOW = 104; // C stays at least 40 above AB. Under 104, the numbers do not fit inside: they go next to the letters
 const FX = 520; const FY = 236; const FR = 82; // the fan of the three corners (room on the right for the label of a thin slice)
 
 export default function mount(el, { h, svg }) {
@@ -53,12 +54,12 @@ export default function mount(el, { h, svg }) {
     label: 'Corner C',
     get: () => [cx, cy],
     set: (x, y) => {
-      x = Math.min(404, Math.max(16, x)); y = Math.min(Y0 - 14, Math.max(28, y));
+      x = Math.min(384, Math.max(16, x)); y = Math.min(Y0 - FLAT, Math.max(28, y));
       const a = Math.round(Math.atan2(Y0 - y, x - AX) / RAD);
       const b = Math.round(Math.atan2(Y0 - y, BX - x) / RAD);
       if (a < 5 || b < 5 || a + b > 175) return;
       const [nx, ny] = corner(a, b);
-      if (nx < 6 || nx > 414 || ny < 16 || ny > Y0 - 6) return;
+      if (nx < 6 || nx > 392 || ny < 16 || ny > Y0 - FLAT + 4) return;
       A = a; B = b; cx = nx; cy = ny;
       draw();
     },
@@ -79,11 +80,12 @@ export default function mount(el, { h, svg }) {
     tri.setAttribute('points', `${AX},${Y0} ${BX},${Y0} ${cx.toFixed(1)},${cy.toFixed(1)}`);
     const cFrom = Math.atan2(cy - Y0, AX - cx) / RAD; // direction from C to A
     const arcs = { A: [0, A], B: [180 - B, 180], C: [cFrom, cFrom + C] };
+    const outside = Y0 - cy < LOW && { A: [AX + 32, Y0 + 24], B: [BX - 32, Y0 + 24], C: [cx + (cx > 300 ? -36 : 36), cy - 16] };
     for (const [k, [p, v]] of Object.entries({ A: [pA, A], B: [pB, B], C: [pC, C] })) {
       const [a1, a2] = arcs[k];
       wedge[k].setAttribute('d', slice(p[0], p[1], 30, a1, a2));
       const mid = ((a1 + a2) / 2) * RAD; const r = Math.min(110, Math.max(50, 14 / Math.sin((v / 2) * RAD))); // a narrow angle puts its label further in
-      place(inLabel[k], p[0] + r * Math.cos(mid), p[1] - r * Math.sin(mid) + 6);
+      if (outside) place(inLabel[k], ...outside[k]); else place(inLabel[k], p[0] + r * Math.cos(mid), p[1] - r * Math.sin(mid) + 6);
       inLabel[k].textContent = `${v}°`;
     }
     // The fan: B on the right, C in the middle, A on the left, as in the triangle.
@@ -92,7 +94,7 @@ export default function mount(el, { h, svg }) {
       fan[k].setAttribute('d', slice(FX, FY, FR, a1, a2));
       const inside = a2 - a1 >= 22; // a thin slice gets its label outside, in its own colour
       const mid = ((a1 + a2) / 2) * RAD; const r = inside ? FR * 0.64 : FR + 20;
-      place(fanLabel[k], FX + r * Math.cos(mid), FY - r * Math.sin(mid) + 6);
+      place(fanLabel[k], FX + r * Math.cos(mid), Math.min(FY - 8, FY - r * Math.sin(mid) + 6)); // above the line
       fanLabel[k].style.fill = inside ? 'var(--surface)' : COL[k];
       fanLabel[k].textContent = `${a2 - a1}°`;
     }

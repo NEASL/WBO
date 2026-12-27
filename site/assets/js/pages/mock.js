@@ -163,19 +163,21 @@ async function main() {
   }
 
   /* ---------- Answer sheet ---------- */
+  /** Keep an answer. If you fill in the sheet after the time is up, the marking table below shows it at once. */
+  function setAnswer(no, value) { s.answers[no] = value; save(); if (s.phase === 'marking') renderMarking(); }
   function renderSheet() {
     const rows = [];
     A_NOS.forEach((no) => {
       rows.push(h('div', { class: 'sheet__row' }, h('span', { class: 'sheet__no' }, no),
         h('div', { class: 'opts', role: 'radiogroup', 'aria-label': `Answer ${no}` }, ex.part1.options.map((o) => {
           const input = h('input', { type: 'radio', name: `ans-${no}`, value: o, checked: s.answers[no] === o ? true : null });
-          input.addEventListener('change', () => { s.answers[no] = o; save(); });
+          input.addEventListener('change', () => setAnswer(no, o));
           return h('label', {}, input, h('span', {}, o));
         }))));
     });
     B_NOS.forEach((no) => {
       const input = h('input', { type: 'text', value: s.answers[no] || '', 'aria-label': `Answer ${no}`, autocomplete: 'off', placeholder: 'Exact answer' });
-      input.addEventListener('input', () => { s.answers[no] = input.value; save(); });
+      input.addEventListener('input', () => setAnswer(no, input.value));
       rows.push(h('div', { class: 'sheet__row' }, h('span', { class: 'sheet__no' }, no), input));
     });
     if (s.cp) {

@@ -15,6 +15,16 @@ None.
 
 ## Fixed
 
+### I-027 · fixed 27 Dec 2026 · Answers typed after the time was up did not show in the marking table
+Problem: if you work on paper and fill in the answer sheet after the clock stops, the table "Mark and save" kept showing "—" for every answer, until you marked one.
+Fix: `mock.js` draws the marking table again at every change of the sheet while the mock is being marked.
+Remember: test a page in the order a learner may use it, not only in the order of the page: first stop the clock, then type.
+
+### I-026 · fixed 27 Dec 2026 · Two angle values on top of each other in the G1 triangle
+Problem: with corner C low, the values at A and C were printed over each other ("74°" over "87°"), and a flat triangle hid its values. Lines also ran through some values in G5 and G2.
+Fix: a low triangle shows its values next to the letters, outside the shape. The values in G5 and G2 have an outline in the card colour (`paint-order: stroke`), as in G7 and P4.
+Remember: let a script find this. Try every position of a handle and every slider, and compare the boxes of all labels with each other and with the lines (Playwright: `getBoundingClientRect`, `getPointAtLength`). It takes a minute; on 27 Dec 2026 all other widgets and pictures were clean.
+
 ### I-025 · fixed 26 Dec 2026 · Practice problems needed facts that no lesson taught
 Problem: the official solutions of our own practice picks use opposite angles (G1, G5), half of an equilateral triangle (G3) and a slice of a circle (G5). No lesson taught them (P4, on Day 34, only names two of them in its hints), nor a trapezium or averages. And 2011 A3 stood in G2 (Day 2), but needs Pythagoras (Day 9).
 Fix: a short part with a picture in G1, G2, G3 and A3, and one sentence in G5. 2011 A3 moved to G3, and 2014 A7 to G4.
