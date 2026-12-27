@@ -35,7 +35,7 @@ Why hybrid works here:
 | 2 | 8–14 | Core tools | 2 | Holidays are light. Mock 2 |
 | 3 | 15–21 | Competition level | 2–3 | First full WOB-format mock (part 1 + part 2) |
 | 4 | 22–28 | Exam mode | 3 | A mock every second day, weak-topic fixes in between |
-| 5 | 29–30 | Taper | – | Error log, rest. **Internal round on 13 Jan** |
+| 5 | 29–30 | Rest and get ready | – | Error log, rest. **Internal round on 13 Jan** |
 | 6 | 31–37 | Final-level tools | 3 | One part-2 topic a day, with a drill |
 | 7 | 38–45 | Final mocks and rest | 3 | Three mocks, light review, rest. **WOB on 29 Jan** |
 
@@ -76,7 +76,7 @@ Phase 1 (Days 1–30) builds the toolbox for part 1 and ends before the internal
 | 29 | Mon 11 Jan | review | Error-log day | – |
 | 30 | Tue 12 Jan | light | Calm day before the internal round | – |
 | – | Wed 13 Jan | – | **Internal round** | – |
-| 31 | Thu 14 Jan | review | Debrief the internal round | – |
+| 31 | Thu 14 Jan | review | Look back at the internal round | – |
 | 32 | Fri 15 Jan | learn | Final-level number theory | P2 |
 | 33 | Sat 16 Jan | learn | Final-level counting | P3 |
 | 34 | Sun 17 Jan | learn | Final-level geometry | P4 |
@@ -88,7 +88,7 @@ Phase 1 (Days 1–30) builds the toolbox for part 1 and ends before the internal
 | 40 | Sat 23 Jan | learn | Circles and triangles, plus a final-level drill | G7 |
 | 41 | Sun 24 Jan | mock | Mock 9 | R1 2018 + CP 2018 |
 | 42 | Mon 25 Jan | review | Speed drill and error log | – |
-| 43 | Tue 26 Jan | mock | Mock 10: dress rehearsal | R1 2026 + CP 2026 |
+| 43 | Tue 26 Jan | mock | Mock 10: just like the real day | R1 2026 + CP 2026 |
 | 44 | Wed 27 Jan | light | Light review | – |
 | 45 | Thu 28 Jan | rest | Rest before the WOB | – |
 | – | Fri 29 Jan | – | **WOB 2027** | – |
@@ -106,7 +106,7 @@ Phase 1 (Days 1–30) builds the toolbox for part 1 and ends before the internal
 
 All papers are in English. The official solutions of the closing problems 2015–2024 are in Dutch only, so we write our own English solution for each one used, before its day (`make next` tracks this).
 
-Mocks 1 and 2 have no part 2: the learner first needs to feel the 60-minute pace. Mock 10 uses the 2026 paper as the dress rehearsal, because it is the newest.
+Mocks 1 and 2 have no part 2: the learner first needs to feel the 60-minute pace. Mock 10, the last one, uses the 2026 paper, because it is the newest.
 
 **Keep mock papers fresh.** The Practice page hides them until their mock is saved. Lessons never link them.
 

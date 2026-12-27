@@ -43,7 +43,7 @@
     {
       "id": "W5",
       "phase": "P1",
-      "name": "Taper",
+      "name": "Rest and get ready",
       "note": "Error log, then rest before the internal round."
     },
     {
@@ -452,7 +452,7 @@
       "kind": "mock",
       "minutes": 90,
       "title": "Mock 2",
-      "goal": "Use what you learned this week under time.",
+      "goal": "Use what you learned this week, with the clock running.",
       "tasks": [
         {
           "type": "mock",
@@ -474,7 +474,7 @@
       "kind": "learn",
       "minutes": 75,
       "title": "Counting with rules, and the pigeonhole idea",
-      "goal": "Count with restrictions. Prove that something must happen.",
+      "goal": "Count when there is a rule. Show that something must happen.",
       "tasks": [
         {
           "type": "lesson",
@@ -599,7 +599,7 @@
       "kind": "mock",
       "minutes": 100,
       "title": "Mock 3: the full WOB format for the first time",
-      "goal": "Do part 1 and part 2 back to back, like the real day.",
+      "goal": "Do part 1 and then part 2, as on the real day.",
       "tasks": [
         {
           "type": "mock",
@@ -666,7 +666,7 @@
       "kind": "learn",
       "minutes": 60,
       "title": "Fix your weakest topic",
-      "goal": "Home shows where you lose points. Fix the biggest leak.",
+      "goal": "Home shows where you lose points. Work on the topic that costs you most.",
       "tasks": [
         {
           "type": "review",
@@ -866,8 +866,8 @@
       "week": "W6",
       "kind": "review",
       "minutes": 45,
-      "title": "Debrief the internal round",
-      "goal": "Learn from the internal round while it is fresh.",
+      "title": "Look back at the internal round",
+      "goal": "Learn from the internal round while you still remember it.",
       "tasks": [
         {
           "type": "review",
@@ -1142,7 +1142,7 @@
       "week": "W7",
       "kind": "mock",
       "minutes": 100,
-      "title": "Mock 10: dress rehearsal",
+      "title": "Mock 10: just like the real day",
       "goal": "Same time of day as the WOB. Real conditions.",
       "tasks": [
         {
@@ -1195,7 +1195,7 @@
       "kind": "rest",
       "minutes": 0,
       "title": "Rest before the WOB",
-      "goal": "Arrive fresh.",
+      "goal": "Arrive rested.",
       "tasks": [
         {
           "type": "rest",

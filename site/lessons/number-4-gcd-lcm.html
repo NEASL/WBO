@@ -81,7 +81,7 @@
           </svg>
           <figcaption>Put the primes of each number in its circle. Shared primes go in the middle. The middle gives the gcd, all the primes together give the lcm.</figcaption>
         </figure>
-        <p>A neat check: <span class="math">gcd × lcm = a × b</span>. Here <span class="math">6 × 36 = 216 = 12 × 18</span>.</p>
+        <p>A quick check: <span class="math">gcd × lcm = a × b</span>. Here <span class="math">6 × 36 = 216 = 12 × 18</span>.</p>
         <p><strong>Euclid's steps.</strong> A number that divides both a and b also divides a − b. So the gcd does not change when you take the small number away from the big one. In one go: replace the big number by its remainder (lesson N3). Repeat until the remainder is 0.</p>
         <figure class="figure">
           <svg viewBox="0 0 640 250" role="img" aria-label="A 21 by 15 rectangle cut into squares: one square of 15, then two squares of 6, then two squares of 3. The last squares, of side 3, fit exactly.">
@@ -121,7 +121,7 @@
             <p><strong>Question.</strong> Divide 437, 667 and 1219 by the same whole number d. All three leave the same remainder. What is the biggest possible d?</p>
           </div>
           <div class="step">
-            <p><strong>Look at the differences.</strong> Say <span class="math">437 = q × d + r</span> and <span class="math">667 = p × d + r</span>, with the same remainder r. Subtract: the r's cancel, so <span class="math">667 − 437 = (p − q) × d</span>. So d divides the difference.</p>
+            <p><strong>Look at the differences.</strong> Say <span class="math">437 = q × d + r</span> and <span class="math">667 = p × d + r</span>, with the same remainder r. Subtract: the r's <dfn>cancel</dfn> (r − r = 0), so <span class="math">667 − 437 = (p − q) × d</span>. So d divides the difference.</p>
             <p>The differences are <span class="math">667 − 437 = 230</span> and <span class="math">1219 − 667 = 552</span>. So d divides both 230 and 552.</p>
           </div>
           <div class="step">
