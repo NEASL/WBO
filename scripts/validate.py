@@ -265,6 +265,7 @@ def check_solution(file, rel, paper):
             problem(rel, msg)
     if any(ph in raw for ph in ("PAPER_ID", "ANSWER_A", "STEP_1", "KEY_IDEA", "ONE_LINE_ABOUT", "HOW_YOU_CHECKED")):
         problem(rel, "template placeholders are still in the file")
+    check_plain_english(rel, raw, page)
 
 
 def check_filter(f, where, track_ids, paper_ids):
@@ -427,8 +428,11 @@ def check_html(file, rel, ctx, lesson_unit=None):
         lesson_err(rel, 'needs <div data-slot="end"></div> after the recap')
     if any(ph in raw for ph in ("UNIT_ID", "LESSON_TITLE", "TRACK_ID", "TOY_EXAMPLE", "QUESTION")):
         lesson_err(rel, "template placeholders are still in the file")
+    check_plain_english(rel, raw, page)
 
-    # Plain English: short sentences, no "obviously". A hard word is fine on a page that explains it with <dfn>.
+
+def check_plain_english(rel, raw, page):
+    """Short sentences, no "obviously". Runs on lessons and solutions. A hard word is fine on a page that explains it with <dfn>."""
     explained = " ".join(re.findall(r"<dfn>(.*?)</dfn>", raw, re.S)).lower()
     for sec, text in page.text.items():
         flat = re.sub(r"[ \t\r]+", " ", text)
