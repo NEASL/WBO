@@ -121,7 +121,9 @@
         "Pascal's triangle"
       ],
       "widgetIdea": "Shuffle cards: count orders, then group the orders that give the same team.",
-      "prereq": [],
+      "prereq": [
+        "C1"
+      ],
       "sources": [
         {
           "resource": "aops-videos",
@@ -312,6 +314,7 @@
       "core": [
         "triangle = base x height / 2",
         "same base and height means same area",
+        "same height: areas compare like the bases",
         "cut, move and fill",
         "trapezium: (top + bottom) / 2 x height"
       ],
@@ -739,7 +742,8 @@
       "core": [
         "(a + b)²",
         "a² − b² = (a − b)(a + b)",
-        "take out a common factor"
+        "take out a common factor",
+        "an equation with x²: two numbers with a sum and a product; a product is 0"
       ],
       "widgetIdea": "Area model: a square of side a + b split into four pieces.",
       "prereq": [
@@ -753,7 +757,7 @@
       ],
       "status": "ready",
       "file": "lessons/algebra-4-clever-algebra.html",
-      "toolbox": "(a + b)² = a² + 2ab + b². a² − b² = (a − b)(a + b). Take out a common factor. Name the middle number."
+      "toolbox": "(a + b)² = a² + 2ab + b². a² − b² = (a − b)(a + b). Take out a common factor. x² − 10x + 21 = 0: find two numbers with sum 10 and product 21."
     },
     {
       "id": "A5",
@@ -793,7 +797,8 @@
       "core": [
         "add and subtract equations",
         "use symmetry",
-        "sum and product"
+        "sum and product",
+        "any equation with x²: the middle, plus and minus d"
       ],
       "widgetIdea": "Sum-product finder: slide the sum and the product, see the two numbers.",
       "prereq": [
@@ -988,7 +993,8 @@
       "core": [
         "read the question twice",
         "exact, simplified answers",
-        "check with a second method"
+        "check with a second method",
+        "words in the papers: integer, vertex, midpoint, adjacent, at most, consecutive"
       ],
       "widgetIdea": "Answer-format checker: is this answer exact and simplified?",
       "prereq": [

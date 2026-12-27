@@ -105,6 +105,7 @@ The learner reads English as a second language. Write for them.
 - **Address the learner as "you".** Use "we" for shared steps: "Now we split into cases."
 - **Common words.** Use "so" (not hence or thus), "about" (not approximately), "use" (not utilise), "show" (not demonstrate).
 - **Explain a technical word the first time,** with `<dfn>`: `a row of <dfn>slots</dfn>: one box for each choice`.
+- **Exam words.** The official papers say integer, vertex, midpoint, adjacent, consecutive and distinct. Lesson S4 (Day 18) explains them. In a later lesson you may use them: it is good practice for the learner.
 - **Never write** "obviously", "clearly", "trivially", "it is easy to see", "WLOG". If it were obvious, you would not need to write it. The validator warns about these words.
 - **British spelling:** colour, centre, favourite.
 - **English only.** No Dutch words at all. Say "closing problem", "first round", "final". `make check` fails on common Dutch words.

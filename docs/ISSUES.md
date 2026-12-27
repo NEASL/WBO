@@ -15,6 +15,11 @@ None.
 
 ## Fixed
 
+### I-028 · fixed 27 Dec 2026 · Exam words and two facts that no lesson taught
+Problem: "integer" is in 23 of the 35 English papers of the first round, part 2 and the second round 2011–2016, and no lesson had the word. Nor had they vertex, midpoint, line segment, adjacent, consecutive or distinct. And no lesson solved an equation with x² (closing problems 2015, 2018 and 2026; second round 2016 B5), or compared triangles with the same height (2017 B3, 2018 A8).
+Fix: the words, with two pictures and a table, in S4; equations with x² in A4 and A6; the same height in G2.
+Remember: compare the words too. List the words of the official problem texts, and look for the ones that no lesson has. Read the solutions of the mock papers in the same way as those of the practice picks (I-025).
+
 ### I-027 · fixed 27 Dec 2026 · Answers typed after the time was up did not show in the marking table
 Problem: if you work on paper and fill in the answer sheet after the clock stops, the table "Mark and save" kept showing "—" for every answer, until you marked one.
 Fix: `mock.js` draws the marking table again at every change of the sheet while the mock is being marked.

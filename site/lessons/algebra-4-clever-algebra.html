@@ -152,6 +152,45 @@
         <p>Two numbers the same distance from a round number? Multiply them as the round number squared, minus the distance squared. 52 × 48 = 50² − 2² = 2500 − 4 = 2496. It also works backwards: 51² − 49² = (51 − 49) × (51 + 49) = 2 × 100 = 200.</p>
         <h3>A common factor</h3>
         <p>When every part has the same factor, take it out once. 17 × 23 + 17 × 77 = 17 × (23 + 77) = 17 × 100 = 1700.</p>
+        <h3>An equation with x²</h3>
+        <p>Now cut a rectangle with sides x + 7 and x + 3 into four pieces.</p>
+        <figure class="figure">
+          <svg viewBox="0 0 640 262" role="img" aria-label="A rectangle with sides x plus 7 and x plus 3, cut into four pieces: a square x squared, a strip 7x, a strip 3x and a corner of 7 by 3, which is 21. The strips make 10x.">
+            <rect x="96" y="52" width="130" height="130" class="d-soft" style="--tc:var(--t-counting)"/>
+            <rect x="226" y="52" width="126" height="130" class="d-soft" style="--tc:var(--t-algebra)"/>
+            <rect x="96" y="182" width="130" height="54" class="d-soft" style="--tc:var(--t-algebra)"/>
+            <line x1="244" y1="182" x2="244" y2="236" style="stroke:var(--t-geometry);stroke-opacity:0.35;stroke-width:1"/>
+            <line x1="262" y1="182" x2="262" y2="236" style="stroke:var(--t-geometry);stroke-opacity:0.35;stroke-width:1"/>
+            <line x1="280" y1="182" x2="280" y2="236" style="stroke:var(--t-geometry);stroke-opacity:0.35;stroke-width:1"/>
+            <line x1="298" y1="182" x2="298" y2="236" style="stroke:var(--t-geometry);stroke-opacity:0.35;stroke-width:1"/>
+            <line x1="316" y1="182" x2="316" y2="236" style="stroke:var(--t-geometry);stroke-opacity:0.35;stroke-width:1"/>
+            <line x1="334" y1="182" x2="334" y2="236" style="stroke:var(--t-geometry);stroke-opacity:0.35;stroke-width:1"/>
+            <line x1="226" y1="200" x2="352" y2="200" style="stroke:var(--t-geometry);stroke-opacity:0.35;stroke-width:1"/>
+            <line x1="226" y1="218" x2="352" y2="218" style="stroke:var(--t-geometry);stroke-opacity:0.35;stroke-width:1"/>
+            <rect x="226" y="182" width="126" height="54" class="d-soft" style="--tc:var(--t-geometry)"/>
+            <g class="d-text" text-anchor="middle" style="font-weight:700">
+              <text x="161" y="126" style="font-size:26px;fill:var(--t-counting)">x²</text>
+              <text x="289" y="125" style="font-size:23px;fill:var(--t-algebra)">7x</text>
+              <text x="161" y="217" style="font-size:23px;fill:var(--t-algebra)">3x</text>
+              <text x="289" y="217" style="font-size:23px;fill:var(--t-geometry);paint-order:stroke;stroke:var(--surface);stroke-width:5px;stroke-linejoin:round">21</text>
+              <text x="161" y="40" style="font-size:20px">x</text><text x="289" y="40" style="font-size:20px">7</text>
+            </g>
+            <g class="d-text" text-anchor="end" style="font-size:20px;font-weight:700"><text x="84" y="124">x</text><text x="84" y="216">3</text></g>
+            <g class="d-text" style="font-size:20px;font-weight:700">
+              <text x="394" y="106" style="fill:var(--t-algebra)">the strips: 7x + 3x = 10x</text>
+              <text x="394" y="142" style="fill:var(--t-geometry)">the corner: 7 × 3 = 21</text>
+            </g>
+          </svg>
+          <figcaption>So <span class="math">(x + 7)(x + 3) = x² + 10x + 21</span>. The two numbers 7 and 3 have the sum 10 and the product 21.</figcaption>
+        </figure>
+        <p>With minus signs it works the same way: <span class="math">(x − 7)(x − 3) = x² − 10x + 21</span>. So how do you solve <span class="math">x² − 10x + 21 = 0</span>? Find two numbers with sum 10 and product 21: they are 7 and 3. Then the equation is <span class="math">(x − 7)(x − 3) = 0</span>.</p>
+        <p><strong>A product is 0 only when one of its factors is 0.</strong> So <span class="math">x − 7 = 0</span> or <span class="math">x − 3 = 0</span>. The <dfn>solutions</dfn>, the values of x that fit, are 7 and 3. Check: <span class="math">49 − 70 + 21 = 0</span> and <span class="math">9 − 30 + 21 = 0</span>.</p>
+        <ul>
+          <li>Put 0 on one side first. <span class="math">x² = 5x</span> becomes <span class="math">x² − 5x = 0</span>, so <span class="math">x(x − 5) = 0</span>. The solutions are 0 and 5.</li>
+          <li>A minus sign at the end? <span class="math">x² − 3x − 10 = 0</span> has sum 3 and product −10. The solutions are 5 and −2.</li>
+          <li>A number in front of x²? Divide by it first. <span class="math">2x² − 7x + 3 = 0</span> becomes <span class="math">x² − 3.5x + 1.5 = 0</span>. Sum 3.5 and product 1.5: the solutions are 3 and 0.5.</li>
+        </ul>
+        <p>You need this in part 2: 3 of the 11 closing problems end with an equation like this.</p>
       </section>
 
       <section data-section="see">
@@ -193,9 +232,9 @@
             <p>2. What is 37 × 64 + 37 × 36?</p>
             <div class="explain"><p>Take out the common factor 37: 37 × (64 + 36) = 37 × 100 = 3700.</p></div>
           </div>
-          <div class="q" data-answer="3591">
-            <p>3. What is 63 × 57?</p>
-            <div class="explain"><p>Both are 3 away from 60: 60² − 3² = 3600 − 9 = 3591.</p></div>
+          <div class="q" data-answer="5">
+            <p>3. The equation x² − 9x + 20 = 0 has two solutions. What is the bigger one?</p>
+            <div class="explain"><p>Find two numbers with sum 9 and product 20: 4 and 5. So (x − 4)(x − 5) = 0, and the solutions are 4 and 5.</p></div>
           </div>
           <div class="q" data-answer="5000">
             <p>4. What is 75² − 25²?</p>
@@ -216,14 +255,14 @@
 
       <section data-section="recap">
         <h2><span class="num">7</span> Recap</h2>
-        <p class="toolbox">(a + b)² = a² + 2ab + b². a² − b² = (a − b)(a + b). Take out a common factor. Name the middle number.</p>
+        <p class="toolbox">(a + b)² = a² + 2ab + b². a² − b² = (a − b)(a + b). Take out a common factor. x² − 10x + 21 = 0: find two numbers with sum 10 and product 21.</p>
         <ul>
-          <li>Near a round number: 99 × 101 = 100² − 1 and 52 × 48 = 50² − 2².</li>
-          <li>Squares: 41² = 40² + 2 × 40 + 1 = 1681. Draw the square if you forget the middle part.</li>
+          <li>Near a round number: 99 × 101 = 100² − 1, and 41² = 40² + 2 × 40 + 1 = 1681.</li>
           <li>A big number in many places: give it a letter, like n = 2026, and simplify first.</li>
+          <li>An equation with x²: put 0 on one side, write the other side as a product, and make each factor 0.</li>
         </ul>
         <div class="callout callout--trap">
-          <p><strong>Traps.</strong> (a + b)² is not a² + b²: the two rectangles 2ab are missing. Test an identity with small numbers: (2 + 1)² = 9, not 2² + 1² = 5.</p>
+          <p><strong>Traps.</strong> (a + b)² is not a² + b²: the two rectangles 2ab are missing. Test an identity with small numbers: (2 + 1)² = 9, not 2² + 1² = 5. And do not divide x² = 5x by x: then you lose the solution 0.</p>
         </div>
       </section>
 

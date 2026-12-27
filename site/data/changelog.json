@@ -334,6 +334,31 @@
           "href": "practice.html"
         }
       ]
+    },
+    {
+      "date": "2026-12-27",
+      "items": [
+        {
+          "text": "New in lesson S4: the English words that the papers use most, like integer, vertex and consecutive, with pictures",
+          "href": "lessons/exam-5-no-silly.html#words"
+        },
+        {
+          "text": "New in lesson A4: how to solve an equation with x². 3 of the 11 closing problems end with one. Lesson A6 solves the hard ones",
+          "href": "lessons/algebra-4-clever-algebra.html"
+        },
+        {
+          "text": "New in lesson G2: triangles with the same height. Twice the base gives twice the area",
+          "href": "lessons/geometry-2-area-cut.html"
+        },
+        {
+          "text": "Mock: answers that you type after the time is up now show in the table where you mark them",
+          "href": "mock.html"
+        },
+        {
+          "text": "Lesson G1: the numbers in the triangle that you drag never cover each other any more",
+          "href": "lessons/geometry-1-angles-lines.html"
+        }
+      ]
     }
   ]
 }

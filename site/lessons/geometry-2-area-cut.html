@@ -64,6 +64,25 @@
         <div class="rule">A triangle is half of the box with the same base and the same height. So its area is base × height / 2.</div>
         <p>The <dfn>height</dfn> is the distance from the top corner straight down to the base line, at a right angle. It is never a slanted side.</p>
         <p>So the area only depends on the base and the height. Two triangles with the same base and the same height have the same area, whatever their shape.</p>
+        <p><strong>Same height, longer base.</strong> Draw a line from a corner to the opposite side. It cuts the triangle into two parts with the same height. So when one base is twice as long, its area is twice as big.</p>
+        <figure class="figure">
+          <svg viewBox="0 0 640 206" role="img" aria-label="A triangle with height 3 and a base of 6. A line from the top corner cuts the base into 4 and 2. The left part has area 6 and the right part has area 3.">
+            <polygon points="60,166 220,166 200,46" class="d-soft"/>
+            <polygon points="220,166 300,166 200,46" class="d-soft" style="--tc:var(--t-algebra)"/>
+            <line x1="200" y1="46" x2="200" y2="166" class="d-line" style="stroke:var(--muted);stroke-dasharray:6 4;stroke-width:1.5"/>
+            <line x1="200" y1="46" x2="220" y2="166" class="d-line" style="stroke-width:2.5"/>
+            <polygon points="60,166 300,166 200,46" class="d-line" style="stroke-width:2.5"/>
+            <g class="d-text d-text--muted" style="font-size:18px"><text x="140" y="190" text-anchor="middle">4</text><text x="260" y="190" text-anchor="middle">2</text><text x="192" y="112" text-anchor="end">3</text></g>
+            <g class="d-text" style="font-size:20px;font-weight:700">
+              <text x="138" y="152" text-anchor="middle" style="fill:var(--t-geometry)">6</text><text x="246" y="152" text-anchor="middle" style="fill:var(--t-algebra)">3</text>
+              <text x="350" y="78" style="fill:var(--t-geometry)">left: 4 × 3 / 2 = 6</text>
+              <text x="350" y="110" style="fill:var(--t-algebra)">right: 2 × 3 / 2 = 3</text>
+              <text x="350" y="148">twice the base,</text><text x="350" y="172">twice the area</text>
+            </g>
+          </svg>
+          <figcaption>Both parts have height 3. Their bases are 4 and 2, and their areas are 6 and 3.</figcaption>
+        </figure>
+        <p>You do not even need to know the height. A line from a corner to the middle of the opposite side always cuts the area in half.</p>
         <p><strong>Cut, move and fill.</strong> Moving a piece does not change its area. So cut a hard shape into pieces, and move them to make a simple shape. For example, take a <dfn>parallelogram</dfn>: a pushed-over rectangle.</p>
         <figure class="figure">
           <svg viewBox="0 0 640 205" role="img" aria-label="Left: a parallelogram with base 5 and height 3. A triangle is cut off its left end. Right: the triangle moved to the right end makes a 5 by 3 rectangle of 15 squares.">
@@ -189,9 +208,9 @@
             <p>4. Triangle 1 has base 6 and height 5. Triangle 2 has base 3. Both have the same area. What is the height of triangle 2?</p>
             <div class="explain"><p>Triangle 1: 6 × 5 / 2 = 15. Triangle 2: 3 × height / 2 = 15, so the height is 10. Half the base needs twice the height.</p></div>
           </div>
-          <div class="q" data-answer="22">
-            <p>5. A square has sides of 8. A point P inside it is joined to the 4 corners. The top triangle has area 10. What is the area of the bottom triangle?</p>
-            <div class="explain"><p>Top + bottom = half the square = 64 / 2 = 32. So the bottom triangle is 32 − 10 = 22.</p></div>
+          <div class="q" data-answer="16">
+            <p>5. In triangle ABC, the point D lies on side BC. BD is 2 long and DC is 3 long. Triangle ABC has area 40. What is the area of triangle ABD?</p>
+            <div class="explain"><p>Triangles ABD and ABC have the same height. BC is 5 parts long and BD is 2 of them. So the area is 2/5 of 40: 16.</p></div>
           </div>
         </div>
       </section>
@@ -206,7 +225,7 @@
         <h2><span class="num">7</span> Recap</h2>
         <p class="toolbox">Triangle = base × height / 2. Same base and height, same area. Cut, move and fill.</p>
         <ul>
-          <li>The height makes a right angle with the base. It may fall outside the triangle: then make the base line longer.</li>
+          <li>The height makes a right angle with the base. It may fall outside the triangle: then make the base line longer. With the same height, 3 times the base gives 3 times the area.</li>
           <li>A triangle is half of the box around it. Look for that box. A trapezium is (top + bottom) / 2 × height.</li>
           <li>For a strange shape: cut it into simple pieces, or fill it up to a box and subtract the extra pieces.</li>
         </ul>
