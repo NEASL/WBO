@@ -69,7 +69,7 @@
       "lang": "en",
       "cost": "paid",
       "level": "Final",
-      "url": "https://ukmt.org.uk/textbooks/2-a-mathematical-olympiad-primer-2nd-edition",
+      "url": "https://ukmt.org.uk/product/a-mathematical-olympiad-primer-2nd-edition",
       "note": "BMO1 problems with solutions."
     },
     {
@@ -231,16 +231,6 @@
       "level": "WOB",
       "url": "https://www.optiver.com/insights/news/optiver-leads-at-the-2024-dutch-mathematical-olympiad-for-businesses/",
       "note": "Detailed scores: 46, 36 + 5."
-    },
-    {
-      "id": "ortec-2024",
-      "group": "wob",
-      "title": "ORTEC at the Dutch Mathematical Olympiad 2024",
-      "lang": "en",
-      "cost": "free",
-      "level": "WOB",
-      "url": "https://ortec.com/en/news/ortec-dutch-mathematical-olympiad-2024",
-      "note": "How one company ran its internal selection."
     }
   ]
 }

@@ -6,7 +6,7 @@
 
 Checks the links in site/data/*.json and in every page under site/. Needs internet.
 - broken (404, 410, 5xx, no answer): exit code 1. Fix or replace the link.
-- blocked (401, 403, 429): the site refuses robots. Open it in a browser once to be sure.
+- blocked (401, 403, 429, or a 5xx that a browser does not get): the site refuses robots. Open it in a browser once to be sure.
 """
 import argparse
 import concurrent.futures as cf
@@ -19,6 +19,7 @@ import urllib.request
 from common import SITE
 
 UA = "Mozilla/5.0 (compatible; wob-prep-link-check/1.0)"
+ROBOTS = "refuses robots"
 
 
 def collect():
@@ -42,10 +43,10 @@ def collect():
     return urls
 
 
-def check(url):
+def fetch(url, ua):
     for method in ("HEAD", "GET"):
         try:
-            req = urllib.request.Request(url, method=method, headers={"User-Agent": UA})
+            req = urllib.request.Request(url, method=method, headers={"User-Agent": ua})
             with urllib.request.urlopen(req, timeout=25) as r:
                 return r.status, ""
         except urllib.error.HTTPError as e:
@@ -59,6 +60,16 @@ def check(url):
     return 0, "no answer"
 
 
+def check(url):
+    code, why = fetch(url, UA)
+    if code >= 500:
+        # Some sites refuse robots with a 5xx (ukmt.org.uk answers 502). If a plain browser name gets the page, it is not broken.
+        again, _ = fetch(url, "Mozilla/5.0")
+        if 200 <= again < 400:
+            return code, ROBOTS
+    return code, why
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--out")
@@ -67,7 +78,7 @@ def main():
     broken, blocked = [], []
     with cf.ThreadPoolExecutor(max_workers=8) as pool:
         for url, (code, why) in zip(urls, pool.map(check, urls)):
-            if code in (401, 403, 429, 999):
+            if code in (401, 403, 429, 999) or why == ROBOTS:
                 blocked.append((url, code, urls[url]))
             elif not (200 <= code < 400):
                 broken.append((url, code or why, urls[url]))
