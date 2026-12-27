@@ -104,7 +104,7 @@ site/                the website (published as-is)
   solutions/         our own English solutions + _template.html
   assets/            css, js (core, pages, widgets), favicon
   data/              all data (JSON): the source of truth
-scripts/             validate, smoke_test, check_links, next, status, new, finish
+scripts/             validate, smoke_test, check_links, next, status, new, finish, setup (+ common.py)
 .github/workflows/   deploy.yml (check + publish), daily-agent.yml (daily run)
 ```
 

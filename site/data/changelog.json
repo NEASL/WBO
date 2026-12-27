@@ -361,6 +361,13 @@
         {
           "text": "Lesson G1: the numbers in the triangle that you drag never cover each other any more",
           "href": "lessons/geometry-1-angles-lines.html"
+        },
+        {
+          "text": "Plan: the days you have done are easy to read again (their text was faded). Rest days now say \"Rest\" only once",
+          "href": "plan.html"
+        },
+        {
+          "text": "Light mode: coloured labels and buttons are a little darker, so they are easier to read. On a phone, the sliders are easier to catch with a finger"
         }
       ]
     }

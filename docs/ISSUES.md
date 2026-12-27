@@ -15,6 +15,31 @@ None.
 
 ## Fixed
 
+### I-035 · fixed 27 Dec 2026 · The Mock page offered a mock that was ticked as done
+Problem: Plan and Home count a mock as done when you tick it, but the Mock page only looked at saved mocks. After a tick on Day 6, Home showed Mock 2, while the Mock page still offered the paper of Day 6, without the "done before" note.
+Fix: `mock.js` uses `isTaskDone` from `plan-tasks.js`, the same rule as Plan and Home, for the next mock, the "done before" label and the warning.
+Remember: the rule for "done" lives in `plan-tasks.js`. Reuse it; do not write a second one.
+
+### I-034 · fixed 27 Dec 2026 · The link check called two working pages broken; one page was gone
+Problem: `make links` said two ukmt.org.uk links were broken (502). UKMT sends 502 to robot names only: a browser gets the page. The ORTEC page about its 2024 internal round was removed (404), and the UKMT primer had moved.
+Fix: after a 5xx, `check_links.py` asks once more with a plain browser name; if that works, the link counts as blocked for robots. New UKMT primer link. ORTEC is gone from Sources; the fact stays in `docs/research/sources.md`.
+Remember: before you replace a "broken" link, open it with curl and with Python. A site can refuse robots only.
+
+### I-033 · fixed 27 Dec 2026 · Long sentences in the solutions were not checked
+Problem: `validate.py` checked the 25-word rule in lessons only. Eight sentences in the English solutions and one on Practice had 26 to 40 words. Three lesson descriptions (meta tag) had 180 to 211 characters; search results show about 160.
+Fix: split all nine sentences and shortened the three descriptions. `check_plain_english()` now runs on lessons and solutions.
+Remember: the 7 main pages are not checked by script. Read their new text yourself.
+
+### I-032 · fixed 27 Dec 2026 · Button names and sliders for voice control and fingers
+Problem: three kinds of buttons had a name without their visible words ("Mark done" on Exams, the options in S2, the cases in L1), so voice control could not find them (axe: label-content-name-mismatch). Sliders were 16 px high, under our 32 px touch rule.
+Fix: each name now holds the visible words. On touch screens, sliders are 32 px high; the track looks the same.
+Remember: now and then, run axe-core from a scratch folder on every page: dark and light, and with progress in the store. Never add it to the site.
+
+### I-031 · fixed 27 Dec 2026 · Faded done days and tinted labels were below AA contrast
+Problem: done days on Plan had `opacity: 0.7`, so their text fell to 3.2:1 (light) and 4.0:1 (dark). In light mode, coloured text on a tint of its own colour (tags, pressed chips, step numbers) fell to 4.0–4.4:1. The number of a done rest day was white on light grey.
+Fix: a done day is flat (no card surface) instead of faded. In light mode, text on a tint gets 15% `--ink` (`color-mix`): the lowest is now 4.8:1. A done rest day has an ink number, as in the day picker. The tokens did not change.
+Remember: "AA on every surface" also holds for text on a tint and for done states. Test with progress in the store: a fresh browser shows no done days.
+
 ### I-030 · fixed 27 Dec 2026 · The checker warned about words that a lesson explains
 Problem: S4 now explains "hence", "thus" and "it follows that", which almost every official solution uses. `validate.py` warned about each of them.
 Fix: a hard word gives no warning on a page that has it inside `<dfn>`.
