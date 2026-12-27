@@ -39,7 +39,7 @@
 
 Set `data-topic="counting"` (and so on) on an element: inside it, `--tc` is that topic's colour.
 
-**Contrast:** every text colour passes WCAG AA (4.5:1) on `--bg`, `--surface` and `--surface-2` in both themes (checked 14 Dec 2026; the lowest is 4.9). Keep it so.
+**Contrast:** every text colour passes WCAG AA (4.5:1) on `--bg`, `--surface` and `--surface-2` in both themes (checked 14 Dec 2026; the lowest is 4.9). Keep it so. This also holds for text on a tint of its own colour: in the light theme, such text mixes in 15% `--ink` (the last block of `style.css`; checked 27 Dec 2026, the lowest is 4.8). Never fade text with `opacity`. A done item is quieter because it loses its card surface (`docs/ISSUES.md`, I-031).
 
 ## 3. Typography
 

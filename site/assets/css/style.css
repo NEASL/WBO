@@ -209,6 +209,7 @@ input[type="text"], input[type="number"], select, textarea { font: inherit; font
 input::placeholder, textarea::placeholder { color: var(--muted); opacity: 0.85; }
 textarea { width: 100%; min-height: 72px; }
 input[type="range"] { accent-color: var(--accent); width: 100%; }
+@media (pointer: coarse) { input[type="range"] { min-height: 32px; } } /* a finger needs 32 px; the track stays thin and centred */
 input[type="checkbox"] { accent-color: var(--accent); width: 18px; height: 18px; }
 input:focus-visible, select:focus-visible, textarea:focus-visible { outline: none; border-color: var(--accent); box-shadow: 0 0 0 4px var(--accent-soft); }
 
@@ -381,12 +382,14 @@ input:focus-visible, select:focus-visible, textarea:focus-visible { outline: non
 .day { scroll-margin-top: 84px; }
 .day:focus { outline: none; }
 .day.is-today { border-color: color-mix(in srgb, var(--accent) 40%, var(--line)); box-shadow: 0 0 0 4px var(--accent-soft), var(--shadow); }
-.day.is-done { opacity: 0.7; }
+/* A done day is quieter: flat on the page, no card surface. No opacity: faded text fails AA contrast (I-031). */
+.day.is-done { background: transparent; box-shadow: none; }
 .day__head { display: flex; align-items: center; gap: var(--s3); }
 .day__title { flex: 1; min-width: 0; }
 .day__no { flex: none; display: inline-grid; place-items: center; width: 42px; height: 42px; border-radius: 12px; font-size: 1.12rem; font-weight: 750; font-variant-numeric: tabular-nums; color: var(--kc); background: color-mix(in srgb, var(--kc) 13%, transparent); }
 .day.k-rest .day__no { color: var(--muted); }
 .day.is-done .day__no { background: var(--kc); color: var(--bg); }
+.day.k-rest.is-done .day__no { color: var(--ink); }
 
 /* ---------- Topic map ---------- */
 .track { border-top: 3px solid var(--tc); }
@@ -640,3 +643,24 @@ input:focus-visible, select:focus-visible, textarea:focus-visible { outline: non
 .item__time input { width: 76px; min-height: 32px; padding: 4px 8px; }
 .pace--ok { color: var(--good); }
 .pace--slow { color: var(--warn); }
+
+/* ---------- Light theme: coloured text on a tint of its own colour ----------
+   A soft tint behind coloured text lowers its contrast. In the light theme, 15% ink keeps such text
+   at WCAG AA (4.5:1 or more) on --bg, --surface and --surface-2 (I-031). The dark theme needs no change. */
+:root[data-theme="light"] .tag { color: color-mix(in srgb, var(--tc, var(--muted)) 85%, var(--ink)); }
+:root[data-theme="light"] .chip[data-topic][aria-pressed="true"],
+:root[data-theme="light"] .tt-card .chip[aria-pressed="true"] { color: color-mix(in srgb, var(--tc) 85%, var(--ink)); }
+:root[data-theme="light"] .lesson h2 .num,
+:root[data-theme="light"] .lesson-steps b,
+:root[data-theme="light"] .ot-opt b,
+:root[data-theme="light"] .po--order .po-card,
+:root[data-theme="light"] .po--team .po-team { color: color-mix(in srgb, var(--tc, var(--accent)) 85%, var(--ink)); }
+:root[data-theme="light"] .tile__icon,
+:root[data-theme="light"] .chip[aria-pressed="true"],
+:root[data-theme="light"] .strip li::before { color: color-mix(in srgb, var(--accent) 85%, var(--ink)); }
+:root[data-theme="light"] .btn[aria-pressed="true"].btn--good,
+:root[data-theme="light"] .btn[aria-pressed="true"].btn--done,
+:root[data-theme="light"] .ot-opt.is-answer,
+:root[data-theme="light"] .lg-cell.is-yes { color: color-mix(in srgb, var(--good) 85%, var(--ink)); }
+:root[data-theme="light"] .btn[aria-pressed="true"].btn--bad { color: color-mix(in srgb, var(--bad) 85%, var(--ink)); }
+:root[data-theme="light"] .day:not(.k-rest):not(.is-done) .day__no { color: color-mix(in srgb, var(--kc) 85%, var(--ink)); }

@@ -24,7 +24,7 @@ function setup(q, h) {
     const text = h('span', {});
     text.innerHTML = li.innerHTML; // our own lesson markup, so it is safe to copy
     const b = h('button', { type: 'button', class: 'ot-opt', 'aria-pressed': 'false', 'aria-label': `Cross out ${LETTERS[i]}: ${li.textContent.trim()}` },
-      h('b', {}, LETTERS[i]), text);
+      h('b', {}, LETTERS[i]), ' ', text); // the space keeps the visible text inside the name ("A 9" in "Cross out A: 9")
     b.addEventListener('click', () => {
       const back = out.has(i);
       if (back) out.delete(i); else out.add(i);

@@ -107,7 +107,7 @@ export default function mount(el, { h, svg }) {
       + (tried.size === total ? `All tried: ${works} case${works === 1 ? ' works' : 's work'}.` : `Working so far: ${works}.`);
     chips.replaceChildren(...[...tried].map(([k, ok]) => {
       const b = h('button', { type: 'button', class: 'chip', 'aria-pressed': String(k === key), 'data-k': k,
-        'aria-label': `${[...k].map((t, i) => `${names[i]} ${WORD[t]}`).join(', ')}: ${ok ? 'works' : 'breaks'}` },
+        'aria-label': `${[...k].join(' ')}: ${[...k].map((t, i) => `${names[i]} ${WORD[t]}`).join(', ')}: ${ok ? 'works' : 'breaks'}` },
       h('span', { class: ok ? 'tt-yes' : 'tt-no' }, ok ? '✓' : '✗'), ` ${[...k].join(' ')}`);
       b.addEventListener('click', () => { a = [...k].map((t) => t === 'T'); draw(); chips.querySelector(`[data-k="${k}"]`)?.focus(); });
       return b;

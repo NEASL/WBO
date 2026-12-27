@@ -26,7 +26,7 @@ async function main() {
   function row(p) {
     const doneKey = `paper:${p.id}`;
     const done = store.mark(doneKey) === 'done';
-    const toggle = h('button', { type: 'button', class: 'btn btn--small btn--done', 'aria-pressed': String(done), 'data-focus-key': doneKey, 'aria-label': `${p.title}: done` },
+    const toggle = h('button', { type: 'button', class: 'btn btn--small btn--done', 'aria-pressed': String(done), 'data-focus-key': doneKey, 'aria-label': `${done ? 'Done' : 'Mark done'}: ${p.title}` },
       done ? 'Done' : 'Mark done');
     toggle.addEventListener('click', () => store.toggleDone(doneKey));
     const cp = cpTopic[p.id];
