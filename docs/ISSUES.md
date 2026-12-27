@@ -15,6 +15,16 @@ None.
 
 ## Fixed
 
+### I-030 · fixed 27 Dec 2026 · The checker warned about words that a lesson explains
+Problem: S4 now explains "hence", "thus" and "it follows that", which almost every official solution uses. `validate.py` warned about each of them.
+Fix: a hard word gives no warning on a page that has it inside `<dfn>`.
+Remember: keep the checker at 0 warnings, so that a new warning is seen.
+
+### I-029 · fixed 27 Dec 2026 · Handles in 12 widgets were hidden from screen readers
+Problem: the pictures had `role="img"`. A screen reader then skips everything inside, so also the corners you drag and the parts you tap.
+Fix: these 12 pictures have `role="group"`. Two pages with a skipped heading level have `aria-level="2"` there.
+Remember: axe-core finds this in 20 seconds. Get it with `npm pack axe-core` in a scratch folder, and load `axe.min.js` with Playwright (`add_script_tag`).
+
 ### I-028 · fixed 27 Dec 2026 · Exam words and four facts that no lesson taught
 Problem: "integer" is in 23 of the 35 English papers of the first round, part 2 and the second round 2011–2016, and no lesson had the word. Nor had they vertex, midpoint, line segment, adjacent, consecutive or distinct. And no lesson solved an equation with x² (closing problems 2015, 2018 and 2026; second round 2016 B5), gave (a − b)² (G6, G7 and P4 use it), compared triangles with the same height (2017 B3, 2018 A8), or cut a rhombus along its diagonals (2009 A5).
 Fix: the words, with two pictures and a table, in S4; (a − b)² and equations with x² in A4 and A6; the same height in G2; the rhombus in G3. 2010 B3 left G3: it needs A4, and G7 has it too.

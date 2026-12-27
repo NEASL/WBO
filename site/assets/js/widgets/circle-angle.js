@@ -35,7 +35,7 @@ export default function mount(el, { h, svg }) {
   const chip = h('button', { type: 'button', class: 'chip', 'aria-pressed': 'false' }, 'Draw the radius OC');
   chip.addEventListener('click', () => { st.radius = !st.radius; draw(); });
 
-  const pic = svg('svg', { viewBox: '0 0 640 350', role: 'img' });
+  const pic = svg('svg', { viewBox: '0 0 640 350', role: 'group' });
   const layer = svg('g', {});
   const handle = svg('g', {}, svg('circle', { r: '40', style: 'fill:transparent' }), svg('circle', { r: '15', class: 'drag-ring' }),
     svg('circle', { r: '9', class: 'drag-dot', style: 'fill:var(--t-geometry)' }));

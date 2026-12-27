@@ -13,7 +13,7 @@ export default function mount(el, { h, svg }) {
 
   const chips = h('div', { class: 'chips', role: 'group', 'aria-label': 'Divide by' });
   const top = h('p', { class: 'small muted rm-label' }); const bottom = h('p', { class: 'small muted rm-label' });
-  const pic = svg('svg', { role: 'img' });
+  const pic = svg('svg', { role: 'group' });
   const say = h('p', { class: 'tree-counter__formula', 'aria-live': 'polite' });
   const note = h('p', { 'aria-live': 'polite' });
   el.append(h('div', { class: 'row' }, h('span', { class: 'small muted' }, 'Divide by:'), chips), h('div', { class: 'figure' }, top, pic, bottom), say, note);

@@ -188,6 +188,7 @@ Rules:
 - Change only `el` and its children. No global variables.
 - If the element already has content (steps, questions), **enhance** it, so it still makes sense without JavaScript.
 - Every control has a visible label or an `aria-label`. Toggles use `aria-pressed`. Feedback uses `aria-live`.
+- A picture with parts to drag or tap has `role="group"` and an `aria-label`. `role="img"` would hide those parts from a screen reader.
 - Colours: tokens only. Motion: only in `prefers-reduced-motion: no-preference`.
 - No `alert`, `confirm` or `prompt` (the validator fails on them). Show messages in the page.
 - Keep it small: about 150 lines or less. If it grows, split the drawing into a helper.
@@ -220,7 +221,7 @@ Rules:
 - Nothing stranded: drafts are warnings (errors with `--strict`); lesson and solution files must belong to the data; unused widgets are warnings.
 - Every page: `lang="en"`, a viewport tag, a title, no inline `onclick`, no external scripts or images, no broken local links, known widgets only, valid practice filters (hand-picked `ids` must exist, must not be mock papers and must fit the other keys), quiz questions with answers.
 - CSS: no colour outside `:root`. JS: no imports from the internet, no `alert`.
-- Warnings: long sentences (over 25 words), words like "obviously", hard-coded colours in HTML, toolbox lines that differ from `units.json`.
+- Warnings: long sentences (over 25 words), words like "obviously" (not on a page that explains the word with `<dfn>`), hard-coded colours in HTML, toolbox lines that differ from `units.json`.
 - Design: every page loads `assets/js/theme.js`; no automatic theme (`prefers-color-scheme`); the light block has every colour token of the dark `:root` block; the font and tokens match `DESIGN_LOCK` (`docs/DESIGN_SYSTEM.md`, section 11).
 - `docs/STATUS.md` matches the data (error with `--strict`; `make check`, `make finish` and `make status` rewrite it).
 - A tidy repo: every tracked file sits where `AGENTS.md`, section 6 says (no stray files); `docs/ISSUES.md` headings have the right form and unique ids; session log entries stay short (a warning above 120 words).

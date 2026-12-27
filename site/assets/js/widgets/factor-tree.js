@@ -49,7 +49,7 @@ export default function mount(el, { h, svg }) {
     // The ladder: each number splits into its smallest prime (down-left) and the rest (down-right).
     const H = Y0 + steps.length * DY + R + 14;
     const X0 = Math.max(DX + R + 8, 320 - (steps.length * DX) / 2); // centre the tree, but keep the first prime inside
-    const pic = svg('svg', { viewBox: `0 0 640 ${H}`, role: 'img', 'aria-label': `Factor tree of ${n}` });
+    const pic = svg('svg', { viewBox: `0 0 640 ${H}`, role: 'group', 'aria-label': `Factor tree of ${n}` });
     const node = (x, y, value, prime, next) => {
       const g = svg('g', {}, svg('circle', { cx: x, cy: y, r: R, class: prime ? 'd-soft' : 'd-box', style: prime ? `--tc:${pcol(value)}` : (next ? 'stroke:var(--accent);stroke-width:3' : null) }),
         svg('text', { x, y: y + 6, 'text-anchor': 'middle', class: 'd-text', style: `font-size:18px;font-weight:700${prime ? `;fill:${pcol(value)}` : ''}` }, String(value)));

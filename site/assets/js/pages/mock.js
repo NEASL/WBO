@@ -59,7 +59,7 @@ async function main() {
         : 'Open the paper in a new tab, but do not read it before you start the timer.';
     const oldYear = unsaved && byId[unsaved.r1].year;
     fill(slot('setup'),
-      h('h3', { style: 'margin:0' }, 'Papers'),
+      h('h3', { 'aria-level': '2', style: 'margin:0' }, 'Papers'),
       unsaved ? h('div', { class: 'callout callout--trap stack', style: 'margin-bottom:0' },
         h('span', {}, h('strong', {}, `Your mock of ${oldYear} is not saved yet. `), `If you start the mock of ${r1.year}, the answers of ${oldYear} are deleted.`),
         h('div', { class: 'row' }, h('a', { class: 'btn btn--small', href: url('mock.html') }, `Go back to ${oldYear}`))) : null,
@@ -120,7 +120,7 @@ async function main() {
       s = fresh(s.r1, s.cp); save(); renderAll();
     });
 
-    fill(box, h('h3', { style: 'margin:0' }, label), clock, pace, status, h('div', { class: 'row' }, startBtn, nextBtn, resetBtn));
+    fill(box, h('h3', { 'aria-level': '2', style: 'margin:0' }, label), clock, pace, status, h('div', { class: 'row' }, startBtn, nextBtn, resetBtn));
     box._clock = clock; box._status = status;
     if (s.phase === 'marking') status.textContent = 'Pens down. Now mark your answers below.';
     else if (s.phase === 'p2' && !running && s.left === phaseSeconds('p2')) status.textContent = 'Part 1 is over. Take a short break, then start part 2.';

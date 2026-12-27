@@ -22,7 +22,7 @@ export default function mount(el, { h, svg }) {
   const sw = slider('w', 'Blocks across', 6); const sh = slider('h', 'Blocks up', 5);
   const reset = h('button', { type: 'button', class: 'btn btn--small' }, 'Open all crossings');
   reset.addEventListener('click', () => { st.closed.clear(); update(); });
-  const pic = svg('svg', { role: 'img' });
+  const pic = svg('svg', { role: 'group' });
   const formula = h('p', { class: 'tree-counter__formula', 'aria-live': 'polite' });
   const note = h('p', { class: 'small muted', 'aria-live': 'polite' });
   el.append(h('div', { class: 'tree-counter__controls' }, sw.node, sh.node), h('div', { class: 'row' }, reset),

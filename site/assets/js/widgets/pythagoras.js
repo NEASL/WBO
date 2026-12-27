@@ -17,7 +17,7 @@ export default function mount(el, { h, svg }) {
   const pt = (x, y) => `${ox + x * U},${oy - y * U}`; // grid point (x to the right, y up) to picture point
   const poly = (...ps) => ps.map(([x, y]) => pt(x, y)).join(' ');
 
-  const pic = svg('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img' });
+  const pic = svg('svg', { viewBox: `0 0 ${W} ${H}`, role: 'group' });
   const grid = svg('g', { style: 'stroke:var(--line);stroke-width:1' });
   for (let k = -max; k <= 2 * max; k += 1) {
     grid.append(svg('line', { x1: ox + k * U, y1: PAD, x2: ox + k * U, y2: H - PAD }),

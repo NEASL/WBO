@@ -12,7 +12,7 @@ export default function mount(el, { h, svg }) {
   const ax = W / 2 - (base * U) / 2; const bx = ax + base * U; const y0 = 30 + maxH * U;
   let cu = Math.round(ax / U) + 1; // the top corner's position, in squares from the left edge
 
-  const pic = svg('svg', { viewBox: `0 0 ${W} ${y0 + 44}`, role: 'img', 'aria-label': `A triangle on a grid. Its base is ${base} squares. Its top corner slides along a line parallel to the base.` });
+  const pic = svg('svg', { viewBox: `0 0 ${W} ${y0 + 44}`, role: 'group', 'aria-label': `A triangle on a grid. Its base is ${base} squares. Its top corner slides along a line parallel to the base.` });
   const grid = svg('g', { style: 'stroke:var(--line);stroke-width:1' });
   for (let i = 0; i <= W / U; i += 1) grid.append(svg('line', { x1: i * U, y1: 30, x2: i * U, y2: y0 }));
   for (let j = 0; j <= maxH; j += 1) grid.append(svg('line', { x1: 0, y1: y0 - j * U, x2: W, y2: y0 - j * U }));

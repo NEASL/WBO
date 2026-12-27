@@ -428,7 +428,8 @@ def check_html(file, rel, ctx, lesson_unit=None):
     if any(ph in raw for ph in ("UNIT_ID", "LESSON_TITLE", "TRACK_ID", "TOY_EXAMPLE", "QUESTION")):
         lesson_err(rel, "template placeholders are still in the file")
 
-    # Plain English: short sentences, no "obviously".
+    # Plain English: short sentences, no "obviously". A hard word is fine on a page that explains it with <dfn>.
+    explained = " ".join(re.findall(r"<dfn>(.*?)</dfn>", raw, re.S)).lower()
     for sec, text in page.text.items():
         flat = re.sub(r"[ \t\r]+", " ", text)
         for sentence in re.split(r"(?<=[.!?])\s+|\n+", flat):
@@ -437,7 +438,7 @@ def check_html(file, rel, ctx, lesson_unit=None):
                 warn(rel, f"[{sec}] long sentence ({len(words)} words): \"{sentence[:70]}...\"")
         low = flat.lower().replace("\n", " ")
         for w in HARD_WORDS:
-            if re.search(rf"\b{re.escape(w)}\b", low):
+            if re.search(rf"\b{re.escape(w)}\b", low) and not re.search(rf"\b{re.escape(w)}\b", explained):
                 warn(rel, f"[{sec}] avoid '{w}' (see Plain English rules)")
 
 

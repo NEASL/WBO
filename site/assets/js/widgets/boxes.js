@@ -44,7 +44,7 @@ function share(el, { h, svg }) {
     st.c = all[(all.findIndex((w) => w.join() === st.c.join()) + 1) % all.length];
     draw();
   });
-  const pic = svg('svg', { viewBox: '0 0 640 176', role: 'img' });
+  const pic = svg('svg', { viewBox: '0 0 640 176', role: 'group' });
   const layer = svg('g', {}); const wallLayer = svg('g', {});
   pic.append(layer, wallLayer);
   const formula = h('p', { class: 'tree-counter__formula', 'aria-live': 'polite' });

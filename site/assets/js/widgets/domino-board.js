@@ -23,7 +23,7 @@ export default function mount(el, { h, svg }) {
   const tryIt = h('button', { type: 'button', class: 'btn btn--small' }, 'Try to cover it');
   tryIt.addEventListener('click', () => { st.cover = solve() || false; update(); });
   const counts = h('p', { class: 'tree-counter__formula', 'aria-live': 'polite' });
-  const pic = svg('svg', { role: 'img' });
+  const pic = svg('svg', { role: 'group' });
   const say = h('p', { class: 'db-say', 'aria-live': 'polite' });
   el.append(h('div', { class: 'tree-counter__controls' }, sw.node, sh.node), counts, h('div', { class: 'figure' }, pic), h('div', { class: 'row' }, tryIt), say);
 

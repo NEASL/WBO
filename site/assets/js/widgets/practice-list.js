@@ -22,7 +22,8 @@ export default async function mount(el, { h, url }) {
     more.replaceChildren(
       picked ? 'Picked for this lesson. ' : `${items.length} of ${total} shown. `,
       h('a', { href: url(`practice.html?${all}`) }, picked ? 'More problems like these in Practice' : 'See all in Practice'),
-      '. The problem text is in the official PDF: open it and find the problem number.');
+      '. The problem text is in the official PDF: open it and find the problem number. A hard word? See the ',
+      h('a', { href: url('lessons/exam-5-no-silly.html#words') }, 'word list'), '.');
   }
   render();
 }

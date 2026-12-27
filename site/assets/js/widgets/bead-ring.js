@@ -37,7 +37,7 @@ export default function mount(el, { h, svg }) {
   tb.addEventListener('click', () => { st.beads = turn(st.beads, 1); draw(); });
   const fb = h('button', { type: 'button', class: 'btn btn--small' }, 'Flip');
   fb.addEventListener('click', () => { st.beads = mirror(st.beads); draw(); });
-  const pic = svg('svg', { viewBox: '0 0 300 300', role: 'img', style: 'max-width:300px;margin:0 auto' });
+  const pic = svg('svg', { viewBox: '0 0 300 300', role: 'group', style: 'max-width:300px;margin:0 auto' });
   const say = h('p', { 'aria-live': 'polite' }); const head = h('p', { class: 'br-head', 'aria-live': 'polite' });
   const list = h('div', { class: 'br-list', role: 'group', 'aria-label': 'All different rings' }); const note = h('p', { class: 'small muted' });
   el.append(h('div', { class: 'tree-counter__controls' }, h('label', { class: 'tree-counter__control' }, h('span', {}, 'Beads: '), out, input)),

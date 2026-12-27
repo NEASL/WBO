@@ -22,7 +22,7 @@ export default function mount(el, { h, svg }) {
     }
     draw();
   });
-  const pic = svg('svg', { viewBox: '0 0 320 320', role: 'img', style: 'max-width:320px;margin:0 auto' });
+  const pic = svg('svg', { viewBox: '0 0 320 320', role: 'group', style: 'max-width:320px;margin:0 auto' });
   const formula = h('p', { class: 'tree-counter__formula', 'aria-live': 'polite' });
   const note = h('p', { 'aria-live': 'polite' });
   el.append(h('div', { class: 'row' }, h('span', { class: 'small muted' }, 'People:'), chips), h('div', { class: 'figure' }, pic),

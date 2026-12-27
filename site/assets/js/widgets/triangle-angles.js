@@ -22,7 +22,7 @@ export default function mount(el, { h, svg }) {
   };
   let [cx, cy] = corner(A, B);
 
-  const pic = svg('svg', { viewBox: '0 0 640 300', role: 'img', 'aria-label': 'A triangle with a corner you can drag, and its three corners side by side on a straight line' });
+  const pic = svg('svg', { viewBox: '0 0 640 300', role: 'group', 'aria-label': 'A triangle with a corner you can drag, and its three corners side by side on a straight line' });
   const tri = svg('polygon', { class: 'd-line' });
   const wedge = { A: svg('path', { style: `fill:${COL.A}` }), B: svg('path', { style: `fill:${COL.B}` }), C: svg('path', { style: `fill:${COL.C}` }) };
   const fan = { A: svg('path', { style: `fill:${COL.A}` }), B: svg('path', { style: `fill:${COL.B}` }), C: svg('path', { style: `fill:${COL.C}` }) };

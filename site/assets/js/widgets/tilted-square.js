@@ -18,7 +18,7 @@ export default function mount(el, { h, svg }) {
   const poly = (...ps) => ps.map((p) => pt(...p).join(',')).join(' ');
   const COL = { a: 'var(--t-counting)', b: 'var(--t-algebra)' };
 
-  const pic = svg('svg', { viewBox: `0 0 ${W} ${W}`, role: 'img', style: `max-width:${W}px;margin:0 auto` });
+  const pic = svg('svg', { viewBox: `0 0 ${W} ${W}`, role: 'group', style: `max-width:${W}px;margin:0 auto` });
   const grid = svg('g', { style: 'stroke:var(--line);stroke-width:1' });
   for (let k = 0; k <= max; k += 1) {
     grid.append(svg('line', { x1: pt(k, 0)[0], y1: pt(k, 0)[1], x2: pt(k, max)[0], y2: pt(k, max)[1] }),
