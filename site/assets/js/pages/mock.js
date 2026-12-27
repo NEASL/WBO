@@ -1,6 +1,7 @@
 import { renderShell, loadData, store, h, svg, url, params, fmtDate, Timer, fmtClock, showError, fill } from '../core.js';
 import { paperLinks, solutionHref } from '../problems.js';
 import { scoreChart } from '../charts.js';
+import { isTaskDone, taskKey } from '../plan-tasks.js';
 
 renderShell();
 
@@ -18,11 +19,13 @@ async function main() {
   const byId = Object.fromEntries(papers.map((p) => [p.id, p]));
   const firsts = papers.filter((p) => p.round === 'first').sort((a, b) => b.year - a.year);
   const closings = papers.filter((p) => p.round === 'closing').sort((a, b) => b.year - a.year);
-  const mockTasks = plan.days.flatMap((d) => d.tasks.filter((t) => t.type === 'mock').map((t) => ({ ...t, day: d.id })));
+  const mockTasks = plan.days.flatMap((d) => d.tasks.map((t, i) => ({ ...t, day: d.id, key: taskKey(d, i) })).filter((t) => t.type === 'mock'));
 
   // Which papers to use: the link wins, then an unfinished draft, then the next planned mock.
   const q = params();
-  const nextPlanned = () => mockTasks.find((t) => store.mark(`paper:${t.r1}`) !== 'done') || mockTasks.at(-1); // asked again after each saved mock
+  // The first planned mock that is not done: saved here, or ticked on Plan or Home (the same rule as there). Asked again after each saved mock.
+  const nextPlanned = () => mockTasks.find((t) => !isTaskDone(t, t.key)) || mockTasks.at(-1);
+  const paperDone = (id) => store.mark(`paper:${id}`) === 'done' || mockTasks.some((t) => t.r1 === id && isTaskDone(t, t.key));
   const fresh = (r1, cp) => ({ r1, cp: cp || '', answers: {}, phase: 'ready', left: ex.part1.minutes * 60, marks: {}, part2: 0 });
   const draft = readDraft();
   let s = draft;
@@ -46,7 +49,7 @@ async function main() {
     const locked = s.phase !== 'ready';
     const mockLabel = (p) => {
       const t = mockTasks.find((x) => x.r1 === p.id);
-      return `${p.year}${t ? ` · planned for Day ${t.day.slice(1)}` : ''}${store.mark(`paper:${p.id}`) === 'done' ? ' · done before' : ''}`;
+      return `${p.year}${t ? ` · planned for Day ${t.day.slice(1)}` : ''}${paperDone(p.id) ? ' · done before' : ''}`;
     };
     const r1Sel = h('select', { id: 'r1', disabled: locked ? true : null }, firsts.map((p) => h('option', { value: p.id, selected: p.id === s.r1 ? true : null }, mockLabel(p))));
     const cpSel = h('select', { id: 'cp', disabled: locked ? true : null }, h('option', { value: '' }, 'None (part 1 only)'),
@@ -67,7 +70,7 @@ async function main() {
         h('div', { class: 'item__links' }, paperLinks(r1).slice(0, 1))),
       h('div', { class: 'field' }, h('label', { for: 'cp' }, 'Part 2: closing problem'), cpSel,
         cp ? h('div', { class: 'item__links' }, paperLinks(cp).slice(0, 1)) : null),
-      store.mark(`paper:${s.r1}`) === 'done' ? h('p', { class: 'small callout callout--note' }, 'You have done this paper before. The score will look better than it is.') : null,
+      paperDone(s.r1) ? h('p', { class: 'small callout callout--note' }, 'You have done this paper before. The score will look better than it is.') : null,
       h('p', { class: 'small muted', style: 'margin:0' }, note));
   }
 
