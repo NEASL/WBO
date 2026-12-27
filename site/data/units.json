@@ -603,7 +603,8 @@
       "core": [
         "factor pairs",
         "xy + x + y = (x + 1)(y + 1) - 1",
-        "1/a + 1/b = 1/n"
+        "1/a + 1/b = 1/n",
+        "make n disappear: a divisor or a gcd with a letter"
       ],
       "widgetIdea": "Rectangle explorer: all whole-number rectangles with a given area.",
       "prereq": [
@@ -619,7 +620,7 @@
       ],
       "status": "ready",
       "file": "lessons/number-5-whole-number.html",
-      "toolbox": "Whole-number answers: write a product equal to a number, then list the factor pairs. Add 1: xy + x + y + 1 = (x + 1)(y + 1)."
+      "toolbox": "Whole-number answers: write a product equal to a number, then list the factor pairs. Add 1: xy + x + y + 1 = (x + 1)(y + 1). A divisor with a letter: make the letter disappear."
     },
     {
       "id": "N6",
@@ -1172,7 +1173,8 @@
       "core": [
         "step-by-step sequences",
         "systems of equations",
-        "polynomial tricks"
+        "polynomial tricks",
+        "squares are never negative: a sum of squares that is 0"
       ],
       "widgetIdea": "Sequence stepper with a cycle detector.",
       "prereq": [
@@ -1188,7 +1190,7 @@
       ],
       "status": "ready",
       "file": "lessons/closing-5-final-level.html",
-      "toolbox": "Final-level algebra: write out terms until the start comes back, then use the remainder. Add equations that look alike. Plug in x = 1 for the sum of the coefficients."
+      "toolbox": "Final-level algebra: write out terms until the start comes back, then use the remainder. Add equations that look alike. Plug in x = 1 for the sum of the coefficients. Squares that add up to 0 are all 0."
     }
   ]
 }

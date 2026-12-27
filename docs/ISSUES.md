@@ -25,10 +25,10 @@ Problem: the pictures had `role="img"`. A screen reader then skips everything in
 Fix: these 12 pictures have `role="group"`. Two pages with a skipped heading level have `aria-level="2"` there.
 Remember: axe-core finds this in 20 seconds. Get it with `npm pack axe-core` in a scratch folder, and load `axe.min.js` with Playwright (`add_script_tag`).
 
-### I-028 · fixed 27 Dec 2026 · Exam words and four facts that no lesson taught
-Problem: "integer" is in 23 of the 35 English papers of the first round, part 2 and the second round 2011–2016, and no lesson had the word. Nor had they vertex, midpoint, line segment, adjacent, consecutive or distinct. And no lesson solved an equation with x² (closing problems 2015, 2018 and 2026; second round 2016 B5), gave (a − b)² (G6, G7 and P4 use it), compared triangles with the same height (2017 B3, 2018 A8), or cut a rhombus along its diagonals (2009 A5).
-Fix: the words, with two pictures and a table, in S4; (a − b)² and equations with x² in A4 and A6; the same height in G2; the rhombus in G3. 2010 B3 left G3: it needs A4, and G7 has it too.
-Remember: compare the words too. List the words of the official problem texts, and look for the ones that no lesson has. Read the solutions of the mock papers in the same way as those of the practice picks (I-025).
+### I-028 · fixed 27 Dec 2026 · Exam words and six facts that no lesson taught
+Problem: "integer" is in 23 of the 35 English papers of the first round, part 2 and the second round 2011–2016, and no lesson had the word. Nor had they vertex, midpoint, line segment, adjacent, consecutive or distinct. And no lesson solved an equation with x² (closing problems 2015, 2018 and 2026; second round 2016 B5), gave (a − b)² (G6, G7 and P4 use it), compared triangles with the same height (2017 B3, 2018 A8), cut a rhombus along its diagonals (2009 A5), made n disappear from a divisor (closing problems 2019 and 2025), or used that squares are never negative (closing problem 2015, eight finals).
+Fix: the words, with two pictures and a table, in S4; (a − b)² and equations with x² in A4 and A6; the same height in G2; the rhombus in G3; n disappears in N5; squares that add up to 0 in P5. 2010 B3 left G3: it needs A4, and G7 has it too.
+Remember: compare the words too. List the words of the official problem texts, and look for the ones that no lesson has. And ask of every closing problem and mock problem: which tool does it need, and which lesson teaches it (I-025)?
 
 ### I-027 · fixed 27 Dec 2026 · Answers typed after the time was up did not show in the marking table
 Problem: if you work on paper and fill in the answer sheet after the clock stops, the table "Mark and save" kept showing "—" for every answer, until you marked one.

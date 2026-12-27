@@ -141,6 +141,27 @@
           <li><strong>x = 1</strong> turns every power of x into 1. So p(1), the value of the polynomial at x = 1, is the sum of the coefficients. Example: <span class="math">(x + 1)⁵</span> multiplied out has coefficients 1, 5, 10, 10, 5 and 1. They add up to <span class="math">(1 + 1)⁵ = 32</span>.</li>
           <li><strong>x = 0</strong> turns every power of x into 0. So p(0) is the number without an x.</li>
         </ul>
+
+        <h3>Squares are never negative</h3>
+        <p>x² is 0 or more, for every x. So if two squares add up to 0, both are 0. Take <span class="math">x² + y² − 6x − 2y + 10 = 0</span>. Look for squares, as in lesson A4: <span class="math">x² − 6x + 9 = (x − 3)²</span> and <span class="math">y² − 2y + 1 = (y − 1)²</span>. And 9 + 1 = 10.</p>
+        <figure class="figure">
+          <svg viewBox="0 0 640 168" role="img" aria-label="A square with side x minus 3 plus a square with side y minus 1 have a total area of 0. So both sides are 0: x is 3 and y is 1.">
+            <rect x="44" y="24" width="104" height="104" class="d-soft" style="--tc:var(--t-counting)"/>
+            <rect x="200" y="36" width="92" height="92" class="d-soft" style="--tc:var(--t-geometry)"/>
+            <g class="d-text" text-anchor="middle" style="font-size:20px;font-weight:700">
+              <text x="96" y="83" style="fill:var(--t-counting)">(x − 3)²</text><text x="246" y="89" style="fill:var(--t-geometry)">(y − 1)²</text>
+              <text x="96" y="154" style="fill:var(--t-counting)">x − 3</text><text x="246" y="154" style="fill:var(--t-geometry)">y − 1</text>
+              <text x="174" y="91" style="font-size:26px">+</text><text x="332" y="91" style="font-size:26px">= 0</text>
+            </g>
+            <g class="d-text" style="font-size:20px">
+              <text x="384" y="66">both sides are 0:</text>
+              <text x="384" y="98" style="font-weight:700;fill:var(--t-counting)">x − 3 = 0, so x = 3</text>
+              <text x="384" y="128" style="font-weight:700;fill:var(--t-geometry)">y − 1 = 0, so y = 1</text>
+            </g>
+          </svg>
+          <figcaption>An area is never negative. If two areas add up to 0, both squares have side 0. So one equation gives x and y.</figcaption>
+        </figure>
+        <p>The same idea finds a smallest value: <span class="math">x² − 6x + 14 = (x − 3)² + 5</span>, so it is never less than 5.</p>
       </section>
 
       <section data-section="see">
@@ -191,9 +212,9 @@
             <p>4. You multiply out (2x − 1)⁴. What do its coefficients add up to?</p>
             <div class="explain"><p>Plug in x = 1: (2 × 1 − 1)⁴ = 1⁴ = 1. Multiplying out gives 16x⁴ − 32x³ + 24x² − 8x + 1, and indeed 16 − 32 + 24 − 8 + 1 = 1.</p></div>
           </div>
-          <div class="q" data-answer="-1/2">
-            <p>5. A sequence starts with a₁ = 3. Each next term is 1 ÷ (1 − the term before). What is a₂₀₂₇?</p>
-            <div class="explain"><p>3, then 1 ÷ (1 − 3) = −1/2, then 1 ÷ (3/2) = 2/3, then 1 ÷ (1/3) = 3 again. A cycle of 3, and 2027 = 675 × 3 + 2, so a₂₀₂₇ = a₂ = −1/2.</p></div>
+          <div class="q" data-answer="7|x+y=7">
+            <p>5. <span class="math">x² + y² − 4x − 10y + 29 = 0</span>. What is x + y?</p>
+            <div class="explain"><p><span class="math">x² − 4x + 4 = (x − 2)²</span> and <span class="math">y² − 10y + 25 = (y − 5)²</span>, and 4 + 25 = 29. So both squares are 0: x = 2 and y = 5. Together 7.</p></div>
           </div>
         </div>
       </section>
@@ -214,11 +235,11 @@
 
       <section data-section="recap">
         <h2><span class="num">7</span> Recap</h2>
-        <p class="toolbox">Final-level algebra: write out terms until the start comes back, then use the remainder. Add equations that look alike. Plug in x = 1 for the sum of the coefficients.</p>
+        <p class="toolbox">Final-level algebra: write out terms until the start comes back, then use the remainder. Add equations that look alike. Plug in x = 1 for the sum of the coefficients. Squares that add up to 0 are all 0.</p>
         <ul>
           <li>Each term follows from the ones before: when the first terms come back, the sequence repeats. A remainder finds any term, and full cycles give the sum.</li>
           <li>Equations that look alike: add them all. Every letter then appears the same number of times.</li>
-          <li>Polynomials: x = 1 gives the sum of the coefficients, and x = 0 gives the number without an x.</li>
+          <li>Polynomials: x = 1 gives the sum of the coefficients, and x = 0 gives the number without an x. Squares: if they add up to 0, each one is 0.</li>
         </ul>
         <div class="callout callout--trap">
           <p><strong>Traps.</strong> A remainder of 0 means the last term of the cycle, not the first. And check that the whole start comes back: if the rule uses two terms, two terms in a row must repeat.</p>
