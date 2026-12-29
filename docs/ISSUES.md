@@ -15,6 +15,16 @@ None.
 
 ## Fixed
 
+### I-037 · fixed 29 Dec 2026 · The link check called links broken that this machine may not open
+Problem: a cloud session may only visit some sites. `make links` listed 19 good links under "Broken (fix these)", so an agent could remove them.
+Fix: when the proxy of the session refuses a site, `check_links.py` lists the link under "Not opened" and does not fail. A real 404 still fails.
+Remember: "Not opened" says nothing about the link. Do not change it.
+
+### I-036 · fixed 29 Dec 2026 · Two Mock tabs overwrote each other's answers
+Problem: "Part 2 solutions" opens in a new tab, and the menu there opens a second Mock page. Each tab stored its own old copy every second: answers got lost, a mock was saved twice, and right marks became wrong.
+Fix: `pull()` in `mock.js` takes over what the other tab stored, before this tab stores anything. All tabs share one clock (`endAt`). Pages also draw again after the Back button (`pageshow` in `core.js`); Chromium did this already, Safari is not tested.
+Remember: test a page that stores things in two tabs of one browser. Read the store again before you write a copy that you keep in memory.
+
 ### I-035 · fixed 27 Dec 2026 · The Mock page offered a mock that was ticked as done
 Problem: Plan and Home count a mock as done when you tick it, but the Mock page only looked at saved mocks. After a tick on Day 6, Home showed Mock 2, while the Mock page still offered the paper of Day 6, without the "done before" note.
 Fix: `mock.js` uses `isTaskDone` from `plan-tasks.js`, the same rule as Plan and Home, for the next mock, the "done before" label and the warning.
