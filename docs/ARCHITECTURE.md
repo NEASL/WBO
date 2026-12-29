@@ -158,7 +158,7 @@ Progress stays in the learner's browser. Nothing is sent anywhere.
 - `minutes`: the minutes spent on a problem, by problem id (steps of 0.5), from the stopwatch or the typed minutes in every problem list (`problems.js`). Practice shows your average per type next to the exam pace (`PACE`: A about 3, B about 9, closing problem 20).
 - `notes`: one note per problem id (the error log).
 - `mocks[]`: `{ id, date, r1, cp, aRight, bRight, part2, total, label }`.
-- Key `wobprep.v1.mockdraft`: the mock in progress, so a reload does not lose answers. `endAt` is the moment the running clock reaches 0: after a reload the clock goes on.
+- Key `wobprep.v1.mockdraft`: the mock in progress, so a reload does not lose answers. `endAt` is the moment the running clock reaches 0: after a reload the clock goes on. Two Mock tabs share this draft: each one takes over what the other stored (`pull()` in `mock.js`) before it writes.
 - `sessionStorage` (this tab only): `wobprep.stopwatch` (the problem that is being timed) and `wobprep.timer.…` (a running lesson timer), so they survive a reload too.
 - Home has **Export backup** and **Import backup**.
 
@@ -231,7 +231,7 @@ Rules:
 Opens every page (and the print view `topics.html?view=print`), lesson and solution at 1280, 768 and 390 px in a headless browser (Playwright's Chromium, or an installed Chrome; set `CHROME_PATH` if needed). It fails on console errors, page errors, widgets that did not start, error messages on the page, or a page wider than the screen. `--shots DIR` saves screenshots.
 
 ### `scripts/check_links.py` (`make links`)
-Opens every outside link. Broken links (404, 5xx, no answer) fail it; links that refuse robots (403, 429) are listed to check by hand. Without internet it says so and skips.
+Opens every outside link. Broken links (404, 5xx, no answer) fail it; links that refuse robots (403, 429) are listed to check by hand. Links that the network rules of this machine do not allow are listed as "Not opened" and do not fail it. Without internet it says so and skips.
 
 ## 10. Publish and daily runs
 

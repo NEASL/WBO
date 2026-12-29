@@ -95,6 +95,8 @@ export const store = {
 window.addEventListener('storage', (e) => {
   if (e.key === KEY) listeners.forEach((fn) => fn());
 });
+// The Back button can bring back a page as you left it. Draw it again, so that new marks show.
+window.addEventListener('pageshow', (e) => { if (e.persisted) listeners.forEach((fn) => fn()); });
 
 /* ---------------- DOM helpers ---------------- */
 /** Create an element: h('a', { href: 'x', class: 'btn' }, 'Text', child). */

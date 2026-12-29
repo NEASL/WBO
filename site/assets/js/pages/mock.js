@@ -28,16 +28,16 @@ async function main() {
   const paperDone = (id) => store.mark(`paper:${id}`) === 'done' || mockTasks.some((t) => t.r1 === id && isTaskDone(t, t.key));
   const fresh = (r1, cp) => ({ r1, cp: cp || '', answers: {}, phase: 'ready', left: ex.part1.minutes * 60, marks: {}, part2: 0 });
   const draft = readDraft();
+  /** The draft without its seconds, to see if another tab changed it. */
+  const keyOf = (d) => JSON.stringify(d && { ...d, left: 0 });
+  let seen = keyOf(draft);
   let s = draft;
   if (q.get('r1') && byId[q.get('r1')] && (!s || s.r1 !== q.get('r1'))) s = fresh(q.get('r1'), q.get('cp'));
   if (!s || !byId[s.r1]) s = fresh(nextPlanned().r1, nextPlanned().cp);
   // A link can open another paper while a mock is not saved yet. Its answers stay until the new mock starts, and the setup says so.
-  let unsaved = s !== draft && ['p1', 'p2', 'marking'].includes(draft?.phase) && byId[draft.r1] ? draft : null;
-  // A phone may reload this page while you read the paper in another tab. The exam clock does not stop for that:
-  // s.endAt is the moment the running clock reaches 0. After more than 2 hours away, the clock counts as paused.
-  if (s.endAt && Date.now() - s.endAt > 2 * 3600e3) delete s.endAt;
-  if (s.endAt) s.left = Math.max(0, Math.ceil((s.endAt - Date.now()) / 1000));
-  const save = () => { if (!unsaved) writeDraft(s); };
+  const inProgress = (d) => ['p1', 'p2', 'marking'].includes(d?.phase) && Boolean(byId[d.r1]);
+  let unsaved = s !== draft && inProgress(draft) ? draft : null;
+  const save = () => { if (!unsaved) { writeDraft(s); seen = keyOf(s); } };
   /** Papers picked by hand: drop the papers from the address, so a reload keeps your pick. */
   const ownPick = () => history.replaceState(null, '', location.pathname);
 
@@ -140,8 +140,9 @@ async function main() {
   }
 
   function startTimer() {
-    timer = new Timer(s.left, {
+    const t = new Timer(s.left, {
       onTick: (left, total) => {
+        if (timer !== t || pull()) return;
         s.left = left; save();
         const box = slot('clock');
         if (box._clock) {
@@ -151,10 +152,12 @@ async function main() {
         const pace = box.querySelector('[data-pace]');
         if (pace) pace.replaceWith(paceBar(s.phase, left));
       },
-      onEnd: () => endPhase(),
+      onEnd: () => { if (timer === t && !pull()) endPhase(); },
     });
-    timer.start();
-    if (timer?.running) { s.endAt = timer.endAt; save(); }
+    timer = t;
+    t.start();
+    if (s.endAt) t.endAt = s.endAt; // the clock was already running: keep the same end
+    else if (t.running) { s.endAt = t.endAt; save(); }
   }
 
   function endPhase() {
@@ -283,8 +286,37 @@ async function main() {
   }
 
   function renderAll() { renderSetup(); renderClock(); renderSheet(); renderMarking(); renderHistory(); }
+
+  /** Show the mock as it is stored. A phone may reload this page while you read the paper in another tab. The exam clock
+      does not stop for that: s.endAt is the moment it reaches 0. After more than 2 hours away, it counts as paused. */
+  function resume() {
+    if (s.endAt && Date.now() - s.endAt > 2 * 3600e3) delete s.endAt;
+    if (s.endAt) s.left = Math.max(0, Math.ceil((s.endAt - Date.now()) / 1000));
+    renderAll();
+    if (s.endAt && s.left > 0) { startTimer(); renderClock(); } else if (s.endAt) endPhase();
+  }
+
+  /** Two tabs can show this page (the solution of part 2 opens in a new tab with the same menu), but there is one draft.
+      Take over what the other tab stored, so that an old copy here never replaces newer answers. True if it changed. */
+  function pull() {
+    const other = readDraft();
+    if (!other || !byId[other.r1] || keyOf(other) === seen) return false;
+    seen = keyOf(other);
+    if (s.phase === 'ready' && (unsaved || !inProgress(other) || other.r1 !== s.r1)) {
+      unsaved = inProgress(other) ? other : null; // this tab is choosing another paper: keep the pick
+      renderSetup();
+      return true;
+    }
+    const old = timer;
+    timer = null; // first, so that the last tick of the old clock stores nothing
+    old?.pause();
+    s = other;
+    resume();
+    return true;
+  }
+  for (const type of ['storage', 'visibilitychange', 'pageshow']) window.addEventListener(type, () => pull());
+
   store.onChange(renderHistory);
-  renderAll();
-  if (s.endAt && s.left > 0) { startTimer(); renderClock(); } else if (s.endAt) endPhase(); // the clock went on while the page was away
+  resume();
 }
 main().catch(showError);
