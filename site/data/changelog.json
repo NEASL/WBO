@@ -379,6 +379,15 @@
           "href": "mock.html"
         }
       ]
+    },
+    {
+      "date": "2026-12-30",
+      "items": [
+        {
+          "text": "Solutions of closing problems 2015, 2016 and 2024: long formulas now fit on a small phone",
+          "href": "solutions/closing-2015.html"
+        }
+      ]
     }
   ]
 }
