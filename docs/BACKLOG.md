@@ -87,6 +87,7 @@ One line in section 1 is enough, for example "yes to 2 and 3".
 - New problems for the B-problem marathon (Day 27) and the B-sprint (Day 36): by then you know almost all of their problems. Nine second-round problems are still unused: 2011 B1, B3, B5; 2012 B1, B2, B3; 2013 B1, B3, B5.
 - For agents: a touch check in `scripts/smoke_test.py`: drag every handle with a real touch, and measure what you can tap at 390 px. It would have found I-017 and I-020.
 - For agents: a label check in `scripts/smoke_test.py`: compare the boxes of all picture labels at both ends of every slider, and report two labels that overlap. It would have found I-026.
+- For agents: a width check in `scripts/smoke_test.py`: open every step, explanation and folded part, then measure the page at 360 px. It would have found I-038.
 - For agents: let `scripts/smoke_test.py` open its pages in parallel. `make check` then takes about 25 seconds instead of 3 minutes (tried on 24 Dec 2026, same pages and checks).
 
 ## 8. Known limits

@@ -15,6 +15,11 @@ None.
 
 ## Fixed
 
+### I-038 · fixed 30 Dec 2026 · Long formulas made a page wider than a small phone
+Problem: with the steps open, the solutions of 2015, 2016 and 2024 were wider than a 360 px screen (2015 also at 375 px, a small iPhone). `.math` never breaks a line. On a phone zoomed in to 150% (260 px), 16 pages and the two lists on the Mock page stuck out.
+Fix: a formula in its own paragraph (`p.math`) may break; under 340 px every formula may. `.field` uses `minmax(0, 1fr)`, as in I-024. The list of sums in 2016 is now 7 short formulas.
+Remember: hidden steps have no width, so the smoke test does not see them. Open every step, explanation and folded part before you measure, at 260, 320, 360 and 375 px too.
+
 ### I-037 · fixed 29 Dec 2026 · The link check called links broken that this machine may not open
 Problem: a cloud session may only visit some sites. `make links` listed 19 good links under "Broken (fix these)", so an agent could remove them.
 Fix: when the proxy of the session refuses a site, `check_links.py` lists the link under "Not opened" and does not fail. A real 404 still fails.
