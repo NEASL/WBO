@@ -47,7 +47,7 @@ export default function mount(el, { h, svg }) {
   const ringParts = (b, R, r, cx, cy, big) => [svg('circle', { cx, cy, r: R, class: 'd-muted', style: big ? '' : 'stroke-width:1.5' }),
     ...b.map((c, i) => {
       const a = (-90 + (360 * i) / b.length) * (Math.PI / 180); const x = cx + R * Math.cos(a); const y = cy + R * Math.sin(a);
-      const dot = svg('circle', { cx: x, cy: y, r, style: `fill:${COL[c]};stroke:var(--surface);stroke-width:2` });
+      const dot = svg('circle', { cx: x, cy: y, r, class: 'br-dot', style: `fill:${COL[c]}` });
       if (!big) return dot;
       const g = svg('g', { class: 'br-bead', tabindex: '0', role: 'button', 'aria-label': `Bead ${i + 1}: ${NAME[c]}. Press to change its colour.` }, dot,
         svg('text', { x, y: y + 7, 'text-anchor': 'middle', class: 'd-text', style: 'font-size:19px;font-weight:700;fill:var(--surface);pointer-events:none' }, L[c]));

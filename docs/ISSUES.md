@@ -15,6 +15,11 @@ None.
 
 ## Fixed
 
+### I-042 · fixed 31 Dec 2026 · No visible keyboard focus on the beads in C7
+Problem: with the Tab key, you could not see which bead of the ring was selected. The bead had its line colour in a `style` attribute, and that is stronger than the focus rule in `style.css`.
+Fix: the line is a class now (`.br-dot`). A script pressed Tab through all pages (3,510 controls): every other control shows its focus.
+Remember: in a picture part that can have focus, set stroke in CSS, never in `style`.
+
 ### I-041 · fixed 31 Dec 2026 · A lesson ticked on Plan was "not done" on three other places
 Problem: a tick on Plan or Home did not count in "lessons" on Home, on Topics, or on the lesson page. And "undo" on the lesson page left the tick on Plan.
 Fix: `isLessonDone` and `setLessonDone` in `plan-tasks.js`, used by Home, Topics and the lesson page. Old ticks count too.
