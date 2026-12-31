@@ -23,6 +23,7 @@ export function loadData(name) {
 /* ---------------- Progress store (localStorage) ---------------- */
 const KEY = 'wobprep.v1';
 const listeners = new Set();
+const followers = new Set();
 
 function readState() {
   let s = {};
@@ -91,12 +92,19 @@ export const store = {
     writeState({ marks: map(d.marks), notes: map(d.notes), mocks: Array.isArray(d.mocks) ? d.mocks : [], markedAt: map(d.markedAt), minutes: map(d.minutes) });
   },
   onChange(fn) { listeners.add(fn); return () => listeners.delete(fn); },
+  /** Keep one control (a mark, a note, a time) in step with the store when another tab, or the page you come back from,
+      changed it. Changes on this page do not call sync: the control made them itself. It stops when the control is gone. */
+  follow(el, sync) {
+    const fn = () => { if (el.isConnected) sync(); else followers.delete(fn); };
+    followers.add(fn);
+  },
 };
+const changedElsewhere = () => { listeners.forEach((fn) => fn()); followers.forEach((fn) => fn()); };
 window.addEventListener('storage', (e) => {
-  if (e.key === KEY) listeners.forEach((fn) => fn());
+  if (e.key === KEY) changedElsewhere();
 });
 // The Back button can bring back a page as you left it. Draw it again, so that new marks show.
-window.addEventListener('pageshow', (e) => { if (e.persisted) listeners.forEach((fn) => fn()); });
+window.addEventListener('pageshow', (e) => { if (e.persisted) changedElsewhere(); });
 
 /* ---------------- DOM helpers ---------------- */
 /** Create an element: h('a', { href: 'x', class: 'btn' }, 'Text', child). */

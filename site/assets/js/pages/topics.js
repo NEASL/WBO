@@ -1,5 +1,6 @@
 import { renderShell, loadData, store, h, fill, url, params, levelDots, showError, keepFocus } from '../core.js';
 import { loadBank } from '../problems.js';
+import { isLessonDone } from '../plan-tasks.js';
 import { stackedBar, topicMix } from '../charts.js';
 
 renderShell();
@@ -10,6 +11,7 @@ async function main() {
   const { tracks, units } = await loadData('units');
   if (params().get('view') === 'print') return printView(tracks, units);
   const bank = await loadBank();
+  const plan = await loadData('plan');
 
   document.querySelector('[data-slot="strip"]').replaceChildren(
     h('ol', { class: 'strip' }, STEPS.map((s) => h('li', {}, s))));
@@ -25,12 +27,12 @@ async function main() {
   function render() {
     document.querySelector('[data-slot="tracks"]').replaceChildren(...tracks.map((t) => {
       const list = units.filter((u) => u.track === t.id).sort((a, b) => a.order - b.order);
-      const done = list.filter((u) => store.mark(`unit:${u.id}`) === 'done').length;
+      const done = list.filter((u) => isLessonDone(plan, u.id)).length;
       return h('section', { class: 'card track', id: t.id, 'data-topic': t.id },
         h('div', { class: 'row row--between' }, h('h3', {}, t.name), h('span', { class: 'small muted' }, `${done} / ${list.length} done`)),
         h('p', { class: 'muted small' }, t.about),
         h('ol', { class: 'ladder' }, list.map((u) => {
-          const isDone = store.mark(`unit:${u.id}`) === 'done';
+          const isDone = isLessonDone(plan, u.id);
           const ready = u.status === 'ready' && u.file;
           return h('li', { class: `${ready ? 'is-ready' : ''}${isDone ? ' is-done' : ''}` },
             h('div', { class: 'row', style: 'gap:6px' },

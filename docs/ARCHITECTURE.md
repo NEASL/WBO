@@ -57,7 +57,7 @@ docs/                         STATUS.md (generated), SESSION_LOG.md, ISSUES.md, 
 2. The page module (for example `assets/js/pages/plan.js`) calls `renderShell()` to draw the header and footer.
 3. It loads data with `loadData('plan')` (each JSON file is fetched once per page).
 4. It renders into the slots with `h()`, `svg()` and `fill()`.
-5. If the page shows progress, it calls `store.onChange(keepFocus(render))` so it redraws when progress changes.
+5. If the page shows progress, it calls `store.onChange(keepFocus(render))` so it redraws when progress changes. One control that is not redrawn (a mark, a note, the "done" button) calls `store.follow(el, sync)`, so it takes over a change from another tab.
 
 Lesson pages are different: the content is static HTML. `pages/lesson.js` only adds the details line (`data-slot="meta"`), the "done" button and the next-lesson links (`data-slot="end"`), and starts the widgets.
 
@@ -150,7 +150,7 @@ Progress stays in the learner's browser. Nothing is sent anywhere.
 | Key | Value | Set by |
 |---|---|---|
 | `task:D1:0` | `done` | Plan, Home |
-| `unit:C1` | `done` | Lesson page |
+| `unit:C1` | `done` | Lesson page. To ask if a lesson is done, use `isLessonDone` in `plan-tasks.js`: a tick on Plan or Home counts too |
 | `paper:R1-2019` | `done` | Exams page, a saved mock |
 | `R1-2012-A5` (a problem id) | `right` or `wrong` | Practice, lessons, a saved mock |
 

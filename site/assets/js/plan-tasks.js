@@ -12,6 +12,23 @@ export function isTaskDone(task, key) {
   if (task.type === 'mock' && task.r1) return store.mark(`paper:${task.r1}`) === 'done';
   return false;
 }
+/** A lesson is done when it is marked at its end, or ticked on Plan or Home. Every page asks here. Each lesson is in the plan once. */
+function lessonTask(plan, unitId) {
+  for (const d of plan.days) {
+    const i = d.tasks.findIndex((t) => t.type === 'lesson' && t.unit === unitId);
+    if (i >= 0) return { task: d.tasks[i], key: taskKey(d, i) };
+  }
+  return null;
+}
+export function isLessonDone(plan, unitId) {
+  const found = lessonTask(plan, unitId);
+  return found ? isTaskDone(found.task, found.key) : store.mark(`unit:${unitId}`) === 'done';
+}
+export function setLessonDone(plan, unitId, done) {
+  const found = lessonTask(plan, unitId);
+  if (!done && found) store.setMark(found.key, null);
+  store.setMark(`unit:${unitId}`, done ? 'done' : null);
+}
 export const isDayDone = (day) => day.tasks.every((t, i) => isTaskDone(t, taskKey(day, i)));
 
 function setTaskDone(task, key, done) {

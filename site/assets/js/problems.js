@@ -167,6 +167,7 @@ export function markButtons(id, onChange) {
   right.addEventListener('click', () => set('right'));
   wrong.addEventListener('click', () => set('wrong'));
   sync();
+  store.follow(right, sync);
   return h('div', { class: 'item__actions', role: 'group', 'aria-label': `Mark ${id}` }, right, wrong);
 }
 
@@ -182,6 +183,12 @@ export function noteBox(id) {
     area.hidden = !area.hidden;
     btn.setAttribute('aria-expanded', String(!area.hidden));
     if (!area.hidden) area.focus();
+  });
+  store.follow(area, () => { // written in another tab: show it here, so that this copy never replaces it
+    const now = store.note(id);
+    if (now === area.value.trim()) return;
+    area.value = now;
+    if (now) { area.hidden = false; btn.setAttribute('aria-expanded', 'true'); }
   });
   return { btn, area };
 }
@@ -238,6 +245,12 @@ function timeBox(p) {
     showNote();
   });
   showNote();
+  store.follow(input, () => {
+    if (tick || document.activeElement === input) return; // the stopwatch runs here, or you are typing
+    const m = store.minutes()[p.id];
+    input.value = m ? String(m) : '';
+    showNote();
+  });
   if (!running && keptRun()?.id === p.id) run(keptRun().start);
   return h('div', { class: 'item__time', role: 'group', 'aria-label': `Time for ${p.id}` },
     h('span', { class: 'small muted' }, 'Time'), btn, input, h('span', { class: 'small muted' }, 'min'), note);

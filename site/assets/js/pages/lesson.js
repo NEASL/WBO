@@ -1,6 +1,7 @@
 // lesson.js: shared script for every lesson page (site/lessons/*.html).
 // It adds the details line, the "done" button and the links to the next lesson, then starts the widgets.
 import { renderShell, loadData, store, h, url, levelDots, mountWidgets, showError } from '../core.js';
+import { isLessonDone, setLessonDone } from '../plan-tasks.js';
 
 renderShell();
 mountWidgets().catch(showError);
@@ -9,7 +10,7 @@ const STEP_NAME = { toy: 'Toy example', idea: 'Idea', see: 'See it', core: 'Core
 
 async function main() {
   const id = document.body.dataset.unit;
-  const { tracks, units } = await loadData('units');
+  const [{ tracks, units }, plan] = await Promise.all([loadData('units'), loadData('plan')]);
   const unit = units.find((u) => u.id === id);
   if (!unit) throw new Error(`Lesson ${id} is not in data/units.json.`);
   const track = tracks.find((t) => t.id === unit.track);
@@ -34,15 +35,15 @@ async function main() {
 
   const end = document.querySelector('[data-slot="end"]');
   if (end) {
-    const key = `unit:${unit.id}`;
     const btn = h('button', { type: 'button', class: 'btn btn--done', 'aria-pressed': 'false' });
     const sync = () => {
-      const done = store.mark(key) === 'done';
+      const done = isLessonDone(plan, unit.id);
       btn.setAttribute('aria-pressed', String(done));
       btn.textContent = done ? '✓ Lesson done' : 'Mark lesson done';
     };
-    btn.addEventListener('click', () => { store.toggleDone(key); sync(); });
+    btn.addEventListener('click', () => { setLessonDone(plan, unit.id, !isLessonDone(plan, unit.id)); sync(); });
     sync();
+    store.follow(btn, sync);
     const inTrack = units.filter((u) => u.track === unit.track).sort((a, b) => a.order - b.order);
     const i = inTrack.findIndex((u) => u.id === unit.id);
     const prev = inTrack[i - 1]; const next = inTrack[i + 1];
