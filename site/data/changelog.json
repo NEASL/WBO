@@ -388,6 +388,23 @@
           "href": "solutions/closing-2015.html"
         }
       ]
+    },
+    {
+      "date": "2026-12-31",
+      "items": [
+        {
+          "text": "Lessons that you tick on Plan or Home now also count as done on Topics and in the lesson itself",
+          "href": "topics.html"
+        },
+        {
+          "text": "Backup: the page now says what it loaded, and you can undo it. Make a backup now and then",
+          "href": "index.html"
+        },
+        {
+          "text": "Practice: with the same problem open in two tabs, your marks and notes no longer get lost",
+          "href": "practice.html"
+        }
+      ]
     }
   ]
 }

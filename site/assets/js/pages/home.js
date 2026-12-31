@@ -1,5 +1,5 @@
 import { renderShell, loadData, store, h, fill, url, parseDate, today, daysBetween, fmtDate, progressBar, showError, keepFocus, timeLeft, everyMinute, topicTag, levelDots } from '../core.js';
-import { planContext, renderTask, isDayDone, startButton } from '../plan-tasks.js';
+import { planContext, renderTask, isDayDone, isLessonDone, startButton } from '../plan-tasks.js';
 import { loadBank, wrongOldestFirst, problemLabel, paperLinks, noteBox } from '../problems.js';
 import { stackedBar, topicMix, weakTopicBars, pointsSplit } from '../charts.js';
 
@@ -53,7 +53,7 @@ async function main() {
     // Progress.
     const daysDone = plan.days.filter(isDayDone).length;
     const ready = ctx.units.filter((u) => u.status === 'ready');
-    const lessonsDone = ctx.units.filter((u) => store.mark(`unit:${u.id}`) === 'done').length;
+    const lessonsDone = ctx.units.filter((u) => isLessonDone(plan, u.id)).length;
     const mocksPlanned = plan.days.flatMap((d) => d.tasks).filter((t) => t.type === 'mock').length;
     const mocksDone = store.mocks().length;
     const stat = (label, done, total, note) => h('div', { class: 'card stack' },
@@ -62,7 +62,7 @@ async function main() {
       h('p', { class: 'small muted', style: 'margin:0' }, note));
     slot('progress').replaceChildren(
       stat('days', daysDone, plan.days.length, 'A day is done when all its tasks are ticked.'),
-      stat('lessons', lessonsDone, ctx.units.length, ready.length === ctx.units.length ? 'Press “Mark lesson done” at the end of each lesson.' : `${ready.length} lessons are written so far.`),
+      stat('lessons', lessonsDone, ctx.units.length, ready.length === ctx.units.length ? 'Tick a lesson in the plan, or press “Mark lesson done” at its end.' : `${ready.length} lessons are written so far.`),
       stat('mocks', mocksDone, mocksPlanned, 'Saved in the Mock page.'));
 
     // Weak topics.
@@ -139,16 +139,37 @@ async function main() {
   renderRedo();
   store.onChange(keepFocus(renderRedo));
 
-  // Backup.
+  // Backup. Say what happened next to the buttons: they are at the end of a long page.
+  const backupNote = slot('backup');
+  const count = (n, word) => `${n} ${word}${n === 1 ? '' : 's'}`;
+  const progressText = () => {
+    const days = plan.days.filter(isDayDone).length;
+    const lessons = ctx.units.filter((u) => isLessonDone(plan, u.id)).length;
+    return `${count(days, 'day')}, ${count(lessons, 'lesson')} and ${count(store.mocks().length, 'mock')} done`;
+  };
   document.querySelector('[data-action="export"]').addEventListener('click', () => {
     const blob = new Blob([store.exportJSON()], { type: 'application/json' });
-    const a = h('a', { href: URL.createObjectURL(blob), download: `wob-prep-backup-${new Date().toISOString().slice(0, 10)}.json` });
+    const name = `wob-prep-backup-${new Date().toISOString().slice(0, 10)}.json`;
+    const a = h('a', { href: URL.createObjectURL(blob), download: name });
     document.body.append(a); a.click(); a.remove();
+    fill(backupNote, `Your backup is the file ${name}. Look in your downloads, and keep it in a safe place.`);
   });
   document.querySelector('[data-action="import"]').addEventListener('change', async (e) => {
     const file = e.target.files?.[0];
     if (!file) return;
-    try { store.importJSON(await file.text()); } catch (err) { showError(err); }
+    const before = store.exportJSON(); const old = progressText();
+    try {
+      store.importJSON(await file.text());
+      const undo = h('button', { type: 'button', class: 'btn btn--small btn--ghost', onclick: () => {
+        store.importJSON(before);
+        fill(backupNote, `Undone. Your progress is as before: ${progressText()}.`);
+        backupNote.focus({ preventScroll: true });
+      } }, 'Undo');
+      fill(backupNote, h('strong', {}, 'Backup loaded. '), `You now have ${progressText()}. Before, this browser had ${old}. `, undo);
+    } catch (err) {
+      console.warn(err);
+      fill(backupNote, h('strong', {}, 'This file is not a backup of this site. '), 'Nothing changed. A backup has a name like wob-prep-backup-2027-01-10.json.');
+    }
     e.target.value = '';
   });
 }

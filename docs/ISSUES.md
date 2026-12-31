@@ -15,6 +15,21 @@ None.
 
 ## Fixed
 
+### I-041 · fixed 31 Dec 2026 · A lesson ticked on Plan was "not done" on three other places
+Problem: a tick on Plan or Home did not count in "lessons" on Home, on Topics, or on the lesson page. And "undo" on the lesson page left the tick on Plan.
+Fix: `isLessonDone` and `setLessonDone` in `plan-tasks.js`, used by Home, Topics and the lesson page. Old ticks count too.
+Remember: this is I-035 again, for lessons. Ask `plan-tasks.js` if something is done; do not read `unit:` or `paper:` marks in a page.
+
+### I-040 · fixed 31 Dec 2026 · Importing a backup said nothing
+Problem: the buttons are at the end of Home, but a wrong file gave its error at the top of the page, out of view. A good file gave no message, and it replaced the progress in the browser without a way back.
+Fix: a line under the buttons says what was loaded and what was there before, with an Undo button. A wrong file changes nothing and says so. The keyboard focus on "Import backup" is visible now.
+Remember: show a message next to the button that caused it, and look at it on a phone.
+
+### I-039 · fixed 31 Dec 2026 · Marks and notes got lost with the same problem in two tabs
+Problem: a problem list (in Practice, a lesson or Home) did not see changes from another tab. "Right" was not shown there, so pressing it again deleted the mark. Typing in an old copy of a note replaced the newer note.
+Fix: `store.follow(el, sync)` in `core.js`: marks, notes, minutes and the "Lesson done" button take over a change from another tab, or after the Back button.
+Remember: I-036 was the same fault on the Mock page. A new control that shows something stored needs `store.onChange` or `store.follow`.
+
 ### I-038 · fixed 30 Dec 2026 · Long formulas made a page wider than a small phone
 Problem: with the steps open, the solutions of 2015, 2016 and 2024 were wider than a 360 px screen (2015 also at 375 px, a small iPhone). `.math` never breaks a line. On a phone zoomed in to 150% (260 px), 16 pages and the two lists on the Mock page stuck out.
 Fix: a formula in its own paragraph (`p.math`) may break; under 340 px every formula may. `.field` uses `minmax(0, 1fr)`, as in I-024. The list of sums in 2016 is now 7 short formulas.

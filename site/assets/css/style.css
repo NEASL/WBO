@@ -430,7 +430,7 @@ input:focus-visible, select:focus-visible, textarea:focus-visible { outline: non
 .opts input { position: absolute; opacity: 0; pointer-events: none; }
 .opts input:checked + span { color: var(--accent-ink); }
 .opts label:has(input:checked) { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); font-weight: 700; }
-.opts label:has(input:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; }
+.opts label:has(input:focus-visible), .btn:has(input:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; }
 
 /* ---------- Print: always light on paper ---------- */
 @media print {
