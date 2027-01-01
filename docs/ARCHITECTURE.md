@@ -76,7 +76,7 @@ Solution pages work the same way with `pages/solution.js`.
 | `svg(tag, attrs, …children)` | The same for SVG elements |
 | `fill(el, …children)` | Replaces children; skips `null`. Use it instead of `replaceChildren` when a child may be `null` |
 | `keepFocus(render)` | Wraps a render function so the focused control keeps focus (`data-focus-key`) |
-| `renderShell()` | Draws the header (navigation) and footer |
+| `renderShell()` | Draws the header (navigation) and footer. Also keeps the keyboard focus when a press redraws the pressed button (`holdFocus`); widgets need no code for it |
 | `mountWidgets(root)` | Starts every `[data-widget]` inside `root` |
 | `parseDate`, `today`, `addDays`, `daysBetween`, `sameDay`, `fmtDate` | Dates (local time, no time zones) |
 | `timeLeft(iso)`, `everyMinute(fn)` | The countdown: days, hours and minutes until a date; run a function now and every minute |
@@ -102,6 +102,7 @@ One entry per past paper that has an English version.
 - `ownSolution`, `ownSolutionStatus`: only on closing problems without an official English solution. `ownSolution` is `null` until an agent starts `solutions/closing-YYYY.html`; the status is `draft` or `ready`. The site links it only when `ready`.
 - `use`: `mock` (saved for a timed mock), `practice` (the practice bank), `drill`, `phase2`.
 - `planDay`: the plan day that uses the paper, if any. `minutes`: for closing problems.
+- `marking`: for closing problems. Our own split of the 10 points, one short line. The Mock page shows it when the learner marks part 2. Never name an answer in it.
 
 ### `problems.json`
 The problem bank: first round 2009–2026 (216), closing problems 2015–2026 (11), finals 2010–2026, hardest paper (85), second-round B-problems 2011–2016 (30).

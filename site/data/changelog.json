@@ -405,6 +405,19 @@
           "href": "practice.html"
         }
       ]
+    },
+    {
+      "date": "2027-01-01",
+      "items": [
+        {
+          "text": "Mock: when you mark part 2, the page now shows how to share out the 10 points. There is a short note for every closing problem",
+          "href": "mock.html"
+        },
+        {
+          "text": "With the keyboard, you can now press the same button or move the slider again and again, in the mocks and in the lessons",
+          "href": "mock.html"
+        }
+      ]
     }
   ]
 }

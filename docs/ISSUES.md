@@ -15,6 +15,16 @@ None.
 
 ## Fixed
 
+### I-044 · fixed 1 Jan 2027 · The second key press did nothing
+Problem: the part 2 slider on the Mock page moved one step with an arrow key, then the keyboard focus was gone. The same held for the Right and Wrong buttons, and for the buttons of eight widgets that draw themselves again.
+Fix: `holdFocus` in `core.js`, started by `renderShell()`, gives the focus to the new copy of the button. It works after a key press only, so touch and mouse do not change.
+Remember: I-042 tested Tab only. Press each control too, and then ask where the focus is. A control needs a name that stays the same after the redraw.
+
+### I-043 · fixed 1 Jan 2027 · The Mock page sent the learner to marking notes that did not exist
+Problem: "Use the marking notes in the solution" stood next to the points of part 2, but no solution has such notes. Day 31 asked for marks for the internal round, which has no place on the site unless it was an old paper. P1 said that partial credit started in 2017; it was 2015.
+Fix: a line `marking` per closing problem in `papers.json`, shown on the Mock page. It is our own split, and the page says so. The task of Day 31 and the sentence in P1 are right now.
+Remember: when a text sends the learner somewhere, go there and look. A script compared all button names and lesson numbers in the texts on 1 Jan 2027: the rest is right.
+
 ### I-042 · fixed 31 Dec 2026 · No visible keyboard focus on the beads in C7
 Problem: with the Tab key, you could not see which bead of the ring was selected. The bead had its line colour in a `style` attribute, and that is stronger than the focus rule in `style.css`.
 Fix: the line is a class now (`.br-dot`). A script pressed Tab through all pages (3,510 controls): every other control shows its focus.
