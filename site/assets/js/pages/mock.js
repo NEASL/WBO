@@ -235,9 +235,9 @@ async function main() {
       const r = h('input', { type: 'range', min: '0', max: String(ex.part2.max), value: String(s.part2), 'aria-label': 'Part 2 points' });
       r.addEventListener('input', () => { s.part2 = Number(r.value); out.textContent = r.value; save(); });
       r.addEventListener('change', () => renderMarking());
-      return h('div', { class: 'stack', style: 'gap:6px' },
+      return h('div', {},
         h('label', { class: 'tree-counter__control', style: 'display:block' }, 'Part 2 points: ', out, ` / ${ex.part2.max}`, r),
-        cp.marking ? h('p', { class: 'small', style: 'margin:0' }, h('strong', {}, 'How to mark part 2: '), cp.marking) : null,
+        cp.marking ? h('p', { class: 'small', style: 'margin:10px 0 4px' }, h('strong', {}, 'How to mark part 2: '), cp.marking) : null,
         h('p', { class: 'small muted', style: 'margin:0' }, 'This split is our own: the organisers do not publish one. 5 or more counts as right in your stats.'));
     })() : null;
 
