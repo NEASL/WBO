@@ -187,6 +187,26 @@ export function keepFocus(render) {
   };
 }
 
+/** Many widgets draw their own buttons again at every press, and then the keyboard focus is gone.
+    After a press with the keyboard, give the focus to the new copy: the same kind of control with the same name.
+    renderShell() starts this once for the whole page. */
+function holdFocus(main) {
+  const nameOf = (el) => el.id || el.getAttribute('aria-label') || el.textContent;
+  let byKey = false; let old = null; let box = null; let name = '';
+  window.addEventListener('keydown', () => { byKey = true; }, true);
+  window.addEventListener('pointerdown', () => { byKey = false; }, true);
+  for (const type of ['click', 'change']) {
+    main.addEventListener(type, () => { // on the way down: before the redraw
+      old = byKey && main.contains(document.activeElement) ? document.activeElement : null;
+      if (old) { box = old.closest('[data-widget], [data-slot]') || main; name = nameOf(old); }
+    }, true);
+    main.addEventListener(type, () => { // on the way up: after the redraw
+      if (!old || old.isConnected || document.activeElement !== document.body) return;
+      [...box.querySelectorAll(old.localName)].find((el) => nameOf(el) === name)?.focus({ preventScroll: true });
+    });
+  }
+}
+
 /** Show a friendly error at the top of <main>. */
 export function showError(err) {
   console.error(err);
@@ -280,6 +300,8 @@ const NAV = [
 ];
 /** Fill <header data-shell="header"> and <footer data-shell="footer">. */
 export function renderShell() {
+  const main = document.querySelector('main');
+  if (main) holdFocus(main);
   const path = location.pathname;
   const file = path.endsWith('/') ? 'index.html' : path.split('/').pop();
   const active = path.includes('/lessons/') ? 'topics.html' : file;
