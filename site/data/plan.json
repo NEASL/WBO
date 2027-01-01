@@ -875,7 +875,7 @@
         },
         {
           "type": "review",
-          "label": "Mark the problems you remember as right or wrong, so Home shows your weak topics."
+          "label": "Did the round use an old paper? Then mark its problems in Practice, so Home shows your weak topics. Not in the list? Untick \"Hide papers saved for mocks\"."
         }
       ]
     },

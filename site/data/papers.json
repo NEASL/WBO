@@ -276,7 +276,8 @@
       "minutes": 20,
       "use": "mock",
       "planDay": "D43",
-      "note": "Part 2 of mock 10."
+      "note": "Part 2 of mock 10.",
+      "marking": "a) 3 points. b) 3 points. c) 4 points."
     },
     {
       "id": "CP-2025",
@@ -292,7 +293,8 @@
       "minutes": 20,
       "use": "mock",
       "planDay": "D28",
-      "note": "Part 2 of mock 7."
+      "note": "Part 2 of mock 7.",
+      "marking": "2 points for each right number, and 2 more if the full list is right. 2 less for each wrong number, as this paper took points away for them."
     },
     {
       "id": "CP-2024",
@@ -309,7 +311,8 @@
       "planDay": "D26",
       "note": "Part 2 of mock 6.",
       "ownSolution": "solutions/closing-2024.html",
-      "ownSolutionStatus": "ready"
+      "ownSolutionStatus": "ready",
+      "marking": "a) 2 points. b) 4 points. c) 4 points. This paper gave points only for a correct and complete answer."
     },
     {
       "id": "CP-2023",
@@ -326,7 +329,8 @@
       "planDay": "D24",
       "note": "Part 2 of mock 5.",
       "ownSolution": "solutions/closing-2023.html",
-      "ownSolutionStatus": "ready"
+      "ownSolutionStatus": "ready",
+      "marking": "a) 3 points. b) 3 points. c) 4 points."
     },
     {
       "id": "CP-2022",
@@ -343,7 +347,8 @@
       "planDay": "D22",
       "note": "Part 2 of mock 4.",
       "ownSolution": "solutions/closing-2022.html",
-      "ownSolutionStatus": "ready"
+      "ownSolutionStatus": "ready",
+      "marking": "3 points for each right number, and 1 more if the full list is right. 1 less for each wrong number."
     },
     {
       "id": "CP-2020",
@@ -360,7 +365,8 @@
       "planDay": "D35",
       "note": "Drill: 20 minutes, answer only.",
       "ownSolution": "solutions/closing-2020.html",
-      "ownSolutionStatus": "ready"
+      "ownSolutionStatus": "ready",
+      "marking": "a) 4 points. b) 6 points. Another form of the same number is right too."
     },
     {
       "id": "CP-2019",
@@ -377,7 +383,8 @@
       "planDay": "D32",
       "note": "Drill: 20 minutes, answer only.",
       "ownSolution": "solutions/closing-2019.html",
-      "ownSolutionStatus": "ready"
+      "ownSolutionStatus": "ready",
+      "marking": "a) 3 points. b) 3 points. c) 4 points. In each part, 1 less for each value that is missing or wrong."
     },
     {
       "id": "CP-2018",
@@ -394,7 +401,8 @@
       "planDay": "D41",
       "note": "Part 2 of mock 9.",
       "ownSolution": "solutions/closing-2018.html",
-      "ownSolutionStatus": "ready"
+      "ownSolutionStatus": "ready",
+      "marking": "a) 4 points, or 2 if one value is missing. b) 6 points, or 3 if you also gave a wrong value."
     },
     {
       "id": "CP-2017",
@@ -411,7 +419,8 @@
       "planDay": "D38",
       "note": "Part 2 of mock 8.",
       "ownSolution": "solutions/closing-2017.html",
-      "ownSolutionStatus": "ready"
+      "ownSolutionStatus": "ready",
+      "marking": "a) 3 points. b) 3 points. c) 4 points."
     },
     {
       "id": "CP-2016",
@@ -428,7 +437,8 @@
       "planDay": "D33",
       "note": "Drill: 20 minutes, answer only.",
       "ownSolution": "solutions/closing-2016.html",
-      "ownSolutionStatus": "ready"
+      "ownSolutionStatus": "ready",
+      "marking": "a) 3 points. b) 3 points. c) 1 point for each right set, and 1 less for each wrong set."
     },
     {
       "id": "CP-2015",
@@ -445,7 +455,8 @@
       "planDay": "D20",
       "note": "Part 2 of mock 3.",
       "ownSolution": "solutions/closing-2015.html",
-      "ownSolutionStatus": "ready"
+      "ownSolutionStatus": "ready",
+      "marking": "10 points for the full list. 4 points if one triple is missing or one is wrong."
     },
     {
       "id": "F-2026",
