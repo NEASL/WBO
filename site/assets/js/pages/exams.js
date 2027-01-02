@@ -1,5 +1,6 @@
 import { renderShell, loadData, store, h, url, showError, keepFocus } from '../core.js';
 import { paperLinks, isLockedMock } from '../problems.js';
+import { isPaperDone, setPaperDone } from '../plan-tasks.js';
 
 renderShell();
 
@@ -11,7 +12,7 @@ const SECTIONS = [
 ];
 
 async function main() {
-  const [{ papers }, { problems }, { tracks }] = await Promise.all([loadData('papers'), loadData('problems'), loadData('units')]);
+  const [{ papers }, { problems }, { tracks }, plan] = await Promise.all([loadData('papers'), loadData('problems'), loadData('units'), loadData('plan')]);
   const tracksById = Object.fromEntries(tracks.map((t) => [t.id, t]));
   const cpTopic = Object.fromEntries(problems.filter((p) => p.type === 'P').map((p) => [p.paper, p]));
   const box = document.querySelector('[data-slot="sections"]');
@@ -25,12 +26,12 @@ async function main() {
 
   function row(p) {
     const doneKey = `paper:${p.id}`;
-    const done = store.mark(doneKey) === 'done';
+    const done = isPaperDone(plan, p.id);
     const toggle = h('button', { type: 'button', class: 'btn btn--small btn--done', 'aria-pressed': String(done), 'data-focus-key': doneKey, 'aria-label': `${done ? 'Done' : 'Mark done'}: ${p.title}` },
       done ? 'Done' : 'Mark done');
-    toggle.addEventListener('click', () => store.toggleDone(doneKey));
+    toggle.addEventListener('click', () => setPaperDone(plan, p.id, !isPaperDone(plan, p.id)));
     const cp = cpTopic[p.id];
-    const secret = cp && isLockedMock(p); // a mock should be a surprise: no topic and no summary before it
+    const secret = cp && isLockedMock(p, plan); // a mock should be a surprise: no topic and no summary before it
     const mockBtn = p.round === 'first' && p.use === 'mock'
       ? h('a', { class: 'btn btn--small', href: url(`mock.html?r1=${p.id}${p.mockCp ? `&cp=${p.mockCp}` : ''}`) }, 'Start mock') : null;
     return h('li', { class: 'item', id: p.id },
@@ -55,7 +56,6 @@ async function main() {
   }
 
   // Link each first-round mock to the closing problem planned with it.
-  const plan = await loadData('plan');
   for (const t of plan.days.flatMap((d) => d.tasks)) {
     if (t.type === 'mock' && t.r1 && t.cp) {
       const p = papers.find((x) => x.id === t.r1);

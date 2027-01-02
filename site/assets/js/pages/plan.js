@@ -1,5 +1,5 @@
 import { renderShell, loadData, store, h, fill, parseDate, fmtDate, showError, keepFocus, eventLeft, everyMinute } from '../core.js';
-import { planContext, renderTask, isDayDone, taskKey, startButton } from '../plan-tasks.js';
+import { planContext, renderTask, isDayDone, setTaskDone, taskKey, startButton } from '../plan-tasks.js';
 
 renderShell();
 
@@ -62,10 +62,7 @@ async function main() {
     const isNext = next && d.id === next.id;
     const all = h('button', { type: 'button', class: 'btn btn--small btn--ghost', 'data-focus-key': `day:${d.id}` }, done ? 'Undo day' : 'Mark whole day done');
     all.addEventListener('click', () => {
-      d.tasks.forEach((t, i) => {
-        store.setMark(taskKey(d, i), done ? null : 'done');
-        if (done && t.type === 'lesson') store.setMark(`unit:${t.unit}`, null);
-      });
+      d.tasks.forEach((t, i) => setTaskDone(t, taskKey(d, i), !done));
     });
     return h('article', { class: `card day k-${d.kind}${done ? ' is-done' : ''}${isNext ? ' is-today' : ''}`, id: d.id, tabindex: '-1' },
       h('div', { class: 'day__head' },

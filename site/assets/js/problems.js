@@ -1,5 +1,6 @@
 // problems.js: the problem bank (filter, sort, render). Used by practice.html and the practice-list widget.
 import { loadData, store, h, url, levelDots, topicTag, fmtClock } from './core.js';
+import { isPaperDone } from './plan-tasks.js';
 
 export const TYPE_LABEL = { A: 'A-problem', B: 'B-problem', P: 'Closing problem', F: 'Final problem', S: 'Second-round problem' };
 /** Exam pace in minutes: 8 A-problems in about 25 minutes, 4 B-problems in about 35, the closing problem in 20.
@@ -9,13 +10,14 @@ const ROUND_ORDER = { first: 0, closing: 1, final: 2, second: 3 };
 
 /** Load everything the bank needs, once. */
 export async function loadBank() {
-  const [{ problems }, { papers }, { tracks }] = await Promise.all([
-    loadData('problems'), loadData('papers'), loadData('units'),
+  const [{ problems }, { papers }, { tracks }, plan] = await Promise.all([
+    loadData('problems'), loadData('papers'), loadData('units'), loadData('plan'),
   ]);
   return {
     problems,
     papers,
     papersById: Object.fromEntries(papers.map((p) => [p.id, p])),
+    plan,
     tracks,
     tracksById: Object.fromEntries(tracks.map((t) => [t.id, t])),
   };
@@ -41,7 +43,7 @@ export function parseFilter(input) {
     from: num('from'),
     to: num('to'),
     status: q.get('status') || 'all',
-    paper: q.get('paper') || null,
+    papers: list('paper'),
     limit: num('limit'),
     hideMocks: q.get('mocks') !== 'show',
   };
@@ -57,15 +59,15 @@ export function filterToParams(f) {
   if (f.from) q.set('from', f.from);
   if (f.to) q.set('to', f.to);
   if (f.status && f.status !== 'all') q.set('status', f.status);
-  if (f.paper) q.set('paper', f.paper);
+  if (f.papers?.length) q.set('paper', f.papers.join(','));
   if (f.limit) q.set('limit', f.limit);
   if (!f.hideMocks) q.set('mocks', 'show');
   return q;
 }
 
-/** A mock paper is "locked" until its paper is marked done (taking the mock does that). */
-export function isLockedMock(paper) {
-  return paper?.use === 'mock' && store.mark(`paper:${paper.id}`) !== 'done';
+/** A mock paper is "locked" until you have taken its mock: saved, marked on Exams, or ticked on Plan or Home. */
+export function isLockedMock(paper, plan) {
+  return paper?.use === 'mock' && !isPaperDone(plan, paper.id);
 }
 
 function noKey(no) {
@@ -101,7 +103,7 @@ export function applyFilter(bank, f) {
     const paper = bank.papersById[p.paper];
     if (!paper) return false;
     if (f.ids?.length && !f.ids.includes(p.id)) return false;
-    if (f.paper && p.paper !== f.paper) return false;
+    if (f.papers?.length && !f.papers.includes(p.paper)) return false;
     if (f.topics.length && !f.topics.includes(p.topic)) return false;
     if (f.types.length && !f.types.includes(p.type)) return false;
     if (f.levels.length && !f.levels.includes(p.level)) return false;
@@ -111,7 +113,7 @@ export function applyFilter(bank, f) {
     if (f.status === 'new' && m) return false;
     if (f.status === 'right' && m !== 'right') return false;
     if (f.status === 'wrong' && m !== 'wrong') return false;
-    if (f.hideMocks && f.status !== 'wrong' && f.status !== 'right' && isLockedMock(paper)) return false;
+    if (f.hideMocks && f.status !== 'wrong' && f.status !== 'right' && isLockedMock(paper, bank.plan)) return false;
     return true;
   });
   // A hand-picked list (ids=...) keeps the order it was given in. Wrong problems: oldest mark first,
@@ -271,7 +273,7 @@ export function averageMinutes(bank) {
 /** One problem as a list item. */
 export function renderProblem(p, bank, { onChange } = {}) {
   const paper = bank.papersById[p.paper];
-  const locked = isLockedMock(paper);
+  const locked = isLockedMock(paper, bank.plan);
   const note = noteBox(p.id);
   const actions = markButtons(p.id, onChange);
   actions.prepend(note.btn);

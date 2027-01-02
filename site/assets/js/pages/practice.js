@@ -1,4 +1,4 @@
-import { renderShell, h, store, showError } from '../core.js';
+import { renderShell, h, fill, store, showError } from '../core.js';
 import { loadBank, parseFilter, filterToParams, applyFilter, renderProblem, averageMinutes, TYPE_LABEL, PACE } from '../problems.js';
 
 renderShell();
@@ -54,7 +54,9 @@ async function main() {
       h('label', { for: 'hide-mocks', class: 'row small', style: 'margin-left:auto;gap:6px' }, mocks, 'Hide papers saved for mocks'));
   }
   function drawFilters() {
-    slot('filters').replaceChildren(
+    fill(slot('filters'),
+      // Only when a link asked for some papers (the plan does, after a mock): show it, so you can switch it off.
+      f.papers.length ? chipRow('Paper', 'papers', f.papers.filter((id) => bank.papersById[id]).map((id) => [id, bank.papersById[id].title])) : null,
       chipRow('Topic', 'topics', bank.tracks.filter((t) => t.kind === 'topic').map((t) => [t.id, t.short, t.id])),
       chipRow('Level', 'levels', [[1, '● 1'], [2, '●● 2'], [3, '●●● 3']]),
       chipRow('Type', 'types', Object.entries(TYPE_LABEL)),
@@ -77,7 +79,7 @@ async function main() {
       ? `${visible.length} picked for you, from ${total} matching problems`
       : `${total} problem${total === 1 ? '' : 's'}${total > visible.length ? `, showing ${visible.length}` : ''}`;
     slot('list').replaceChildren(...(visible.length ? visible.map((p) => renderProblem(p, bank))
-      : [h('li', { class: 'item muted' }, 'No problems match. Try fewer filters.')]));
+      : [h('li', { class: 'item muted' }, f.status === 'wrong' ? 'No problem here is marked wrong.' : 'No problems match. Try fewer filters.')]));
     let more = '';
     if (f.limit && total > visible.length) {
       more = h('button', { type: 'button', class: 'btn', onclick: () => changed() }, `Show all ${total}`);

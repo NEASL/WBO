@@ -66,12 +66,6 @@ export const store = {
     if (m > 0) s.minutes[id] = m; else delete s.minutes[id];
     writeState(s);
   },
-  toggleDone(id) {
-    const s = readState();
-    if (s.marks[id] === 'done') delete s.marks[id]; else s.marks[id] = 'done';
-    writeState(s);
-    return s.marks[id] === 'done';
-  },
   marks() { return readState().marks; },
   note(id) { return readState().notes[id] ?? ''; },
   setNote(id, text) {
@@ -80,7 +74,12 @@ export const store = {
     writeState(s);
   },
   mocks() { return readState().mocks; },
-  addMock(entry) { const s = readState(); s.mocks.push(entry); writeState(s); },
+  /** In order of date, so that a mock you bring back (Undo) gets its old place in the chart. */
+  addMock(entry) {
+    const s = readState();
+    s.mocks = [...s.mocks, entry].sort((a, b) => String(a.date).localeCompare(String(b.date)));
+    writeState(s);
+  },
   removeMock(id) { const s = readState(); s.mocks = s.mocks.filter((m) => m.id !== id); writeState(s); },
   exportJSON() {
     return JSON.stringify({ app: 'wobprep', version: 1, exported: new Date().toISOString(), ...readState() }, null, 2);

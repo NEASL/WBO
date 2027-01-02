@@ -1,7 +1,7 @@
 import { renderShell, loadData, store, h, svg, url, params, fmtDate, Timer, fmtClock, showError, fill } from '../core.js';
 import { paperLinks, solutionHref } from '../problems.js';
 import { scoreChart } from '../charts.js';
-import { isTaskDone, taskKey } from '../plan-tasks.js';
+import { isTaskDone, isPaperDone, taskKey } from '../plan-tasks.js';
 
 renderShell();
 
@@ -25,7 +25,7 @@ async function main() {
   const q = params();
   // The first planned mock that is not done: saved here, or ticked on Plan or Home (the same rule as there). Asked again after each saved mock.
   const nextPlanned = () => mockTasks.find((t) => !isTaskDone(t, t.key)) || mockTasks.at(-1);
-  const paperDone = (id) => store.mark(`paper:${id}`) === 'done' || mockTasks.some((t) => t.r1 === id && isTaskDone(t, t.key));
+  const paperDone = (id) => isPaperDone(plan, id);
   const fresh = (r1, cp) => ({ r1, cp: cp || '', answers: {}, phase: 'ready', left: ex.part1.minutes * 60, marks: {}, part2: 0 });
   const draft = readDraft();
   /** The draft without its seconds, to see if another tab changed it. */
@@ -268,14 +268,21 @@ async function main() {
   }
 
   /* ---------- History ---------- */
+  let removed = null; // the mock that was deleted last: one wrong tap must not lose a score
+  const focusIn = (sel) => slot('history').querySelector(sel)?.focus({ preventScroll: true });
+  function removeMock(m) { removed = m; store.removeMock(m.id); focusIn('[data-undo]'); }
+  function undoRemove() { const m = removed; removed = null; store.addMock(m); focusIn(`[data-mock="${CSS.escape(m.id)}"]`); }
   function renderHistory() {
     const mocks = store.mocks();
     const box = slot('history');
+    const undo = removed ? h('p', { class: 'callout callout--note', role: 'status' },
+      `You deleted the mock of ${fmtDate(new Date(removed.date))} (${removed.total} points). `,
+      h('button', { type: 'button', class: 'btn btn--small', 'data-undo': '', onclick: undoRemove }, 'Undo')) : null;
     if (!mocks.length) {
-      fill(box, h('p', { class: 'muted' }, 'No mocks saved yet. Your first one is planned for Day 6.'));
+      fill(box, undo, h('p', { class: 'muted' }, 'No mocks saved yet. Your first one is planned for Day 6.'));
       return;
     }
-    fill(box, scoreChart(mocks, config),
+    fill(box, undo, scoreChart(mocks, config),
       h('div', { class: 'table-scroll' }, h('table', { class: 'table' },
         h('thead', {}, h('tr', {}, ['Date', 'Part 1', 'Part 2', 'A', 'B', 'Part 2 pts', 'Total', ''].map((t) => h('th', {}, t)))),
         h('tbody', {}, mocks.map((m) => h('tr', {},
@@ -284,7 +291,7 @@ async function main() {
           h('td', {}, m.cp ? byId[m.cp]?.year ?? m.cp : '—'),
           h('td', {}, `${m.aRight}/8`), h('td', {}, `${m.bRight}/4`), h('td', {}, String(m.part2)),
           h('td', {}, h('strong', {}, String(m.total))),
-          h('td', {}, h('button', { type: 'button', class: 'btn btn--small btn--ghost', 'aria-label': `Delete mock of ${fmtDate(new Date(m.date))}`, onclick: () => store.removeMock(m.id) }, 'Delete'))))))));
+          h('td', {}, h('button', { type: 'button', class: 'btn btn--small btn--ghost', 'data-mock': m.id, 'aria-label': `Delete mock of ${fmtDate(new Date(m.date))}`, onclick: () => removeMock(m) }, 'Delete'))))))));
   }
 
   function renderAll() { renderSetup(); renderClock(); renderSheet(); renderMarking(); renderHistory(); }

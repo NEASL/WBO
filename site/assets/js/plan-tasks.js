@@ -29,12 +29,31 @@ export function setLessonDone(plan, unitId, done) {
   if (!done && found) store.setMark(found.key, null);
   store.setMark(`unit:${unitId}`, done ? 'done' : null);
 }
+/** The mock tasks that use a paper, as part 1 or as part 2. */
+const mocksWith = (plan, paperId) => plan.days.flatMap((d) => d.tasks.map((task, i) => ({ task, key: taskKey(d, i) })))
+  .filter(({ task }) => task.type === 'mock' && (task.r1 === paperId || task.cp === paperId));
+/** A paper is done when its mock is saved, when it is marked on Exams, or when its mock is ticked on Plan or Home. Every page asks here. */
+export function isPaperDone(plan, paperId) {
+  return store.mark(`paper:${paperId}`) === 'done' || mocksWith(plan, paperId).some(({ key }) => store.mark(key) === 'done');
+}
+export function setPaperDone(plan, paperId, done) {
+  if (!done) {
+    for (const { task, key } of mocksWith(plan, paperId)) {
+      if (store.mark(key) !== 'done') continue;
+      // The tick stood for both parts of the mock. Take it away, but keep the other part as done.
+      const other = task.r1 === paperId ? task.cp : task.r1;
+      if (other) store.setMark(`paper:${other}`, 'done');
+      store.setMark(key, null);
+    }
+  }
+  store.setMark(`paper:${paperId}`, done ? 'done' : null);
+}
 export const isDayDone = (day) => day.tasks.every((t, i) => isTaskDone(t, taskKey(day, i)));
 
-function setTaskDone(task, key, done) {
+export function setTaskDone(task, key, done) {
   store.setMark(key, done ? 'done' : null);
   if (!done && task.type === 'lesson') store.setMark(`unit:${task.unit}`, null);
-  if (!done && task.type === 'mock' && task.r1) store.setMark(`paper:${task.r1}`, null);
+  if (!done && task.type === 'mock') for (const id of [task.r1, task.cp]) if (id) store.setMark(`paper:${id}`, null);
 }
 
 export function mockHref(task) {
@@ -83,7 +102,8 @@ export function taskBody(task, ctx) {
     const r = resourcesById[task.resource];
     return r ? h('a', { href: r.url, target: '_blank', rel: 'noopener' }, task.label) : h('span', {}, task.label);
   }
-  return h('span', {}, task.label);
+  // A review can point to the place where it happens, for example the wrong problems of one mock.
+  return task.href ? h('a', { href: url(task.href) }, task.label) : h('span', {}, task.label);
 }
 
 /** Where a task starts: the lesson, the practice list, the mock, the paper or the source. Null if it has no link. */
@@ -101,7 +121,7 @@ export function taskHref(task, ctx) {
   if (task.type === 'mock') return mockHref(task);
   if (task.type === 'paper') return papersById[task.paper]?.links?.en?.problems || null;
   if (task.type === 'read') return resourcesById[task.resource]?.url || null;
-  return null;
+  return task.href ? url(task.href) : null;
 }
 
 /** A button that opens the first unfinished task of a day ("Start Day 4", or "Continue Day 4" when some tasks are done). */
