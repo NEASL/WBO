@@ -418,6 +418,23 @@
           "href": "mock.html"
         }
       ]
+    },
+    {
+      "date": "2027-01-02",
+      "items": [
+        {
+          "text": "Home: “Where you lose points” now counts real exam points, and a tap on a topic opens its wrong problems",
+          "href": "index.html#weak"
+        },
+        {
+          "text": "Plan: “Redo the wrong problems from Mock 3” (Day 21) now opens exactly those problems. The same for Days 39 and 42",
+          "href": "plan.html#D21"
+        },
+        {
+          "text": "Mock: did you do a mock on paper? Tick it on Plan, and its problems open in Practice. A deleted mock has an Undo button",
+          "href": "mock.html"
+        }
+      ]
     }
   ]
 }

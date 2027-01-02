@@ -15,6 +15,26 @@ None.
 
 ## Fixed
 
+### I-048 · fixed 2 Jan 2027 · "Where you lose points" did not rank by points
+Problem: Home ranked the topics by share wrong, and Days 23 and 25 send the learner to the top two. Logic (about 3 of 36 points) often came first. In a simulation, the top topic was the one that costs most points in only 44% of the cases.
+Fix: the order is now share wrong × the points of the topic in an average paper (about 80% in the same simulation). Under 5 marks, a topic shows "few marks" and comes last. Each topic links to its wrong problems.
+Remember: when a text tells the learner to act on a number, test the number with realistic progress, not only with an empty browser.
+
+### I-047 · fixed 2 Jan 2027 · Review tasks without a link, and a filter that you could not see
+Problem: "Redo the wrong problems from Mock 3" (Days 21, 39, 42) had no link, and the Redo list on Home shows the oldest first. Practice also kept a `paper` filter from a link (lessons S1 and S3) without showing it, so "All" gave 12 problems.
+Fix: a review task can have an `href`; `validate.py` checks it. `paper` takes a list, and Practice shows each paper as a chip that you can switch off.
+Remember: a filter that works must be visible.
+
+### I-046 · fixed 2 Jan 2027 · One tap on "Delete" removed a saved mock for good
+Problem: the button in "Your mocks" had no question and no way back.
+Fix: a line says which mock was deleted, with an Undo button. `addMock` keeps the mocks in order of date, so it gets its old place back.
+Remember: every button that deletes something needs an Undo or a second press.
+
+### I-045 · fixed 2 Jan 2027 · A mock ticked on Plan kept its papers hidden
+Problem: do a mock on paper and tick it on Plan, and Practice still hid its problems, so you could not mark them. Exams still said "Mark done". "Undo day" on Plan did not untick a saved mock.
+Fix: `isPaperDone` and `setPaperDone` in `plan-tasks.js`, used by Practice, Exams and Mock. "Undo day" uses `setTaskDone`, as the tick box does.
+Remember: this is I-035 and I-041 again, now for papers. No page reads `unit:` or `paper:` marks itself any more: keep it so.
+
 ### I-044 · fixed 1 Jan 2027 · The second key press did nothing
 Problem: the part 2 slider on the Mock page moved one step with an arrow key, then the keyboard focus was gone. The same held for the Right and Wrong buttons, and for the buttons of eight widgets that draw themselves again.
 Fix: `holdFocus` in `core.js`, started by `renderShell()`, gives the focus to the new copy of the button. It works after a key press only, so touch and mouse do not change.

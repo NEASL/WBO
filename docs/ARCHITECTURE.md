@@ -128,7 +128,8 @@ The problem bank: first round 2009–2026 (216), closing problems 2015–2026 (1
 | `practice` | `label`, `filter` (practice filter keys: `docs/CONTENT_GUIDE.md`, section 9) | ticked |
 | `mock` | `label`, `r1`, `cp` | ticked, or the mock was saved |
 | `paper` | `label`, `paper` | ticked |
-| `review`, `rest` | `label` | ticked |
+| `review` | `label`, `href` (optional: a page of the site, for example the wrong problems of one mock) | ticked |
+| `rest` | `label` | ticked |
 | `read` | `label`, `resource` | ticked |
 
 - A day is done when all its tasks are done. "Next step" is the first day that is not done.
@@ -152,7 +153,7 @@ Progress stays in the learner's browser. Nothing is sent anywhere.
 |---|---|---|
 | `task:D1:0` | `done` | Plan, Home |
 | `unit:C1` | `done` | Lesson page. To ask if a lesson is done, use `isLessonDone` in `plan-tasks.js`: a tick on Plan or Home counts too |
-| `paper:R1-2019` | `done` | Exams page, a saved mock |
+| `paper:R1-2019` | `done` | Exams page, a saved mock. To ask if a paper is done, use `isPaperDone` in `plan-tasks.js`: a mock ticked on Plan or Home counts too |
 | `R1-2012-A5` (a problem id) | `right` or `wrong` | Practice, lessons, a saved mock |
 
 - `markedAt`: the time (ISO string) of each right or wrong mark, by problem id; `store.setMark` keeps it. The **Redo list** on Home (and Practice with status Wrong) shows wrong problems with the oldest mark first. Marks from before 23 Dec 2026 have no time and count as the oldest.

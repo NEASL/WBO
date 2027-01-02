@@ -112,3 +112,7 @@ Short records of choices that shape the repo. Do not undo one without a good rea
 ## D25. New problems in the later lessons (25 Dec 2026)
 **Choice:** the practice lists of C5, G5, N5, C6, G6, N6, P2–P5, A6, C8, L3 and G7 each got one or two problems that the plan did not use yet: second-round B-problems of 2011–2014 and 2016, and five finals of 2010–2013: four with a short answer, and one game. They replace first-round problems that the learner had met two or three times. Hard ones have a folded hint.
 **Why:** by Day 18, the plan has used 92 of the 96 first-round practice problems, and the "final-level" lessons had no problem of a final. The drills of Day 34 (second round 2014, the problems with a figure) and Day 37 (second round 2015) stay unseen, and so do the mocks.
+
+## D26. Weak topics are ranked by points (2 Jan 2027)
+**Choice:** "Where you lose points" on Home multiplies your share of wrong answers by the points that the topic has in an average first-round paper of 2017–2026. A topic with fewer than 5 marks gets no number.
+**Why:** Days 23 and 25 send the learner to the topic that costs most. Counting is worth about 11 of the 36 points and logic about 3, so the share alone points to the wrong topic (`docs/ISSUES.md`, I-048).
