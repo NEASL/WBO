@@ -163,6 +163,12 @@ def check_data():
                 err(tw, f"unknown resource {t.get('resource')}")
             if t["type"] == "practice":
                 check_filter(t.get("filter", {}), tw, track_ids, paper_ids)
+            if t.get("href"):  # a review task can link to a page of the site
+                target, _, query = t["href"].split("#")[0].partition("?")
+                if t["type"] != "review" or not (SITE / target).is_file():
+                    err(tw, f"href {t['href']}: only a review task has one, and it must be a page of the site")
+                elif target == "practice.html":
+                    check_filter(query, tw, track_ids, paper_ids)
 
     for u in units["units"]:
         where = f"units.json {u['id']}"
@@ -280,8 +286,8 @@ def check_filter(f, where, track_ids, paper_ids):
             err(where, f"unknown problem type in '{v}'")
         elif k == "level" and not re.fullmatch(r"[1-3](-[1-3])?(,[1-3](-[1-3])?)*", str(v)):
             err(where, f"level must look like 1, 2-3 or 1,3 (got '{v}')")
-        elif k == "paper" and v not in paper_ids:
-            err(where, f"unknown paper {v}")
+        elif k == "paper" and any(x not in paper_ids for x in str(v).split(",")):
+            err(where, f"unknown paper in '{v}'")
         elif k in ("from", "to", "limit") and not str(v).isdigit():
             err(where, f"{k} must be a number")
         elif k == "ids":

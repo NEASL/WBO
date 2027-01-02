@@ -1,5 +1,5 @@
 // charts.js: small SVG and HTML charts shared by pages. No chart library.
-import { h, svg } from './core.js';
+import { h, svg, url } from './core.js';
 
 const TOPIC_VAR = (id) => `var(--t-${id})`;
 
@@ -29,24 +29,40 @@ export function topicMix(bank, { from = 2017, to = 2026 } = {}) {
   return { segments, n, from, to };
 }
 
-/** Right/wrong bars per topic from your marks. Returns null when nothing is marked yet. */
-export function weakTopicBars(bank, marks) {
-  const stats = {};
+/** Where you lose points: right/wrong bars per topic from your marks. Null when nothing is marked yet.
+    The order is by points, not by share wrong: your share wrong, times the points the topic has in an average first-round paper.
+    Logic is worth about 3 of the 36 points and counting about 11, so the same share costs much more in counting. */
+const ENOUGH = 5; // with fewer marks in a topic, a number of points says nothing
+export function weakTopicBars(bank, marks, { from = 2017, to = 2026 } = {}) {
+  const stats = {}; const worth = {}; const years = new Set();
+  for (const p of bank.problems) {
+    const paper = bank.papersById[p.paper];
+    if (paper.round !== 'first' || paper.year < from || paper.year > to) continue;
+    worth[p.topic] = (worth[p.topic] || 0) + p.points; years.add(paper.year);
+  }
   for (const p of bank.problems) {
     const m = marks[p.id];
     if (m !== 'right' && m !== 'wrong') continue;
     stats[p.topic] ??= { right: 0, wrong: 0 };
     stats[p.topic][m] += 1;
   }
-  const rows = Object.entries(stats).map(([topic, s]) => ({ topic, ...s, n: s.right + s.wrong }))
-    .sort((a, b) => (b.wrong / b.n) - (a.wrong / a.n) || b.n - a.n);
+  const rows = Object.entries(stats).map(([topic, s]) => {
+    const n = s.right + s.wrong;
+    return { topic, ...s, n, lost: n >= ENOUGH ? (s.wrong / n) * ((worth[topic] || 0) / (years.size || 1)) : null };
+  }).sort((a, b) => (b.lost ?? -1) - (a.lost ?? -1) || (b.wrong / b.n) - (a.wrong / a.n) || b.n - a.n);
   if (!rows.length) return null;
-  return h('div', { class: 'bars' }, rows.map((r) => h('div', { class: 'bar-row', 'data-topic': r.topic },
-    h('span', {}, h('span', { class: 'tag', 'data-topic': r.topic }, bank.tracksById[r.topic]?.short || r.topic)),
+  const name = (r) => bank.tracksById[r.topic]?.short || r.topic;
+  const bars = h('div', { class: 'bars' }, rows.map((r) => h('div', { class: 'bar-row', 'data-topic': r.topic },
+    h('span', {}, r.wrong
+      ? h('a', { class: 'tag', 'data-topic': r.topic, href: url(`practice.html?topic=${r.topic}&status=wrong`), 'aria-label': `${name(r)}: redo the wrong problems` }, name(r))
+      : h('span', { class: 'tag', 'data-topic': r.topic }, name(r))),
     h('div', { class: 'bar-track', role: 'img', 'aria-label': `${r.right} right, ${r.wrong} wrong` },
       h('span', { class: 'bar-good', style: `width:${(r.right / r.n) * 100}%` }),
       h('span', { class: 'bar-bad', style: `width:${(r.wrong / r.n) * 100}%` })),
-    h('span', { class: 'small muted' }, `${r.right} / ${r.n}`))));
+    h('span', { class: 'bar-note' }, h('strong', {}, r.lost === null ? 'few marks' : r.lost < 0.05 ? '0 points' : `−${r.lost.toFixed(1)} points`),
+      h('span', { class: 'small muted' }, `${r.right} of ${r.n} right`)))));
+  return h('div', {}, bars, h('p', { class: 'small muted', style: 'margin:var(--s4) 0 0' },
+    `“−3.0 points” means: in an average part 1 (36 points), this topic costs you about 3 points. It is your share of wrong answers, times the points that the topic has in an average paper (${from}–${to}). The worst topic comes first. Tap a topic to redo its wrong problems.`));
 }
 
 /** Stacked bars of saved mock scores, with the winners' band. The labels stay readable on a phone (about half size),

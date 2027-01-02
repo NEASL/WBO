@@ -630,7 +630,8 @@
         },
         {
           "type": "review",
-          "label": "Redo the wrong problems from Mock 3."
+          "label": "Redo the wrong problems from Mock 3.",
+          "href": "practice.html?paper=R1-2021,CP-2015&status=wrong"
         }
       ]
     },
@@ -670,7 +671,8 @@
       "tasks": [
         {
           "type": "review",
-          "label": "Open Home > Where you lose points. Redo the wrong problems of your weakest topic."
+          "label": "Open Home > Where you lose points. Redo the wrong problems of your weakest topic.",
+          "href": "index.html#weak"
         },
         {
           "type": "lesson",
@@ -722,7 +724,8 @@
         },
         {
           "type": "review",
-          "label": "Redo the wrong problems of your second-weakest topic."
+          "label": "Redo the wrong problems of your second-weakest topic.",
+          "href": "index.html#weak"
         }
       ]
     },
@@ -1059,7 +1062,8 @@
         },
         {
           "type": "review",
-          "label": "Redo the wrong problems from Mock 8."
+          "label": "Redo the wrong problems from Mock 8.",
+          "href": "practice.html?paper=R1-2017,CP-2017&status=wrong"
         }
       ]
     },
@@ -1130,7 +1134,8 @@
         },
         {
           "type": "review",
-          "label": "Redo the wrong problems from Mocks 8 and 9."
+          "label": "Redo the wrong problems from Mocks 8 and 9.",
+          "href": "practice.html?paper=R1-2018,CP-2018,R1-2017,CP-2017&status=wrong"
         }
       ]
     },

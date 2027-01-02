@@ -138,6 +138,8 @@ async function main() {
   store.onChange(keepFocus(render));
   renderRedo();
   store.onChange(keepFocus(renderRedo));
+  // A link to a part of this page (the plan has some): go there again, now that everything above it has its height.
+  if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView();
 
   // Backup. Say what happened next to the buttons: they are at the end of a long page.
   const backupNote = slot('backup');
